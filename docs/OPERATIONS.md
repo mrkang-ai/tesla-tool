@@ -114,6 +114,16 @@ curl -s -o /dev/null -w "ttfb=%{time_starttransfer}s total=%{time_total}s\n" htt
 
 브라우저 확인: 홈 → 카테고리 → 도구 3단계 이동, 다크모드 토글, 언어 토글, 모바일 폭 390px 에서 가로 스크롤 없음.
 
+## 5-1. 서비스 워커(sw.js) 캐시 — 배포할 때 꼭 확인
+
+`sw.js` 가 정적 자산을 **stale-while-revalidate** 로 캐시한다(`CACHE_NAME = 'toolbox-pwa-v3'`).
+캐시 대상에 `/header.html`, `/footer.html`, `framework/core.css`, `framework/core.js` 가 포함되므로,
+내비게이션·아이콘·스타일을 바꾼 배포는 **재방문자에게 한 박자 늦게** 반영된다.
+
+- 헤더/푸터/CSS/JS 를 바꿨다면 `sw.js` 의 `CACHE_NAME` 을 올린다 (예: `toolbox-pwa-v3` → `v4`).
+- `core.js` 가 fetch 하는 `/header.html?v=455` 같은 쿼리 버전도 같이 올리면 즉시 반영된다.
+- 올리지 않으면 "배포했는데 안 바뀐 것처럼" 보인다 → 사용자 CS 의 단골 원인.
+
 ## 6. 보안·노출 점검
 
 `assets.directory: "."` 이므로 저장소에 있는 파일이 **원칙적으로 전부 웹에 공개**된다.
