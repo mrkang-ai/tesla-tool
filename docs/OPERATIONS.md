@@ -1,0 +1,149 @@
+# OPERATIONS — 배포·도메인·검색엔진 운영
+
+문서 목적: 장애 대응과 정기 점검을 **누구나 같은 절차로** 수행한다.
+최종 갱신: 2026-11-29
+
+---
+
+## 0. 절대 규칙
+
+- **배포·발행·도메인 변경은 대표 승인 후에만.**
+- 배포 전 `npm run check`, 배포 후 아래 '5. 배포 후 확인 5종'을 반드시 실행.
+- 롤백은 항상 가능해야 한다(6장).
+
+## 1. 배포 구조
+
+```
+로컬 작업 (D:\workspace\...\TeslaTool\tesla_tool)
+   │ git push origin main
+   ▼
+GitHub: mrkang-ai/tesla-tool
+   │ (연결 방식 확인 필요 — 아래 참고)
+   ▼
+Cloudflare Worker "toolset"  →  서비스 도메인 tossgpt.online
+```
+
+설정 파일 `wrangler.jsonc`:
+
+```jsonc
+{
+  "name": "toolset",
+  "compatibility_date": "2026-01-16",
+  "assets": { "directory": "." }
+}
+```
+
+- `assets.directory: "."` → **저장소 루트 전체가 그대로 웹 루트**가 된다.
+  즉 `docs/` `build/` `.git/` 같은 폴더도 URL로 접근 가능하다는 뜻 → 6장 보안 참고.
+- `_redirects` 파일이 있으면 Workers Static Assets가 자동으로 301 규칙을 적용한다.
+
+### 배포 방식 — 확인 필요 (둘 중 하나)
+
+| 가능성 | 확인 방법 |
+|---|---|
+| A. Cloudflare 대시보드의 **Workers Builds**(Git 연동) — main 푸시 시 자동 배포 | Cloudflare 대시보드 → Workers & Pages → toolset → Settings → Build |
+| B. 로컬에서 **`npx wrangler deploy`** 수동 배포 | 배포 후 `git log`와 실제 사이트 내용이 어긋나면 이쪽 |
+
+→ 2026-11-29 기준 저장소에 `.github/workflows` 가 없어 GitHub Actions 배포는 아니다.
+
+## 2. URL 규칙 (중요)
+
+Cloudflare Workers Static Assets의 정규화 규칙:
+
+| 원본 파일 | 실제 200 주소 | 잘못된 주소(308 발생) |
+|---|---|---|
+| `about.html` | `/about` | `/about/`, `/about.html` |
+| `tools/cat01-work/stealth-excel/index.html` | `/tools/cat01-work/stealth-excel/` | `/tools/cat01-work/stealth-excel` |
+| `index.html` | `/` | — |
+
+**규칙 요약**
+- 파일이 `index.html` → 주소 끝에 **슬래시 필수**
+- 단일 `.html` 파일 → 주소에 **슬래시 금지**, 확장자 제거
+
+이 규칙을 지키지 않으면 308 리다이렉트가 한 번 더 발생해 크롤 예산과 속도를 낭비한다.
+`build/build-sitemap.mjs` 가 이 규칙을 자동으로 지킨다.
+
+## 3. 사이트맵 운영
+
+```bash
+npm run sitemap     # sitemap.xml 재생성
+```
+
+- 수집 대상: `index.html` 이 있는 모든 디렉터리 + 단일 `.html` 페이지
+- 제외: `header.html`, `footer.html`, `404.html`, `sitemap.html`, 네이버 검증 파일, `docs/`, `build/`, `locales/`, `framework/tool-template.html`, 레거시 스텁 11개
+- `lastmod`: 해당 파일의 **마지막 git 커밋 날짜**(없으면 파일 수정시각)
+- 결과: 141개 URL
+
+**도구를 추가/삭제하면 반드시 재생성 후 커밋한다.**
+
+## 4. 검색엔진·수집 상태
+
+| 엔진 | 상태 | 할 일 |
+|---|---|---|
+| Google | GA4 설치됨. Search Console 소유확인 흔적 없음 | GSC에서 `tossgpt.online` 속성 확인 → sitemap 제출 |
+| 네이버 | 소유확인 파일 존재 | 서치어드바이저에서 사이트맵 재제출 |
+| Bing | 미확인 | Webmaster Tools 등록 권장 |
+| AI 검색(ChatGPT·Perplexity) | robots.txt가 AI 학습 크롤러를 차단 | `llms.txt` 로 참조용 요약 제공 (추가됨) |
+
+### robots.txt 주의
+
+- **저장소의 `robots.txt` 와 라이브 응답이 다르다.**
+- 라이브에는 Cloudflare 관리형 규칙이 적용되어 GPTBot·ClaudeBot·Google-Extended·CCBot·Bytespider 등이 `Disallow: /` 로 차단되고, `Content-Signal: search=yes,ai-train=no,use=reference` 가 붙는다.
+- 즉 **robots.txt를 고치려면 저장소가 아니라 Cloudflare 대시보드**(Security → Bots → AI Crawl Control / Managed robots.txt)에서 해야 한다.
+- 현재 방침은 "검색 허용 / AI 학습 불허 / 참조 허용" — 의도된 정책이라면 유지.
+
+## 5. 배포 후 확인 5종
+
+```bash
+# 1) 홈·대표 페이지 200 확인
+for u in / /about /tools/cat01-work/stealth-excel/ /tests/office-survival /category/cat01-work/; do
+  curl -s -o /dev/null -w "%{http_code} $u\n" "https://tossgpt.online$u"; done
+
+# 2) 308/404 없어야 할 곳에 없는지
+curl -s -o /dev/null -w "%{http_code} about.html\n" https://tossgpt.online/about.html
+
+# 3) 사이트맵 URL 수
+curl -s https://tossgpt.online/sitemap.xml | grep -c "<loc>"
+
+# 4) 이미지 교체 확인 (Content-Type 이 image/webp 인지)
+curl -sI https://tossgpt.online/images/hero_game_main.webp | grep -i content-type
+
+# 5) 홈 로드 속도
+curl -s -o /dev/null -w "ttfb=%{time_starttransfer}s total=%{time_total}s\n" https://tossgpt.online/
+```
+
+브라우저 확인: 홈 → 카테고리 → 도구 3단계 이동, 다크모드 토글, 언어 토글, 모바일 폭 390px 에서 가로 스크롤 없음.
+
+## 6. 보안·노출 점검
+
+`assets.directory: "."` 이므로 저장소에 있는 파일이 **원칙적으로 전부 웹에 공개**된다.
+2026-11-29 실측 결과:
+
+| URL | 응답 | 판정 |
+|---|---|---|
+| `/.git/config` | 404 | ✅ 노출 안 됨(작업자 런타임이 dotfile 디렉터리 제외) |
+| `/package.json`, `/wrangler.jsonc`, `/.gitignore`, `/README.md` | 200 | ⚠️ 공개됨 |
+| `/docs/blueprint.md`, `/docs/PROJECT_100_TOOLS_MASTERPLAN.md` | 200 | ⚠️ 내부 기획서 공개됨 |
+| `/dev.nix`, `/agent-fixes.css` | 200 | ⚠️ 불필요 파일 공개됨 |
+
+**조치(이번에 적용): 루트에 `.assetsignore` 추가** — `.git`, `.gitignore`, `node_modules`, `docs`, `build`, `*.md`, `package.json`, `package-lock.json`, `wrangler.jsonc`, `dev.nix`, `agent-fixes.css` 를 배포 대상에서 제외.
+→ 배포 후 위 URL들이 **404** 인지 반드시 재확인한다(5장 확인 5종에 포함).
+
+주의: `_redirects` 는 절대 제외하지 말 것(301 규칙이 죽는다).
+
+## 7. 롤백
+
+| 상황 | 방법 |
+|---|---|
+| 방금 배포한 커밋이 문제 | `git revert <commit>` → push (자동 배포 환경이면 자동 반영) |
+| 수동 배포 환경 | `npx wrangler rollback` 또는 대시보드 Deployments → 이전 버전 Promote |
+| 이미지·파일만 문제 | 해당 파일만 이전 커밋에서 `git checkout <commit> -- path` 후 재배포 |
+
+## 8. 정기 점검 (월 1회, 10분)
+
+- [ ] `npm run check` 결과 0건
+- [ ] `npm run sitemap` 후 변경 없음(또는 의도한 변경만)
+- [ ] GA4 지난달 사용자·페이지뷰·상위 5개 도구 확인
+- [ ] GSC 색인 오류·Core Web Vitals 알림 확인
+- [ ] Lighthouse 모바일 1회 측정(홈 + 도구 1개)
+- [ ] 애드센스 승인 상태(가동 시) 정책 위반 알림 확인

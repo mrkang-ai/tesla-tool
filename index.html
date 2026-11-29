@@ -31,6 +31,9 @@
         (function(){const w=console.warn;console.warn=function(...a){if(a[0]&&typeof a[0]==='string'&&a[0].includes('cdn.tailwindcss.com'))return;w.apply(console,a);};})();
     </script>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="preload" as="image" href="/images/hero_game_main.webp" fetchpriority="high"/>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <link href="/style.css?v=440" rel="stylesheet">
@@ -135,7 +138,7 @@
 <!-- Right: 3D Game Poster Card -->
 <div class="w-full lg:w-5/12 flex flex-col items-center">
 <div class="relative w-full max-w-[420px] rounded-3xl overflow-hidden border-4 border-white shadow-2xl bg-white/10 backdrop-blur-md group game-card-3d">
-<img alt="ToolBox Game World" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500" loading="eager" src="/images/hero_game_main.jpg"/>
+<img alt="ToolBox Game World" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500" loading="eager" fetchpriority="high" src="/images/hero_game_main.webp"/>
 <div class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-black/60 backdrop-blur-sm text-sm font-bold text-white border border-white/30 flex items-center gap-1">
 <span>✨</span> <span>ToolBox Game World</span>
 </div>
@@ -306,7 +309,7 @@
 <!-- Center/Right: Game-like Stage / Tool Carousel -->
 <div class="flex-1 p-4 sm:p-8 flex flex-col justify-between bg-gradient-to-b from-sky-50/30 via-white to-slate-50/40 dark:from-slate-900 dark:via-slate-900 dark:to-slate-950 relative overflow-hidden min-w-0 max-w-full">
 <!-- Background Themed Game Art Backdrop with Smooth Transition (clean watermark style) -->
-<div class="absolute inset-0 bg-cover bg-center opacity-15 pointer-events-none transition-all duration-500" id="stage-bg-backdrop" style="background-image: url('/images/bg_cat01_work.jpg');"></div>
+<div class="absolute inset-0 bg-cover bg-center opacity-15 pointer-events-none transition-all duration-500" id="stage-bg-backdrop" style="background-image: url('/images/bg_cat01_work.webp');"></div>
 <!-- Stage Header Info -->
 <div class="flex flex-wrap items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-4 mb-6 z-10 gap-3">
 <div>
@@ -2593,7 +2596,7 @@
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
 <a class="portal-card tilt-card group flex flex-col rounded-2xl bg-white dark:bg-slate-800/95 shadow-[0_4px_20px_rgba(14,165,233,0.08)] hover:shadow-[0_12px_32px_rgba(14,165,233,0.2)] dark:hover:shadow-[0_12px_32px_rgba(56,189,248,0.15)] transition-all duration-300 border border-slate-100 dark:border-slate-700/80 backdrop-blur-sm overflow-hidden" data-category="productivity" data-keywords="로또 로또번호 645 복권 번호 생성기 통계 확률 lotto generator" href="/tools/classic/lotto/">
 <div class="relative w-full aspect-[16/10] bg-slate-100 dark:bg-slate-900 overflow-hidden">
-<img alt="로또 번호 생성기 실행 화면" class="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105" loading="lazy" src="images/previews/lotto.jpg"/>
+<img alt="로또 번호 생성기 실행 화면" class="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105" loading="lazy" src="images/previews/lotto.webp"/>
 <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/10 pointer-events-none"></div>
 <span class="absolute top-3 left-3 text-sm font-bold px-2.5 py-1 rounded-full bg-white/90 dark:bg-slate-900/90 text-primary border border-sky-200 dark:border-sky-800 shadow-sm backdrop-blur-md">
                                 생산성 &amp; 유틸리티
@@ -2612,7 +2615,7 @@
 </a>
 <a class="portal-card tilt-card group flex flex-col rounded-2xl bg-white dark:bg-slate-800/95 shadow-[0_4px_20px_rgba(14,165,233,0.08)] hover:shadow-[0_12px_32px_rgba(14,165,233,0.2)] dark:hover:shadow-[0_12px_32px_rgba(56,189,248,0.15)] transition-all duration-300 border border-slate-100 dark:border-slate-700/80 backdrop-blur-sm overflow-hidden" data-category="productivity" data-keywords="글자수 글자수세기 바이트 byte utf8 euckr 단어 자소서 자기소개서 text counter" href="/tools/classic/TextCount/">
 <div class="relative w-full aspect-[16/10] bg-slate-100 dark:bg-slate-900 overflow-hidden">
-<img alt="글자 수 세기 실행 화면" class="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105" loading="lazy" src="images/previews/textcount.jpg"/>
+<img alt="글자 수 세기 실행 화면" class="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105" loading="lazy" src="images/previews/textcount.webp"/>
 <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/10 pointer-events-none"></div>
 <span class="absolute top-3 left-3 text-sm font-bold px-2.5 py-1 rounded-full bg-white/90 dark:bg-slate-900/90 text-cyan-600 dark:text-cyan-400 border border-cyan-200 dark:border-cyan-800 shadow-sm backdrop-blur-md">
                                 생산성 &amp; 유틸리티
@@ -2631,7 +2634,7 @@
 </a>
 <a class="portal-card tilt-card group flex flex-col rounded-2xl bg-white dark:bg-slate-800/95 shadow-[0_4px_20px_rgba(14,165,233,0.08)] hover:shadow-[0_12px_32px_rgba(14,165,233,0.2)] dark:hover:shadow-[0_12px_32px_rgba(56,189,248,0.15)] transition-all duration-300 border border-slate-100 dark:border-slate-700/80 backdrop-blur-sm overflow-hidden" data-category="productivity" data-keywords="밈 짤방 짤 짤생성기 meme generator 밈제작 템플릿" href="/tools/classic/meme-generator/">
 <div class="relative w-full aspect-[16/10] bg-slate-100 dark:bg-slate-900 overflow-hidden">
-<img alt="밈 생성기 실행 화면" class="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105" loading="lazy" src="images/previews/meme.jpg"/>
+<img alt="밈 생성기 실행 화면" class="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105" loading="lazy" src="images/previews/meme.webp"/>
 <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/10 pointer-events-none"></div>
 <span class="absolute top-3 left-3 text-sm font-bold px-2.5 py-1 rounded-full bg-white/90 dark:bg-slate-900/90 text-amber-600 dark:text-amber-400 border border-amber-200 dark:border-amber-800 shadow-sm backdrop-blur-md">
                                 크리에이티브
@@ -2666,7 +2669,7 @@
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
 <a class="portal-card tilt-card group flex flex-col rounded-2xl bg-white dark:bg-slate-800/95 shadow-[0_4px_20px_rgba(14,165,233,0.08)] hover:shadow-[0_12px_32px_rgba(14,165,233,0.2)] dark:hover:shadow-[0_12px_32px_rgba(56,189,248,0.15)] transition-all duration-300 border border-slate-100 dark:border-slate-700/80 backdrop-blur-sm overflow-hidden" data-category="decision" data-keywords="오늘뭐먹지 점심 메뉴 추천 식단 음식 eat lunch food 결정장애" href="/tools/games/eat/">
 <div class="relative w-full aspect-[16/10] bg-slate-100 dark:bg-slate-900 overflow-hidden">
-<img alt="오늘 뭐 먹지? 실행 화면" class="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105" loading="lazy" src="images/previews/eat.jpg"/>
+<img alt="오늘 뭐 먹지? 실행 화면" class="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105" loading="lazy" src="images/previews/eat.webp"/>
 <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/10 pointer-events-none"></div>
 <span class="absolute top-3 left-3 text-sm font-bold px-2.5 py-1 rounded-full bg-white/90 dark:bg-slate-900/90 text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800 shadow-sm backdrop-blur-md">
                                 결정 &amp; 추첨
@@ -2685,7 +2688,7 @@
 </a>
 <a class="portal-card tilt-card group flex flex-col rounded-2xl bg-white dark:bg-slate-800/95 shadow-[0_4px_20px_rgba(14,165,233,0.08)] hover:shadow-[0_12px_32px_rgba(14,165,233,0.2)] dark:hover:shadow-[0_12px_32px_rgba(56,189,248,0.15)] transition-all duration-300 border border-slate-100 dark:border-slate-700/80 backdrop-blur-sm overflow-hidden" data-category="decision" data-keywords="원판돌리기 룰렛 룰렛게임 추첨 roulette spin wheel 벌칙 랜덤" href="/tools/games/roulette/">
 <div class="relative w-full aspect-[16/10] bg-slate-100 dark:bg-slate-900 overflow-hidden">
-<img alt="원판 돌리기 (룰렛) 실행 화면" class="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105" loading="lazy" src="images/previews/roulette.jpg"/>
+<img alt="원판 돌리기 (룰렛) 실행 화면" class="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105" loading="lazy" src="images/previews/roulette.webp"/>
 <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/10 pointer-events-none"></div>
 <span class="absolute top-3 left-3 text-sm font-bold px-2.5 py-1 rounded-full bg-white/90 dark:bg-slate-900/90 text-purple-600 dark:text-purple-400 border border-purple-200 dark:border-purple-800 shadow-sm backdrop-blur-md">
                                 결정 &amp; 추첨
@@ -2704,7 +2707,7 @@
 </a>
 <a class="portal-card tilt-card group flex flex-col rounded-2xl bg-white dark:bg-slate-800/95 shadow-[0_4px_20px_rgba(14,165,233,0.08)] hover:shadow-[0_12px_32px_rgba(14,165,233,0.2)] dark:hover:shadow-[0_12px_32px_rgba(56,189,248,0.15)] transition-all duration-300 border border-slate-100 dark:border-slate-700/80 backdrop-blur-sm overflow-hidden" data-category="decision" data-keywords="사다리 사다리타기 내기 amidakuji ladder game 대칭군 순서정하기" href="/tools/games/ladder/">
 <div class="relative w-full aspect-[16/10] bg-slate-100 dark:bg-slate-900 overflow-hidden">
-<img alt="사다리 게임 실행 화면" class="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105" loading="lazy" src="images/previews/ladder.jpg"/>
+<img alt="사다리 게임 실행 화면" class="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105" loading="lazy" src="images/previews/ladder.webp"/>
 <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/10 pointer-events-none"></div>
 <span class="absolute top-3 left-3 text-sm font-bold px-2.5 py-1 rounded-full bg-white/90 dark:bg-slate-900/90 text-pink-600 dark:text-pink-400 border border-pink-200 dark:border-pink-800 shadow-sm backdrop-blur-md">
                                 결정 &amp; 추첨
@@ -2723,7 +2726,7 @@
 </a>
 <a class="portal-card tilt-card group flex flex-col rounded-2xl bg-white dark:bg-slate-800/95 shadow-[0_4px_20px_rgba(14,165,233,0.08)] hover:shadow-[0_12px_32px_rgba(14,165,233,0.2)] dark:hover:shadow-[0_12px_32px_rgba(56,189,248,0.15)] transition-all duration-300 border border-slate-100 dark:border-slate-700/80 backdrop-blur-sm overflow-hidden" data-category="games" data-keywords="키캡 키보드 asmr 기계식 타건 청축 갈축 적축 keycap clicking 소리" href="/tools/games/keycap/">
 <div class="relative w-full aspect-[16/10] bg-slate-900 overflow-hidden">
-<img alt="기계식 키캡 누르기 ASMR 실행 화면" class="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105" loading="lazy" src="images/previews/keycap.jpg"/>
+<img alt="기계식 키캡 누르기 ASMR 실행 화면" class="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105" loading="lazy" src="images/previews/keycap.webp"/>
 <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/10 pointer-events-none"></div>
 <span class="absolute top-3 left-3 text-sm font-bold px-2.5 py-1 rounded-full bg-white/90 dark:bg-slate-900/90 text-amber-600 dark:text-amber-400 border border-amber-200 dark:border-amber-800 shadow-sm backdrop-blur-md">
                                 ASMR &amp; 시뮬레이터
@@ -2742,7 +2745,7 @@
 </a>
 <a class="portal-card tilt-card group flex flex-col rounded-2xl bg-white dark:bg-slate-800/95 shadow-[0_4px_20px_rgba(14,165,233,0.08)] hover:shadow-[0_12px_32px_rgba(14,165,233,0.2)] dark:hover:shadow-[0_12px_32px_rgba(56,189,248,0.15)] transition-all duration-300 border border-slate-100 dark:border-slate-700/80 backdrop-blur-sm overflow-hidden" data-category="games" data-keywords="무한의계단 계단오르기 stairs infinite timing reaction 타이밍 리듬" href="/tools/games/stairs/">
 <div class="relative w-full aspect-[16/10] bg-slate-900 overflow-hidden">
-<img alt="무한의 계단 실행 화면" class="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105" loading="lazy" src="images/previews/stairs.jpg"/>
+<img alt="무한의 계단 실행 화면" class="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105" loading="lazy" src="images/previews/stairs.webp"/>
 <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/10 pointer-events-none"></div>
 <span class="absolute top-3 left-3 text-sm font-bold px-2.5 py-1 rounded-full bg-white/90 dark:bg-slate-900/90 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800 shadow-sm backdrop-blur-md">
                                 아케이드 게임
@@ -2761,7 +2764,7 @@
 </a>
 <a class="portal-card tilt-card group flex flex-col rounded-2xl bg-white dark:bg-slate-800/95 shadow-[0_4px_20px_rgba(14,165,233,0.08)] hover:shadow-[0_12px_32px_rgba(14,165,233,0.2)] dark:hover:shadow-[0_12px_32px_rgba(56,189,248,0.15)] transition-all duration-300 border border-slate-100 dark:border-slate-700/80 backdrop-blur-sm overflow-hidden" data-category="games" data-keywords="당근피하기 당근 회피 게임 carrot dodger arcade 아케이드 반응속도" href="/tools/games/carrot-dodger/">
 <div class="relative w-full aspect-[16/10] bg-slate-900 overflow-hidden">
-<img alt="당근 피하기 실행 화면" class="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105" loading="lazy" src="images/previews/carrot.jpg"/>
+<img alt="당근 피하기 실행 화면" class="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105" loading="lazy" src="images/previews/carrot.webp"/>
 <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/10 pointer-events-none"></div>
 <span class="absolute top-3 left-3 text-sm font-bold px-2.5 py-1 rounded-full bg-white/90 dark:bg-slate-900/90 text-orange-600 dark:text-orange-400 border border-orange-200 dark:border-orange-800 shadow-sm backdrop-blur-md">
                                 아케이드 게임
@@ -2780,7 +2783,7 @@
 </a>
 <a class="portal-card tilt-card group flex flex-col rounded-2xl bg-white dark:bg-slate-800/95 shadow-[0_4px_20px_rgba(14,165,233,0.08)] hover:shadow-[0_12px_32px_rgba(14,165,233,0.2)] dark:hover:shadow-[0_12px_32px_rgba(56,189,248,0.15)] transition-all duration-300 border border-slate-100 dark:border-slate-700/80 backdrop-blur-sm overflow-hidden" data-category="games" data-keywords="가위바위보 rps rock paper scissors 승률 게임이론 심리전" href="/tools/games/Rock-paper-scissors/">
 <div class="relative w-full aspect-[16/10] bg-slate-900 overflow-hidden">
-<img alt="가위바위보 승률 대결 실행 화면" class="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105" loading="lazy" src="images/previews/rps.jpg"/>
+<img alt="가위바위보 승률 대결 실행 화면" class="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105" loading="lazy" src="images/previews/rps.webp"/>
 <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/10 pointer-events-none"></div>
 <span class="absolute top-3 left-3 text-sm font-bold px-2.5 py-1 rounded-full bg-white/90 dark:bg-slate-900/90 text-teal-600 dark:text-teal-400 border border-teal-200 dark:border-teal-800 shadow-sm backdrop-blur-md">
                                 아케이드 게임
@@ -3142,16 +3145,16 @@
         };
 
         const CAT_BG_IMAGES = {
-            'cat01': '/images/bg_cat01_work.jpg',
-            'cat02': '/images/bg_cat02_public.jpg',
-            'cat03': '/images/bg_cat03_campus.jpg',
-            'cat04': '/images/bg_cat04_military.jpg',
-            'cat05': '/images/bg_cat05_sns.jpg',
-            'cat06': '/images/bg_cat06_tech.jpg',
-            'cat07': '/images/bg_cat07_mind.jpg',
-            'cat08': '/images/bg_cat08_sf.jpg',
-            'cat09': '/images/bg_cat09_life.jpg',
-            'cat10': '/images/bg_cat10_toy.jpg'
+            'cat01': '/images/bg_cat01_work.webp',
+            'cat02': '/images/bg_cat02_public.webp',
+            'cat03': '/images/bg_cat03_campus.webp',
+            'cat04': '/images/bg_cat04_military.webp',
+            'cat05': '/images/bg_cat05_sns.webp',
+            'cat06': '/images/bg_cat06_tech.webp',
+            'cat07': '/images/bg_cat07_mind.webp',
+            'cat08': '/images/bg_cat08_sf.webp',
+            'cat09': '/images/bg_cat09_life.webp',
+            'cat10': '/images/bg_cat10_toy.webp'
         };
 
         let currentLang = localStorage.getItem('language') || 'ko';

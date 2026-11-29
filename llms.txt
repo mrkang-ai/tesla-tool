@@ -1,0 +1,53 @@
+# ToolBox — 100+ 무료 온라인 도구모음 (한국어)
+
+> ToolBox(https://tossgpt.online)는 설치·회원가입 없이 브라우저에서 바로 쓰는 한국어 웹 도구 111종, 심리테스트 10종, 지식 가이드 5종을 제공하는 무료 정적 사이트입니다.
+> 모든 계산·생성은 사용자 브라우저 안에서 실행되며 결과가 서버로 전송되지 않습니다. 광고는 현재 게재하지 않습니다.
+
+## 무엇을 할 수 있나
+- 직장·공공·군대·대학 등 한국 특유의 상황에 맞춘 실무 도구 (공문서 말투 변환, 예비군 연차 계산, 전역일 티커 등)
+- 심리·바이럴 테스트 10종 (직장 생존 유형, 소비 성향, 애착 유형, 도파민 번아웃 등) — 결과 카드 공유 지원
+- 미니게임 8종 (점심 메뉴 룰렛, 사다리타기, 가위바위보, 기계식 키캡 ASMR, 무한의 계단 등)
+- 계산·변환 유틸 (로또 시뮬레이터, 글자수/바이트 세기, 밈 생성기, JSON 뷰어, 정규식 샌드박스 등)
+
+## 테마 10종
+1. K-직장인 생존 키트 — https://tossgpt.online/category/cat01-work/
+2. 공직 & 행정 — https://tossgpt.online/category/cat02-public/
+3. 캠퍼스 & Z/알파 세대 — https://tossgpt.online/category/cat03-campus/
+4. 밀리터리 & 국방 — https://tossgpt.online/category/cat04-military/
+5. SNS & 인플루언서 — https://tossgpt.online/category/cat05-sns/
+6. AI & 미래 테크 — https://tossgpt.online/category/cat06-tech/
+7. 심리 & 멘탈 — https://tossgpt.online/category/cat07-mind/
+8. SF & 우주 — https://tossgpt.online/category/cat08-sf/
+9. 일상 유틸 — https://tossgpt.online/category/cat09-life/
+10. 킬링타임 토이 — https://tossgpt.online/category/cat10-toy/
+
+## 대표 도구
+- 가짜 엑셀 몰컴 뷰어: https://tossgpt.online/tools/cat01-work/stealth-excel/
+- 공문서 말투 변환기: https://tossgpt.online/tools/cat02-public/official-converter/
+- 민방위·예비군 연차 계산기: https://tossgpt.online/tools/cat02-public/civil-defense/
+- 초정밀 전역일 소수점 티커: https://tossgpt.online/tools/cat04-military/discharge-ticker/
+- 프롬프트 강화기: https://tossgpt.online/tools/cat06-tech/prompt-enhancer/
+- JSON 뷰어: https://tossgpt.online/tools/cat06-tech/json-beautifier/
+- 로또 시뮬레이터: https://tossgpt.online/tools/classic/lotto/
+- 글자수 세기: https://tossgpt.online/tools/classic/TextCount/
+
+## 심리테스트
+- 직장인 생존 유형: https://tossgpt.online/tests/office-survival
+- 소비 성향 & 머니 캐릭터: https://tossgpt.online/tests/money-persona
+- 애착 유형: https://tossgpt.online/tests/attachment-style
+- 도파민 중독·번아웃: https://tossgpt.online/tests/dopamine-burnout
+- 전체 목록: https://tossgpt.online/#tests
+
+## 지식 가이드
+- 로또 6/45 확률의 수학: https://tossgpt.online/guides/lotto-mathematics
+- 한글 바이트 계산 완벽 가이드: https://tossgpt.online/guides/korean-byte-character-guide
+- 가위바위보·사다리타기의 게임이론: https://tossgpt.online/guides/game-theory-and-psychology
+- 기계식 키보드 스위치 비교: https://tossgpt.online/guides/mechanical-keyboard-guide
+- 결정 피로를 줄이는 랜덤 도구: https://tossgpt.online/guides/decision-making-tools
+
+## 운영 정보
+- 전체 페이지: 158개 / 색인 대상: 141개 (https://tossgpt.online/sitemap.xml)
+- 사이트맵: https://tossgpt.online/sitemap.xml
+- 소개: https://tossgpt.online/about · 문의: https://tossgpt.online/contact
+- 이용약관: https://tossgpt.online/terms · 개인정보처리방침: https://tossgpt.online/privacy
+- 인용 시 출처 표기: "ToolBox (tossgpt.online)"

@@ -11,6 +11,8 @@
         (function(){const w=console.warn;console.warn=function(...a){if(a[0]&&typeof a[0]==='string'&&a[0].includes('cdn.tailwindcss.com'))return;w.apply(console,a);};})();
     </script>
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet"/>
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
     <link rel="stylesheet" href="/style.css?v=440">
@@ -232,20 +234,20 @@
             </div>
 
             <!-- Sheet Tab & Status Footer -->
-            <div class="bg-slate-100 px-3 py-1.5 flex items-center justify-between text-sm text-slate-600">
-                <div class="flex items-center gap-1">
-                    <span class="material-symbols-outlined text-sm text-slate-400">add</span>
-                    <button class="px-3 py-0.5 bg-white border-t-2 border-emerald-600 font-bold text-emerald-800 text-sm shadow-sm">분기별원가집계</button>
-                    <button class="px-3 py-0.5 hover:bg-slate-200 text-slate-600 text-sm">부서별경비상세</button>
-                    <button class="px-3 py-0.5 hover:bg-slate-200 text-slate-600 text-sm">투자수익률(ROI)</button>
-                </div>
-                <div class="flex items-center gap-4 text-sm text-slate-500">
-                    <span>준비 | 셀: 1,420개</span>
-                    <span>평균: 4,821,900</span>
-                    <span>합계: 192,876,000</span>
-                    <span>100%</span>
-                </div>
-            </div>
+            <div class="bg-slate-100 px-3 py-1.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-sm text-slate-600">
+                            <div class="flex min-w-0 items-center gap-1 overflow-x-auto whitespace-nowrap">
+                                <span class="material-symbols-outlined text-sm text-slate-400 shrink-0">add</span>
+                                <button class="px-3 py-0.5 bg-white border-t-2 border-emerald-600 font-bold text-emerald-800 text-sm shadow-sm shrink-0 whitespace-nowrap">분기별원가집계</button>
+                                <button class="px-3 py-0.5 hover:bg-slate-200 text-slate-600 text-sm shrink-0 whitespace-nowrap">부서별경비상세</button>
+                                <button class="px-3 py-0.5 hover:bg-slate-200 text-slate-600 text-sm shrink-0 whitespace-nowrap">투자수익률(ROI)</button>
+                            </div>
+                            <div class="flex min-w-0 items-center gap-4 text-sm text-slate-500 overflow-x-auto whitespace-nowrap">
+                                <span class="shrink-0">준비 | 셀: 1,420개</span>
+                                <span class="shrink-0">평균: 4,821,900</span>
+                                <span class="shrink-0">합계: 192,876,000</span>
+                                <span class="shrink-0">100%</span>
+                            </div>
+                        </div>
         </div>
     </main>
 

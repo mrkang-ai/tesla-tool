@@ -1,0 +1,21 @@
+# Cloudflare 배포에서 제외할 파일 (wrangler assets 업로드 대상에서 빠짐)
+# 사이트 방문자에게 공개될 필요가 없는 소스·문서·도구만 등록한다.
+
+.git
+.gitignore
+.assetsignore
+node_modules
+
+# 내부 문서 / 빌드 스크립트
+docs
+build
+*.md
+
+# 프로젝트 메타데이터
+package.json
+package-lock.json
+wrangler.jsonc
+dev.nix
+
+# 미사용 레거시 파일
+agent-fixes.css

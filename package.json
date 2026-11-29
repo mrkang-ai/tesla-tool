@@ -1,10 +1,14 @@
-﻿{
+{
   "name": "toolbox-suite",
   "version": "1.0.0",
   "description": "ToolBox 100+ Multi-tool Suite & Arcade Hub",
+  "private": true,
   "scripts": {
     "start": "npx serve -p 3000",
-    "dev": "npx serve -p 3000"
+    "dev": "npx serve -p 3000",
+    "sitemap": "node build/build-sitemap.mjs",
+    "check": "node build/check-links.mjs",
+    "verify": "npm run check && npm run sitemap"
   },
   "keywords": [
     "tools",
