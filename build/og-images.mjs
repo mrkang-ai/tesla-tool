@@ -1,0 +1,234 @@
+// 도구별 OG 이미지 생성기 (1200x630 JPEG)
+// 페이지의 og:title / description / 테마색을 읽어 고유 미리보기 이미지를 만들고,
+// 해당 HTML 의 og:image · twitter:image 를 새 파일로 바꾼다.
+//
+// 사용법:
+//   node build/og-images.mjs --dry      대상 목록만 출력
+//   node build/og-images.mjs            이미지 생성 + HTML 수정
+import fs from "node:fs";
+import path from "node:path";
+import puppeteer from "puppeteer-core";
+
+const ROOT = path.resolve(".");
+const OUT_DIR = path.join(ROOT, "images", "og");
+const CHROME = "C:/Program Files/Google/Chrome/Application/chrome.exe";
+const SITE = "https://tossgpt.online";
+const DRY = process.argv.includes("--dry");
+
+const CAT = {
+  "cat01-work": "01. K-직장인 생존 키트",
+  "cat02-public": "02. 공직 & 행정 생존기",
+  "cat03-campus": "03. 캠퍼스 & Z/알파 세대",
+  "cat04-military": "04. 밀리터리 & 국방 생존",
+  "cat05-sns": "05. SNS & 인플루언서 랩",
+  "cat06-tech": "06. AI & 미래 테크 샌드박스",
+  "cat07-mind": "07. 심리 & 멘탈 & 운명",
+  "cat08-sf": "08. 기상천외 SF & 우주",
+  "cat09-life": "09. 초경량 실전 일상 유틸",
+  "cat10-toy": "10. 킬링타임 & 감각 토이",
+};
+
+function walk(dir, acc = []) {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (e.name.startsWith(".") || e.name === "node_modules" || e.name === "_before_tailwind") continue;
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) walk(p, acc);
+    else if (e.name.endsWith(".html")) acc.push(p);
+  }
+  return acc;
+}
+
+const decode = (s) =>
+  s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+   .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&nbsp;/g, " ");
+
+function meta(html, prop) {
+  const pats = [
+    new RegExp(`<meta[^>]+property="${prop}"[^>]+content="([^"]*)"`, "i"),
+    new RegExp(`<meta[^>]+name="${prop}"[^>]+content="([^"]*)"`, "i"),
+    new RegExp(`<meta[^>]+content="([^"]*)"[^>]+(?:property|name)="${prop}"`, "i"),
+  ];
+  for (const p of pats) {
+    const m = html.match(p);
+    if (m) return decode(m[1]);
+  }
+  return "";
+}
+
+function accent(html) {
+  const m = html.match(/--c-primary:\s*(\d+)\s+(\d+)\s+(\d+)/);
+  return m ? `${m[1]},${m[2]},${m[3]}` : "14,165,233";
+}
+
+function esc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function template({ title, desc, cat, rgb, kicker }) {
+  const [r, g, b] = rgb.split(",").map(Number);
+  return `<!doctype html><html><head><meta charset="utf-8"><style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{width:1200px;height:630px;overflow:hidden;
+    font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+    background:#0a0f1a;color:#fff;position:relative}
+  .glow{position:absolute;width:900px;height:900px;border-radius:50%;
+    left:-260px;top:-420px;
+    background:radial-gradient(circle, rgba(${r},${g},${b},.55) 0%, rgba(${r},${g},${b},.12) 45%, transparent 70%)}
+  .glow2{position:absolute;width:600px;height:600px;border-radius:50%;
+    right:-180px;bottom:-260px;
+    background:radial-gradient(circle, rgba(${r},${g},${b},.30) 0%, transparent 65%)}
+  .grain{position:absolute;inset:0;opacity:.5;
+    background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+    background-size:60px 60px}
+  .bar{position:absolute;left:0;top:0;width:14px;height:100%;background:rgb(${r},${g},${b})}
+  .wrap{position:relative;padding:76px 84px 0 104px;height:100%;display:flex;flex-direction:column}
+  .pill{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;
+    padding:10px 20px;border-radius:999px;font-size:22px;font-weight:700;letter-spacing:.2px;
+    color:rgb(${r},${g},${b});background:rgba(${r},${g},${b},.14);
+    border:1px solid rgba(${r},${g},${b},.45)}
+  .dot{width:9px;height:9px;border-radius:50%;background:rgb(${r},${g},${b})}
+  .mid{margin-top:auto;margin-bottom:auto;padding-top:6px}
+  h1{font-size:${title.length > 30 ? 50 : title.length > 22 ? 60 : title.length > 15 ? 70 : 80}px;
+    line-height:1.18;font-weight:800;letter-spacing:-1.5px;
+    word-break:keep-all;overflow-wrap:break-word;
+    text-shadow:0 6px 40px rgba(0,0,0,.5);max-width:960px;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  p{margin-top:24px;font-size:27px;line-height:1.5;color:#a9b6cc;max-width:910px;
+    word-break:keep-all;overflow-wrap:break-word;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .foot{margin-top:34px;margin-bottom:54px;display:flex;align-items:center;
+    justify-content:space-between;max-width:1000px}
+  .brand{display:flex;align-items:center;gap:14px;font-size:30px;font-weight:800}
+  .mark{width:44px;height:44px;border-radius:12px;background:rgb(${r},${g},${b});
+    display:flex;align-items:center;justify-content:center;font-size:24px}
+  .url{color:#7f8ea8;font-size:24px;font-weight:600}
+  .tag{font-size:21px;color:#8b9ab4;border:1px solid rgba(255,255,255,.16);
+    padding:8px 16px;border-radius:10px}
+  </style></head><body>
+  <div class="glow"></div><div class="glow2"></div><div class="grain"></div><div class="bar"></div>
+  <div class="wrap">
+    <div class="pill"><span class="dot"></span>${esc(cat || kicker || "ToolBox")}</div>
+    <div class="mid"><h1>${esc(title)}</h1><p>${esc(desc)}</p></div>
+    <div class="foot">
+      <div class="brand"><div class="mark">🛠️</div>ToolBox</div>
+      <div class="tag">무료 · 회원가입 없음</div>
+      <div class="url">tossgpt.online</div>
+    </div>
+  </div></body></html>`;
+}
+
+function slugFor(rel) {
+  let s = rel.replace(/\\/g, "/").replace(/\/index\.html$/, "").replace(/\.html$/, "");
+  if (s === "" || s === "index") return "home";
+  return s.replace(/\//g, "-").replace(/[^a-zA-Z0-9._-]/g, "");
+}
+
+const CAT_RGB = {
+  "cat01-work": "2,132,199", "cat02-public": "59,130,246", "cat03-campus": "16,185,129",
+  "cat04-military": "101,163,13", "cat05-sns": "236,72,153", "cat06-tech": "99,102,241",
+  "cat07-mind": "168,85,247", "cat08-sf": "6,182,212", "cat09-life": "249,115,22",
+  "cat10-toy": "239,68,68",
+};
+const SECTION_RGB = { tests: "168,85,247", guides: "16,185,129", category: "14,165,233" };
+
+function cleanTitle(t) {
+  let s = (t || "").trim();
+  for (let i = 0; i < 3; i++) {
+    const next = s
+      .replace(/\s*[|\-–]\s*(온라인 도구모음|ToolBox|10대 테마별 도구 허브|tossgpt\.online).*$/i, "")
+      .trim();
+    if (next === s) break;
+    s = next;
+  }
+  return s;
+}
+
+const FRAGMENTS = new Set(["header.html", "footer.html", "framework/tool-template.html", "404.html"]);
+const files = walk(ROOT).filter((f) => {
+  const rel = path.relative(ROOT, f).replace(/\\/g, "/");
+  if (FRAGMENTS.has(rel)) return false;
+  const html = fs.readFileSync(f, "utf8");
+  return /property="og:image"/i.test(html);
+});
+
+console.log(`대상 페이지: ${files.length}`);
+const jobs = [];
+for (const f of files) {
+  const rel = path.relative(ROOT, f).replace(/\\/g, "/");
+  const html = fs.readFileSync(f, "utf8");
+  const slug = slugFor(rel);
+  let title = meta(html, "og:title") || (html.match(/<title[^>]*>([^<]*)/i) || [])[1] || "ToolBox";
+  title = title.replace(/\s*-\s*ToolBox\s*$/i, "").trim();
+  const desc = meta(html, "og:description") || meta(html, "description") || "";
+  const seg = rel.split("/").find((s) => CAT[s]);
+  let rgb = accent(html);
+  if (!/--c-primary/.test(html)) {
+    if (seg) rgb = CAT_RGB[seg] || rgb;
+    else rgb = SECTION_RGB[rel.split("/")[0]] || "14,165,233";
+  }
+  let kicker = seg ? CAT[seg] : "";
+  if (rel.startsWith("category/")) kicker = "10개 도구 · 테마 허브";
+  if (!kicker) {
+    const top = rel.split("/")[0];
+    kicker = top === "tests" ? "심리 & 성향 테스트"
+      : top === "guides" ? "가이드 & 인사이트"
+      : top === "category" ? "테마 허브"
+      : "무료 도구 모음";
+  }
+  title = cleanTitle(title);
+  if (slug === "home") title = "100+ 스마트 도구 · 10대 테마";
+  const desc2 = cleanTitle(desc);
+  jobs.push({ rel, slug, title, desc: desc2, cat: kicker, rgb, out: `images/og/${slug}.jpg` });
+}
+
+if (DRY) {
+  jobs.slice(0, 8).forEach((j) => console.log(`${j.slug} | ${j.title} | ${j.cat} | rgb(${j.rgb})`));
+  console.log("...");
+  process.exit(0);
+}
+
+fs.mkdirSync(OUT_DIR, { recursive: true });
+const browser = await puppeteer.launch({
+  executablePath: CHROME, headless: "new",
+  args: ["--font-render-hinting=none", "--disable-lcd-text"],
+});
+const page = await browser.newPage();
+await page.setViewport({ width: 1200, height: 630, deviceScaleFactor: 1 });
+
+let done = 0, patched = 0;
+for (const j of jobs) {
+  const html = template({ title: j.title, desc: j.desc, cat: j.cat, rgb: j.rgb });
+  await page.setContent(html, { waitUntil: "load" });
+  await page.screenshot({ path: path.join(ROOT, j.out), type: "jpeg", quality: 82 });
+  done++;
+
+  // HTML 메타 갱신
+  const file = path.join(ROOT, j.rel);
+  const src = fs.readFileSync(file, "utf8");
+  const url = `${SITE}/${j.out}`;
+  let out = src
+    .replace(/(property="og:image"\s+content=")[^"]*(")/i, `$1${url}$2`)
+    .replace(/(content=")[^"]*("\s+property="og:image")/i, `$1${url}$2`)
+    .replace(/(name="twitter:image"\s+content=")[^"]*(")/i, `$1${url}$2`)
+    .replace(/(content=")[^"]*("\s+name="twitter:image")/i, `$1${url}$2`);
+
+  const socialTitle = `${cleanTitle(j.title)} | ToolBox`.replace(/ToolBox \| ToolBox/, "ToolBox");
+  out = out
+    .replace(/(property="og:title"\s+content=")[^"]*(")/i, `$1${socialTitle}$2`)
+    .replace(/(name="twitter:title"\s+content=")[^"]*(")/i, `$1${socialTitle}$2`);
+  if (!/og:image:width/i.test(out)) {
+    out = out.replace(/(<meta property="og:image" content="[^"]*">)/i,
+      `$1\n  <meta property="og:image:width" content="1200">\n  <meta property="og:image:height" content="630">\n  <meta property="og:image:type" content="image/jpeg">`);
+  }
+  if (!/og:image:alt/i.test(out)) {
+    out = out.replace(/(<meta property="og:image:type"[^>]*>)/i, `$1\n  <meta property="og:image:alt" content="${esc(j.title)}">`);
+  }
+  if (out !== src) { fs.writeFileSync(file, out); patched++; }
+  if (done % 20 === 0) console.log(`  ${done}/${jobs.length} …`);
+}
+await browser.close();
+
+let bytes = 0;
+for (const j of jobs) bytes += fs.statSync(path.join(ROOT, j.out)).size;
+console.log(`이미지 생성 ${done}장 / HTML 수정 ${patched}개 / 총 ${(bytes / 1024 / 1024).toFixed(2)}MB / 평균 ${Math.round(bytes / done / 1024)}KB`);
