@@ -112,7 +112,7 @@ GA4 이벤트 4개를 추가한다.
 
 | # | 작업 | 결과 | 검증 |
 |---|---|---|---|
-| V1 | 도구별 OG 이미지 | `build/og-images.mjs` 로 142장 생성(1200×630, 평균 52KB). HTML 142개 `og:image`·`twitter:image` 자동 교체 | 라이브 200 · `Cache-Control: immutable` |
+| V1 | 도구별 OG 이미지 | `build/og-images.mjs` 로 142장 생성(1200×630, 평균 52KB). HTML 142개 `og:image`·`twitter:image` 자동 교체. 제목과 겹치던 설명 12건은 문구를 새로 쓰고 이미지를 `-v2` 로 재생성(1년 캐시 우회) | 라이브 200 · `Cache-Control: immutable` |
 | V2 | 공유 바 | `framework/share.js` — 모바일 공유 시트 / X / 페이스북 / 링크 복사. 143페이지 주입. 테마색 자동 적용, PWA 배너 위로 자동 회피 | 로컬·라이브 Puppeteer 검증(메뉴 열림·복사·토스트) |
 | 측정 | GA4 전 페이지 | **발견: GA4 가 홈·밈 생성기 2개 페이지에만 있었음** → `framework/analytics.js` 로 153페이지에 로더 주입. `share_click(method, page)` 전송 | dataLayer 에 `share_click` 확인 |
 | 인프라 | `_headers` | `images/og/*` 1년 immutable, `fonts/*` 30일 | 라이브 헤더 확인 |
