@@ -47,6 +47,9 @@ Cloudflare Workers (Static Assets, wrangler.jsonc assets.directory=".")
 | `scripts/hero-3d.js` | 18KB | 홈 | 히어로 3D 효과 |
 | `scripts/particles.js` | 6.9KB | 11 | 파티클 배경 |
 | `scripts/sound.js` | 6.3KB | 11 | 효과음 합성(Web Audio) |
+| `framework/share.js` | 8.6KB | 143 | 공유 바(공유 시트·X·페이스북·링크 복사). `share_click` 이벤트 전송. 도구·테스트·가이드·카테고리에서만 노출 |
+| `framework/analytics.js` | 1.0KB | 153 | GA4(`G-NL87MVDM35`) 로더. **이미 gtag 스니펫이 있는 페이지(홈·밈 생성기)는 건너뛴다** |
+| `_headers` | 15줄 | — | Cloudflare Pages 캐시 헤더. `images/og/*` 1년 immutable |
 | `sw.js` | — | — | 서비스워커(오프라인·PWA) |
 | `header.html` / `footer.html` | 39KB / 1.9KB | — | JS가 fetch하는 HTML 조각. **직접 열면 스타일 없는 조각** |
 
@@ -132,6 +135,7 @@ colors: { primary: 'rgb(var(--c-primary) / <alpha-value>)' }
 
 - 아이콘 1024px → 256px, 프리뷰 1260px → 800px 로 축소
 - **총 13.41MB → 1.08MB (92% 감소)**
+- **OG 이미지 142장**은 `build/og-images.mjs` 가 페이지 메타(`og:title`·`og:description`·`--c-primary`)에서 자동 생성 → `images/og/<prefix>-<slug>.jpg` (1200×630 JPEG, 평균 52KB, 총 7.19MB). 스크래퍼 호환이 필요하므로 WebP 로 바꾸지 않는다.
 - 주의: `hero_game_main.jpg` 는 확장자가 `.jpg` 지만 실제 **PNG** 였다. 확장자 신뢰 금지 → PIL로 실제 포맷 확인 후 변환.
 
 ## 7. SEO 장치
@@ -140,7 +144,7 @@ colors: { primary: 'rgb(var(--c-primary) / <alpha-value>)' }
 |---|---|
 | canonical | 111개 도구 전부 보유, 중복 0 |
 | meta description | 전 페이지 보유 |
-| OG / Twitter 카드 | 전 페이지 보유 |
+| OG / Twitter 카드 | 전 페이지 보유. **이미지도 페이지별로 다름**(`images/og/`, 142장) — `node build/og-images.mjs` 재실행으로 갱신 |
 | JSON-LD | 도구 페이지에 구조화 데이터 존재 |
 | sitemap.xml | `build/build-sitemap.mjs` 로 생성. **141개 URL, 확장자 없음, 실제 200 응답 경로와 일치** |
 | robots.txt | 저장소본은 최소형. **라이브는 Cloudflare 관리형이 적용되어 AI 크롤러 차단 + `Content-Signal` 헤더 추가** |

@@ -148,6 +148,20 @@ npm run sitemap # 사이트맵 재생성
 - 페이지별 강조색을 바꾸려면 `<html style="--c-primary: R G B">` 만 수정한다(빌드 불필요).
 
 
+## 5-3. OG 이미지·공유 바·분석 로더 (배포 후 확인)
+
+| 항목 | 확인 명령 | 정상 값 |
+|---|---|---|
+| OG 이미지 | `curl -sI https://tossgpt.online/images/og/home.jpg` | `200`, `Cache-Control: public, max-age=31536000, immutable` |
+| `_headers` 비노출 | `curl -s -o /dev/null -w "%{http_code}" https://tossgpt.online/_headers` | `404` (Pages 가 파일 자체는 서빙하지 않음) |
+| 공유 바 | `curl -s <도구URL> | grep -o 'framework/share.js?v=[0-9]*'` | 1건 |
+| 분석 로더 | `curl -s <도구URL> | grep -c 'analytics.js'` | 1 (홈·밈 생성기는 자체 gtag 스니펫이라 0 이 정상) |
+| 로컬 자동 검증 | `node build/test-share.mjs` · `node build/test-share-live.mjs` · `node build/test-analytics.mjs` | 모두 ✅ |
+
+- OG 이미지는 **페이지 메타가 바뀌면 다시 만들어야 한다**: `node build/og-images.mjs` (약 25초, 142장).
+- 캐시가 1년 immutable 이라 **같은 경로의 이미지를 갱신해도 스크래퍼/브라우저가 옛 파일을 계속 쓴다** → 내용을 바꿀 때는 `build/og-images.mjs` 의 `NAME` 규칙에 버전을 붙이거나 새 파일명을 쓸 것.
+- 공유 바는 `document.title`·`og:description` 을 그대로 사용하므로 **제목/설명 품질 = 공유 품질**.
+
 ## 6. 보안·노출 점검
 
 `assets.directory: "."` 이므로 저장소에 있는 파일이 **원칙적으로 전부 웹에 공개**된다.
