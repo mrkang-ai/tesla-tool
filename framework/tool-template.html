@@ -12,27 +12,6 @@
   <meta name="description" content="{{TOOL_DESCRIPTION}}">
   
   <!-- Tailwind CSS -->
-  <script>
-        (function(){const w=console.warn;console.warn=function(...a){if(a[0]&&typeof a[0]==='string'&&a[0].includes('cdn.tailwindcss.com'))return;w.apply(console,a);};})();
-    </script>
-    <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            primary: '#0ea5e9',
-            'primary-hover': '#0284c7',
-            'bg-light': '#f8fafc',
-            'bg-dark': '#0f172a',
-            'card-light': '#ffffff',
-            'card-dark': '#1e293b'
-          }
-        }
-      }
-    }
-  </script>
 
   <!-- Framework Core CSS -->
   <link rel="stylesheet" href="/framework/core.css?v=440">
@@ -42,6 +21,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
     <meta name="theme-color" content="#0ea5e9">
+    <link rel="stylesheet" href="/assets/tailwind.css?v=450"/>
 </head>
 <body class="bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 min-h-screen flex flex-col">
 

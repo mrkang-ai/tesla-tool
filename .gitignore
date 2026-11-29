@@ -3,3 +3,9 @@ firebase-debug.log
 
 # IDX
 .idx/
+
+# 빌드 도구 (배포 대상 아님 — .assetsignore 에도 등록됨)
+node_modules/
+tmp/
+build/.error-scan.json
+npm-debug.log*

@@ -1,17 +1,10 @@
 <!DOCTYPE html>
-<html lang="ko" class="dark">
+<html lang="ko" class="dark" style="--c-primary: 34 197 94">
 <head>
   <meta name="description" content="소수점 7자리 실시간 복무율 HUD 및 남은 짬밥 그릇 수 카운트다운" data-lang-ko="소수점 7자리 실시간 복무율 HUD 및 남은 짬밥 그릇 수 카운트다운" data-lang-en="Precision HUD displaying service completion percentage to 7 decimals and remaining mess-hall meals">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title data-lang-ko="초정밀 전역일 & 복무율 실시간 소수점 티커 - ToolBox" data-lang-en="Military Discharge Percent Ticker - ToolBox">초정밀 전역일 & 복무율 실시간 소수점 티커 - ToolBox</title>
-  <script>
-        (function(){const w=console.warn;console.warn=function(...a){if(a[0]&&typeof a[0]==='string'&&a[0].includes('cdn.tailwindcss.com'))return;w.apply(console,a);};})();
-    </script>
-    <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#22c55e' } } } }
-  </script>
   <link rel="stylesheet" href="/style.css?v=440">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="/framework/core.css?v=440">
@@ -115,6 +108,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
     <meta name="theme-color" content="#0ea5e9">
+    <link rel="stylesheet" href="/assets/tailwind.css?v=450"/>
 </head>
 <body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col font-sans">
   <div id="header-placeholder"></div>

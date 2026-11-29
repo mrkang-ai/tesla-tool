@@ -3,13 +3,14 @@
 // Provides high-performance static asset caching & offline capability
 // ===========================================================================
 
-const CACHE_NAME = 'toolbox-pwa-v3';
+const CACHE_NAME = 'toolbox-pwa-v4';
 
 const STATIC_PRECACHE = [
   '/',
   '/header.html',
   '/footer.html',
   '/style.css',
+  '/assets/tailwind.css',
   '/framework/core.css',
   '/framework/core.js',
   '/language.js',

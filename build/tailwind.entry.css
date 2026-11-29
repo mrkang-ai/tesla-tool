@@ -1,0 +1,20 @@
+/* Tailwind 정적 빌드 진입점 — `npm run css` 로 assets/tailwind.css 생성 */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* 기본 테마 = 하늘색 (사이트 대부분) */
+    --c-primary: 14 165 233;
+    --c-primary-hover: 2 132 199;
+    --c-bg-light: #f0f9ff;
+    --c-bg-dark: #0f172a;
+    --c-text-main: #0f172a;
+    --c-text-muted: #64748b;
+    --c-card-light: #ffffff;
+    --c-card-dark: #1e293b;
+    --c-accent-light: #e0f2fe;
+    --c-accent-dark: #1e293b;
+  }
+}

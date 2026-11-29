@@ -27,39 +27,12 @@
     </script>
 
     <!-- New Design Scripts and Links -->
-    <script>
-        (function(){const w=console.warn;console.warn=function(...a){if(a[0]&&typeof a[0]==='string'&&a[0].includes('cdn.tailwindcss.com'))return;w.apply(console,a);};})();
-    </script>
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com"/>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
     <link rel="stylesheet" href="/style.css?v=440">
     <link rel="stylesheet" href="game.css">
-
-    <script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    colors: {
-                        "primary": "#0ea5e9",
-                        "primary-hover": "#0284c7",
-                        "background-light": "#f0f9ff",
-                        "background-dark": "#0f172a",
-                        "text-main": "#0f172a",
-                        "text-muted": "#64748b",
-                        "card-bg-light": "#ffffff",
-                        "card-bg-dark": "#1e293b",
-                        "accent-light": "#e0f2fe",
-                        "accent-dark": "#1e293b",
-                    },
-                    fontFamily: { "display": ["Plus Jakarta Sans", "sans-serif"] },
-                },
-            },
-        }
-    </script>
   <link rel="stylesheet" href="/framework/core.css?v=440">
     <!-- Favicon & Mobile PWA -->
     <link rel="icon" href="/favicon.ico" sizes="any">
@@ -67,6 +40,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
     <meta name="theme-color" content="#0ea5e9">
+    <link rel="stylesheet" href="/assets/tailwind.css?v=450"/>
 </head>
 <body class="relative flex h-auto min-h-screen w-full flex-col bg-background-light dark:bg-background-dark overflow-x-hidden text-text-main dark:text-[#f0f9ff]">
 

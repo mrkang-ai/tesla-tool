@@ -6,9 +6,11 @@
   "scripts": {
     "start": "npx serve -p 3000",
     "dev": "npx serve -p 3000",
+    "css": "tailwindcss -c tailwind.config.js -i build/tailwind.entry.css -o assets/tailwind.css --minify",
     "sitemap": "node build/build-sitemap.mjs",
     "check": "node build/check-links.mjs",
-    "verify": "npm run check && npm run sitemap"
+    "verify": "npm run css && npm run check && npm run sitemap",
+    "colors": "node build/page-colors.mjs"
   },
   "keywords": [
     "tools",
@@ -17,5 +19,13 @@
     "tests"
   ],
   "author": "",
-  "license": "ISC"
+  "license": "ISC",
+  "devDependencies": {
+    "@tailwindcss/container-queries": "^0.1.1",
+    "@tailwindcss/forms": "^0.5.10",
+    "@tailwindcss/typography": "^0.5.16",
+    "esbuild": "^0.25.0",
+    "puppeteer-core": "^23.11.1",
+    "tailwindcss": "^3.4.17"
+  }
 }

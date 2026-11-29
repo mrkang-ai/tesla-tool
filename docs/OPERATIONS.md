@@ -116,13 +116,29 @@ curl -s -o /dev/null -w "ttfb=%{time_starttransfer}s total=%{time_total}s\n" htt
 
 ## 5-1. 서비스 워커(sw.js) 캐시 — 배포할 때 꼭 확인
 
-`sw.js` 가 정적 자산을 **stale-while-revalidate** 로 캐시한다(`CACHE_NAME = 'toolbox-pwa-v3'`).
-캐시 대상에 `/header.html`, `/footer.html`, `framework/core.css`, `framework/core.js` 가 포함되므로,
+`sw.js` 가 정적 자산을 **stale-while-revalidate** 로 캐시한다(`CACHE_NAME = 'toolbox-pwa-v4'`).
+캐시 대상에 `/header.html`, `/footer.html`, `/assets/tailwind.css`, `framework/core.css`, `framework/core.js` 가 포함되므로,
 내비게이션·아이콘·스타일을 바꾼 배포는 **재방문자에게 한 박자 늦게** 반영된다.
 
-- 헤더/푸터/CSS/JS 를 바꿨다면 `sw.js` 의 `CACHE_NAME` 을 올린다 (예: `toolbox-pwa-v3` → `v4`).
+- 헤더/푸터/CSS/JS 를 바꿨다면 `sw.js` 의 `CACHE_NAME` 을 올린다 (예: `toolbox-pwa-v4` → `v5`).
 - `core.js` 가 fetch 하는 `/header.html?v=455` 같은 쿼리 버전도 같이 올리면 즉시 반영된다.
-- 올리지 않으면 "배포했는데 안 바뀐 것처럼" 보인다 → 사용자 CS 의 단골 원인.
+
+
+## 5-2. CSS 빌드 — 배포 전 필수
+
+Tailwind 를 CDN 에서 쓰지 않으므로, 클래스를 새로 쓰거나 `tailwind.config.js` 를 고치면
+**반드시 CSS 를 다시 만들고 커밋**해야 한다.
+
+```bash
+npm run css     # assets/tailwind.css 재생성 (약 10초, 197KB / br 20KB)
+npm run check   # 깨진 링크 확인
+npm run sitemap # 사이트맵 재생성
+```
+
+- `npm run verify` 가 위 세 가지를 한 번에 실행한다.
+- `assets/tailwind.css` 를 커밋하지 않으면 새 클래스가 사이트에서 **아무 효과도 없다**.
+- 페이지별 강조색을 바꾸려면 `<html style="--c-primary: R G B">` 만 수정한다(빌드 불필요).
+
 
 ## 6. 보안·노출 점검
 
