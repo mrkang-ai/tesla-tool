@@ -14,6 +14,15 @@ const OUT_DIR = path.join(ROOT, "images", "og");
 const CHROME = "C:/Program Files/Google/Chrome/Application/chrome.exe";
 const SITE = "https://tossgpt.online";
 const DRY = process.argv.includes("--dry");
+// 설명이 제목과 겹쳐 다시 만든 페이지 — 캐시(1년 immutable) 때문에 파일명을 바꿔야 한다
+const ONLY_ARG = (process.argv.find((a) => a.startsWith("--only=")) || "").slice(7);
+const ONLY = ONLY_ARG ? new Set(ONLY_ARG.split(",").map((x) => x.trim()).filter(Boolean)) : null;
+const REGEN2 = new Set([
+  "about", "privacy", "terms",
+  "guides-decision-making-tools", "guides-game-theory-and-psychology", "guides-lotto-mathematics",
+  "tests-animal-archetype", "tests-attachment-style", "tests-focus-flow",
+  "tests-office-survival", "tests-stress-coping", "tools-games-ladder",
+]);
 
 const CAT = {
   "cat01-work": "01. K-직장인 생존 키트",
@@ -179,8 +188,10 @@ for (const f of files) {
   title = cleanTitle(title);
   if (slug === "home") title = "100+ 스마트 도구 · 10대 테마";
   const desc2 = cleanTitle(desc);
-  jobs.push({ rel, slug, title, desc: desc2, cat: kicker, rgb, out: `images/og/${slug}.jpg` });
+  jobs.push({ rel, slug, title, desc: desc2, cat: kicker, rgb, out: `images/og/${slug}${REGEN2.has(slug) ? "-v2" : ""}.jpg` });
 }
+
+const jobsRun = ONLY ? jobs.filter((j) => ONLY.has(j.slug)) : jobs;
 
 if (DRY) {
   jobs.slice(0, 8).forEach((j) => console.log(`${j.slug} | ${j.title} | ${j.cat} | rgb(${j.rgb})`));
@@ -197,7 +208,7 @@ const page = await browser.newPage();
 await page.setViewport({ width: 1200, height: 630, deviceScaleFactor: 1 });
 
 let done = 0, patched = 0;
-for (const j of jobs) {
+for (const j of jobsRun) {
   const html = template({ title: j.title, desc: j.desc, cat: j.cat, rgb: j.rgb });
   await page.setContent(html, { waitUntil: "load" });
   await page.screenshot({ path: path.join(ROOT, j.out), type: "jpeg", quality: 82 });
@@ -225,10 +236,10 @@ for (const j of jobs) {
     out = out.replace(/(<meta property="og:image:type"[^>]*>)/i, `$1\n  <meta property="og:image:alt" content="${esc(j.title)}">`);
   }
   if (out !== src) { fs.writeFileSync(file, out); patched++; }
-  if (done % 20 === 0) console.log(`  ${done}/${jobs.length} …`);
+  if (done % 20 === 0) console.log(`  ${done}/${jobsRun.length} …`);
 }
 await browser.close();
 
 let bytes = 0;
-for (const j of jobs) bytes += fs.statSync(path.join(ROOT, j.out)).size;
-console.log(`이미지 생성 ${done}장 / HTML 수정 ${patched}개 / 총 ${(bytes / 1024 / 1024).toFixed(2)}MB / 평균 ${Math.round(bytes / done / 1024)}KB`);
+for (const j of jobsRun) bytes += fs.statSync(path.join(ROOT, j.out)).size;
+console.log(`이미지 생성 ${done}장 / HTML 수정 ${patched}개 / 총 ${(bytes / 1024 / 1024).toFixed(2)}MB / 평균 ${Math.round(bytes / (done || 1) / 1024)}KB`);

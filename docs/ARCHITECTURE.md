@@ -47,7 +47,7 @@ Cloudflare Workers (Static Assets, wrangler.jsonc assets.directory=".")
 | `scripts/hero-3d.js` | 18KB | 홈 | 히어로 3D 효과 |
 | `scripts/particles.js` | 6.9KB | 11 | 파티클 배경 |
 | `scripts/sound.js` | 6.3KB | 11 | 효과음 합성(Web Audio) |
-| `framework/share.js` | 8.6KB | 143 | 공유 바(공유 시트·X·페이스북·링크 복사). `share_click` 이벤트 전송. 도구·테스트·가이드·카테고리에서만 노출 |
+| `framework/share.js` | 9.6KB | 143 | 공유 바(공유 시트·X·페이스북·링크 복사). `share_click` 이벤트 전송. 도구·테스트·가이드·카테고리에서만 노출 |
 | `framework/analytics.js` | 1.0KB | 153 | GA4(`G-NL87MVDM35`) 로더. **이미 gtag 스니펫이 있는 페이지(홈·밈 생성기)는 건너뛴다** |
 | `_headers` | 15줄 | — | Cloudflare Pages 캐시 헤더. `images/og/*` 1년 immutable |
 | `sw.js` | — | — | 서비스워커(오프라인·PWA) |
