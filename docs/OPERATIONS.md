@@ -33,18 +33,26 @@ Cloudflare Worker "toolset"  →  서비스 도메인 tossgpt.online
 }
 ```
 
-- `assets.directory: "."` → **저장소 루트 전체가 그대로 웹 루트**가 된다.
-  즉 `docs/` `build/` `.git/` 같은 폴더도 URL로 접근 가능하다는 뜻 → 6장 보안 참고.
-- `_redirects` 파일이 있으면 Workers Static Assets가 자동으로 301 규칙을 적용한다.
+- 저장소 루트 전체가 그대로 웹 루트가 된다. 단 Cloudflare Pages 기준으로 점(`.`)으로 시작하는
+  파일은 자동 제외되므로 `.git/` 은 열리지 않는다. `docs/` `build/` 는 `_redirects` 로 막는다(아래 참고).
+- `_redirects` 파일이 있으면 Pages 가 규칙을 자동 적용한다(301 이동 + 내부 파일 차단).
 
-### 배포 방식 — 확인 필요 (둘 중 하나)
+### 배포 방식 — 확정 (2026-11-30 실측)
 
-| 가능성 | 확인 방법 |
-|---|---|
-| A. Cloudflare 대시보드의 **Workers Builds**(Git 연동) — main 푸시 시 자동 배포 | Cloudflare 대시보드 → Workers & Pages → toolset → Settings → Build |
-| B. 로컬에서 **`npx wrangler deploy`** 수동 배포 | 배포 후 `git log`와 실제 사이트 내용이 어긋나면 이쪽 |
+**Cloudflare Pages + GitHub 자동 배포** 다. `wrangler.jsonc` 는 실제로 쓰이지 않는 잔재다.
 
-→ 2026-11-29 기준 저장소에 `.github/workflows` 가 없어 GitHub Actions 배포는 아니다.
+근거(라이브 응답으로 확인):
+- `.git/config` → 404 : Pages 는 **점(`.`)으로 시작하는 파일·폴더를 서빙하지 않는다**.
+- `/docs/` `/build/` → 404 이지만 `/docs/OPERATIONS.md` → 200 : 디렉터리 목록은 막고 **파일 직접 경로는 열린다**.
+- 없는 주소 → 우리 `404.html` 이 404 로 응답 (Pages 의 기본 `not_found_handling`).
+- `.assetsignore` 를 등록해도 `/package.json` 이 200 → **Pages 는 `.assetsignore` 를 지원하지 않는다**(그건 Workers Static Assets 기능).
+
+**따라서 내부 파일 차단은 `_redirects` 로 한다** (파일 맨 위 "내부 파일 보호" 블록).
+`/docs/*` `/build/*` `/package.json` `/wrangler.jsonc` `/README.md` 는 홈으로 302 된다.
+
+- `.assetsignore` 파일은 남겨두되 **효과 없음**을 알고 있을 것(Workers 로 이전하면 그때 살아난다).
+- 배포 확인: `curl -s -o /dev/null -w "%{http_code}" https://tossgpt.online/docs/OPERATIONS.md` → **302** 여야 정상.
+- `_redirects` 는 정적 규칙이라 런타임 비용이 없다. 파일 맨 위쪽 규칙이 우선순위가 높다.
 
 ## 2. URL 규칙 (중요)
 

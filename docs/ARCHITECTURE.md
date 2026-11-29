@@ -172,6 +172,18 @@ colors: { primary: 'rgb(var(--c-primary) / <alpha-value>)' }
 - 로컬은 gzip/brotli 를 하지 않으므로 CSS 197KB 가 그대로 전송됐다. 실제 서비스에서는 Cloudflare 가 압축(br 20KB)하므로 이 항목은 더 유리하다.
 - 남은 병목: 홈 HTML 374KB 단일 파일 + 헤더/푸터 39KB fetch + `core.js` 125KB.
 
+### 배포 후 라이브 실측 (2026-11-30, `build/measure-live.mjs`, 3회 평균)
+
+| 지표 | 홈 | 도구 페이지 | 카테고리 |
+|---|---|---|---|
+| TTFB | 520ms | 428ms | 674ms |
+| FCP / LCP | 3,241ms | 1,537 / 2,036ms | 2,221 / 2,312ms |
+| load | **3,366ms** (이전 7,458ms, -55%) | 1,934ms | 2,774ms |
+| 전송량 | 362KB | 312KB | 329KB |
+
+CSS 는 Cloudflare 가 brotli 로 압축해 **25KB** 로 내려간다(원본 197KB).
+
+
 ## 9. 알려진 기술 부채
 
 | # | 부채 | 영향 | 해결 |

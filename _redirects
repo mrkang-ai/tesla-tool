@@ -1,3 +1,14 @@
+# --- 내부 파일 보호 (2026-11-30) ---
+# 이 사이트는 Cloudflare Pages 로 배포되어 .assetsignore 를 지원하지 않는다.
+# 소스·문서·빌드 스크립트가 URL 로 직접 열리지 않도록 홈으로 돌린다.
+/docs/*        /  302
+/build/*       /  302
+/package.json  /  302
+/package-lock.json  /  302
+/wrangler.jsonc  /  302
+/README.md     /  302
+/agent-fixes.css  /  302
+
 # ===========================================================================
 # Cloudflare Pages / Workers Static Assets 301 Permanent Redirect Rules
 # Preserves all legacy root URLs and variations to new clean canonical URLs
