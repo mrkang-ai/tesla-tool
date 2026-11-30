@@ -1214,6 +1214,82 @@
     // [과제 1] ToolBoxShare: High-Resolution Canvas Card Export & Web Share
     // ===================================================================
     const ToolBoxShare = {
+        // --- QR (local, lazy-loaded: framework/qr.min.js) ---
+        _qrCache: Object.create(null),
+        _qrPromise: null,
+
+        loadQR() {
+            if (typeof window.qrcode === 'function') return Promise.resolve(true);
+            if (this._qrPromise) return this._qrPromise;
+            this._qrPromise = new Promise((resolve) => {
+                // 이미 다른 곳에서 로딩 중이면 잠시 대기
+                const existing = document.querySelector('script[data-toolbox-qr]');
+                if (existing) {
+                    existing.addEventListener('load', () => resolve(typeof window.qrcode === 'function'));
+                    existing.addEventListener('error', () => resolve(false));
+                    return;
+                }
+                const s = document.createElement('script');
+                s.src = '/framework/qr.min.js?v=100';
+                s.async = true;
+                s.setAttribute('data-toolbox-qr', '1');
+                s.onload = () => resolve(typeof window.qrcode === 'function');
+                s.onerror = () => resolve(false);
+                document.head.appendChild(s);
+            });
+            return this._qrPromise;
+        },
+
+        _qrCanvas(text, px) {
+            if (typeof window.qrcode !== 'function') return null;
+            const key = px + '|' + text;
+            if (this._qrCache[key]) return this._qrCache[key];
+
+            let qr = null;
+            for (const level of ['M', 'L']) {
+                try {
+                    qr = window.qrcode(0, level);
+                    qr.addData(text);
+                    qr.make();
+                    break;
+                } catch (e) {
+                    qr = null;
+                }
+            }
+            if (!qr) return null;
+
+            const count = qr.getModuleCount();
+            const quiet = 4;
+            const cell = Math.max(2, Math.floor(px / (count + quiet * 2)));
+            const size = cell * (count + quiet * 2);
+            const cv = document.createElement('canvas');
+            cv.width = size;
+            cv.height = size;
+            const c = cv.getContext('2d');
+            c.fillStyle = '#ffffff';
+            c.fillRect(0, 0, size, size);
+            c.fillStyle = '#0f172a';
+            for (let row = 0; row < count; row++) {
+                for (let col = 0; col < count; col++) {
+                    if (qr.isDark(row, col)) {
+                        c.fillRect((col + quiet) * cell, (row + quiet) * cell, cell, cell);
+                    }
+                }
+            }
+            this._qrCache[key] = cv;
+            return cv;
+        },
+
+        getShareUrl(options = {}) {
+            const raw = options.shareUrl || window.location.href;
+            try {
+                const u = new URL(raw);
+                return u.origin + u.pathname + u.search;
+            } catch (e) {
+                return raw;
+            }
+        },
+
         generateCardCanvas(options) {
             const isStory = options.ratio === '9:16';
             const width = 1080;
@@ -1317,11 +1393,42 @@
             }
             ctx.restore();
 
+            // Bottom band reserved for QR + short URL + watermark (V3/V5)
+            const bandH = isStory ? 340 : 260;
+            const bandTop = height - bandH;
+
             // Glass Container Card
-            const cardHeight = isStory ? height - currentY - 240 : height - currentY - 170;
+            const cardHeight = bandTop - currentY - 56;
             drawRoundRect(80, currentY, width - 160, cardHeight, 32, 'rgba(255, 255, 255, 0.04)', 'rgba(255, 255, 255, 0.12)');
 
-            let innerY = currentY + 50;
+            // Pre-wrap quote (레이아웃 측정용)
+            const LINE_H = 42;
+            const textWidth = width - 260;
+            let quoteLines = [];
+            if (options.quote) {
+                ctx.save();
+                ctx.font = '600 28px sans-serif';
+                options.quote.split('\n').forEach(paragraph => {
+                    let curLine = '';
+                    for (let c of paragraph) {
+                        if (ctx.measureText(curLine + c).width > textWidth) {
+                            quoteLines.push(curLine);
+                            curLine = c;
+                        } else {
+                            curLine += c;
+                        }
+                    }
+                    if (curLine) quoteLines.push(curLine);
+                });
+                ctx.restore();
+            }
+
+            const metricsBlockH = (options.metrics && options.metrics.length > 0) ? 156 : 0;
+            const quoteContentH = quoteLines.length * LINE_H + 56;
+            let innerY = currentY + 36;
+            if (isStory) {
+                innerY = currentY + Math.max(36, Math.floor((cardHeight - metricsBlockH - quoteContentH) / 2) - 24);
+            }
 
             // Metrics Box (Key highlight stats)
             if (options.metrics && options.metrics.length > 0) {
@@ -1329,69 +1436,121 @@
                 const colWidth = (width - 160 - 40 - (metricCount - 1) * 20) / metricCount;
                 options.metrics.forEach((m, idx) => {
                     const boxX = 100 + idx * (colWidth + 20);
-                    drawRoundRect(boxX, innerY, colWidth, 140, 20, 'rgba(15, 23, 42, 0.6)', 'rgba(255, 255, 255, 0.08)');
-                    
+                    drawRoundRect(boxX, innerY, colWidth, 124, 20, 'rgba(15, 23, 42, 0.6)', 'rgba(255, 255, 255, 0.08)');
+
                     ctx.save();
                     ctx.textAlign = 'center';
-                    ctx.font = 'bold 24px sans-serif';
+                    ctx.font = 'bold 23px sans-serif';
                     ctx.fillStyle = '#94a3b8';
-                    ctx.fillText(m.label, boxX + colWidth / 2, innerY + 45);
+                    ctx.fillText(m.label, boxX + colWidth / 2, innerY + 40);
 
-                    ctx.font = '800 38px sans-serif';
+                    ctx.font = '800 37px sans-serif';
                     ctx.fillStyle = m.highlight ? '#38bdf8' : '#ffffff';
-                    ctx.fillText(m.value, boxX + colWidth / 2, innerY + 102);
+                    ctx.fillText(m.value, boxX + colWidth / 2, innerY + 94);
                     ctx.restore();
                 });
-                innerY += 180;
+                innerY += 156;
             }
 
-            // Quote or Main Text Box
+            // Quote Box
             if (options.quote) {
-                const textWidth = width - 240;
-                ctx.save();
-                ctx.font = '600 32px sans-serif';
-                ctx.fillStyle = '#f1f5f9';
-
-                // Word wrap
-                const words = options.quote.split('\n');
-                let lines = [];
-                words.forEach(paragraph => {
-                    let curLine = '';
-                    for (let c of paragraph) {
-                        if (ctx.measureText(curLine + c).width > textWidth) {
-                            lines.push(curLine);
-                            curLine = c;
-                        } else {
-                            curLine += c;
-                        }
+                const quoteTop = innerY;
+                const quoteBottom = currentY + cardHeight - 26;
+                const availH = quoteBottom - quoteTop;
+                const maxLines = Math.max(2, Math.floor((availH - 56) / LINE_H));
+                let shownLines = quoteLines.slice(0, maxLines);
+                if (quoteLines.length > shownLines.length) {
+                    let last = shownLines[shownLines.length - 1];
+                    while (last.length > 1 && ctx.measureText(last + '…').width > textWidth) {
+                        last = last.slice(0, -1);
                     }
-                    if (curLine) lines.push(curLine);
-                });
+                    shownLines[shownLines.length - 1] = last + '…';
+                }
+                const quoteBoxHeight = isStory ? Math.min(availH, shownLines.length * LINE_H + 56) : availH;
+                drawRoundRect(100, quoteTop, width - 200, quoteBoxHeight, 20, 'rgba(14, 165, 233, 0.08)', 'rgba(14, 165, 233, 0.25)');
 
-                // Render quotation highlight box
-                const quoteBoxHeight = Math.min(lines.length * 48 + 60, cardHeight - (innerY - currentY) - 50);
-                drawRoundRect(100, innerY, width - 200, quoteBoxHeight, 20, 'rgba(14, 165, 233, 0.08)', 'rgba(14, 165, 233, 0.25)');
-
-                ctx.font = '600 30px sans-serif';
+                ctx.save();
+                ctx.font = '600 28px sans-serif';
                 ctx.fillStyle = '#e2e8f0';
-                lines.slice(0, 10).forEach((line, lIdx) => {
-                    ctx.fillText(line, 130, innerY + 50 + lIdx * 46);
+                const contentH = shownLines.length * LINE_H;
+                const padTop = Math.max(46, Math.floor((quoteBoxHeight - contentH) / 2 + 10));
+                shownLines.forEach((line, lIdx) => {
+                    ctx.fillText(line, 130, quoteTop + padTop + lIdx * LINE_H);
                 });
                 ctx.restore();
             }
 
-            // Bottom Footer Watermark & Timestamp
+            // ---- Bottom band: QR + short URL + watermark (V3/V5) ----
+            const shareUrl = this.getShareUrl(options);
+            const qrSize = isStory ? 156 : 136;
+            const qrX = 80;
+            const qrY = bandTop + 24;
+
+            drawRoundRect(qrX, qrY, qrSize, qrSize, 18, '#ffffff');
+            const qrInner = qrSize - 24;
+            const qrCv = this._qrCanvas(shareUrl, qrInner);
+            if (qrCv) {
+                ctx.drawImage(qrCv, qrX + 12, qrY + 12, qrInner, qrInner);
+            } else {
+                ctx.save();
+                ctx.fillStyle = '#0f172a';
+                ctx.font = 'bold 24px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('QR', qrX + qrSize / 2, qrY + qrSize / 2);
+                ctx.restore();
+            }
+
+            const textX = qrX + qrSize + 30;
+            const textMax = width - 80 - textX;
+            const host = shareUrl.replace(/^https?:\/\//, '').split('/')[0];
+            const pathRaw = shareUrl.replace(/^https?:\/\/[^/]+/, '').replace(/\/index\.html$/, '/').replace(/^\//, '');
+            const pathLabel = pathRaw && pathRaw !== '/' ? pathRaw.replace(/\?r=.*$/, '') : '100+ 무료 도구';
+
             ctx.save();
-            const footerY = height - 80;
-            ctx.font = '600 24px sans-serif';
-            ctx.fillStyle = '#64748b';
             ctx.textAlign = 'left';
-            ctx.fillText('🔗 mrkang-ai.github.io/tesla-tool', 80, footerY);
+            ctx.textBaseline = 'alphabetic';
+
+            // 1) 브랜드 도메인 크게
+            let hostFont = 34;
+            ctx.font = `800 ${hostFont}px sans-serif`;
+            while (ctx.measureText(host).width > textMax && hostFont > 20) {
+                hostFont -= 2;
+                ctx.font = `800 ${hostFont}px sans-serif`;
+            }
+            ctx.fillStyle = '#f8fafc';
+            ctx.fillText(host, textX, qrY + 52);
+
+            // 2) 경로(작게, 필요 시 말줄임)
+            ctx.font = '600 20px sans-serif';
+            let pathOut = pathLabel;
+            while (ctx.measureText(pathOut + '…').width > textMax && pathOut.length > 3) {
+                pathOut = pathOut.slice(0, -1);
+            }
+            if (pathOut !== pathLabel) pathOut += '…';
+            ctx.fillStyle = '#94a3b8';
+            ctx.fillText(pathOut, textX, qrY + 86);
+
+            // 3) 스캔 안내
+            ctx.font = '600 21px sans-serif';
+            ctx.fillStyle = '#64748b';
+            ctx.fillText('📱 카메라로 스캔하면 결과가 그대로 열려요', textX, qrY + 122);
+            ctx.restore();
+
+            // Footer watermark & timestamp
+            ctx.save();
+            const footerY = height - 56;
+            ctx.font = '700 24px sans-serif';
+            ctx.fillStyle = '#38bdf8';
+            ctx.textAlign = 'left';
+            ctx.fillText('tossgpt.online', 80, footerY);
 
             ctx.textAlign = 'right';
+            ctx.font = '600 22px sans-serif';
+            ctx.fillStyle = '#475569';
             const now = new Date();
             const timeStr = `${now.getFullYear()}.${String(now.getMonth()+1).padStart(2,'0')}.${String(now.getDate()).padStart(2,'0')}`;
-            ctx.fillText(`인증 일자: ${timeStr}`, width - 80, footerY);
+            ctx.fillText(timeStr, width - 80, footerY);
             ctx.restore();
 
             return canvas;
@@ -1513,10 +1672,11 @@
                 fullCanvas.toBlob(async (blob) => {
                     if (!blob) return;
                     const file = new File([blob], `toolbox_result.png`, { type: 'image/png' });
+                    const shareUrl = ToolBoxShare.getShareUrl(options);
                     const shareData = {
                         title: options.title || 'ToolBox 결과',
-                        text: `${options.title}\n${options.subtitle || ''}\n${options.quote || ''}\n👉 지금 확인하기: ${window.location.href}`,
-                        url: window.location.href
+                        text: `${options.title}\n${options.subtitle || ''}\n${options.quote || ''}\n👉 지금 확인하기: ${shareUrl}`,
+                        url: shareUrl
                     };
                     if (navigator.canShare && navigator.canShare({ files: [file] })) {
                         try {
@@ -1542,13 +1702,36 @@
 
             // Copy Text & Link Handler
             btnCopy.onclick = async () => {
-                const text = `[ToolBox] ${options.title || ''}\n${options.subtitle || ''}\n\n${options.quote || ''}\n\n👉 바로가기: ${window.location.href}`;
-                await navigator.clipboard.writeText(text);
-                showToast('결과 멘트와 바로가기 링크가 복사되었습니다!', '📋');
+                const text = `[ToolBox] ${options.title || ''}\n${options.subtitle || ''}\n\n${options.quote || ''}\n\n👉 바로가기: ${ToolBoxShare.getShareUrl(options)}`;
+                try {
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        await navigator.clipboard.writeText(text);
+                    } else {
+                        throw new Error('clipboard unavailable');
+                    }
+                    showToast('결과 멘트와 바로가기 링크가 복사되었습니다!', '📋');
+                } catch (e) {
+                    // 구형/권한 차단 브라우저 폴백
+                    try {
+                        const ta = document.createElement('textarea');
+                        ta.value = text;
+                        ta.setAttribute('readonly', '');
+                        ta.style.cssText = 'position:fixed;top:-1000px;opacity:0';
+                        document.body.appendChild(ta);
+                        ta.select();
+                        const ok = document.execCommand('copy');
+                        ta.remove();
+                        if (!ok) throw new Error('execCommand failed');
+                        showToast('결과 멘트와 바로가기 링크가 복사되었습니다!', '📋');
+                    } catch (e2) {
+                        showToast('복사에 실패했습니다. 길게 눌러 직접 복사해 주세요.');
+                    }
+                }
             };
 
-            // Open Animation
+            // Open Animation (QR 모듈은 로컬에서 지연 로드한 뒤 다시 그림)
             render();
+            ToolBoxShare.loadQR().then((ok) => { if (ok) render(); });
             modal.classList.remove('opacity-0', 'pointer-events-none');
             modal.querySelector('.bg-slate-900').classList.remove('scale-95');
         }

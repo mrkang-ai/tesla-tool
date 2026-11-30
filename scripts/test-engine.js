@@ -19,6 +19,8 @@
             this.scores = {};
             this.userAnswers = [];
             this.currentResult = null;
+            this.currentKey = null;
+            this.isSharedView = false;
 
             // Initialize score counters
             if (config.resultTypes) {
@@ -29,6 +31,54 @@
 
             this.initDOM();
             this.attachEvents();
+            this.maybeShowSharedResult();
+        }
+
+        getShareUrl() {
+            const base = `${location.origin}${location.pathname}`;
+            return this.currentKey ? `${base}?r=${encodeURIComponent(this.currentKey)}` : base;
+        }
+
+        maybeShowSharedResult() {
+            let key = null;
+            try {
+                key = new URLSearchParams(location.search).get('r');
+            } catch (e) {
+                return;
+            }
+            if (!key || !this.config.results || !this.config.results[key]) return;
+            if (!this.resultSection) return;
+
+            this.currentKey = key;
+            this.currentResult = this.config.results[key];
+            this.isSharedView = true;
+
+            if (this.introSection) this.introSection.classList.add('hidden');
+            this.renderResult(this.currentResult, { silent: true });
+            this.showSharedBanner();
+        }
+
+        showSharedBanner() {
+            if (!this.resultSection || document.getElementById('shared-result-banner')) return;
+            const banner = document.createElement('div');
+            banner.id = 'shared-result-banner';
+            banner.className = 'mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between rounded-2xl border border-amber-300/70 bg-amber-50 p-4 dark:border-amber-700/60 dark:bg-amber-950/40';
+            banner.innerHTML = `
+                <p class="flex items-start gap-2 text-sm font-bold text-amber-900 dark:text-amber-100">
+                    <span class="text-lg leading-none">🎁</span>
+                    <span>친구가 공유한 결과예요. 같은 질문에 답하면 내 성향과 얼마나 다른지 바로 비교할 수 있어요.</span>
+                </p>
+                <button type="button" id="shared-result-cta" class="shrink-0 rounded-xl bg-amber-500 px-4 py-2.5 text-sm font-extrabold text-white transition-colors hover:bg-amber-600">나도 테스트하기</button>
+            `;
+            this.resultSection.insertBefore(banner, this.resultSection.firstChild);
+            banner.querySelector('#shared-result-cta').addEventListener('click', () => {
+                banner.remove();
+                this.isSharedView = false;
+                this.currentResult = null;
+                this.currentKey = null;
+                try { history.replaceState(null, '', location.pathname); } catch (e) {}
+                this.startTest();
+            });
         }
 
         initDOM() {
@@ -103,8 +153,17 @@
         startTest() {
             this.currentIndex = 0;
             this.userAnswers = [];
+            this.currentResult = null;
+            this.currentKey = null;
+            this.isSharedView = false;
             // Reset scores
             Object.keys(this.scores).forEach(k => this.scores[k] = 0);
+
+            const sharedBanner = document.getElementById('shared-result-banner');
+            if (sharedBanner) sharedBanner.remove();
+            try {
+                if (location.search) history.replaceState(null, '', location.pathname);
+            } catch (e) {}
 
             if (this.introSection) this.introSection.classList.add('hidden');
             if (this.resultSection) this.resultSection.classList.add('hidden');
@@ -229,6 +288,7 @@
             }
 
             this.currentResult = this.config.results[bestType];
+            this.currentKey = bestType;
 
             // Animated status loading messages
             const loadingMsg = document.getElementById('loading-status-msg');
@@ -251,17 +311,29 @@
             }, 2400);
         }
 
-        renderResult(res) {
+        renderResult(res, opts = {}) {
+            const silent = !!opts.silent;
             if (this.loadingSection) this.loadingSection.classList.add('hidden');
             if (this.resultSection) {
                 this.resultSection.classList.remove('hidden');
-                this.resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                if (silent) {
+                    try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (e) { window.scrollTo(0, 0); }
+                } else {
+                    this.resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
             }
 
             // Play Victory Sound & Trigger Confetti Celebration
-            this.playSound('win');
-            if (typeof window.triggerCelebration === 'function') {
-                window.triggerCelebration();
+            if (!silent) {
+                this.playSound('win');
+                if (typeof window.triggerCelebration === 'function') {
+                    window.triggerCelebration();
+                }
+            }
+
+            // 공유 가능한 주소로 현재 결과를 기록 (V3)
+            if (!silent && this.currentKey) {
+                try { history.replaceState(null, '', this.getShareUrl()); } catch (e) {}
             }
 
             // Populate Result Fields
@@ -340,8 +412,8 @@
         }
 
         copyResultLink() {
-            const url = window.location.href.split('?')[0];
-            const textToCopy = `[${this.config.title}] 나의 결과: ${this.currentResult ? this.currentResult.title : ''}\n너도 지금 바로 테스트해봐!\n👉 ${url}`;
+            const url = this.getShareUrl();
+            const textToCopy = `[${this.config.title}] 나의 결과: ${this.currentResult ? this.currentResult.title : ''}\n너도 지금 바로 테스트해봐! (같은 결과가 바로 보여요)\n👉 ${url}`;
 
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(textToCopy)
@@ -355,20 +427,20 @@
         openToolBoxShareModal() {
             if (!this.currentResult) return false;
             if (window.ToolBoxShare) {
-                const strengthsText = Array.isArray(this.currentResult.strengths)
-                    ? this.currentResult.strengths.slice(0, 2).map(s => '• ' + s).join('\n')
+                const topStrengths = Array.isArray(this.currentResult.strengths)
+                    ? this.currentResult.strengths.slice(0, 2).map(s => `\n• ${s}`).join('')
                     : '';
-                const matchText = this.currentResult.bestMatch ? `\n💖 환상 케미: ${this.currentResult.bestMatch.title}` : '';
 
                 window.ToolBoxShare.openModal({
                     title: this.config.title,
-                    subtitle: `${this.currentResult.badge || ''} · ${this.currentResult.title}`,
+                    subtitle: this.config.subtitle || `${this.currentResult.badge || ''} · ${this.currentResult.title}`,
                     badge: this.currentResult.badge || '심리테스트 결과',
                     metrics: [
                         { label: '나의 캐릭터', value: this.currentResult.title, highlight: true },
                         { label: '환상 케미', value: this.currentResult.bestMatch ? this.currentResult.bestMatch.title.slice(0, 8) : '전체 원만', highlight: false }
                     ],
-                    quote: `"${this.currentResult.summary}"\n\n[나의 핵심 성향 & 강점]\n${strengthsText}${matchText}`
+                    quote: `"${this.currentResult.summary}"${topStrengths}`,
+                    shareUrl: this.getShareUrl()
                 });
                 return true;
             }
@@ -378,7 +450,7 @@
         shareNative() {
             if (this.openToolBoxShareModal()) return;
 
-            const url = window.location.href.split('?')[0];
+            const url = this.getShareUrl();
             const title = `[${this.config.title}] 나의 결과: ${this.currentResult ? this.currentResult.title : ''}`;
             const text = `${this.currentResult ? this.currentResult.summary : this.config.subtitle}\n\n지금 바로 확인해보세요!`;
 
