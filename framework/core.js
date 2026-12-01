@@ -5,6 +5,12 @@
  */
 (function() {
     'use strict';
+    // 아이콘 헬퍼: Material Symbols 이름을 받아 인라인 span 으로 반환
+    function ico(name, extraClass) {
+        var cls = 'material-symbols-outlined ' + (extraClass || 'mi-lg');
+        return '<span class="' + cls + '" aria-hidden="true">' + (name || 'construction') + '</span>';
+    }
+
     // Canonical Host Redirect: Ensures users landing on *.pages.dev are seamlessly redirected to official domain
     if (typeof window !== 'undefined' && window.location && window.location.hostname === 'tesla-tool.pages.dev') {
         window.location.replace('https://tossgpt.online' + window.location.pathname + window.location.search + window.location.hash);
@@ -206,7 +212,7 @@
         updateIcons() {
             const isDark = document.documentElement.classList.contains('dark');
             document.querySelectorAll('.theme-toggle-icon').forEach(icon => {
-                icon.innerHTML = isDark ? '☀️' : '🌙';
+                icon.textContent = isDark ? 'light_mode' : 'dark_mode';
             });
         }
     };
@@ -240,7 +246,7 @@
                 <span class="material-symbols-outlined text-[20px]">volume_up</span>
             </button>
             <button type="button" class="theme-toggle-btn p-2 rounded-xl text-text-muted dark:text-slate-400 hover:text-primary hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" title="Theme">
-                <span class="theme-toggle-icon">🌙</span>
+                <span class="theme-toggle-icon material-symbols-outlined" aria-hidden="true">dark_mode</span>
             </button>
         </div>
     </div>
@@ -490,16 +496,16 @@
     // 7. Global Floating Quick Nav Dock (Home / 10 Hubs Launcher / Scroll Top)
     // ===================================================================
     const CATEGORIES_DATA = [
-        { id: 'cat01', slug: 'cat01-work', icon: '💼', name_ko: 'K-직장인 생존 키트', name_en: 'K-Workplace Survival Kit', count: 10 },
-        { id: 'cat02', slug: 'cat02-public', icon: '🏛️', name_ko: '공직 & 행정 생존기', name_en: 'Public & Civil Service', count: 10 },
-        { id: 'cat03', slug: 'cat03-campus', icon: '🎓', name_ko: '캠퍼스 & Z/알파 세대', name_en: 'Campus & Gen Z Life Hacks', count: 10 },
-        { id: 'cat04', slug: 'cat04-military', icon: '🪖', name_ko: '밀리터리 & 국방 생존기', name_en: 'Military & Defense', count: 10 },
-        { id: 'cat05', slug: 'cat05-sns', icon: '📱', name_ko: 'SNS & 인플루언서 랩', name_en: 'Social Media & Creator Lab', count: 10 },
-        { id: 'cat06', slug: 'cat06-tech', icon: '🤖', name_ko: 'AI & 미래 테크 샌드박스', name_en: 'AI & Future Tech Sandbox', count: 10 },
-        { id: 'cat07', slug: 'cat07-mind', icon: '🔮', name_ko: '심리 & 멘탈 & 운명', name_en: 'Psychology & Mental Care', count: 10 },
-        { id: 'cat08', slug: 'cat08-sf', icon: '🛸', name_ko: '기상천외 SF & 우주', name_en: 'Outrageous SF & Space', count: 10 },
-        { id: 'cat09', slug: 'cat09-life', icon: '🛠️', name_ko: '초경량 실전 일상 유틸', name_en: 'Essential Daily Utilities', count: 10 },
-        { id: 'cat10', slug: 'cat10-toy', icon: '🎮', name_ko: '킬링타임 & 감각 토이', name_en: 'Dopamine & Arcade Toys', count: 10 }
+        { id: 'cat01', slug: 'cat01-work', icon: 'work', name_ko: 'K-직장인 생존 키트', name_en: 'K-Workplace Survival Kit', count: 10 },
+        { id: 'cat02', slug: 'cat02-public', icon: 'account_balance', name_ko: '공직 & 행정 생존기', name_en: 'Public & Civil Service', count: 10 },
+        { id: 'cat03', slug: 'cat03-campus', icon: 'school', name_ko: '캠퍼스 & Z/알파 세대', name_en: 'Campus & Gen Z Life Hacks', count: 10 },
+        { id: 'cat04', slug: 'cat04-military', icon: 'military_tech', name_ko: '밀리터리 & 국방 생존기', name_en: 'Military & Defense', count: 10 },
+        { id: 'cat05', slug: 'cat05-sns', icon: 'smartphone', name_ko: 'SNS & 인플루언서 랩', name_en: 'Social Media & Creator Lab', count: 10 },
+        { id: 'cat06', slug: 'cat06-tech', icon: 'smart_toy', name_ko: 'AI & 미래 테크 샌드박스', name_en: 'AI & Future Tech Sandbox', count: 10 },
+        { id: 'cat07', slug: 'cat07-mind', icon: 'auto_awesome', name_ko: '심리 & 멘탈 & 운명', name_en: 'Psychology & Mental Care', count: 10 },
+        { id: 'cat08', slug: 'cat08-sf', icon: 'rocket_launch', name_ko: '기상천외 SF & 우주', name_en: 'Outrageous SF & Space', count: 10 },
+        { id: 'cat09', slug: 'cat09-life', icon: 'construction', name_ko: '초경량 실전 일상 유틸', name_en: 'Essential Daily Utilities', count: 10 },
+        { id: 'cat10', slug: 'cat10-toy', icon: 'sports_esports', name_ko: '킬링타임 & 감각 토이', name_en: 'Dopamine & Arcade Toys', count: 10 }
     ];
 
     function getCategoryName(c, lang) {
@@ -571,23 +577,23 @@
             const topTitle = lang === 'en' ? 'Scroll to Top' : '맨 위로 스크롤';
             const popoverTitle = lang === 'en' ? '10 Themed Tool Hubs' : '10대 테마 도구 허브 바로가기';
             const countLabel = lang === 'en' ? '10 Tools' : '10개 도구';
-            const all100Label = lang === 'en' ? '🚀 View All 100 Tools' : '🚀 전체 100대 도구 보기';
-            const gamesLabel = lang === 'en' ? '🎲 Games' : '🎲 게임';
-            const classicLabel = lang === 'en' ? '⚙️ Classic' : '⚙️ 클래식';
+            const all100Label = lang === 'en' ? 'View All 100 Tools' : '전체 100대 도구 보기';
+            const gamesLabel = lang === 'en' ? 'Games' : '게임';
+            const classicLabel = lang === 'en' ? 'Classic' : '클래식';
 
             dockEl.innerHTML = `
                 <a href="/" class="fw-dock-btn" title="${homeTitle}">
-                    <span>🏠</span>
+                    <span class="material-symbols-outlined mi">home</span>
                     <span class="dock-label">${homeLabel}</span>
                 </a>
                 <div class="fw-dock-divider"></div>
                 <button type="button" id="fw-dock-menu-btn" class="fw-dock-btn" title="${menuTitle}">
-                    <span>🎯</span>
+                    <span class="material-symbols-outlined mi">target</span>
                     <span class="dock-label">${menuLabel}</span>
                 </button>
                 <div class="fw-dock-divider"></div>
                 <button type="button" id="fw-dock-feedback-btn" class="fw-dock-btn text-amber-500 hover:text-amber-400" title="${suggestTitle}">
-                    <span>💡</span>
+                    <span class="material-symbols-outlined mi">lightbulb</span>
                     <span class="dock-label">${suggestLabel}</span>
                 </button>
                 <div class="fw-dock-divider"></div>
@@ -599,7 +605,7 @@
 
             const catItemsHtml = CATEGORIES_DATA.map(c => `
                 <a href="/category/${c.slug}/" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-sky-50 dark:hover:bg-slate-800 transition-colors group">
-                    <span class="text-base p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 shrink-0">${c.icon}</span>
+                    <span class="text-base p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 shrink-0">${ico(c.icon)}</span>
                     <div class="overflow-hidden">
                         <div class="text-sm font-bold text-slate-800 dark:text-white group-hover:text-primary truncate">${getCategoryName(c, lang)}</div>
                         <div class="text-sm text-slate-400 font-mono">${countLabel}</div>
@@ -610,9 +616,9 @@
             popoverEl.innerHTML = `
                 <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b border-slate-200/80 dark:border-slate-800">
                     <div class="flex items-center gap-1.5 text-sm font-bold text-slate-900 dark:text-white">
-                        <span>🎯</span> <span>${popoverTitle}</span>
+                        <span class="material-symbols-outlined mi">target</span> <span>${popoverTitle}</span>
                     </div>
-                    <button type="button" id="fw-popover-close" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-sm p-1 rounded-lg">✕</button>
+                    <button type="button" id="fw-popover-close" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-sm p-1 rounded-lg"><span class="material-symbols-outlined mi">close</span></button>
                 </div>
                 <div class="grid grid-cols-2 gap-1.5 mb-3">
                     ${catItemsHtml}
@@ -696,11 +702,11 @@
         let catMeta = CATEGORIES_DATA.find(c => c.slug === currentCatSlug);
         if (!catMeta) {
             if (currentCatSlug === 'games') {
-                catMeta = { id: 'games', slug: 'games', icon: '🎮', name_ko: '미니 게임', name_en: 'Mini Games', count: 7 };
+                catMeta = { id: 'games', slug: 'games', icon: 'sports_esports', name_ko: '미니 게임', name_en: 'Mini Games', count: 7 };
             } else if (currentCatSlug === 'classic') {
-                catMeta = { id: 'classic', slug: 'classic', icon: '⚙️', name_ko: '클래식 유틸', name_en: 'Classic Tools', count: 8 };
+                catMeta = { id: 'classic', slug: 'classic', icon: 'settings', name_ko: '클래식 유틸', name_en: 'Classic Tools', count: 8 };
             } else {
-                catMeta = { id: currentCatSlug, slug: currentCatSlug, icon: '🛠️', name_ko: currentCatSlug, name_en: currentCatSlug, count: 10 };
+                catMeta = { id: currentCatSlug, slug: currentCatSlug, icon: 'construction', name_ko: currentCatSlug, name_en: currentCatSlug, count: 10 };
             }
         }
 
@@ -796,14 +802,14 @@
             const countLabel = lang === 'en' ? `${catTools.length} Tools` : `${catTools.length}종`;
             const prevLabel = lang === 'en' ? 'Prev' : '이전';
             const nextLabel = lang === 'en' ? 'Next' : '다음';
-            const listBtnLabel = lang === 'en' ? '⚡ Tool List' : '⚡ 도구 목록';
-            const relatedTriggerLabel = lang === 'en' ? `⚡ Related (${catTools.length})` : `⚡ 관련 도구 (${catTools.length})`;
+            const listBtnLabel = lang === 'en' ? 'Tool List' : '도구 목록';
+            const relatedTriggerLabel = lang === 'en' ? `Related (${catTools.length})` : `관련 도구 (${catTools.length})`;
             const otherThemesLabel = lang === 'en' ? 'Jump to Other Themes:' : '다른 테마로 바로가기:';
             const hubLinkLabel = lang === 'en' ? 'View Theme Hub →' : '테마 허브 보기 →';
             const homeLinkLabel = lang === 'en' ? 'Back to Home' : '메인 홈으로';
 
             triggerBtn.innerHTML = `
-                <span>⚡</span>
+                <span class="material-symbols-outlined mi">bolt</span>
                 <span>${relatedTriggerLabel}</span>
             `;
 
@@ -823,7 +829,7 @@
                 <div class="hidden sm:flex items-center justify-between w-full gap-2">
                     <div class="flex items-center gap-2 shrink-0">
                         <a href="/category/${catMeta.slug}/" class="text-sm font-bold flex items-center gap-1.5 text-slate-800 dark:text-white hover:text-primary transition-colors">
-                            <span class="text-base">${catMeta.icon}</span>
+                            <span class="text-base">${ico(catMeta.icon)}</span>
                             <span class="hidden md:inline font-extrabold">${localizedCatName}</span>
                         </a>
                         <span class="text-xs font-mono px-1.5 py-0.5 rounded-full bg-sky-100 dark:bg-sky-950 text-primary font-bold shrink-0">${countLabel}</span>
@@ -853,7 +859,7 @@
                 <!-- Mobile Responsive Strip (<640px) -->
                 <div class="flex sm:hidden items-center justify-between w-full gap-2">
                     <a href="/category/${catMeta.slug}/" class="text-sm font-bold flex items-center gap-1.5 text-slate-800 dark:text-white hover:text-primary transition-colors truncate max-w-[50%]">
-                        <span class="text-base shrink-0">${catMeta.icon}</span>
+                        <span class="text-base shrink-0">${ico(catMeta.icon)}</span>
                         <span class="font-extrabold truncate text-xs sm:text-sm">${localizedCatName}</span>
                         <span class="text-xs font-mono px-1.5 py-0.2 rounded-full bg-sky-100 dark:bg-sky-950 text-primary font-bold shrink-0">${countLabel}</span>
                     </a>
@@ -862,7 +868,7 @@
                         <a href="${prevTool.url}" class="w-8 h-8 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-bold transition-colors flex items-center justify-center border border-slate-200 dark:border-slate-800" title="${prevLabel}: ${prevTool.name}">◀</a>
                         <a href="${nextTool.url}" class="w-8 h-8 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-bold transition-colors flex items-center justify-center border border-slate-200 dark:border-slate-800" title="${nextLabel}: ${nextTool.name}">▶</a>
                         <button type="button" class="fw-open-drawer-btn px-2.5 h-8 rounded-lg bg-sky-50 dark:bg-sky-950/60 hover:bg-primary hover:text-white text-primary dark:text-sky-300 text-xs font-bold border border-sky-200 dark:border-sky-800 transition-colors flex items-center gap-1 cursor-pointer">
-                            <span>⚡ 도구목록</span>
+                            <span>도구목록</span>
                         </button>
                         <button type="button" class="fw-fullscreen-btn w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-colors flex items-center justify-center cursor-pointer" title="전체화면">
                             <span class="material-symbols-outlined text-sm leading-none">fullscreen</span>
@@ -1048,20 +1054,20 @@
 
             const catShortcutsHtml = CATEGORIES_DATA.map(c => `
                 <a href="/category/${c.slug}/" class="p-1.5 rounded-lg text-center bg-slate-50 dark:bg-slate-800 hover:bg-sky-50 dark:hover:bg-slate-700 text-sm transition-colors" title="${getCategoryName(c, lang)}">
-                    <span>${c.icon}</span>
+                    <span>${ico(c.icon)}</span>
                 </a>
             `).join('');
 
             drawerEl.innerHTML = `
                 <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
                     <div class="flex items-center gap-2">
-                        <span class="text-xl p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800">${catMeta.icon}</span>
+                        <span class="text-xl p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800">${ico(catMeta.icon)}</span>
                         <div>
                             <div class="text-sm font-mono text-primary font-bold">${catMeta.id.toUpperCase()} • ${countLabel}</div>
                             <h3 class="text-sm font-black text-slate-900 dark:text-white">${localizedCatName}</h3>
                         </div>
                     </div>
-                    <button type="button" id="fw-drawer-close-btn" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-600 text-sm">✕</button>
+                    <button type="button" id="fw-drawer-close-btn" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-600 text-sm"><span class="material-symbols-outlined mi">close</span></button>
                 </div>
 
                 <div class="flex-1 overflow-y-auto p-3 space-y-1.5">
@@ -1104,7 +1110,7 @@
     // ===================================================================
     // Toast Notification System
     // ===================================================================
-    function showToast(message, icon = '✨', duration = 2500) {
+    function showToast(message, icon = 'auto_awesome', duration = 2500) {
         let toastContainer = document.getElementById('fw-toast-container');
         if (!toastContainer) {
             toastContainer = document.createElement('div');
@@ -1115,7 +1121,7 @@
 
         const toast = document.createElement('div');
         toast.className = 'pointer-events-auto flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-900/95 dark:bg-slate-100/95 text-white dark:text-slate-900 shadow-2xl backdrop-blur-md border border-slate-700/50 dark:border-slate-200 text-sm font-bold transition-all duration-300 transform translate-y-3 opacity-0';
-        toast.innerHTML = `<span class="text-base">${icon}</span><span>${message}</span>`;
+        toast.innerHTML = `${ico(icon, 'text-base')}<span>${message}</span>`;
         toastContainer.appendChild(toast);
 
         requestAnimationFrame(() => {
@@ -1348,7 +1354,7 @@
             ctx.font = 'bold 30px sans-serif';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
-            ctx.fillText('🛠️', 106, 106);
+            // [emoji removed] canvas font icon dropped
 
             ctx.textAlign = 'left';
             ctx.font = 'bold 36px sans-serif';
@@ -1534,7 +1540,7 @@
             // 3) 스캔 안내
             ctx.font = '600 21px sans-serif';
             ctx.fillStyle = '#64748b';
-            ctx.fillText('📱 카메라로 스캔하면 결과가 그대로 열려요', textX, qrY + 122);
+            ctx.fillText('카메라로 스캔하면 결과가 그대로 열려요', textX, qrY + 122);
             ctx.restore();
 
             // Footer watermark & timestamp
@@ -1569,7 +1575,7 @@
                         <!-- Header -->
                         <div class="flex items-center justify-between px-6 py-4 border-b border-slate-800">
                             <div class="flex items-center gap-2 font-bold text-white text-base">
-                                <span class="text-xl">📸</span>
+                                <span class="material-symbols-outlined text-xl">photo_camera</span>
                                 <span>결과 이미지 카드 생성 & 공유</span>
                             </div>
                             <button type="button" id="share-modal-close" class="p-1.5 text-slate-400 hover:text-white rounded-xl hover:bg-slate-800 transition-colors">
@@ -1598,13 +1604,13 @@
                         <!-- Action Buttons -->
                         <div class="px-6 py-4 bg-slate-950/70 border-t border-slate-800/80 flex flex-col sm:flex-row gap-2.5">
                             <button type="button" id="share-btn-download" class="flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-primary hover:bg-sky-500 text-white font-bold text-sm shadow-lg shadow-sky-900/30 transition-all cursor-pointer">
-                                <span>📥</span> <span>이미지 저장 (PNG)</span>
+                                <span class="material-symbols-outlined mi">download</span> <span>이미지 저장 (PNG)</span>
                             </button>
                             <button type="button" id="share-btn-native" class="flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 font-bold text-sm border border-slate-700 transition-all cursor-pointer">
-                                <span>📱</span> <span>SNS 공유하기</span>
+                                <span class="material-symbols-outlined mi">smartphone</span> <span>SNS 공유하기</span>
                             </button>
                             <button type="button" id="share-btn-copy" class="p-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white font-bold text-sm border border-slate-700 transition-all cursor-pointer" title="결과 텍스트 및 링크 복사">
-                                📋
+                                <span class="material-symbols-outlined mi">content_paste</span>
                             </button>
                         </div>
                     </div>
@@ -1662,7 +1668,7 @@
                     a.href = url;
                     a.click();
                     URL.revokeObjectURL(url);
-                    showToast('이미지가 갤러리/다운로드에 저장되었습니다!', '📥');
+                    showToast('이미지가 갤러리/다운로드에 저장되었습니다!', '');
                 });
             };
 
@@ -1675,41 +1681,41 @@
                     const shareUrl = ToolBoxShare.getShareUrl(options);
                     const shareData = {
                         title: options.title || 'ToolBox 결과',
-                        text: `${options.title}\n${options.subtitle || ''}\n${options.quote || ''}\n👉 지금 확인하기: ${shareUrl}`,
+                        text: `${options.title}\n${options.subtitle || ''}\n${options.quote || ''}\n지금 확인하기: ${shareUrl}`,
                         url: shareUrl
                     };
                     if (navigator.canShare && navigator.canShare({ files: [file] })) {
                         try {
                             await navigator.share({ ...shareData, files: [file] });
-                            showToast('공유되었습니다!', '🚀');
+                            showToast('공유되었습니다!', '');
                         } catch (err) {
                             if (err.name !== 'AbortError') showToast('공유가 취소되었습니다.');
                         }
                     } else if (navigator.share) {
                         try {
                             await navigator.share(shareData);
-                            showToast('공유되었습니다!', '🚀');
+                            showToast('공유되었습니다!', '');
                         } catch (err) {
                             if (err.name !== 'AbortError') showToast('공유가 취소되었습니다.');
                         }
                     } else {
                         // Fallback: copy link
                         await navigator.clipboard.writeText(shareData.text);
-                        showToast('클립보드에 결과 멘트와 링크가 복사되었습니다!', '📋');
+                        showToast('클립보드에 결과 멘트와 링크가 복사되었습니다!', '');
                     }
                 });
             };
 
             // Copy Text & Link Handler
             btnCopy.onclick = async () => {
-                const text = `[ToolBox] ${options.title || ''}\n${options.subtitle || ''}\n\n${options.quote || ''}\n\n👉 바로가기: ${ToolBoxShare.getShareUrl(options)}`;
+                const text = `[ToolBox] ${options.title || ''}\n${options.subtitle || ''}\n\n${options.quote || ''}\n\n바로가기: ${ToolBoxShare.getShareUrl(options)}`;
                 try {
                     if (navigator.clipboard && navigator.clipboard.writeText) {
                         await navigator.clipboard.writeText(text);
                     } else {
                         throw new Error('clipboard unavailable');
                     }
-                    showToast('결과 멘트와 바로가기 링크가 복사되었습니다!', '📋');
+                    showToast('결과 멘트와 바로가기 링크가 복사되었습니다!', '');
                 } catch (e) {
                     // 구형/권한 차단 브라우저 폴백
                     try {
@@ -1722,7 +1728,7 @@
                         const ok = document.execCommand('copy');
                         ta.remove();
                         if (!ok) throw new Error('execCommand failed');
-                        showToast('결과 멘트와 바로가기 링크가 복사되었습니다!', '📋');
+                        showToast('결과 멘트와 바로가기 링크가 복사되었습니다!', '');
                     } catch (e2) {
                         showToast('복사에 실패했습니다. 길게 눌러 직접 복사해 주세요.');
                     }
@@ -1810,7 +1816,7 @@
                 <div class="cmd-modal-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl w-full max-w-2xl overflow-hidden shadow-2xl flex flex-col max-h-[80vh] transform scale-95 translate-y-4 transition-all duration-200">
                     <!-- Search Input Bar -->
                     <div class="flex items-center px-5 py-4 border-b border-slate-100 dark:border-slate-800 gap-3">
-                        <span class="text-xl text-slate-400">🔍</span>
+                        <span class="material-symbols-outlined mi">search</span>
                         <input type="text" id="cmd-palette-input" class="w-full bg-transparent border-none outline-none text-base sm:text-lg font-bold text-slate-900 dark:text-white placeholder-slate-400" placeholder="도구 이름, 설명 또는 초성 검색 (예: ㅋㅅㅇ, ㅇㅂ, ㄷㄱ)..." autocomplete="off" spellcheck="false" />
                         <kbd class="hidden sm:inline-flex px-2 py-0.5 text-xs font-mono font-bold text-slate-400 bg-slate-100 dark:bg-slate-800 rounded-md border border-slate-200 dark:border-slate-700">ESC</kbd>
                     </div>
@@ -1818,7 +1824,7 @@
                     <!-- Quick Action Chips (Random, Favorites) -->
                     <div class="px-5 py-2.5 bg-slate-50 dark:bg-slate-800/50 border-b border-slate-100 dark:border-slate-800 flex items-center gap-2 overflow-x-auto text-xs font-bold scrollbar-none">
                         <button type="button" id="cmd-random-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-sky-100 dark:bg-sky-950 text-primary hover:bg-sky-200 dark:hover:bg-sky-900 transition-colors whitespace-nowrap cursor-pointer">
-                            <span>🎲</span> <span>아무 도구나 랜덤 실행</span>
+                            <span class="material-symbols-outlined mi">shuffle</span> <span>아무 도구나 랜덤 실행</span>
                         </button>
                         <button type="button" id="cmd-fav-filter-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 hover:bg-amber-200 dark:hover:bg-amber-900 transition-colors whitespace-nowrap cursor-pointer">
                             <span>⭐</span> <span>내 즐겨찾기 도구만 보기</span>
@@ -1948,7 +1954,7 @@
             if (filtered.length === 0) {
                 container.innerHTML = `
                     <div class="py-12 text-center text-slate-400 flex flex-col items-center gap-2">
-                        <span class="text-3xl">🔍</span>
+                        <span class="material-symbols-outlined mi">search</span>
                         <p class="font-bold text-sm text-slate-600 dark:text-slate-300">검색 결과가 없습니다.</p>
                         <p class="text-xs text-slate-400">다른 검색어나 초성을 입력해 보세요 (예: ㅋㅅㅇ, ㅇㅂ, ㄷㄱ)</p>
                     </div>
@@ -1992,7 +1998,7 @@
             return `
                 <div class="cmd-item flex items-center justify-between p-3 rounded-2xl border border-transparent hover:bg-sky-50 dark:hover:bg-slate-800 cursor-pointer transition-all duration-150 group select-none" data-url="${t.url}" data-slug="${t.slug}">
                     <div class="flex items-center gap-3 overflow-hidden">
-                        <span class="text-2xl p-2 rounded-xl bg-slate-100 dark:bg-slate-800 group-hover:scale-105 transition-transform shrink-0">${t.icon || '🛠️'}</span>
+                        <span class="text-2xl p-2 rounded-xl bg-slate-100 dark:bg-slate-800 group-hover:scale-105 transition-transform shrink-0">${ico(t.icon)}</span>
                         <div class="overflow-hidden">
                             <div class="flex items-center gap-2">
                                 <span class="font-bold text-sm text-slate-900 dark:text-white group-hover:text-primary transition-colors truncate">${t.name}</span>
@@ -2050,7 +2056,7 @@
             if (idx !== -1) {
                 favs.splice(idx, 1);
                 isNowFav = false;
-                showToast(`'${name || slug}' 즐겨찾기에서 해제되었습니다.`, '☆');
+                showToast(`'${name || slug}' 즐겨찾기에서 해제되었습니다.`, '');
             } else {
                 favs.push(slug);
                 isNowFav = true;
@@ -2078,7 +2084,7 @@
             recents.unshift({
                 slug: tool.slug,
                 name: tool.name,
-                icon: tool.icon || '🛠️',
+                icon: tool.icon || 'construction',
                 url: tool.url,
                 catName: tool.catName || '',
                 time: Date.now()
@@ -2144,14 +2150,14 @@
     // ===================================================================
     const STREAK_KEY = 'toolbox_streak_v1';
     const FORTUNES = [
-        "오늘 하루, 퇴근 10분 전 기습 회의를 완벽 차단하는 행운이 따릅니다! 🏃",
-        "숨만 쉬어도 월급 계좌에 착착 쌓이는 보너스 같은 하루가 펼쳐집니다. 💸",
-        "껄끄러운 부탁을 거절해도 아무도 섭섭해하지 않는 마법의 쿠션어가 함께합니다. 🛡️",
-        "오늘 당신의 집중력은 100%! 퇴근 시간 칼퇴 셔터가 번개처럼 내려옵니다. ⚡",
-        "가장 까다로운 보고서나 과제가 단번에 'OK 승인'을 받는 기적이 찾아옵니다! 📑",
-        "기대하지 않았던 깜짝 커피 쿠폰이나 뜻밖의 간식 복이 쏟아지는 하루입니다. ☕",
-        "어떤 난관이 와도 여유롭게 미소 지으며 '넵, 확인했습니다'로 넘길 수 있습니다. 👑",
-        "당신의 노력이 마침내 큰 인정과 보상으로 되돌아오는 터닝 포인트의 날입니다! 🌟"
+        "오늘 하루, 퇴근 10분 전 기습 회의를 완벽 차단하는 행운이 따릅니다!",
+        "숨만 쉬어도 월급 계좌에 착착 쌓이는 보너스 같은 하루가 펼쳐집니다.",
+        "껄끄러운 부탁을 거절해도 아무도 섭섭해하지 않는 마법의 쿠션어가 함께합니다.",
+        "오늘 당신의 집중력은 100%! 퇴근 시간 칼퇴 셔터가 번개처럼 내려옵니다.",
+        "가장 까다로운 보고서나 과제가 단번에 'OK 승인'을 받는 기적이 찾아옵니다!",
+        "기대하지 않았던 깜짝 커피 쿠폰이나 뜻밖의 간식 복이 쏟아지는 하루입니다.",
+        "어떤 난관이 와도 여유롭게 미소 지으며 '넵, 확인했습니다'로 넘길 수 있습니다.",
+        "당신의 노력이 마침내 큰 인정과 보상으로 되돌아오는 터닝 포인트의 날입니다!"
     ];
 
     const ToolBoxStreak = {
@@ -2256,12 +2262,12 @@
                     <!-- Fortune Cookie Icon Animation -->
                     <div class="relative flex justify-center mb-4 z-20">
                         <div class="w-24 h-24 rounded-full bg-gradient-to-tr from-amber-500 to-yellow-300 flex items-center justify-center text-5xl shadow-xl shadow-amber-500/30 animate-bounce">
-                            🥠
+                            <span class="material-symbols-outlined" style="font-size:40px;line-height:1">cookie</span>
                         </div>
                     </div>
 
                     <div class="inline-flex items-center justify-center gap-1.5 px-4 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold mb-2 border border-amber-500/30 mx-auto z-20">
-                        <span>🔥</span> <span>연속 ${currentStreak}일째 출석 완료! (누적 ${totalCount}회)</span>
+                        <span class="material-symbols-outlined mi">local_fire_department</span> <span>연속 ${currentStreak}일째 출석 완료! (누적 ${totalCount}회)</span>
                     </div>
 
                     <h3 class="text-2xl font-black text-white mb-2 z-20">
@@ -2270,7 +2276,7 @@
 
                     <!-- Fortune Box -->
                     <div class="my-4 p-4 rounded-2xl bg-white/5 border border-white/10 text-slate-200 text-sm font-semibold leading-relaxed relative z-20">
-                        <div class="text-xs text-amber-400 font-bold mb-1">📜 오늘의 직장인/학생 생존 포춘</div>
+                        <div class="text-xs text-amber-400 font-bold mb-1">오늘의 직장인/학생 생존 포춘</div>
                         "${fortuneText}"
                     </div>
 
@@ -2278,9 +2284,9 @@
                     ${luckyTool ? `
                         <div class="p-3.5 rounded-2xl bg-slate-800/80 border border-slate-700/80 text-left mb-5 z-20 flex items-center justify-between">
                             <div class="flex items-center gap-3 overflow-hidden">
-                                <span class="text-2xl p-2 rounded-xl bg-slate-700/80 shrink-0">${luckyTool.icon || '🛠️'}</span>
+                                <span class="text-2xl p-2 rounded-xl bg-slate-700/80 shrink-0">${ico(luckyTool.icon, '')}</span>
                                 <div class="overflow-hidden">
-                                    <div class="text-xs text-sky-400 font-bold">✨ 오늘의 행운 추천 도구</div>
+                                    <div class="text-xs text-sky-400 font-bold">오늘의 행운 추천 도구</div>
                                     <div class="font-bold text-sm text-white truncate">${luckyTool.name}</div>
                                 </div>
                             </div>
@@ -2293,7 +2299,7 @@
                     <!-- Action Buttons -->
                     <div class="flex flex-col sm:flex-row gap-2.5 z-20">
                         <button type="button" id="streak-share-card-btn" class="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-amber-500/20 transition-all cursor-pointer">
-                            📸 출석 인증 카드 공유
+                            출석 인증 카드 공유
                         </button>
                         <button type="button" id="streak-confirm-btn" class="flex-1 py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm border border-slate-700 transition-colors cursor-pointer">
                             확인
@@ -2315,12 +2321,12 @@
                 ToolBoxShare.openModal({
                     title: `연속 ${currentStreak}일 출석 달성!`,
                     subtitle: `ToolBox 데일리 포춘 & 습관 루틴`,
-                    badge: `🔥 출석 스트릭 ${currentStreak}일차`,
+                    badge: `출석 스트릭 ${currentStreak}일차`,
                     metrics: [
                         { label: '연속 출석', value: `${currentStreak}일`, highlight: true },
                         { label: '누적 출석', value: `${totalCount}회`, highlight: false }
                     ],
-                    quote: fortuneText + (luckyTool ? `\n\n🎯 오늘의 행운 추천 도구: ${luckyTool.name}` : '')
+                    quote: fortuneText + (luckyTool ? `\n\n오늘의 행운 추천 도구: ${luckyTool.name}` : '')
                 });
             };
 
@@ -2416,7 +2422,7 @@
             banner.innerHTML = `
                 <div class="flex items-center gap-3 overflow-hidden">
                     <div class="w-10 h-10 rounded-2xl bg-primary flex items-center justify-center text-white text-xl shrink-0 shadow-md">
-                        🛠️
+                        <span class="material-symbols-outlined" style="font-size:56px;line-height:1">construction</span>
                     </div>
                     <div class="overflow-hidden">
                         <div class="font-extrabold text-sm truncate">ToolBox 앱 홈 화면 추가</div>
@@ -2428,7 +2434,7 @@
                         앱 설치
                     </button>
                     <button type="button" id="pwa-install-close-btn" class="p-1.5 text-slate-400 hover:text-white dark:hover:text-slate-900 rounded-lg transition-colors cursor-pointer">
-                        ✕
+                        <span class="material-symbols-outlined mi">close</span>
                     </button>
                 </div>
             `;
@@ -2439,7 +2445,7 @@
                     deferredInstallPrompt.prompt();
                     const choice = await deferredInstallPrompt.userChoice;
                     if (choice.outcome === 'accepted') {
-                        showToast('ToolBox 앱이 홈 화면에 추가되었습니다!', '🎉');
+                        showToast('ToolBox 앱이 홈 화면에 추가되었습니다!', '');
                     }
                     deferredInstallPrompt = null;
                 } else {
@@ -2464,7 +2470,7 @@
         },
 
         showManualGuide() {
-            showToast('브라우저 메뉴에서 [홈 화면에 추가]를 눌러주세요!', '📱', 4000);
+            showToast('브라우저 메뉴에서 [홈 화면에 추가]를 눌러주세요!', '', 4000);
         }
     };
     window.ToolBoxPWA = ToolBoxPWA;
@@ -2508,7 +2514,7 @@
                     <!-- Modal Header -->
                     <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40">
                         <div class="flex items-center gap-2.5">
-                            <span class="text-2xl p-1.5 rounded-xl bg-amber-100 dark:bg-amber-950 text-amber-500">💡</span>
+                            <span class="material-symbols-outlined mi">lightbulb</span>
                             <div>
                                 <h3 class="font-extrabold text-base sm:text-lg text-slate-900 dark:text-white" data-lang-ko="이런 도구 만들어주세요!" data-lang-en="Suggest a New Tool!">
                                     ${isEn ? 'Suggest a New Tool!' : '이런 도구 만들어주세요!'}
@@ -2518,7 +2524,7 @@
                                 </p>
                             </div>
                         </div>
-                        <button type="button" id="feedback-modal-close" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">✕</button>
+                        <button type="button" id="feedback-modal-close" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"><span class="material-symbols-outlined mi">close</span></button>
                     </div>
 
                     <!-- Modal Body Form -->
@@ -2528,17 +2534,17 @@
                                 ${isEn ? 'Category' : '카테고리 분야'}
                             </label>
                             <select id="feedback-cat" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 dark:text-white font-medium focus:ring-2 focus:ring-primary outline-none">
-                                <option value="cat01-work">💼 K-직장인 생존 키트</option>
-                                <option value="cat02-public">🏛️ 공직 & 행정 생존기</option>
-                                <option value="cat03-campus">🎓 캠퍼스 & Z세대</option>
-                                <option value="cat04-military">🪖 밀리터리 & 국방</option>
-                                <option value="cat05-sns">📱 SNS & 인플루언서</option>
-                                <option value="cat06-tech">🤖 AI & 미래 테크</option>
-                                <option value="cat07-mind">🔮 심리 & 멘탈 케어</option>
-                                <option value="cat08-sf">🛸 SF & 공상 상상</option>
-                                <option value="cat09-daily">☕ 일상 생활 밀착</option>
-                                <option value="cat10-play">🎮 킬링타임 & 플레이</option>
-                                <option value="other">✨ 기타 자유 아이디어</option>
+                                <option value="cat01-work">K-직장인 생존 키트</option>
+                                <option value="cat02-public">공직 & 행정 생존기</option>
+                                <option value="cat03-campus">캠퍼스 & Z세대</option>
+                                <option value="cat04-military">밀리터리 & 국방</option>
+                                <option value="cat05-sns">SNS & 인플루언서</option>
+                                <option value="cat06-tech">AI & 미래 테크</option>
+                                <option value="cat07-mind">심리 & 멘탈 케어</option>
+                                <option value="cat08-sf">SF & 공상 상상</option>
+                                <option value="cat09-daily">일상 생활 밀착</option>
+                                <option value="cat10-play">킬링타임 & 플레이</option>
+                                <option value="other">기타 자유 아이디어</option>
                             </select>
                         </div>
 
@@ -2565,10 +2571,10 @@
 
                         <div class="pt-2 flex flex-col gap-2">
                             <button type="submit" class="w-full py-3 bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-600 hover:to-yellow-600 text-slate-950 font-black rounded-xl text-sm transition-all shadow-lg shadow-amber-500/20 cursor-pointer active:scale-98">
-                                🚀 ${isEn ? 'Submit Tool Suggestion' : '도구 제작 건의 제출하기'}
+                                ${ico('rocket_launch','mi')} ${isEn ? 'Submit Tool Suggestion' : '도구 제작 건의 제출하기'}
                             </button>
                             <div class="flex items-center justify-between text-xs text-slate-400 px-1 pt-1">
-                                <span>🔒 개인정보는 안전하게 보호됩니다.</span>
+                                <span>개인정보는 안전하게 보호됩니다.</span>
                                 <a href="mailto:support@tossgpt.online?subject=[ToolBox 도구 건의]" class="hover:text-primary transition-colors">이메일 직접 문의 →</a>
                             </div>
                         </div>
@@ -2610,7 +2616,7 @@
 
                 if (window.SoundFX && window.SoundFX.isEnabled()) window.SoundFX.playSuccess();
                 if (typeof showToast === 'function') {
-                    showToast(isEn ? 'Thank you! Your idea has been received!' : '소중한 아이디어가 접수되었습니다! 빠르게 검토하여 제작하겠습니다. 💖', '💡', 3500);
+                    showToast(isEn ? 'Thank you! Your idea has been received!' : '소중한 아이디어가 접수되었습니다! 빠르게 검토하여 제작하겠습니다.', '', 3500);
                 }
 
                 form.reset();

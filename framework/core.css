@@ -56,8 +56,27 @@ html.dark body {
 }
 
 /* ===================================================================
-   Typography System & Readability Safeguard (Minimum 14px Guarantee)
+   Typography System & Readability Safeguard
+   확정 기준(2026-12): 본문 16px / 보조 15px / 캡션 14px / 법정고지 13px
+   근거: 한글 획 밀도(라틴 대비 +1px 필요), iOS 입력창 16px 자동확대,
+        WCAG 1.4.4(200% 확대) · 1.4.12(줄간 1.5배) · 모바일 390px 실측
    =================================================================== */
+:root {
+  --fs-body: 16px;      /* 본문 · 문단 · 카드 설명 */
+  --fs-sub: 15px;       /* 보조 본문 · 목록 · 버튼 라벨 */
+  --fs-cap: 14px;       /* 캡션 · 배지 · 표 머리글 (하한) */
+  --fs-legal: 13px;     /* 법정 고지 · 면책 (본문 아님, 예외 허용) */
+  --lh-body: 1.72;
+  --lh-tight: 1.45;
+}
+
+body {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  word-break: keep-all;      /* 한글 단어 중간 줄바꿈 방지 */
+  overflow-wrap: break-word;
+}
+
 .text-xs,
 .text-2xs,
 [class*="text-[8px]"],
@@ -66,18 +85,65 @@ html.dark body {
 [class*="text-[11px]"],
 [class*="text-[12px]"],
 [class*="text-[13px]"] {
-  font-size: 14px !important;
-  line-height: 1.5 !important;
-}
-
-.text-sm {
-  font-size: 14px !important;
+  font-size: var(--fs-cap) !important;   /* 14px 하한 */
   line-height: 1.55 !important;
 }
 
-input, select, textarea, button {
+.text-sm {
+  font-size: var(--fs-sub) !important;   /* 14 → 15px */
+  line-height: 1.65 !important;
+}
+
+.text-legal,
+.text-\[13px\].text-legal {
+  font-size: var(--fs-legal) !important;
+  line-height: 1.5 !important;
+  opacity: 0.85;
+}
+
+input, select, textarea {
   font-family: inherit;
-  font-size: 14px;
+  font-size: 16px;      /* iOS 포커스 시 자동 확대 방지 하한 */
+}
+
+button {
+  font-family: inherit;
+  font-size: var(--fs-sub);
+}
+
+/* ===================================================================
+   Icon Language (Material Symbols) — 이모지 대체 공통 규칙
+   사용: <span class="mi" aria-hidden="true">search</span>
+   본문 인라인 아이콘은 .mi, 단독 강조는 .mi-lg
+   =================================================================== */
+.material-symbols-outlined,
+.mi,
+.mi-lg {
+  font-family: 'Material Symbols Outlined';
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  font-feature-settings: 'liga';
+  -webkit-font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.mi {
+  font-size: 1.15em;
+  vertical-align: -0.16em;
+  margin-right: 0.15em;
+}
+
+.mi-lg {
+  font-size: 1.6em;
+  vertical-align: -0.2em;
 }
 
 /* ===================================================================
