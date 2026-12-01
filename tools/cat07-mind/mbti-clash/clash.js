@@ -39,14 +39,14 @@ document.addEventListener('DOMContentLoaded', () => {
     let titleKo = "예측불가 긴장 관계";
     let titleEn = "Unpredictable Tension";
     if (danger >= 80) {
-      titleKo = "🔥 영혼의 맞다이 (대폭발 위험)";
-      titleEn = "🔥 Extreme Clash (High Explosion)";
+      titleKo = " 영혼의 맞다이 (대폭발 위험)";
+      titleEn = " Extreme Clash (High Explosion)";
     } else if (danger >= 60) {
-      titleKo = "⚡ 겉은 웃지만 속으로 욕하는 사이";
-      titleEn = "⚡ Smiling Outside, Sighing Inside";
+      titleKo = " 겉은 웃지만 속으로 욕하는 사이";
+      titleEn = " Smiling Outside, Sighing Inside";
     } else {
-      titleKo = "🍀 상호 보완 꿀케미 (생존 가능)";
-      titleEn = "🍀 Complementary Chem (Survive)";
+      titleKo = " 상호 보완 꿀케미 (생존 가능)";
+      titleEn = " Complementary Chem (Survive)";
     }
     document.getElementById('relTitle').innerText = titleKo;
 

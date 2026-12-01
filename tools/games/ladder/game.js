@@ -158,7 +158,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // Make 1 Coffee loser
             rInputs.forEach((inp, idx) => {
                 if (idx === 3) {
-                    inp.value = lang === 'en' ? 'Coffee Penalty! ☕' : '커피 쏘기! ☕';
+                    inp.value = lang === 'en' ? 'Coffee Penalty! ' : '커피 쏘기! ';
                 } else {
                     inp.value = lang === 'en' ? 'Pass' : '통과';
                 }
@@ -183,7 +183,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // Make 1 Lunch loser
             rInputs.forEach((inp, idx) => {
                 if (idx === 0) {
-                    inp.value = lang === 'en' ? 'Buy Lunch! 🍲' : '점심 사기! 🍲';
+                    inp.value = lang === 'en' ? 'Buy Lunch! ' : '점심 사기! ';
                 } else {
                     inp.value = lang === 'en' ? 'Pass' : '통과';
                 }
@@ -206,9 +206,9 @@ document.addEventListener('DOMContentLoaded', () => {
             });
 
             rInputs.forEach((inp, idx) => {
-                if (idx === 0) inp.value = lang === 'en' ? '1st 🥇' : '1등 🥇';
-                else if (idx === 1) inp.value = lang === 'en' ? '2nd 🥈' : '2등 🥈';
-                else inp.value = lang === 'en' ? '3rd 🥉' : '3등 🥉';
+                if (idx === 0) inp.value = lang === 'en' ? '1st ' : '1등 ';
+                else if (idx === 1) inp.value = lang === 'en' ? '2nd ' : '2등 ';
+                else inp.value = lang === 'en' ? '3rd ' : '3등 ';
             });
         });
     }

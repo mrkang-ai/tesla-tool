@@ -18,12 +18,12 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
       const obj = JSON.parse(raw);
       jsonOut.textContent = JSON.stringify(obj, null, 2);
-      jsonStatus.textContent = "VALID JSON ✅";
+      jsonStatus.textContent = "VALID JSON ";
       jsonStatus.className = "text-sm px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold font-mono";
     } catch (e) {
-      jsonOut.textContent = `❌ JSON 구문 오류:
+      jsonOut.textContent = ` JSON 구문 오류:
 ${e.message}`;
-      jsonStatus.textContent = "SYNTAX ERROR 🚨";
+      jsonStatus.textContent = "SYNTAX ERROR ";
       jsonStatus.className = "text-sm px-2 py-0.5 rounded bg-rose-500/20 text-rose-400 font-bold font-mono";
     }
   }

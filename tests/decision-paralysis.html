@@ -23,9 +23,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/style.css?v=440">
+    <link rel="stylesheet" href="/style.css?v=441">
   <link rel="canonical" href="https://tossgpt.online/tests/decision-paralysis.html">
-  <link rel="stylesheet" href="/framework/core.css?v=440">
+  <link rel="stylesheet" href="/framework/core.css?v=441">
     <!-- Favicon & Mobile PWA -->
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -57,7 +57,7 @@
             <!-- 1. INTRO VIEW -->
             <div id="test-intro-section" class="text-center py-6 md:py-10 max-w-xl mx-auto">
                 <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 text-sm md:text-sm font-bold mb-5 border border-amber-200 dark:border-amber-800">
-                    <span>🧭 인지 의사결정 진단</span>
+                    <span><span class="mi" aria-hidden="true">explore</span> 인지 의사결정 진단</span>
                     <span>•</span>
                     <span>소요 시간 1분 30초</span>
                 </div>
@@ -71,24 +71,24 @@
 
                 <div class="grid grid-cols-3 gap-3 mb-8 text-left">
                     <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 text-center">
-                        <span class="text-2xl mb-1 block">🎯</span>
+                        <span class="text-2xl mb-1 block"><span class="mi" aria-hidden="true">track_changes</span></span>
                         <div class="text-sm text-slate-500 dark:text-slate-400">문항 수</div>
                         <div class="text-sm font-bold text-slate-800 dark:text-slate-200">총 8문항</div>
                     </div>
                     <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 text-center">
-                        <span class="text-2xl mb-1 block">📊</span>
+                        <span class="text-2xl mb-1 block"><span class="mi" aria-hidden="true">bar_chart</span></span>
                         <div class="text-sm text-slate-500 dark:text-slate-400">결과 제공</div>
                         <div class="text-sm font-bold text-slate-800 dark:text-slate-200">뇌 성향 카드</div>
                     </div>
                     <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 text-center">
-                        <span class="text-2xl mb-1 block">💡</span>
+                        <span class="text-2xl mb-1 block"><span class="mi" aria-hidden="true">lightbulb</span></span>
                         <div class="text-sm text-slate-500 dark:text-slate-400">극복 솔루션</div>
                         <div class="text-sm font-bold text-slate-800 dark:text-slate-200">맞춤 툴 연동</div>
                     </div>
                 </div>
 
                 <button id="start-test-btn" class="w-full sm:w-auto px-10 py-4 rounded-2xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-lg shadow-lg shadow-amber-500/25 hover:shadow-amber-500/40 transform hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer">
-                    결정 스타일 진단하기 👉
+                    결정 스타일 진단하기 <span class="mi" aria-hidden="true">arrow_forward</span>
                 </button>
             </div>
 
@@ -119,7 +119,7 @@
                 <div class="relative size-20 mx-auto mb-6">
                     <div class="absolute inset-0 rounded-full border-4 border-amber-100 dark:border-slate-800"></div>
                     <div class="absolute inset-0 rounded-full border-4 border-amber-500 border-t-transparent animate-spin"></div>
-                    <div class="absolute inset-0 flex items-center justify-center text-2xl animate-pulse">🧭</div>
+                    <div class="absolute inset-0 flex items-center justify-center text-2xl animate-pulse"><span class="mi" aria-hidden="true">explore</span></div>
                 </div>
                 <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">의사결정 알고리즘 매칭 중...</h3>
                 <p id="loading-status-msg" class="text-sm text-slate-500 dark:text-slate-400 animate-pulse">
@@ -131,7 +131,7 @@
             <div id="test-result-section" class="hidden max-w-2xl mx-auto py-2">
                 <div class="text-center mb-8">
                     <div class="size-24 rounded-3xl bg-gradient-to-br from-amber-400 to-orange-600 mx-auto flex items-center justify-center text-5xl shadow-xl shadow-amber-500/20 mb-4 transform hover:scale-105 transition-transform" id="result-emoji">
-                        ⚡
+                        <span class="mi" aria-hidden="true">bolt</span>
                     </div>
                     <span id="result-badge" class="inline-block px-4 py-1 rounded-full text-sm font-extrabold bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 mb-2">
                         결정 속도 99%
@@ -146,20 +146,20 @@
                 </div>
 
                 <div class="p-6 rounded-2xl bg-white dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 shadow-sm mb-6">
-                    <h3 class="text-sm font-bold text-slate-400 dark:text-slate-400 uppercase tracking-wider mb-3">🔍 의사결정 인지 구조 분석</h3>
+                    <h3 class="text-sm font-bold text-slate-400 dark:text-slate-400 uppercase tracking-wider mb-3"><span class="mi" aria-hidden="true">search</span> 의사결정 인지 구조 분석</h3>
                     <div id="result-description" class="text-sm md:text-base text-slate-700 dark:text-slate-200 leading-relaxed space-y-3"></div>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
                     <div class="p-5 rounded-2xl bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200/60 dark:border-emerald-800/40">
                         <h4 class="text-sm font-extrabold text-emerald-800 dark:text-emerald-300 uppercase mb-3 flex items-center gap-1.5">
-                            <span>✨</span> 나의 결정 강점
+                            <span><span class="mi" aria-hidden="true">auto_awesome</span></span> 나의 결정 강점
                         </h4>
                         <ul id="result-strengths" class="space-y-2"></ul>
                     </div>
                     <div class="p-5 rounded-2xl bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200/60 dark:border-amber-800/40">
                         <h4 class="text-sm font-extrabold text-amber-800 dark:text-amber-300 uppercase mb-3 flex items-center gap-1.5">
-                            <span>⚠️</span> 주의해야 할 인지 오류
+                            <span><span class="mi" aria-hidden="true">warning</span></span> 주의해야 할 인지 오류
                         </h4>
                         <ul id="result-cautions" class="space-y-2"></ul>
                     </div>
@@ -173,7 +173,7 @@
                 <div id="result-tool-recommend" class="mb-8"></div>
 
                 <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/80 text-center">
-                    <h4 class="text-sm font-bold text-slate-800 dark:text-slate-200 mb-4">📢 내 결정 스타일 공유하기</h4>
+                    <h4 class="text-sm font-bold text-slate-800 dark:text-slate-200 mb-4"><span class="mi" aria-hidden="true">campaign</span> 내 결정 스타일 공유하기</h4>
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
                         <button id="download-card-btn" class="flex items-center justify-center gap-2 p-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-white font-bold text-sm shadow-md hover:brightness-110 active:scale-95 transition-all cursor-pointer">
                             <span class="material-symbols-outlined text-lg">image</span>
@@ -323,7 +323,7 @@
                 results: {
                     'quick-action': {
                         title: '0.1초 직진 행동파',
-                        emoji: '⚡',
+                        emoji: '',
                         badge: '결정 속도 99% / 직관의 스프린터',
                         tags: ['#노빠꾸직진', '#고민은사치', '#직관적선택', '#행동우선'],
                         summary: '고민할 시간에 일단 실행하고, 수습은 나중에 한다!',
@@ -357,7 +357,7 @@
                     },
                     'excel-brain': {
                         title: '모든 변수 수집 엑셀 뇌',
-                        emoji: '📊',
+                        emoji: '',
                         badge: '신중도 200% / 데이터 기반 완벽주의',
                         tags: ['#리뷰100개정독', '#비교표작성', '#최적화의신', '#후회방지위원회'],
                         summary: '모든 변수를 통제하기 전까진 절대 결정하지 않는다.',
@@ -391,7 +391,7 @@
                     },
                     'coin-flipper': {
                         title: '동전 던지기 의존증',
-                        emoji: '🎲',
+                        emoji: '',
                         badge: '운명 순응 100% / 심리적 외주화 장인',
                         tags: ['#복불복환영', '#사다리타기매니아', '#던져보고본심발견', '#평화주의자'],
                         summary: '어차피 인생은 운! 룰렛과 사다리가 정해주는 길이 진리다.',
@@ -425,7 +425,7 @@
                     },
                     'paralysis-survivor': {
                         title: '선택의 늪 생존자',
-                        emoji: '🌀',
+                        emoji: '',
                         badge: '결정 피로도 99% / 선택의 역설 조난자',
                         tags: ['#메뉴판30분', '#결정장애말기', '#결정피로만성', '#모두가좋았으면'],
                         summary: '아무거나 다 좋은데... 막상 고르라고 하면 머릿속이 하얘져요.',
@@ -493,6 +493,6 @@
     }
     </script>
   <script src="/framework/share.js?v=100" defer></script>
-  <script src="/framework/core.js?v=530"></script>
+  <script src="/framework/core.js?v=531"></script>
 </body>
 </html>

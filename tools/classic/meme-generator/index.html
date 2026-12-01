@@ -35,7 +35,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-    <link rel="stylesheet" href="/style.css?v=440">
+    <link rel="stylesheet" href="/style.css?v=441">
 
     <style>
         /* Interactive canvas styles */
@@ -50,7 +50,7 @@
             background-image: radial-gradient(rgba(14, 165, 233, 0.1) 1px, transparent 0);
         }
     </style>
-  <link rel="stylesheet" href="/framework/core.css?v=440">
+  <link rel="stylesheet" href="/framework/core.css?v=441">
     <!-- Favicon & Mobile PWA -->
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -66,7 +66,7 @@
     <main class="px-4 md:px-10 lg:px-20 flex flex-1 justify-center py-5">
         <div class="layout-content-container flex flex-col max-w-[1280px] flex-1 mx-auto">
             <header class="text-center py-6">
-                <h1 class="text-4xl font-bold tracking-tight text-text-main dark:text-white" data-lang-ko="🎨 밈 생성기" data-lang-en="🎨 Meme Generator">🎨 밈 생성기</h1>
+                <h1 class="text-4xl font-bold tracking-tight text-text-main dark:text-white" data-lang-ko=" 밈 생성기" data-lang-en=" Meme Generator"><span class="mi" aria-hidden="true">palette</span> 밈 생성기</h1>
                 <p class="mt-2 text-lg text-text-muted dark:text-slate-400" data-lang-ko="텍스트와 이미지를 오버레이하여 나만의 밈을 쉽고 멋지게 만들어 보세요." data-lang-en="Easily create custom memes by overlaying text and images.">텍스트와 이미지를 오버레이하여 나만의 밈을 쉽고 멋지게 만들어 보세요.</p>
             </header>
 
@@ -80,7 +80,7 @@
                     
                     <!-- Canvas Toolbar Info -->
                     <div class="w-full flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-text-muted dark:text-slate-400 px-2">
-                        <span data-lang-ko="💡 요소(텍스트/이미지)를 드래그하여 이동하고, 모서리를 잡아 크기를 조절하세요." data-lang-en="💡 Drag elements to move, and pull corners to resize them.">💡 요소(텍스트/이미지)를 드래그하여 이동하고, 모서리를 잡아 크기를 조절하세요.</span>
+                        <span data-lang-ko=" 요소(텍스트/이미지)를 드래그하여 이동하고, 모서리를 잡아 크기를 조절하세요." data-lang-en=" Drag elements to move, and pull corners to resize them."><span class="mi" aria-hidden="true">lightbulb</span> 요소(텍스트/이미지)를 드래그하여 이동하고, 모서리를 잡아 크기를 조절하세요.</span>
                         <div class="flex gap-2">
                             <button id="add-text-btn" class="flex items-center gap-1 px-3 py-1.5 bg-primary text-white font-bold rounded-lg hover:bg-primary-hover transition-colors text-sm">
                                 <span class="material-symbols-outlined text-sm">title</span>
@@ -205,26 +205,26 @@
                         <p class="text-sm text-text-muted dark:text-slate-400 mb-3" data-lang-ko="클릭하면 선택된 글자에 즉시 입력되고 클립보드에도 복사됩니다." data-lang-en="Click an emoji to insert it into the selected textbox & copy to clipboard.">클릭하면 선택된 글자에 즉시 입력되고 클립보드에도 복사됩니다.</p>
                         
                         <div class="flex flex-wrap gap-2 p-3 bg-slate-50 dark:bg-slate-800/40 rounded-xl">
-                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-0.5 focus:outline-none select-none">😂</button>
-                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-0.5 focus:outline-none select-none">😭</button>
-                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-0.5 focus:outline-none select-none">😩</button>
-                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-0.5 focus:outline-none select-none">🥺</button>
-                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-0.5 focus:outline-none select-none">🤣</button>
-                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-0.5 focus:outline-none select-none">😍</button>
-                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-0.5 focus:outline-none select-none">😡</button>
-                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-0.5 focus:outline-none select-none">🤔</button>
-                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-0.5 focus:outline-none select-none">🙄</button>
-                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-0.5 focus:outline-none select-none">🤡</button>
-                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-0.5 focus:outline-none select-none">💀</button>
-                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-0.5 focus:outline-none select-none">🔥</button>
-                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-0.5 focus:outline-none select-none">💯</button>
-                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-0.5 focus:outline-none select-none">✨</button>
-                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-0.5 focus:outline-none select-none">👍</button>
-                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-0.5 focus:outline-none select-none">👎</button>
-                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-0.5 focus:outline-none select-none">💩</button>
-                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-0.5 focus:outline-none select-none">🚨</button>
-                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-0.5 focus:outline-none select-none">📈</button>
-                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-0.5 focus:outline-none select-none">📉</button>
+                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-0.5 focus:outline-none select-none"><span class="mi" aria-hidden="true">sentiment_very_satisfied</span></button>
+                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-0.5 focus:outline-none select-none"><span class="mi" aria-hidden="true">sentiment_dissatisfied</span></button>
+                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-0.5 focus:outline-none select-none"><span class="mi" aria-hidden="true">sentiment_dissatisfied</span></button>
+                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-0.5 focus:outline-none select-none"><span class="mi" aria-hidden="true">sentiment_satisfied</span></button>
+                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-0.5 focus:outline-none select-none"><span class="mi" aria-hidden="true">sentiment_very_satisfied</span></button>
+                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-0.5 focus:outline-none select-none"><span class="mi" aria-hidden="true">favorite</span></button>
+                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-0.5 focus:outline-none select-none"><span class="mi" aria-hidden="true">mood_bad</span></button>
+                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-0.5 focus:outline-none select-none"><span class="mi" aria-hidden="true">psychology</span></button>
+                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-0.5 focus:outline-none select-none"><span class="mi" aria-hidden="true">sentiment_neutral</span></button>
+                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-0.5 focus:outline-none select-none"><span class="mi" aria-hidden="true">sentiment_very_dissatisfied</span></button>
+                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-0.5 focus:outline-none select-none"><span class="mi" aria-hidden="true">skull</span></button>
+                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-0.5 focus:outline-none select-none"><span class="mi" aria-hidden="true">local_fire_department</span></button>
+                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-0.5 focus:outline-none select-none"><span class="mi" aria-hidden="true">percent</span></button>
+                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-0.5 focus:outline-none select-none"><span class="mi" aria-hidden="true">auto_awesome</span></button>
+                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-0.5 focus:outline-none select-none"><span class="mi" aria-hidden="true">thumb_up</span></button>
+                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-0.5 focus:outline-none select-none"><span class="mi" aria-hidden="true">thumb_down</span></button>
+                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-0.5 focus:outline-none select-none"><span class="mi" aria-hidden="true">sentiment_dissatisfied</span></button>
+                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-0.5 focus:outline-none select-none"><span class="mi" aria-hidden="true">emergency</span></button>
+                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-0.5 focus:outline-none select-none"><span class="mi" aria-hidden="true">trending_up</span></button>
+                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-0.5 focus:outline-none select-none"><span class="mi" aria-hidden="true">trending_down</span></button>
                         </div>
                     </div>
 
@@ -249,7 +249,7 @@
             <!-- Korean Version -->
             <div class="lang-only-ko">
                 <h2 class="text-2xl font-extrabold text-text-main dark:text-white mb-6 flex items-center gap-2">
-                    <span class="text-3xl">📚</span> 인터넷 문화의 핵심, '밈(Meme)'의 모든 것
+                    <span class="text-3xl"><span class="mi" aria-hidden="true">menu_book</span></span> 인터넷 문화의 핵심, '밈(Meme)'의 모든 것
                 </h2>
                 <div class="space-y-6 text-base text-text-muted dark:text-slate-300 leading-relaxed">
                     <section>
@@ -306,7 +306,7 @@
             <!-- English Version -->
             <div class="lang-only-en">
                 <h2 class="text-2xl font-extrabold text-text-main dark:text-white mb-6 flex items-center gap-2">
-                    <span class="text-3xl">📚</span> All About 'Memes': The Core of Internet Culture
+                    <span class="text-3xl"><span class="mi" aria-hidden="true">menu_book</span></span> All About 'Memes': The Core of Internet Culture
                 </h2>
                 <div class="space-y-6 text-base text-text-muted dark:text-slate-300 leading-relaxed">
                     <section>
@@ -389,6 +389,6 @@
     }
     </script>
   <script src="/framework/share.js?v=100" defer></script>
-  <script src="/framework/core.js?v=530"></script>
+  <script src="/framework/core.js?v=531"></script>
 </body>
 </html>

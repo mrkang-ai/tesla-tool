@@ -23,9 +23,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/style.css?v=440">
+    <link rel="stylesheet" href="/style.css?v=441">
   <link rel="canonical" href="https://tossgpt.online/tests/meme-level.html">
-  <link rel="stylesheet" href="/framework/core.css?v=440">
+  <link rel="stylesheet" href="/framework/core.css?v=441">
     <!-- Favicon & Mobile PWA -->
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -57,7 +57,7 @@
             <!-- 1. INTRO VIEW -->
             <div id="test-intro-section" class="text-center py-6 md:py-10 max-w-xl mx-auto">
                 <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-100 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 text-sm md:text-sm font-bold mb-5 border border-purple-200 dark:border-purple-800">
-                    <span>👑 인터넷 문화 IQ 진단</span>
+                    <span><span class="mi" aria-hidden="true">workspace_premium</span> 인터넷 문화 IQ 진단</span>
                     <span>•</span>
                     <span>소요 시간 1분 30초</span>
                 </div>
@@ -71,24 +71,24 @@
 
                 <div class="grid grid-cols-3 gap-3 mb-8 text-left">
                     <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 text-center">
-                        <span class="text-2xl mb-1 block">🤣</span>
+                        <span class="text-2xl mb-1 block"><span class="mi" aria-hidden="true">sentiment_very_satisfied</span></span>
                         <div class="text-sm text-slate-500 dark:text-slate-400">문항 수</div>
                         <div class="text-sm font-bold text-slate-800 dark:text-slate-200">총 8문항</div>
                     </div>
                     <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 text-center">
-                        <span class="text-2xl mb-1 block">📊</span>
+                        <span class="text-2xl mb-1 block"><span class="mi" aria-hidden="true">bar_chart</span></span>
                         <div class="text-sm text-slate-500 dark:text-slate-400">결과 제공</div>
                         <div class="text-sm font-bold text-slate-800 dark:text-slate-200">덕력 카드</div>
                     </div>
                     <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 text-center">
-                        <span class="text-2xl mb-1 block">🎨</span>
+                        <span class="text-2xl mb-1 block"><span class="mi" aria-hidden="true">palette</span></span>
                         <div class="text-sm text-slate-500 dark:text-slate-400">연계 도구</div>
                         <div class="text-sm font-bold text-slate-800 dark:text-slate-200">밈 생성기</div>
                     </div>
                 </div>
 
                 <button id="start-test-btn" class="w-full sm:w-auto px-10 py-4 rounded-2xl bg-purple-600 hover:bg-purple-700 text-white font-extrabold text-lg shadow-lg shadow-purple-600/25 hover:shadow-purple-600/40 transform hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer">
-                    밈 덕력 레벨 측정하기 👉
+                    밈 덕력 레벨 측정하기 <span class="mi" aria-hidden="true">arrow_forward</span>
                 </button>
             </div>
 
@@ -119,7 +119,7 @@
                 <div class="relative size-20 mx-auto mb-6">
                     <div class="absolute inset-0 rounded-full border-4 border-purple-100 dark:border-slate-800"></div>
                     <div class="absolute inset-0 rounded-full border-4 border-purple-600 border-t-transparent animate-spin"></div>
-                    <div class="absolute inset-0 flex items-center justify-center text-2xl animate-pulse">🤣</div>
+                    <div class="absolute inset-0 flex items-center justify-center text-2xl animate-pulse"><span class="mi" aria-hidden="true">sentiment_very_satisfied</span></div>
                 </div>
                 <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">인터넷 밈 데이터베이스 대조 중...</h3>
                 <p id="loading-status-msg" class="text-sm text-slate-500 dark:text-slate-400 animate-pulse">
@@ -131,7 +131,7 @@
             <div id="test-result-section" class="hidden max-w-2xl mx-auto py-2">
                 <div class="text-center mb-8">
                     <div class="size-24 rounded-3xl bg-gradient-to-br from-purple-500 to-indigo-700 mx-auto flex items-center justify-center text-5xl shadow-xl shadow-purple-500/20 mb-4 transform hover:scale-105 transition-transform" id="result-emoji">
-                        👑
+                        <span class="mi" aria-hidden="true">workspace_premium</span>
                     </div>
                     <span id="result-badge" class="inline-block px-4 py-1 rounded-full text-sm font-extrabold bg-purple-100 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800 mb-2">
                         밈 덕력 99%
@@ -146,20 +146,20 @@
                 </div>
 
                 <div class="p-6 rounded-2xl bg-white dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 shadow-sm mb-6">
-                    <h3 class="text-sm font-bold text-slate-400 dark:text-slate-400 uppercase tracking-wider mb-3">🔍 유머 코드 및 트렌드 심층 분석</h3>
+                    <h3 class="text-sm font-bold text-slate-400 dark:text-slate-400 uppercase tracking-wider mb-3"><span class="mi" aria-hidden="true">search</span> 유머 코드 및 트렌드 심층 분석</h3>
                     <div id="result-description" class="text-sm md:text-base text-slate-700 dark:text-slate-200 leading-relaxed space-y-3"></div>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
                     <div class="p-5 rounded-2xl bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200/60 dark:border-emerald-800/40">
                         <h4 class="text-sm font-extrabold text-emerald-800 dark:text-emerald-300 uppercase mb-3 flex items-center gap-1.5">
-                            <span>✨</span> 나의 밈 활용 강점
+                            <span><span class="mi" aria-hidden="true">auto_awesome</span></span> 나의 밈 활용 강점
                         </h4>
                         <ul id="result-strengths" class="space-y-2"></ul>
                     </div>
                     <div class="p-5 rounded-2xl bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200/60 dark:border-amber-800/40">
                         <h4 class="text-sm font-extrabold text-amber-800 dark:text-amber-300 uppercase mb-3 flex items-center gap-1.5">
-                            <span>⚠️</span> 밈 사용 시 주의할 점
+                            <span><span class="mi" aria-hidden="true">warning</span></span> 밈 사용 시 주의할 점
                         </h4>
                         <ul id="result-cautions" class="space-y-2"></ul>
                     </div>
@@ -173,7 +173,7 @@
                 <div id="result-tool-recommend" class="mb-8"></div>
 
                 <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/80 text-center">
-                    <h4 class="text-sm font-bold text-slate-800 dark:text-slate-200 mb-4">📢 내 밈 덕력 레벨 자랑하기</h4>
+                    <h4 class="text-sm font-bold text-slate-800 dark:text-slate-200 mb-4"><span class="mi" aria-hidden="true">campaign</span> 내 밈 덕력 레벨 자랑하기</h4>
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
                         <button id="download-card-btn" class="flex items-center justify-center gap-2 p-3 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-bold text-sm shadow-md hover:brightness-110 active:scale-95 transition-all cursor-pointer">
                             <span class="material-symbols-outlined text-lg">image</span>
@@ -323,7 +323,7 @@
                 results: {
                     'meme-creator': {
                         title: '현직 밈 크리에이터',
-                        emoji: '👑',
+                        emoji: '',
                         badge: '밈 덕력 99% / 트렌드의 선구자',
                         tags: ['#밈백과사전', '#드립의신', '#짤부자', '#시대의트렌드세터'],
                         summary: '유행을 따라가지 않는다. 내가 쓰는 게 곧 유행이 될 뿐!',
@@ -357,7 +357,7 @@
                     },
                     'meme-consumer': {
                         title: '눈팅형 밈 소비자',
-                        emoji: '👀',
+                        emoji: '',
                         badge: '밈 이해도 80% / 웃참 챌린저',
                         tags: ['#속으로빵터짐', '#짤소비러', '#실전사용은수줍', '#조용한관찰자'],
                         summary: '뭔 소린지 다 알지만, 겉으론 점잖은 척 미소만 짓는다.',
@@ -391,7 +391,7 @@
                     },
                     'trend-translator': {
                         title: 'MZ 트렌드 번역기',
-                        emoji: '🌉',
+                        emoji: '',
                         badge: '소통 능력 200% / 온오프 하이브리드',
                         tags: ['#적재적소드립', '#부장님도이해', '#사내소통치트키', '#선넘지않는위트'],
                         summary: '젊은 세대와 기성세대를 잇는 최고의 유머 외교관!',
@@ -425,7 +425,7 @@
                     },
                     'pure-fossil': {
                         title: '알고리즘 밖의 순수 영혼',
-                        emoji: '🦕',
+                        emoji: '',
                         badge: '청정 감성 100% / 클래식 감성러',
                         tags: ['#유행이어려워', '#싸이월드감성', '#진솔한텍스트', '#아날로그유머'],
                         summary: '밈이 뭐예요? 진심 어린 따뜻한 대화가 최고 아닌가요?',
@@ -493,6 +493,6 @@
     }
     </script>
   <script src="/framework/share.js?v=100" defer></script>
-  <script src="/framework/core.js?v=530"></script>
+  <script src="/framework/core.js?v=531"></script>
 </body>
 </html>

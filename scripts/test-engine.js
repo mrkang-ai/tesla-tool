@@ -65,7 +65,7 @@
             banner.className = 'mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between rounded-2xl border border-amber-300/70 bg-amber-50 p-4 dark:border-amber-700/60 dark:bg-amber-950/40';
             banner.innerHTML = `
                 <p class="flex items-start gap-2 text-sm font-bold text-amber-900 dark:text-amber-100">
-                    <span class="text-lg leading-none">🎁</span>
+                    <span class="text-lg leading-none"></span>
                     <span>친구가 공유한 결과예요. 같은 질문에 답하면 내 성향과 얼마나 다른지 바로 비교할 수 있어요.</span>
                 </p>
                 <button type="button" id="shared-result-cta" class="shrink-0 rounded-xl bg-amber-500 px-4 py-2.5 text-sm font-extrabold text-white transition-colors hover:bg-amber-600">나도 테스트하기</button>
@@ -349,7 +349,7 @@
             const worstMatchEl = document.getElementById('result-worst-match');
             const toolRecommendEl = document.getElementById('result-tool-recommend');
 
-            if (emojiEl) emojiEl.textContent = res.emoji || '✨';
+            if (emojiEl) emojiEl.textContent = res.emoji || '';
             if (titleEl) titleEl.textContent = res.title;
             if (badgeEl) badgeEl.textContent = res.badge;
 
@@ -361,7 +361,7 @@
             if (descEl) descEl.innerHTML = res.description;
 
             if (strengthsEl && Array.isArray(res.strengths)) {
-                strengthsEl.innerHTML = res.strengths.map(s => `<li class="flex items-start gap-2 text-sm text-slate-700 dark:text-slate-300"><span class="text-emerald-500 font-bold">✓</span><span>${s}</span></li>`).join('');
+                strengthsEl.innerHTML = res.strengths.map(s => `<li class="flex items-start gap-2 text-sm text-slate-700 dark:text-slate-300"><span class="text-emerald-500 font-bold"></span><span>${s}</span></li>`).join('');
             }
 
             if (cautionsEl && Array.isArray(res.cautions)) {
@@ -372,7 +372,7 @@
                 bestMatchEl.innerHTML = `
                     <div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/50">
                         <div class="flex items-center gap-2 mb-1">
-                            <span class="text-base">💖</span>
+                            <span class="text-base"></span>
                             <span class="text-sm font-bold text-emerald-700 dark:text-emerald-400">환상의 케미</span>
                         </div>
                         <div class="font-bold text-sm text-slate-900 dark:text-white">${res.bestMatch.title}</div>
@@ -385,7 +385,7 @@
                 worstMatchEl.innerHTML = `
                     <div class="p-4 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/50">
                         <div class="flex items-center gap-2 mb-1">
-                            <span class="text-base">⚡</span>
+                            <span class="text-base"></span>
                             <span class="text-sm font-bold text-rose-700 dark:text-rose-400">환장의 케미</span>
                         </div>
                         <div class="font-bold text-sm text-slate-900 dark:text-white">${res.worstMatch.title}</div>
@@ -413,7 +413,7 @@
 
         copyResultLink() {
             const url = this.getShareUrl();
-            const textToCopy = `[${this.config.title}] 나의 결과: ${this.currentResult ? this.currentResult.title : ''}\n너도 지금 바로 테스트해봐! (같은 결과가 바로 보여요)\n👉 ${url}`;
+            const textToCopy = `[${this.config.title}] 나의 결과: ${this.currentResult ? this.currentResult.title : ''}\n너도 지금 바로 테스트해봐! (같은 결과가 바로 보여요)\n ${url}`;
 
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(textToCopy)
@@ -518,7 +518,7 @@
             ctx.font = '100px sans-serif';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
-            ctx.fillText(this.currentResult.emoji || '🎯', 540, 365);
+            ctx.fillText(this.currentResult.emoji || '', 540, 365);
 
             // 5. Badge
             ctx.textBaseline = 'alphabetic';
@@ -551,16 +551,16 @@
             if (this.currentResult.bestMatch && this.currentResult.worstMatch) {
                 ctx.font = 'bold 26px sans-serif';
                 ctx.fillStyle = '#34d399'; // emerald-400
-                ctx.fillText(`💖 환상 케미: ${this.currentResult.bestMatch.title}`, 320, 1020);
+                ctx.fillText(` 환상 케미: ${this.currentResult.bestMatch.title}`, 320, 1020);
 
                 ctx.fillStyle = '#fb7185'; // rose-400
-                ctx.fillText(`⚡ 환장 케미: ${this.currentResult.worstMatch.title}`, 760, 1020);
+                ctx.fillText(` 환장 케미: ${this.currentResult.worstMatch.title}`, 760, 1020);
             }
 
             // 10. Footer CTA
             ctx.fillStyle = '#94a3b8';
             ctx.font = '26px sans-serif';
-            ctx.fillText('나의 진짜 성향이 궁금하다면? 👉 tossgpt.online/tests/', 540, 1180);
+            ctx.fillText('나의 진짜 성향이 궁금하다면?  tossgpt.online/tests/', 540, 1180);
 
             // Download trigger
             const link = document.createElement('a');

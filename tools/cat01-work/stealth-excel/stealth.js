@@ -103,12 +103,12 @@ document.addEventListener('DOMContentLoaded', () => {
         if (isPanicMode) {
             panicToggleBtn.classList.replace('bg-rose-600', 'bg-emerald-600');
             panicToggleBtn.classList.replace('hover:bg-rose-700', 'hover:bg-emerald-700');
-            panicBtnText.textContent = '✅ 안전 모드 복귀';
+            panicBtnText.textContent = ' 안전 모드 복귀';
             excelFilename.textContent = '2026_Q3_경영실적_및_원가분석_최종보고서_v4.2.xlsx - Excel';
         } else {
             panicToggleBtn.classList.replace('bg-emerald-600', 'bg-rose-600');
             panicToggleBtn.classList.replace('hover:bg-emerald-700', 'hover:bg-rose-700');
-            panicBtnText.textContent = '🚨 패닉 모드 (위장)';
+            panicBtnText.textContent = ' 패닉 모드 (위장)';
         }
         renderGrid();
     }

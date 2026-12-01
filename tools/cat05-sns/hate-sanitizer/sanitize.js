@@ -20,7 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     replacements.forEach(r => { str = str.replace(r.from, r.to); });
 
-    sanitizedOut.textContent = `🌸 "${str} (당신의 반짝이는 재능에 질투가 나서 서툴게나마 사랑을 고백합니다! 💖)"`;
+    sanitizedOut.textContent = ` "${str} (당신의 반짝이는 재능에 질투가 나서 서툴게나마 사랑을 고백합니다! )"`;
   }
 
   hateIn.addEventListener('input', sanitize);

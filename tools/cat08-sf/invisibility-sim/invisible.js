@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (isCloaked) {
       icon.style.opacity = '0.05';
       icon.style.filter = 'blur(10px)';
-      status.innerText = "✨ 완전 투명화 활성화 (투명인간) ✨";
+      status.innerText = " 완전 투명화 활성화 (투명인간) ";
       status.className = "text-2xl font-black text-cyan-400 mb-2";
       desc.innerText = "축하합니다! 이제 누구도 당신을 찾지 못하며, 출근길에도 투명하게 걸어 다닐 수 있습니다. (※물리적 충돌 주의)";
       dot.className = "w-4 h-4 rounded-full bg-cyan-400 shadow-[0_0_12px_#22d3ee]";

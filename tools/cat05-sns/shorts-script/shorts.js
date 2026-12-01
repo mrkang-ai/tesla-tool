@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
 "아직도 ${topic}, 이렇게 하고 계신 분 없죠? 10명 중 9명이 모르는 30초 꿀팁, 바로 알려드립니다!"
 
 [4~22초: 핵심 3포인트]
-${bullets.map((b, i) => `👉 포인트 ${i+1}: ${b}`).join('\n')}
+${bullets.map((b, i) => ` 포인트 ${i+1}: ${b}`).join('\n')}
 
 [23~30초: 댓글 유도 CTA]
 "여러분은 몇 번까지 지키고 계셨나요? 

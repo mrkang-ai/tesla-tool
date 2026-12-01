@@ -38,7 +38,7 @@
 
   // --- Sound Generation Functions (Supports both live and offline rendering) ---
 
-  // 1. Coin (🪙 코인 획득 - B5 -> E6 Dual Square Arpeggio)
+  // 1. Coin ( 코인 획득 - B5 -> E6 Dual Square Arpeggio)
   function buildCoin(ctx, dest, t = 0, p = {}) {
     const pitchMul = p.pitch ? p.pitch / 1000 : 1.0;
     const durMul = p.dur ? p.dur : 1.0;
@@ -62,7 +62,7 @@
     osc.stop(t + 0.39 * durMul);
   }
 
-  // 2. Jump (🍄 점프 사운드 - Ascending Square Chirp)
+  // 2. Jump ( 점프 사운드 - Ascending Square Chirp)
   function buildJump(ctx, dest, t = 0, p = {}) {
     const pitchMul = p.pitch ? p.pitch / 300 : 1.0;
     const durMul = p.dur ? p.dur : 1.0;
@@ -86,7 +86,7 @@
     osc.stop(t + 0.18 * durMul);
   }
 
-  // 3. Laser (🔫 8비트 아케이드 레이저 - Authentic Sci-Fi Pew-Pew)
+  // 3. Laser ( 8비트 아케이드 레이저 - Authentic Sci-Fi Pew-Pew)
   function buildLaser(ctx, dest, t = 0, p = {}) {
     const pitchMul = p.pitch ? p.pitch / 1200 : 1.0;
     const durMul = p.dur ? p.dur : 1.0;
@@ -180,7 +180,7 @@
     click.stop(t + 0.03 * durMul);
   }
 
-  // 4. Boom (💥 8비트 리얼 폭발 - Quantized Bitcrushed LFSR Noise + Resonant Drop + Sub-Bass Punch)
+  // 4. Boom ( 8비트 리얼 폭발 - Quantized Bitcrushed LFSR Noise + Resonant Drop + Sub-Bass Punch)
   function buildBoom(ctx, dest, t = 0, p = {}) {
     const sampleRate = ctx.sampleRate || 44100;
     const durMul = p.dur ? p.dur : 1.0;
@@ -259,7 +259,7 @@
     subOsc.stop(t + duration * 0.8);
   }
 
-  // 5. Power-Up (⚡ 파워업 - 4-Note Major Arpeggio)
+  // 5. Power-Up ( 파워업 - 4-Note Major Arpeggio)
   function buildPowerup(ctx, dest, t = 0, p = {}) {
     const pitchMul = p.pitch ? p.pitch / 600 : 1.0;
     const durMul = p.dur ? p.dur : 1.0;
@@ -284,7 +284,7 @@
     });
   }
 
-  // 6. Game Over (💀 게임오버 - Melancholy Descending Minor)
+  // 6. Game Over ( 게임오버 - Melancholy Descending Minor)
   function buildGameOver(ctx, dest, t = 0, p = {}) {
     const pitchMul = p.pitch ? p.pitch / 300 : 1.0;
     const durMul = p.dur ? p.dur : 1.0;
@@ -309,7 +309,7 @@
     });
   }
 
-  // 7. Hit / Hurt (🎯 피격/데미지 - Crunchy Fast Noise Bite)
+  // 7. Hit / Hurt ( 피격/데미지 - Crunchy Fast Noise Bite)
   function buildHit(ctx, dest, t = 0, p = {}) {
     const pitchMul = p.pitch ? p.pitch / 250 : 1.0;
     const durMul = p.dur ? p.dur : 1.0;
@@ -330,7 +330,7 @@
     osc.stop(t + 0.14 * durMul);
   }
 
-  // 8. 1-UP / Victory (🏆 1UP 클리어 - High Energy Fanfare)
+  // 8. 1-UP / Victory ( 1UP 클리어 - High Energy Fanfare)
   function buildOneUp(ctx, dest, t = 0, p = {}) {
     const pitchMul = p.pitch ? p.pitch / 800 : 1.0;
     const durMul = p.dur ? p.dur : 1.0;

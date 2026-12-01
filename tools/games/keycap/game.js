@@ -631,8 +631,8 @@ function endChallenge() {
     
     const lang = document.documentElement.lang || 'ko';
     const alertMsg = lang === 'ko' 
-        ? `🎉 타건 연습 완료!\n평균 타수: ${wpm} WPM\n정확도: ${accuracy}%\n최대 콤보: ${combo}`
-        : `🎉 Challenge Complete!\nTyping Speed: ${wpm} WPM\nAccuracy: ${accuracy}%\nMax Combo: ${combo}`;
+        ? ` 타건 연습 완료!\n평균 타수: ${wpm} WPM\n정확도: ${accuracy}%\n최대 콤보: ${combo}`
+        : ` Challenge Complete!\nTyping Speed: ${wpm} WPM\nAccuracy: ${accuracy}%\nMax Combo: ${combo}`;
         
     alert(alertMsg);
 }

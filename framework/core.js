@@ -598,7 +598,7 @@
                 </button>
                 <div class="fw-dock-divider"></div>
                 <button type="button" id="fw-dock-top-btn" class="fw-dock-btn" title="${topTitle}">
-                    <span>⬆️</span>
+                    <span>⬆</span>
                     <span class="dock-label">${topLabel}</span>
                 </button>
             `;

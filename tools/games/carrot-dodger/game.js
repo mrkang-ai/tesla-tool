@@ -174,7 +174,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 window.ToolBoxShare.openModal({
                     title: '당근 피하기 명예의 전당 인증서',
                     subtitle: '당근 폭탄 회피 생존 기록',
-                    badge: '🥕 익스트림 아케이드',
+                    badge: ' 익스트림 아케이드',
                     metrics: [
                         { label: '최종 점수', value: `${finalScore} pts`, highlight: true },
                         { label: '생존 시간', value: survTime, highlight: false },
@@ -536,7 +536,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         items.splice(i, 1);
                         score += 10;
                         createExplosion(item.x + item.width / 2, item.y + item.height / 2, '#f97316', 25);
-                        createFloatingText('+10 Smash! 🔥', player.x + player.width / 2, player.y - 10, '#f97316');
+                        createFloatingText('+10 Smash! ', player.x + player.width / 2, player.y - 10, '#f97316');
                     } else {
                         // Dead
                         triggerGameOver();
@@ -549,7 +549,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     feverTimer = feverDuration;
                     canvas.parentElement.classList.add('fever-active-border');
                     createExplosion(item.x + item.width / 2, item.y + item.height / 2, '#a855f7', 30);
-                    createFloatingText('FEVER MODE! 🛡️', player.x + player.width / 2, player.y - 20, '#a855f7');
+                    createFloatingText('FEVER MODE! ', player.x + player.width / 2, player.y - 20, '#a855f7');
                 } else {
                     // Food collected
                     items.splice(i, 1);

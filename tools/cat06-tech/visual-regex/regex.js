@@ -20,7 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const highlighted = str.replace(reg, m => `<mark class="bg-yellow-400 text-slate-950 font-bold px-0.5 rounded">${m}</mark>`);
       highlightBox.innerHTML = highlighted;
     } catch (e) {
-      matchCount.textContent = "문법 오류 ❌";
+      matchCount.textContent = "문법 오류 ";
       highlightBox.textContent = e.message;
     }
   }

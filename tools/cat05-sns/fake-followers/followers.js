@@ -13,12 +13,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const users = ["jenniekim", "elon_musk", "mrbeast", "taylorswift", "bts_official", "zendaya", "ronaldo", "leomessi"];
   const comments = [
-    "OMG visual is insane 🔥🔥🔥",
+    "OMG visual is insane ",
     "진짜 폼 미쳤다 ㄷㄷㄷㄷ",
     "How can someone be this pretty??",
     "다음 콘텐츠 언제 올라와요 현기증 남 ㅠㅠ",
-    "Queen / King behavior 👑",
-    "Love from New York 🗽❤️"
+    "Queen / King behavior ",
+    "Love from New York "
   ];
 
   function playPop() {
@@ -51,7 +51,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const u = users[Math.floor(Math.random() * users.length)];
     const isComment = Math.random() > 0.5;
-    const msg = isComment ? comments[Math.floor(Math.random() * comments.length)] : "회원님의 사진을 좋아합니다. ❤️";
+    const msg = isComment ? comments[Math.floor(Math.random() * comments.length)] : "회원님의 사진을 좋아합니다. ";
 
     const item = document.createElement('div');
     item.className = "p-2.5 rounded-xl bg-slate-900 border border-slate-700/80 flex items-center justify-between text-sm animate-slide-in";

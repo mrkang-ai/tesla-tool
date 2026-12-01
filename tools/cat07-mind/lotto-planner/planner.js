@@ -28,7 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const remaining = TOTAL_NET - spent;
 
     if (remaining < 0) {
-      remEl.innerText = `⚠️ 파산! ${Math.abs(remaining).toFixed(1)}억 원 초과 지출`;
+      remEl.innerText = ` 파산! ${Math.abs(remaining).toFixed(1)}억 원 초과 지출`;
       remEl.className = "text-xl font-mono font-black text-rose-200 animate-pulse";
     } else {
       remEl.innerText = `${remaining.toFixed(1)}억 원 (안전자산 예금 & 배당주)`;

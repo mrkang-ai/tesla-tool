@@ -39,13 +39,13 @@ let selectedSwapSlot = null; // { day, meal, element }
 const dayLabels = {
     ko: {
         mon: "월요일", tue: "화요일", wed: "수요일", thu: "목요일", fri: "금요일", sat: "토요일", sun: "일요일",
-        lunch: "☀️ 점심", dinner: "🌙 저녁",
+        lunch: " 점심", dinner: " 저녁",
         empty: "비어 있음",
         addTip: "메뉴를 추가하세요"
     },
     en: {
         mon: "Monday", tue: "Tuesday", wed: "Wednesday", thu: "Thursday", fri: "Friday", sat: "Saturday", sun: "Sunday",
-        lunch: "☀️ Lunch", dinner: "🌙 Dinner",
+        lunch: " Lunch", dinner: " Dinner",
         empty: "Empty",
         addTip: "Add a menu"
     }
@@ -428,7 +428,7 @@ function downloadPng() {
     ctx.fillText(title, 500, 110);
 
     ctx.fillStyle = '#64748b';
-    ctx.font = "16px sans-serif';
+    ctx.font = '16px sans-serif';
     const subtitle = lang === 'en' ? 'Online Toolkit - tossgpt.online' : '온라인 도구모음 - tossgpt.online';
     ctx.fillText(subtitle, 500, 140);
 

@@ -66,10 +66,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (isA) {
         coinFace.innerText = "앞면";
-        winningText.innerText = `👉 ${textA}`;
+        winningText.innerText = ` ${textA}`;
       } else {
         coinFace.innerText = "뒷면";
-        winningText.innerText = `👉 ${textB}`;
+        winningText.innerText = ` ${textB}`;
       }
 
       playCatchSound();

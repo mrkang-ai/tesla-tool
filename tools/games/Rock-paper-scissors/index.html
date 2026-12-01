@@ -35,9 +35,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-    <link rel="stylesheet" href="/style.css?v=440">
+    <link rel="stylesheet" href="/style.css?v=441">
     <link rel="stylesheet" href="game.css">
-  <link rel="stylesheet" href="/framework/core.css?v=440">
+  <link rel="stylesheet" href="/framework/core.css?v=441">
     <!-- Favicon & Mobile PWA -->
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -54,7 +54,7 @@
     <main class="px-4 md:px-10 lg:px-16 flex flex-1 justify-center py-5">
         <div class="layout-content-container flex flex-col max-w-[1200px] flex-1 items-center mx-auto">
             <div class="text-center py-10">
-                <h1 class="text-4xl font-extrabold tracking-tight text-text-main dark:text-white" data-lang-ko="✊✌️✋ 가위바위보 대결" data-lang-en="✊✌️✋ Rock-Paper-Scissors Arena">✊✌️✋ 가위바위보 대결</h1>
+                <h1 class="text-4xl font-extrabold tracking-tight text-text-main dark:text-white" data-lang-ko=" 가위바위보 대결" data-lang-en=" Rock-Paper-Scissors Arena"><span class="mi" aria-hidden="true">front_hand</span><span class="mi" aria-hidden="true">back_hand</span><span class="mi" aria-hidden="true">back_hand</span> 가위바위보 대결</h1>
                 <p class="mt-2 text-md text-text-muted dark:text-slate-400" data-lang-ko="시작 버튼을 눌러 컴퓨터의 셔플을 시작하고 타이밍을 맞춰 격파해 보세요!" data-lang-en="Click Start to spin the computer's hand and time your play to win!">시작 버튼을 눌러 컴퓨터의 셔플을 시작하고 타이밍을 맞춰 격파해 보세요!</p>
             </div>
 
@@ -64,7 +64,7 @@
                     <!-- Player Card -->
                     <div id="player-card" class="flex flex-col items-center justify-center p-6 rounded-2xl border border-slate-200/60 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/10 min-h-[200px] transition-all duration-300">
                         <span class="text-sm font-extrabold text-text-muted dark:text-slate-500 uppercase tracking-widest" data-lang-ko="나의 선택" data-lang-en="YOU">나의 선택</span>
-                        <div id="user-choice" class="text-7xl md:text-8xl my-4 transition-transform duration-300">❔</div>
+                        <div id="user-choice" class="text-7xl md:text-8xl my-4 transition-transform duration-300"><span class="mi" aria-hidden="true">help</span></div>
                     </div>
 
                     <!-- VS Center Badge -->
@@ -76,7 +76,7 @@
                     <!-- Computer Card -->
                     <div id="computer-card" class="flex flex-col items-center justify-center p-6 rounded-2xl border border-slate-200/60 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/10 min-h-[200px] transition-all duration-300">
                         <span class="text-sm font-extrabold text-text-muted dark:text-slate-500 uppercase tracking-widest" data-lang-ko="컴퓨터의 선택" data-lang-en="COMPUTER">컴퓨터의 선택</span>
-                        <div id="computer-choice" class="text-7xl md:text-8xl my-4 transition-transform duration-300">❔</div>
+                        <div id="computer-choice" class="text-7xl md:text-8xl my-4 transition-transform duration-300"><span class="mi" aria-hidden="true">help</span></div>
                     </div>
                 </div>
 
@@ -92,15 +92,15 @@
                 <div class="flex flex-col items-center gap-3">
                     <p id="game-hint" class="text-sm font-bold text-text-muted dark:text-slate-400" data-lang-ko="시작 버튼을 누르면 컴퓨터가 흔들기 시작합니다." data-lang-en="Click Start Game to begin shuffling!">시작 버튼을 누르면 컴퓨터가 흔들기 시작합니다.</p>
                     <div id="choices-container" class="choices flex justify-center gap-5 md:gap-8 opacity-40 pointer-events-none transition-all duration-300">
-                        <button class="choice-btn text-6xl md:text-7xl p-4 rounded-3xl border-2 border-slate-200/80 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-primary active:scale-95 transition-all duration-200" data-choice="rock">✊</button>
-                        <button class="choice-btn text-6xl md:text-7xl p-4 rounded-3xl border-2 border-slate-200/80 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-primary active:scale-95 transition-all duration-200" data-choice="scissors">✌️</button>
-                        <button class="choice-btn text-6xl md:text-7xl p-4 rounded-3xl border-2 border-slate-200/80 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-primary active:scale-95 transition-all duration-200" data-choice="paper">✋</button>
+                        <button class="choice-btn text-6xl md:text-7xl p-4 rounded-3xl border-2 border-slate-200/80 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-primary active:scale-95 transition-all duration-200" data-choice="rock"><span class="mi" aria-hidden="true">front_hand</span></button>
+                        <button class="choice-btn text-6xl md:text-7xl p-4 rounded-3xl border-2 border-slate-200/80 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-primary active:scale-95 transition-all duration-200" data-choice="scissors"><span class="mi" aria-hidden="true">back_hand</span></button>
+                        <button class="choice-btn text-6xl md:text-7xl p-4 rounded-3xl border-2 border-slate-200/80 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-primary active:scale-95 transition-all duration-200" data-choice="paper"><span class="mi" aria-hidden="true">back_hand</span></button>
                     </div>
                 </div>
             </section>
 
             <section class="stats-container w-full max-w-[1200px] mx-auto bg-card-bg-light dark:bg-card-bg-dark p-8 rounded-3xl shadow-xl mt-8 border border-slate-100 dark:border-slate-800/80">
-                <h2 class="text-2xl font-extrabold text-center text-text-main dark:text-white mb-6" data-lang-ko="📊 게임 기록 및 전적" data-lang-en="📊 Match Records & Stats">📊 게임 기록 및 전적</h2>
+                <h2 class="text-2xl font-extrabold text-center text-text-main dark:text-white mb-6" data-lang-ko=" 게임 기록 및 전적" data-lang-en=" Match Records & Stats"><span class="mi" aria-hidden="true">bar_chart</span> 게임 기록 및 전적</h2>
                 <div class="stats grid grid-cols-3 gap-4 text-center">
                     <div class="bg-slate-50/50 dark:bg-slate-900/10 p-4 rounded-2xl border border-slate-100 dark:border-slate-800/80">
                         <p class="text-text-muted dark:text-slate-400 font-semibold text-sm tracking-wide uppercase" data-lang-ko="총 경기" data-lang-en="Total">총 경기</p>
@@ -137,14 +137,14 @@
             <section class="w-full max-w-[1200px] mx-auto bg-card-bg-light dark:bg-card-bg-dark p-8 rounded-3xl shadow-xl mt-8 border border-slate-100 dark:border-slate-800/80 text-left">
                 <h2 class="text-2xl font-black text-text-main dark:text-white mb-6 border-b border-slate-150 dark:border-slate-850 pb-3 flex items-center gap-2">
                     <span class="material-symbols-outlined text-primary text-2xl">psychology</span>
-                    <span data-lang-ko="🧠 가위바위보 심리학과 필승 전략" data-lang-en="🧠 Rock-Paper-Scissors: Psychology & Strategy">🧠 가위바위보 심리학과 필승 전략</span>
+                    <span data-lang-ko=" 가위바위보 심리학과 필승 전략" data-lang-en=" Rock-Paper-Scissors: Psychology & Strategy"><span class="mi" aria-hidden="true">psychology</span> 가위바위보 심리학과 필승 전략</span>
                 </h2>
                 
                 <div class="space-y-6 text-sm text-text-muted dark:text-slate-400 leading-relaxed font-medium">
                     <div>
                         <h3 class="text-base font-bold text-text-main dark:text-white mb-2" data-lang-ko="1. 초보자들의 심리적 편향 (First-Round Biases)" data-lang-en="1. First-Round Biases in Beginners">1. 초보자들의 심리적 편향 (First-Round Biases)</h3>
                         <p data-lang-ko="처음 가위바위보를 할 때 사람들은 본능적으로 특정한 선택을 선호하는 경향이 있습니다. 특히 남성은 첫 패로 주먹(바위)을 내는 성향이 강하고, 여성은 가위를 많이 냅니다. 이는 주먹이 가장 단단하고 '강하다'는 심리적 안정감을 주기 때문입니다. 따라서 초반 대결에서 상대방의 첫 수 성향을 미리 예측하는 것만으로 승률을 크게 올릴 수 있습니다."
-                           data-lang-en="When playing rock-paper-scissors for the first time, people tend to favor certain choices. Statistically, males are highly likely to lead with Rock (✊) because it represents strength and power, while females often lean toward Scissors (✌️). Anticipating this bias gives you an immediate tactical edge in the opening round.">
+                           data-lang-en="When playing rock-paper-scissors for the first time, people tend to favor certain choices. Statistically, males are highly likely to lead with Rock () because it represents strength and power, while females often lean toward Scissors (). Anticipating this bias gives you an immediate tactical edge in the opening round.">
                         </p>
                     </div>
 
@@ -250,6 +250,6 @@
     }
     </script>
   <script src="/framework/share.js?v=100" defer></script>
-  <script src="/framework/core.js?v=530"></script>
+  <script src="/framework/core.js?v=531"></script>
 </body>
 </html>

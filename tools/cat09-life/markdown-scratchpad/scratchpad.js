@@ -4,7 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const preview = document.getElementById('mdPreview');
   const countEl = document.getElementById('charCount');
 
-  const sample = `# 환영합니다! TossGPT 마크다운 패드 🚀
+  const sample = `# 환영합니다! TossGPT 마크다운 패드 
 
 간단한 메모와 문서를 실시간으로 서식화해보세요.
 

@@ -54,9 +54,9 @@ document.addEventListener('DOMContentLoaded', () => {
     function generateMessage(normalPer, nonPer, nonCount) {
         const acc = accountInfo.value;
         const templates = {
-            polite: `[정산 안내 드려요 ☕]\n오늘 함께해 주셔서 감사했습니다! 즐거운 시간이었어요.\n\n정산 금액은 다음과 같습니다:\n- 일반 참석자: ${normalPer.toLocaleString()}원${nonCount > 0 ? `\n- 비음주 참석자: ${nonPer.toLocaleString()}원` : ''}\n\n계좌번호: ${acc}\n편하실 때 송금 부탁드리겠습니다. 좋은 하루 보내세요! 😊`,
+            polite: `[정산 안내 드려요 ]\n오늘 함께해 주셔서 감사했습니다! 즐거운 시간이었어요.\n\n정산 금액은 다음과 같습니다:\n- 일반 참석자: ${normalPer.toLocaleString()}원${nonCount > 0 ? `\n- 비음주 참석자: ${nonPer.toLocaleString()}원` : ''}\n\n계좌번호: ${acc}\n편하실 때 송금 부탁드리겠습니다. 좋은 하루 보내세요! `,
             firm: `[회식 정산 공지]\n오늘 결제 총액 정산 내역 공유합니다.\n\n- 송금액: ${normalPer.toLocaleString()}원${nonCount > 0 ? ` (비음주자: ${nonPer.toLocaleString()}원)` : ''}\n- 입금처: ${acc}\n\n총무 카드 결제일이 임박하여 오늘 중 입금 확인 부탁드립니다. 감사합니다.`,
-            funny: `[🚨 긴급 삥뜯기 공지 🚨]\n오늘 먹고 마신 자, 돈을 뱉어낼 시간입니다!\n\n- 납부액: 딱 ${normalPer.toLocaleString()}원 (100원 단위 절사 완료)${nonCount > 0 ? `\n- 술 안 마신 착한 사람: ${nonPer.toLocaleString()}원` : ''}\n- 돈 보낼 곳: ${acc}\n\n안 보내시면 카톡방 상단에 박제됩니다 🏃💨 입금 확인 시 하트 날려드림!`
+            funny: `[ 긴급 삥뜯기 공지 ]\n오늘 먹고 마신 자, 돈을 뱉어낼 시간입니다!\n\n- 납부액: 딱 ${normalPer.toLocaleString()}원 (100원 단위 절사 완료)${nonCount > 0 ? `\n- 술 안 마신 착한 사람: ${nonPer.toLocaleString()}원` : ''}\n- 돈 보낼 곳: ${acc}\n\n안 보내시면 카톡방 상단에 박제됩니다  입금 확인 시 하트 날려드림!`
         };
 
         chaserOutput.value = templates[currentTone];

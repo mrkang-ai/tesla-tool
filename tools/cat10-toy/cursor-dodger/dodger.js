@@ -23,7 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   btn.addEventListener('click', () => {
-    alert("🎉 대단합니다! 당신의 순발력은 세계 상위 0.001%입니다!");
+    alert(" 대단합니다! 당신의 순발력은 세계 상위 0.001%입니다!");
   });
 
   moveButton();

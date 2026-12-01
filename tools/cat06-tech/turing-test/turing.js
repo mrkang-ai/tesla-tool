@@ -48,7 +48,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     scoreTracker.textContent = `정답률: ${correct} / ${total} (${Math.round((correct / total) * 100)}%)`;
 
-    alert(isCorrect ? "🎉 정답입니다! AI 특유의 정갈한 문체를 정확히 간파하셨습니다." : "❌ 땡! 깜빡 속으셨습니다. AI가 쓴 글이었습니다.");
+    alert(isCorrect ? " 정답입니다! AI 특유의 정갈한 문체를 정확히 간파하셨습니다." : " 땡! 깜빡 속으셨습니다. AI가 쓴 글이었습니다.");
 
     current++;
     loadQ(current);

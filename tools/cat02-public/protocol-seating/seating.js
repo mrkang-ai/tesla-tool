@@ -140,7 +140,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <!-- Rear Right = Rank #1 (BEST SEAT) -->
       <g transform="translate(310, 220)">
         <rect width="90" height="70" rx="10" fill="#4c1d95" stroke="#f59e0b" stroke-width="3"/>
-        <text x="45" y="24" fill="#fbbf24" font-size="11" text-anchor="middle" font-weight="bold">👑 #1위 최고 상석</text>
+        <text x="45" y="24" fill="#fbbf24" font-size="11" text-anchor="middle" font-weight="bold"> #1위 최고 상석</text>
         <text x="45" y="48" fill="#ffffff" font-size="12" text-anchor="middle" font-weight="bold">${truncate(p1, 7)}</text>
       </g>
     `;
@@ -161,7 +161,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <!-- 1st Rank (Center) -->
       <g transform="translate(210, 75)">
         <rect width="80" height="50" rx="8" fill="#581c87" stroke="#f59e0b" stroke-width="2.5"/>
-        <text x="40" y="20" fill="#fbbf24" font-size="10" text-anchor="middle" font-weight="bold">👑 1위 주빈</text>
+        <text x="40" y="20" fill="#fbbf24" font-size="10" text-anchor="middle" font-weight="bold"> 1위 주빈</text>
         <text x="40" y="38" fill="#ffffff" font-size="11" text-anchor="middle" font-weight="bold">${truncate(vips[0]?.name || "주빈", 6)}</text>
       </g>
 

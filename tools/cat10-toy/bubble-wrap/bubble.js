@@ -249,7 +249,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Combo system
     comboCount++;
     if (comboDisplay) {
-      comboDisplay.innerText = comboCount > 1 ? `🔥 ${comboCount} COMBO!` : '';
+      comboDisplay.innerText = comboCount > 1 ? ` ${comboCount} COMBO!` : '';
       comboDisplay.classList.remove('opacity-0', 'scale-90');
       comboDisplay.classList.add('opacity-100', 'scale-105');
     }
@@ -285,7 +285,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function showSheetCompleteBanner() {
     if (comboDisplay) {
-      comboDisplay.innerText = '🎊 뽁뽁이 완판! 올 클리어! 🎊';
+      comboDisplay.innerText = ' 뽁뽁이 완판! 올 클리어! ';
       comboDisplay.classList.remove('opacity-0');
       comboDisplay.classList.add('opacity-100', 'text-yellow-300');
     }

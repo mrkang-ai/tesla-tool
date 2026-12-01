@@ -13,49 +13,49 @@
     {
       id: 'rainy_city',
       name: '비 내리는 서울 야경',
-      icon: '🌧️',
+      icon: '',
       desc: '네온사인이 비에 번지는 감성적인 도시의 밤',
       url: 'https://images.unsplash.com/photo-1514565131-fce0801e5785?w=1200&auto=format&fit=crop&q=80'
     },
     {
       id: 'cafe_winter',
       name: '아늑한 겨울 카페',
-      icon: '☕',
+      icon: '',
       desc: '따스한 조명과 모락모락 김이 피어오르는 카페 창가',
       url: 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=1200&auto=format&fit=crop&q=80'
     },
     {
       id: 'snow_cabin',
       name: '눈 내리는 오두막 숲',
-      icon: '❄️',
+      icon: '',
       desc: '흰 눈이 소복소복 쌓이는 고요한 자작나무 숲',
       url: 'https://images.unsplash.com/photo-1483921020237-2ff51e8e4b22?w=1200&auto=format&fit=crop&q=80'
     },
     {
       id: 'aurora_night',
       name: '신비로운 오로라 밤하늘',
-      icon: '🌌',
+      icon: '',
       desc: '보랏빛 오로라와 쏟아질 듯한 은하수',
       url: 'https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=1200&auto=format&fit=crop&q=80'
     },
     {
       id: 'window_puppy',
       name: '창밖 구경 댕댕이',
-      icon: '🐶',
+      icon: '',
       desc: '호기심 가득한 눈으로 창밖을 바라보는 강아지',
       url: 'https://images.unsplash.com/photo-1517849845537-4d257902454a?w=1200&auto=format&fit=crop&q=80'
     },
     {
       id: 'window_cat',
       name: '창가의 고양이',
-      icon: '🐱',
+      icon: '',
       desc: '빗방울을 응시하는 포근하고 평화로운 고양이',
       url: 'https://images.unsplash.com/photo-1518791841217-8f162f1e1131?w=1200&auto=format&fit=crop&q=80'
     },
     {
       id: 'cherry_blossom',
       name: '햇살 가득 봄 벚꽃',
-      icon: '🌸',
+      icon: '',
       desc: '봄바람에 흩날리는 따스한 분홍빛 벚꽃 풍경',
       url: 'https://images.unsplash.com/photo-1522383225653-ed111181a951?w=1200&auto=format&fit=crop&q=80'
     }
@@ -63,13 +63,13 @@
 
   // Tool Definitions
   const TOOLS = {
-    finger: { name: '손가락', size: 28, icon: '👆' },
-    pen: { name: '가는 펜 (낙서용)', size: 12, icon: '✏️' },
-    palm: { name: '손바닥', size: 70, icon: '🖐️' },
-    squeegee: { name: '스퀴지 와이퍼', size: 110, icon: '🧽' },
-    heart: { name: '하트 스탬프', size: 50, icon: '❤️' },
+    finger: { name: '손가락', size: 28, icon: '' },
+    pen: { name: '가는 펜 (낙서용)', size: 12, icon: '' },
+    palm: { name: '손바닥', size: 70, icon: '' },
+    squeegee: { name: '스퀴지 와이퍼', size: 110, icon: '' },
+    heart: { name: '하트 스탬프', size: 50, icon: '' },
     star: { name: '별 스탬프', size: 50, icon: '⭐' },
-    paw: { name: '발자국 스탬프', size: 45, icon: '🐾' }
+    paw: { name: '발자국 스탬프', size: 45, icon: '' }
   };
 
   // State
@@ -173,7 +173,7 @@
     } catch (_) {}
   }
 
-  // Warm Breath Whoosh ("하아~ 💨")
+  // Warm Breath Whoosh ("하아~ ")
   function playBreathSound() {
     if (!soundEnabled) return;
     try {
@@ -707,7 +707,7 @@
         ? 'bg-indigo-600 text-white border-indigo-400 shadow-md ring-1 ring-indigo-300'
         : 'bg-slate-900/80 text-indigo-300 border-indigo-900/60 hover:bg-slate-800'
     }`;
-    customBtn.innerHTML = '<span>🖼️</span><span>내 사진 업로드</span>';
+    customBtn.innerHTML = '<span></span><span>내 사진 업로드</span>';
     customBtn.addEventListener('click', () => {
       const fileInput = document.getElementById('customPhotoInput');
       if (fileInput) fileInput.click();

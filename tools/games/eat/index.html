@@ -35,10 +35,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-    <link rel="stylesheet" href="/style.css?v=440">
+    <link rel="stylesheet" href="/style.css?v=441">
     <link rel="stylesheet" href="game.css">
     <script src="data.js" defer></script>
-  <link rel="stylesheet" href="/framework/core.css?v=440">
+  <link rel="stylesheet" href="/framework/core.css?v=441">
     <!-- Favicon & Mobile PWA -->
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -56,16 +56,16 @@
         <div class="layout-content-container flex flex-col max-w-[1200px] flex-1 items-center mx-auto">
             <div class="max-w-xl w-full mx-auto text-center">
                 <header class="py-8">
-                    <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-text-main dark:text-white block whitespace-nowrap" data-lang-ko="🍲 오늘 뭐 먹지?" data-lang-en="🍲 What to Eat Today?">🍲 오늘 뭐 먹지?</h1>
+                    <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-text-main dark:text-white block whitespace-nowrap" data-lang-ko=" 오늘 뭐 먹지?" data-lang-en=" What to Eat Today?"><span class="mi" aria-hidden="true">soup_kitchen</span> 오늘 뭐 먹지?</h1>
                     <p class="mt-3 text-sm sm:text-md text-text-muted dark:text-slate-400 block" data-lang-ko="결정 장애 해결! 버튼을 눌러 오늘 먹을 최적의 메뉴를 추천받으세요." data-lang-en="Get the perfect menu recommendation for today with a single click!">결정 장애 해결! 버튼을 눌러 오늘 먹을 최적의 메뉴를 추천받으세요.</p>
                 </header>
 
                 <button id="recommend-btn" class="w-full flex items-center justify-center rounded-2xl h-16 px-6 bg-primary text-white text-xl font-extrabold hover:bg-primary-hover shadow-lg hover:shadow-sky-100 dark:hover:shadow-none transition-all active:scale-95">
-                    <span data-lang-ko="🍽️ 메뉴 추천받기" data-lang-en="🍽️ Recommend a Menu!">🍽️ 메뉴 추천받기</span>
+                    <span data-lang-ko=" 메뉴 추천받기" data-lang-en=" Recommend a Menu!"><span class="mi" aria-hidden="true">restaurant</span> 메뉴 추천받기</span>
                 </button>
                 
                 <div id="loading-animation" class="hidden mt-8">
-                    <p class="text-lg font-bold text-text-muted dark:text-slate-400 animate-pulse" data-lang-ko="🍽️ 맛있는 메뉴 탐색중..." data-lang-en="🍽️ Searching for delicious menu...">🍽️ 맛있는 메뉴 탐색중...</p>
+                    <p class="text-lg font-bold text-text-muted dark:text-slate-400 animate-pulse" data-lang-ko=" 맛있는 메뉴 탐색중..." data-lang-en=" Searching for delicious menu..."><span class="mi" aria-hidden="true">restaurant</span> 맛있는 메뉴 탐색중...</p>
                     <div id="image-spinner" class="mt-4"></div>
                 </div>
             </div> <!-- CLOSE the max-w-xl container early -->
@@ -88,7 +88,7 @@
                         
                         <!-- Add to Planner section -->
                         <div id="add-to-planner-sec" class="mt-6 pt-6 border-t border-slate-100 dark:border-slate-800/80 flex flex-col gap-3">
-                            <p class="text-sm font-bold text-text-muted dark:text-slate-400" data-lang-ko="📋 이 메뉴를 일주일 식단표에 추가하기" data-lang-en="📋 Add this menu to the Weekly Planner">📋 이 메뉴를 일주일 식단표에 추가하기</p>
+                            <p class="text-sm font-bold text-text-muted dark:text-slate-400" data-lang-ko=" 이 메뉴를 일주일 식단표에 추가하기" data-lang-en=" Add this menu to the Weekly Planner"><span class="mi" aria-hidden="true">content_paste</span> 이 메뉴를 일주일 식단표에 추가하기</p>
                             <div class="flex flex-wrap items-center gap-2">
                                 <select id="select-day" class="h-10 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-semibold text-text-main dark:text-white focus:outline-none focus:ring-2 focus:ring-primary">
                                     <option value="mon" data-lang-ko="월요일" data-lang-en="Monday">월요일</option>
@@ -118,7 +118,7 @@
                 <!-- Accordion Header Toggle -->
                 <button id="planner-toggle-btn" class="w-full flex items-center justify-between p-6 bg-white dark:bg-slate-800/60 hover:bg-slate-50 dark:hover:bg-slate-800 text-left border-none focus:outline-none transition-colors cursor-pointer select-none">
                     <div class="flex items-center gap-4">
-                        <span class="text-3xl">📅</span>
+                        <span class="text-3xl"><span class="mi" aria-hidden="true">calendar_month</span></span>
                         <div>
                             <h2 class="text-xl font-extrabold text-text-main dark:text-white" data-lang-ko="나의 일주일 식단표" data-lang-en="My Weekly Meal Planner">나의 일주일 식단표</h2>
                             <p class="text-sm text-text-muted dark:text-slate-400 mt-1" data-lang-ko="클릭해서 열고 나만의 주간 식단을 채워보세요!" data-lang-en="Click to expand and plan your weekly meals!">클릭해서 열고 나만의 주간 식단을 채워보세요!</p>
@@ -175,7 +175,7 @@
                 <!-- Korean Content -->
                 <div class="lang-only-ko space-y-8 text-base text-text-muted dark:text-slate-300 leading-relaxed">
                     <h2 class="text-2xl font-extrabold text-text-main dark:text-white mb-6 flex items-center gap-2 border-b border-slate-100 dark:border-slate-800/80 pb-4">
-                        <span class="text-3xl">🥗</span> 영양학적으로 균형 잡힌 메뉴 선택의 과학과 식단 설계 원칙
+                        <span class="text-3xl"><span class="mi" aria-hidden="true">eco</span></span> 영양학적으로 균형 잡힌 메뉴 선택의 과학과 식단 설계 원칙
                     </h2>
 
                     <section>
@@ -194,11 +194,11 @@
                         
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4 text-sm">
                             <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
-                                <h4 class="font-bold text-text-main dark:text-white mb-1.5">🍚 복합 탄수화물과 혈당 스파이크 예방</h4>
+                                <h4 class="font-bold text-text-main dark:text-white mb-1.5"><span class="mi" aria-hidden="true">rice_bowl</span> 복합 탄수화물과 혈당 스파이크 예방</h4>
                                 <p>정제 탄수화물(흰 쌀밥, 밀가루 면, 빵) 위주의 단일 메뉴는 급격한 인슐린 분비를 촉진하여 식후 1~2시간 뒤 극심한 식곤증(Postprandial Somnolence)을 유발합니다. 잡곡밥, 메밀면, 채소가 곁들여진 복합 탄수화물 위주의 메뉴를 선택하면 안정적인 집중력을 유지할 수 있습니다.</p>
                             </div>
                             <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
-                                <h4 class="font-bold text-text-main dark:text-white mb-1.5">🥩 양질의 단백질 확보</h4>
+                                <h4 class="font-bold text-text-main dark:text-white mb-1.5"><span class="mi" aria-hidden="true">restaurant</span> 양질의 단백질 확보</h4>
                                 <p>단백질은 포만감 호르몬인 펩타이드 YY를 분비시켜 오후 간식의 유혹을 차단합니다. 찌개나 덮밥을 고르더라도 두부, 닭가슴살, 달걀, 생선구이 등 1끼당 최소 20~30g의 단백질 공급원이 포함된 메뉴를 선택하는 것이 좋습니다.</p>
                             </div>
                         </div>
@@ -273,7 +273,7 @@
                 <!-- English Content -->
                 <div class="lang-only-en space-y-8 text-base text-text-muted dark:text-slate-300 leading-relaxed">
                     <h2 class="text-2xl font-extrabold text-text-main dark:text-white mb-6 flex items-center gap-2 border-b border-slate-100 dark:border-slate-800/80 pb-4">
-                        <span class="text-3xl">🥗</span> The Science of Nutritional Balance & Menu Planning
+                        <span class="text-3xl"><span class="mi" aria-hidden="true">eco</span></span> The Science of Nutritional Balance & Menu Planning
                     </h2>
 
                     <section>
@@ -359,6 +359,6 @@
     }
     </script>
   <script src="/framework/share.js?v=100" defer></script>
-  <script src="/framework/core.js?v=530"></script>
+  <script src="/framework/core.js?v=531"></script>
 </body>
 </html>

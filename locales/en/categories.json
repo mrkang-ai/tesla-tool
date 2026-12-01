@@ -2,51 +2,51 @@
   "cat01": {
     "name": "K-Workplace Survival Kit",
     "desc": "Quick escape, office camouflage, salary ticker, and smart corporate weapons",
-    "icon": "💼"
+    "icon": "work"
   },
   "cat02": {
     "name": "Public & Civil Service Lounge",
     "desc": "Official writing converter, civil defense, audit defense, and civil tools",
-    "icon": "🏛️"
+    "icon": "account_balance"
   },
   "cat03": {
     "name": "Campus & Gen Z Life Hacks",
     "desc": "Assignment panic timer, free-rider detector, GPA calculator, and student kit",
-    "icon": "🎓"
+    "icon": "school"
   },
   "cat04": {
     "name": "Military & Defense Survival",
     "desc": "Discharge countdown, Morse code, MRE timer, and barracks utilities",
-    "icon": "🪖"
+    "icon": "military_tech"
   },
   "cat05": {
     "name": "Social Media & Creator Lab",
     "desc": "Shorts script, YouTube title booster, hashtag optimizer, and viral tools",
-    "icon": "📱"
+    "icon": "smartphone"
   },
   "cat06": {
     "name": "AI & Future Tech Sandbox",
     "desc": "Prompt enhancer, Turing test, AI hallucination checker, and tech tools",
-    "icon": "🤖"
+    "icon": "smart_toy"
   },
   "cat07": {
     "name": "Psychology & Mental Care",
     "desc": "MBTI clash checker, decision terminator, singing bowl, and mind care",
-    "icon": "🔮"
+    "icon": "auto_awesome"
   },
   "cat08": {
     "name": "Outrageous SF & Space Tools",
     "desc": "Alien signals, time machine tickets, galactic tax, and sci-fi simulators",
-    "icon": "🛸"
+    "icon": "satellite_alt"
   },
   "cat09": {
     "name": "Essential Daily Utilities",
     "desc": "Unit converter, timezone clock, color contrast, and daily calculations",
-    "icon": "🛠️"
+    "icon": "construction"
   },
   "cat10": {
     "name": "Interactive Dopamine Toys",
     "desc": "Bubble wrap, vintage typewriter, neon particles, and fidget spinner",
-    "icon": "🎮"
+    "icon": "sports_esports"
   }
 }

@@ -41,17 +41,17 @@ document.addEventListener('DOMContentLoaded', () => {
     escapeRateDisplay.textContent = `${finalRate}%`;
 
     if (finalRate >= 70) {
-      alertBadge.textContent = "🚨 PX 전자레인지 대전쟁 경보";
+      alertBadge.textContent = " PX 전자레인지 대전쟁 경보";
       alertBadge.className = "px-3 py-1 bg-rose-500/20 text-rose-300 border border-rose-500/30 rounded-full text-sm font-bold font-mono animate-pulse";
-      escapeComment.innerHTML = `🚨 <b>탈주율 ${finalRate}%:</b> 당직사관도 식당 포기하고 PX에서 컵라면 물 받는 중!`;
+      escapeComment.innerHTML = ` <b>탈주율 ${finalRate}%:</b> 당직사관도 식당 포기하고 PX에서 컵라면 물 받는 중!`;
     } else if (finalRate >= 40) {
-      alertBadge.textContent = "⚠️ PX 대기 보통";
+      alertBadge.textContent = " PX 대기 보통";
       alertBadge.className = "px-3 py-1 bg-yellow-500/20 text-yellow-300 border border-yellow-500/30 rounded-full text-sm font-bold font-mono";
-      escapeComment.innerHTML = `⚠️ <b>탈주율 ${finalRate}%:</b> 짬밥 절반 먹고 부족해서 맛다시 비비는 인원 급증.`;
+      escapeComment.innerHTML = ` <b>탈주율 ${finalRate}%:</b> 짬밥 절반 먹고 부족해서 맛다시 비비는 인원 급증.`;
     } else {
-      alertBadge.textContent = "✅ 잔반 제로 평화의 날";
+      alertBadge.textContent = " 잔반 제로 평화의 날";
       alertBadge.className = "px-3 py-1 bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 rounded-full text-sm font-bold font-mono";
-      escapeComment.innerHTML = `✅ <b>탈주율 ${finalRate}%:</b> 쏘야/제육 등장으로 취사병 칭찬 폭발, PX 한산함.`;
+      escapeComment.innerHTML = ` <b>탈주율 ${finalRate}%:</b> 쏘야/제육 등장으로 취사병 칭찬 폭발, PX 한산함.`;
     }
   }
 

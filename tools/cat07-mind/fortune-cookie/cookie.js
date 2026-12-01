@@ -58,7 +58,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (paperBox.classList.contains('hidden')) {
       playCrackSound();
       cookieIcon.classList.add('animate-crack');
-      cookieIcon.innerText = "✨🥠✨";
+      cookieIcon.innerText = "";
       clickPrompt.classList.add('hidden');
 
       const randFortune = fortunes[Math.floor(Math.random() * fortunes.length)];
@@ -82,7 +82,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   resetBtn.addEventListener('click', () => {
-    cookieIcon.innerText = "🥠";
+    cookieIcon.innerText = "";
     clickPrompt.classList.remove('hidden');
     paperBox.classList.add('hidden');
     resetBtn.classList.add('hidden');

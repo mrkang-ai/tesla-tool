@@ -49,7 +49,7 @@ document.addEventListener('DOMContentLoaded', () => {
       steamContainer.classList.remove('hidden');
       pullCordBtn.textContent = "가열 중... (보글보글)";
       pullCordBtn.className = "px-8 py-3.5 bg-slate-700 text-slate-300 font-bold rounded-xl text-sm";
-      mreStatus.textContent = "♨️ 발열팩이 부풀어 오르고 있습니다! 증기 배출구에 손을 대지 마세요.";
+      mreStatus.textContent = " 발열팩이 부풀어 오르고 있습니다! 증기 배출구에 손을 대지 마세요.";
 
       playHissing();
 
@@ -62,7 +62,7 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
           clearInterval(timerId);
           mreClock.textContent = "00:00 (조리 완료)";
-          mreStatus.textContent = "🎉 완성되었습니다! 볶음밥에 참기름과 양념장을 넣고 비벼 드세요!";
+          mreStatus.textContent = " 완성되었습니다! 볶음밥에 참기름과 양념장을 넣고 비벼 드세요!";
         }
       }, 1000);
     }

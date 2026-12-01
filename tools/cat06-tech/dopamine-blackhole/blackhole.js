@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // If user moves mouse or keys inside arena, warning
   blackholeArena.addEventListener('mousemove', () => {
     if (running && elapsed > 2) {
-      holeStatus.textContent = "⚠️ 움직임 감지! 손을 떼고 온전히 호흡에 집중하세요.";
+      holeStatus.textContent = " 움직임 감지! 손을 떼고 온전히 호흡에 집중하세요.";
       setTimeout(() => {
         if (running) holeStatus.textContent = "아무것도 건드리지 마세요. 뇌를 완전히 비웁니다.";
       }, 2000);

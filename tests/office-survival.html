@@ -23,9 +23,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/style.css?v=440">
+    <link rel="stylesheet" href="/style.css?v=441">
   <link rel="canonical" href="https://tossgpt.online/tests/office-survival.html">
-  <link rel="stylesheet" href="/framework/core.css?v=440">
+  <link rel="stylesheet" href="/framework/core.css?v=441">
     <!-- Favicon & Mobile PWA -->
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -60,7 +60,7 @@
             <!-- 1. INTRO VIEW -->
             <div id="test-intro-section" class="text-center py-6 md:py-10 max-w-xl mx-auto">
                 <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-100 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 text-sm md:text-sm font-bold mb-5 border border-sky-200 dark:border-sky-800">
-                    <span>💼 오피스 생존력 진단</span>
+                    <span><span class="mi" aria-hidden="true">work</span> 오피스 생존력 진단</span>
                     <span>•</span>
                     <span>소요 시간 1분 30초</span>
                 </div>
@@ -75,24 +75,24 @@
                 <!-- Badges feature row -->
                 <div class="grid grid-cols-3 gap-3 mb-8 text-left">
                     <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 text-center">
-                        <span class="text-2xl mb-1 block">📊</span>
+                        <span class="text-2xl mb-1 block"><span class="mi" aria-hidden="true">bar_chart</span></span>
                         <div class="text-sm text-slate-500 dark:text-slate-400">문항 수</div>
                         <div class="text-sm font-bold text-slate-800 dark:text-slate-200">총 8문항</div>
                     </div>
                     <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 text-center">
-                        <span class="text-2xl mb-1 block">🎨</span>
+                        <span class="text-2xl mb-1 block"><span class="mi" aria-hidden="true">palette</span></span>
                         <div class="text-sm text-slate-500 dark:text-slate-400">결과 제공</div>
                         <div class="text-sm font-bold text-slate-800 dark:text-slate-200">인스타 카드</div>
                     </div>
                     <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 text-center">
-                        <span class="text-2xl mb-1 block">⚡</span>
+                        <span class="text-2xl mb-1 block"><span class="mi" aria-hidden="true">bolt</span></span>
                         <div class="text-sm text-slate-500 dark:text-slate-400">참여 비용</div>
                         <div class="text-sm font-bold text-slate-800 dark:text-slate-200">100% 무료</div>
                     </div>
                 </div>
 
                 <button id="start-test-btn" class="w-full sm:w-auto px-10 py-4 rounded-2xl bg-primary hover:bg-primary-dark text-white text-lg font-bold shadow-lg shadow-sky-500/25 hover:shadow-sky-500/40 transform hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer">
-                    테스트 시작하기 👉
+                    테스트 시작하기 <span class="mi" aria-hidden="true">arrow_forward</span>
                 </button>
             </div>
 
@@ -128,7 +128,7 @@
                 <div class="relative size-20 mx-auto mb-6">
                     <div class="absolute inset-0 rounded-full border-4 border-sky-100 dark:border-slate-800"></div>
                     <div class="absolute inset-0 rounded-full border-4 border-primary border-t-transparent animate-spin"></div>
-                    <div class="absolute inset-0 flex items-center justify-center text-2xl animate-pulse">💼</div>
+                    <div class="absolute inset-0 flex items-center justify-center text-2xl animate-pulse"><span class="mi" aria-hidden="true">work</span></div>
                 </div>
                 <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">당신의 답변을 분석 중입니다</h3>
                 <p id="loading-status-msg" class="text-sm text-slate-500 dark:text-slate-400 animate-pulse">
@@ -141,7 +141,7 @@
                 <!-- Result Badge & Title -->
                 <div class="text-center mb-8">
                     <div class="size-24 rounded-3xl bg-gradient-to-br from-sky-400 to-indigo-600 mx-auto flex items-center justify-center text-5xl shadow-xl shadow-sky-500/20 mb-4 transform hover:scale-105 transition-transform" id="result-emoji">
-                        ⚡
+                        <span class="mi" aria-hidden="true">bolt</span>
                     </div>
                     <span id="result-badge" class="inline-block px-4 py-1 rounded-full text-sm font-extrabold bg-sky-100 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800 mb-2">
                         생존력 99% / 정시퇴근 수호자
@@ -159,7 +159,7 @@
 
                 <!-- Detailed Description -->
                 <div class="p-6 rounded-2xl bg-white dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 shadow-sm mb-6">
-                    <h3 class="text-sm font-bold text-slate-400 dark:text-slate-400 uppercase tracking-wider mb-3">🔍 성향 심층 분석</h3>
+                    <h3 class="text-sm font-bold text-slate-400 dark:text-slate-400 uppercase tracking-wider mb-3"><span class="mi" aria-hidden="true">search</span> 성향 심층 분석</h3>
                     <div id="result-description" class="text-sm md:text-base text-slate-700 dark:text-slate-200 leading-relaxed space-y-3">
                         <!-- Description -->
                     </div>
@@ -169,13 +169,13 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
                     <div class="p-5 rounded-2xl bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200/60 dark:border-emerald-800/40">
                         <h4 class="text-sm font-extrabold text-emerald-800 dark:text-emerald-300 uppercase mb-3 flex items-center gap-1.5">
-                            <span>✨</span> 나의 오피스 강점
+                            <span><span class="mi" aria-hidden="true">auto_awesome</span></span> 나의 오피스 강점
                         </h4>
                         <ul id="result-strengths" class="space-y-2"></ul>
                     </div>
                     <div class="p-5 rounded-2xl bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200/60 dark:border-amber-800/40">
                         <h4 class="text-sm font-extrabold text-amber-800 dark:text-amber-300 uppercase mb-3 flex items-center gap-1.5">
-                            <span>⚠️</span> 주의해야 할 멘탈 함정
+                            <span><span class="mi" aria-hidden="true">warning</span></span> 주의해야 할 멘탈 함정
                         </h4>
                         <ul id="result-cautions" class="space-y-2"></ul>
                     </div>
@@ -192,7 +192,7 @@
 
                 <!-- Share & Actions Bar -->
                 <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/80 text-center">
-                    <h4 class="text-sm font-bold text-slate-800 dark:text-slate-200 mb-4">📢 내 결과를 친구와 동료들에게 자랑하기</h4>
+                    <h4 class="text-sm font-bold text-slate-800 dark:text-slate-200 mb-4"><span class="mi" aria-hidden="true">campaign</span> 내 결과를 친구와 동료들에게 자랑하기</h4>
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
                         <button id="download-card-btn" class="flex items-center justify-center gap-2 p-3 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-bold text-sm shadow-md hover:brightness-110 active:scale-95 transition-all cursor-pointer">
                             <span class="material-symbols-outlined text-lg">image</span>
@@ -240,11 +240,11 @@
             <h3 class="text-lg font-bold text-slate-800 dark:text-slate-100 mb-3">2. 오피스 유형별 맞춤 회복 전략</h3>
             <div class="space-y-4 not-prose mb-8">
                 <div class="p-4 rounded-xl bg-sky-50/50 dark:bg-sky-950/20 border-l-4 border-primary">
-                    <h4 class="font-bold text-sm text-slate-900 dark:text-white">⚡ 칼퇴 연금술사를 위한 조언: 유연한 소통의 윤활유</h4>
+                    <h4 class="font-bold text-sm text-slate-900 dark:text-white"><span class="mi" aria-hidden="true">bolt</span> 칼퇴 연금술사를 위한 조언: 유연한 소통의 윤활유</h4>
                     <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">업무 경계선이 명확한 것은 훌륭한 자산이지만, 사내 동료들과의 가벼운 스몰토크는 예상치 못한 위기 상황에서 강력한 지지대가 되어줍니다.</p>
                 </div>
                 <div class="p-4 rounded-xl bg-indigo-50/50 dark:bg-indigo-950/20 border-l-4 border-indigo-500">
-                    <h4 class="font-bold text-sm text-slate-900 dark:text-white">🛡️ 유리멘탈 프로텍터를 위한 조언: 피드백의 대상 분리하기</h4>
+                    <h4 class="font-bold text-sm text-slate-900 dark:text-white"><span class="mi" aria-hidden="true">shield</span> 유리멘탈 프로텍터를 위한 조언: 피드백의 대상 분리하기</h4>
                     <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">'문서에 대한 비판'과 '나의 존재 가치'를 분리하세요. 보고서의 붉은 펜은 결과물을 다듬는 도구일 뿐, 당신의 인격이나 역량을 부정하는 것이 아닙니다.</p>
                 </div>
             </div>
@@ -368,7 +368,7 @@
                 results: {
                     alchemist: {
                         title: '강철의 칼퇴 연금술사',
-                        emoji: '⚡',
+                        emoji: '',
                         badge: '생존력 99% / 정시퇴근 수호자',
                         tags: ['#칼퇴마스터', '#효율의극치', '#내시간사수', '#알림끄기달인'],
                         summary: '내 업무는 근무 시간 내 칼같이 끝내고, 6시 정각에 셔터 내립니다.',
@@ -402,7 +402,7 @@
                     },
                     'glass-shield': {
                         title: '유리멘탈 프로텍터',
-                        emoji: '🛡️',
+                        emoji: '',
                         badge: '공감도 200% / 완벽주의 외유내강',
                         tags: ['#마음은쿠쿠다스', '#일은완벽주의', '#프로걱정러', '#배려의아이콘'],
                         summary: '마음은 쉽게 상처받지만, 내 손을 거친 일엔 오점 하나 허락할 수 없다.',
@@ -436,7 +436,7 @@
                     },
                     'straight-bull': {
                         title: '무소의 뿔 직진러',
-                        emoji: '🦏',
+                        emoji: '',
                         badge: '멘탈 타격 0% / 뚝심의 실행가',
                         tags: ['#강철멘탈', '#알빠임', '#문제해결원탑', '#노빠꾸직진'],
                         summary: '비난은 스쳐 지나갈 뿐, 해야 할 일은 결국 내가 해낸다.',
@@ -470,7 +470,7 @@
                     },
                     'human-vitamin': {
                         title: '사내 인간 비타민',
-                        emoji: '🍊',
+                        emoji: '',
                         badge: '친화력 만렙 / 오피스 분위기 메이커',
                         tags: ['#분위기메이커', '#커피타임요정', '#스몰토크장인', '#친화력만렙'],
                         summary: '일도 사람이 하는 것! 유쾌한 소통이 최고의 업무 효율이다.',
@@ -547,6 +547,6 @@
     }
     </script>
   <script src="/framework/share.js?v=100" defer></script>
-  <script src="/framework/core.js?v=530"></script>
+  <script src="/framework/core.js?v=531"></script>
 </body>
 </html>

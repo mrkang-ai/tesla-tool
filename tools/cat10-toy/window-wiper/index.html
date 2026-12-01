@@ -10,9 +10,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="/style.css?v=440">
+  <link rel="stylesheet" href="/style.css?v=441">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="/framework/core.css?v=440">
+  <link rel="stylesheet" href="/framework/core.css?v=441">
 
   <!-- OpenGraph & Social Media SEO -->
   <meta property="og:type" content="website">
@@ -142,7 +142,7 @@
         <span>겨울 감성 &amp; 빗소리 ASMR 힐링 토이</span>
       </div>
       <h1 class="text-3xl sm:text-4xl font-black mb-2 text-sky-300 tracking-tight flex items-center justify-center gap-2 break-keep">
-        <span>❄️</span> <span>김 서린 유리창 닦기 클리너</span>
+        <span><span class="mi" aria-hidden="true">ac_unit</span></span> <span>김 서린 유리창 닦기 클리너</span>
       </h1>
       <p class="text-slate-400 text-xs sm:text-sm leading-relaxed px-4 break-keep">
         손가락이나 스퀴지로 뽀얗게 서린 김을 슥슥 문질러 닦아보세요.<br class="hidden sm:inline">
@@ -184,7 +184,7 @@
       <!-- Right: Main Actions -->
       <div class="flex items-center gap-2 ml-auto">
         <button id="trickleBtn" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 rounded-xl font-bold transition-all active:scale-95 flex items-center gap-1.5 shadow-sm" title="유리창에 맺힌 빗방울이 아래로 주르륵 흘러내립니다">
-          <span>💧</span>
+          <span><span class="mi" aria-hidden="true">water_drop</span></span>
           <span>빗방울 흘리기</span>
         </button>
         <button id="refogBtn" class="px-3 py-1.5 bg-sky-600 hover:bg-sky-500 text-white font-bold rounded-xl transition-all active:scale-95 flex items-center gap-1.5 shadow-md">
@@ -205,20 +205,20 @@
       <!-- Top Right Status Badge Overlay -->
       <div class="absolute top-3.5 right-3.5 flex items-center gap-2 pointer-events-none z-10">
         <div class="px-3 py-1 rounded-full bg-slate-950/75 backdrop-blur-md border border-slate-700/80 text-xs font-mono text-slate-300 flex items-center gap-2 shadow-lg">
-          <span>🧹 청소율</span>
+          <span><span class="mi" aria-hidden="true">cleaning_services</span> 청소율</span>
           <span id="cleanProgressText" class="font-bold text-sky-400">0%</span>
           <div class="w-14 h-1.5 bg-slate-800 rounded-full overflow-hidden border border-slate-700">
             <div id="cleanProgressBar" class="h-full w-0 bg-sky-400 rounded-full transition-all duration-200"></div>
           </div>
         </div>
         <div id="sparkleBadge" class="hidden px-2.5 py-1 rounded-full bg-emerald-500 text-slate-950 font-black text-xs shadow-lg animate-bounce">
-          ✨ 거울처럼 맑음!
+          <span class="mi" aria-hidden="true">auto_awesome</span> 거울처럼 맑음!
         </div>
       </div>
 
       <!-- Watermark guidance on canvas -->
       <div class="absolute bottom-3 left-4 text-[11px] text-slate-500/80 font-mono pointer-events-none z-10">
-        💡 마우스나 손가락으로 문질러 김을 닦거나 글씨를 써보세요
+        <span class="mi" aria-hidden="true">lightbulb</span> 마우스나 손가락으로 문질러 김을 닦거나 글씨를 써보세요
       </div>
     </div>
 
@@ -229,16 +229,16 @@
         <div class="flex items-center gap-1.5">
           <span class="text-slate-400 font-bold mr-1">도구:</span>
           <button data-wiper-tool="finger" class="px-3 py-1.5 rounded-xl border border-sky-400 bg-sky-600 text-white font-bold flex items-center gap-1 transition-all active:scale-95 shadow-sm">
-            <span>👆</span> <span>손가락</span>
+            <span><span class="mi" aria-hidden="true">touch_app</span></span> <span>손가락</span>
           </button>
           <button data-wiper-tool="pen" class="px-3 py-1.5 rounded-xl border border-slate-700 bg-slate-900 text-slate-300 hover:text-white font-bold flex items-center gap-1 transition-all active:scale-95">
-            <span>✏️</span> <span>가는 펜(낙서)</span>
+            <span><span class="mi" aria-hidden="true">edit</span></span> <span>가는 펜(낙서)</span>
           </button>
           <button data-wiper-tool="palm" class="px-3 py-1.5 rounded-xl border border-slate-700 bg-slate-900 text-slate-300 hover:text-white font-bold flex items-center gap-1 transition-all active:scale-95">
-            <span>🖐️</span> <span>손바닥</span>
+            <span><span class="mi" aria-hidden="true">back_hand</span></span> <span>손바닥</span>
           </button>
           <button data-wiper-tool="squeegee" class="px-3 py-1.5 rounded-xl border border-slate-700 bg-slate-900 text-slate-300 hover:text-white font-bold flex items-center gap-1 transition-all active:scale-95">
-            <span>🧽</span> <span>스퀴지</span>
+            <span><span class="mi" aria-hidden="true">cleaning_services</span></span> <span>스퀴지</span>
           </button>
         </div>
 
@@ -246,13 +246,13 @@
         <div class="flex items-center gap-1 pl-2 border-l border-slate-800">
           <span class="text-slate-400 font-bold mr-1">스탬프:</span>
           <button data-wiper-tool="heart" class="p-1.5 px-2 rounded-xl border border-slate-700 bg-slate-900 text-rose-300 hover:bg-slate-800 font-bold transition-all active:scale-95" title="하트 스탬프 찍기">
-            ❤️
+            <span class="mi" aria-hidden="true">favorite</span>
           </button>
           <button data-wiper-tool="star" class="p-1.5 px-2 rounded-xl border border-slate-700 bg-slate-900 text-amber-300 hover:bg-slate-800 font-bold transition-all active:scale-95" title="별 스탬프 찍기">
             ⭐
           </button>
           <button data-wiper-tool="paw" class="p-1.5 px-2 rounded-xl border border-slate-700 bg-slate-900 text-purple-300 hover:bg-slate-800 font-bold transition-all active:scale-95" title="발자국 스탬프 찍기">
-            🐾
+            <span class="mi" aria-hidden="true">pets</span>
           </button>
         </div>
       </div>
@@ -291,7 +291,7 @@
                 <span class="text-sm font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 font-mono">겨울 감성</span>
             </div>
             <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white flex items-center gap-2">
-                <span>🪟</span> <span>김 서린 유리창 닦기 클리너 완벽 활용 가이드 &amp; 상세 매뉴얼</span>
+                <span><span class="mi" aria-hidden="true">grid_view</span></span> <span>김 서린 유리창 닦기 클리너 완벽 활용 가이드 &amp; 상세 매뉴얼</span>
             </h2>
             <p class="text-sm sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
                 겨울철 김 서린 뿌연 유리창을 손가락으로 닦아내면 풍경이 드러나는 감성 토이 - 기획 배경부터 실전 200% 활용 노하우, 자주 묻는 질문(FAQ)까지 상세하게 안내해 드립니다.
@@ -356,6 +356,6 @@
   <script src="/language.js?v=320"></script>
   <script src="wiper.js?v=450"></script>
   <script src="/framework/share.js?v=100" defer></script>
-  <script src="/framework/core.js?v=530"></script>
+  <script src="/framework/core.js?v=531"></script>
 </body>
 </html>

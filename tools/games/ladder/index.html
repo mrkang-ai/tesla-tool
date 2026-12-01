@@ -35,9 +35,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-    <link rel="stylesheet" href="/style.css?v=440">
+    <link rel="stylesheet" href="/style.css?v=441">
     <link rel="stylesheet" href="game.css">
-  <link rel="stylesheet" href="/framework/core.css?v=440">
+  <link rel="stylesheet" href="/framework/core.css?v=441">
     <!-- Favicon & Mobile PWA -->
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -54,7 +54,7 @@
     <main class="px-4 md:px-10 lg:px-16 flex flex-1 justify-center py-5">
         <div class="layout-content-container flex flex-col max-w-[1200px] flex-1 items-center mx-auto">
             <div class="text-center py-10">
-                <h1 class="text-4xl font-extrabold tracking-tight text-text-main dark:text-white" data-lang-ko="🪜 실시간 사다리 타기" data-lang-en="🪜 Sleek Ladder Climb">🪜 실시간 사다리 타기</h1>
+                <h1 class="text-4xl font-extrabold tracking-tight text-text-main dark:text-white" data-lang-ko=" 실시간 사다리 타기" data-lang-en=" Sleek Ladder Climb"><span class="mi" aria-hidden="true">stairs</span> 실시간 사다리 타기</h1>
                 <p class="mt-2 text-md text-text-muted dark:text-slate-400" data-lang-ko="친구들과 함께 공정하고 흥미진진한 내기 사다리를 타보세요!" data-lang-en="Enjoy a fair, real-time ladder climb game for quick bets with your friends!">친구들과 함께 공정하고 흥미진진한 내기 사다리를 타보세요!</p>
             </div>
 
@@ -62,18 +62,18 @@
             <section id="setup" class="w-full max-w-[1200px] mx-auto bg-card-bg-light dark:bg-card-bg-dark p-8 rounded-3xl shadow-xl border border-slate-100 dark:border-slate-800/80">
                 <!-- Preset Row -->
                 <div class="mb-8">
-                    <h2 class="text-sm font-extrabold text-text-muted dark:text-slate-400 uppercase tracking-widest mb-3" data-lang-ko="⚡ 빠른 내기 프리셋" data-lang-en="⚡ QUICK BET PRESETS">⚡ 빠른 내기 프리셋</h2>
+                    <h2 class="text-sm font-extrabold text-text-muted dark:text-slate-400 uppercase tracking-widest mb-3" data-lang-ko=" 빠른 내기 프리셋" data-lang-en=" QUICK BET PRESETS"><span class="mi" aria-hidden="true">bolt</span> 빠른 내기 프리셋</h2>
                     <div class="flex flex-wrap gap-2.5">
                         <button type="button" id="preset-coffee" class="px-4 py-2 bg-slate-50 hover:bg-sky-50 dark:bg-slate-900/40 dark:hover:bg-slate-800 border border-slate-200/60 dark:border-slate-800 text-sm font-bold rounded-xl transition-all flex items-center gap-1 cursor-pointer">
-                            <span>☕</span>
+                            <span><span class="mi" aria-hidden="true">local_cafe</span></span>
                             <span data-lang-ko="커피 내기" data-lang-en="Coffee Bet">커피 내기</span>
                         </button>
                         <button type="button" id="preset-lunch" class="px-4 py-2 bg-slate-50 hover:bg-sky-50 dark:bg-slate-900/40 dark:hover:bg-slate-800 border border-slate-200/60 dark:border-slate-800 text-sm font-bold rounded-xl transition-all flex items-center gap-1 cursor-pointer">
-                            <span>🍲</span>
+                            <span><span class="mi" aria-hidden="true">soup_kitchen</span></span>
                             <span data-lang-ko="점심 턱내기" data-lang-en="Lunch Penalty">점심 턱내기</span>
                         </button>
                         <button type="button" id="preset-order" class="px-4 py-2 bg-slate-50 hover:bg-sky-50 dark:bg-slate-900/40 dark:hover:bg-slate-800 border border-slate-200/60 dark:border-slate-800 text-sm font-bold rounded-xl transition-all flex items-center gap-1 cursor-pointer">
-                            <span>🔢</span>
+                            <span><span class="mi" aria-hidden="true">numbers</span></span>
                             <span data-lang-ko="순서 정하기" data-lang-en="Draw Sequence">순서 정하기</span>
                         </button>
                     </div>
@@ -119,7 +119,7 @@
 
                 <div class="mt-8 pt-6 border-t border-slate-100 dark:border-slate-800/80">
                     <button id="start-game" class="w-full flex items-center justify-center rounded-2xl h-14 px-6 bg-primary text-white text-lg font-extrabold hover:bg-primary-hover shadow-lg hover:shadow-sky-100 dark:hover:shadow-none active:scale-95 transition-all cursor-pointer">
-                        <span data-lang-ko="사다리 생성하기 🚀" data-lang-en="Create Ladder 🚀">사다리 생성하기 🚀</span>
+                        <span data-lang-ko="사다리 생성하기 " data-lang-en="Create Ladder ">사다리 생성하기 <span class="mi" aria-hidden="true">rocket_launch</span></span>
                     </button>
                 </div>
             </section>
@@ -134,7 +134,7 @@
                     </div>
                     <div class="flex items-center gap-2 text-sm text-primary font-bold">
                         <span class="material-symbols-outlined text-sm">swap_horiz</span>
-                        <span data-lang-ko="💡 사다리가 생성된 상태에서 상단 참가자 동그라미를 연속으로 2개 클릭하면 서로의 순서(위치)를 맞바꿀 수 있습니다." data-lang-en="💡 With the ladder generated, click any 2 circular player badges at the top sequentially to swap their starting positions.">💡 사다리가 생성된 상태에서 상단 참가자 동그라미를 연속으로 2개 클릭하면 서로의 순서(위치)를 맞바꿀 수 있습니다.</span>
+                        <span data-lang-ko=" 사다리가 생성된 상태에서 상단 참가자 동그라미를 연속으로 2개 클릭하면 서로의 순서(위치)를 맞바꿀 수 있습니다." data-lang-en=" With the ladder generated, click any 2 circular player badges at the top sequentially to swap their starting positions."><span class="mi" aria-hidden="true">lightbulb</span> 사다리가 생성된 상태에서 상단 참가자 동그라미를 연속으로 2개 클릭하면 서로의 순서(위치)를 맞바꿀 수 있습니다.</span>
                     </div>
                 </div>
 
@@ -147,7 +147,7 @@
                 <div id="result-panel" class="w-full max-w-[1200px] bg-card-bg-light dark:bg-card-bg-dark border border-slate-100 dark:border-slate-800/80 rounded-3xl p-6 shadow-xl mt-6 hidden">
                     <h3 class="text-lg font-extrabold text-text-main dark:text-white mb-4 flex items-center gap-1.5">
                         <span class="material-symbols-outlined text-primary text-xl">fact_check</span>
-                        <span data-lang-ko="🎯 대결 매칭 결과 요약" data-lang-en="🎯 Match Results Summary">🎯 대결 매칭 결과 요약</span>
+                        <span data-lang-ko=" 대결 매칭 결과 요약" data-lang-en=" Match Results Summary"><span class="mi" aria-hidden="true">track_changes</span> 대결 매칭 결과 요약</span>
                     </h3>
                     <div id="result-display" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-sm font-bold text-text-main dark:text-white">
                         <!-- Populated by JS -->
@@ -158,7 +158,7 @@
                 <div class="mt-8 flex flex-wrap justify-center gap-4">
                     <button id="run-all-btn" class="flex items-center justify-center gap-1.5 rounded-2xl h-12 px-6 bg-emerald-500 text-white font-extrabold hover:bg-emerald-600 active:scale-95 shadow-md transition-all cursor-pointer">
                         <span class="material-symbols-outlined">double_arrow</span>
-                        <span data-lang-ko="전체 사다리 타기 🚀" data-lang-en="Run All Paths 🚀">전체 사다리 타기 🚀</span>
+                        <span data-lang-ko="전체 사다리 타기 " data-lang-en="Run All Paths ">전체 사다리 타기 <span class="mi" aria-hidden="true">rocket_launch</span></span>
                     </button>
                     <button id="toggle-rungs" class="flex items-center justify-center gap-1.5 rounded-2xl h-12 px-6 bg-slate-100 dark:bg-slate-850 hover:bg-slate-200 dark:hover:bg-slate-800 text-text-main dark:text-white font-extrabold active:scale-95 transition-all cursor-pointer border border-slate-200/40 dark:border-slate-800">
                         <span class="material-symbols-outlined text-base">visibility</span>
@@ -189,7 +189,7 @@
                 <!-- Korean Version -->
                 <div class="lang-only-ko">
                     <h2 class="text-2xl font-extrabold text-text-main dark:text-white mb-6 flex items-center gap-2 border-b border-slate-100 dark:border-slate-800/80 pb-4">
-                        <span class="text-3xl">📊</span> 사다리타기 게임의 수학적 확률과 필승 내기 전략
+                        <span class="text-3xl"><span class="mi" aria-hidden="true">bar_chart</span></span> 사다리타기 게임의 수학적 확률과 필승 내기 전략
                     </h2>
                     <div class="space-y-6 text-base text-text-muted dark:text-slate-300 leading-relaxed">
                         <section>
@@ -202,7 +202,7 @@
                             <h3 class="text-lg font-bold text-text-main dark:text-white mb-2">2. 수직 강하 편향 (Vertical Descent Bias): 바로 밑의 줄이 확률이 높다?</h3>
                             <p>흔히 사다리 게임은 완벽히 공평한 랜덤 게임으로 여겨지지만, 실제로는 <strong>출발점 바로 밑에 위치한 결과 칸이 당첨될 확률이 통계적으로 가장 높습니다.</strong> 이를 수학 및 통계학에서는 <strong>수직 강하 편향(Vertical Descent Bias)</strong> 혹은 <strong>인접 전이 편향</strong>이라고 부릅니다.</p>
                             <p class="mt-2">가로 사다리 줄이 생성될 때 무한히 빽빽하게 채워지지 않는 이상, 사다리를 타고 내려가는 경로는 좌우로 진동하는 <strong>무작위 행보(Random Walk)</strong>와 유사한 확률 분포를 따릅니다. 출발선 <em>i</em>에서 출발해 도달하는 결과선 <em>j</em>의 확률은 <em>|i - j|</em> 거리가 가까울수록 기하급수적으로 높으며, 거리가 멀어질수록 확률이 급격하게 떨어지는 <strong>이항분포(Binomial Distribution)</strong> 형태를 그리게 됩니다.</p>
-                            <p class="mt-2 text-primary font-bold">💡 통계적 사실: 보통의 사다리 구조에서 출발지 바로 밑에 있는 결과 칸으로 매칭될 확률은 약 30%~45%에 달하며, 반대편 극단으로 갈 확률은 5% 이하로 떨어집니다. 따라서 당첨 확률이 높은 슬롯이 있다면, 그 바로 위의 출발선을 선택하는 것이 수학적으로 명백히 유리합니다.</p>
+                            <p class="mt-2 text-primary font-bold"><span class="mi" aria-hidden="true">lightbulb</span> 통계적 사실: 보통의 사다리 구조에서 출발지 바로 밑에 있는 결과 칸으로 매칭될 확률은 약 30%~45%에 달하며, 반대편 극단으로 갈 확률은 5% 이하로 떨어집니다. 따라서 당첨 확률이 높은 슬롯이 있다면, 그 바로 위의 출발선을 선택하는 것이 수학적으로 명백히 유리합니다.</p>
                         </section>
 
                         <section class="border-t border-slate-100 dark:border-slate-800/80 pt-5">
@@ -236,7 +236,7 @@
                 <!-- English Version -->
                 <div class="lang-only-en">
                     <h2 class="text-2xl font-extrabold text-text-main dark:text-white mb-6 flex items-center gap-2 border-b border-slate-100 dark:border-slate-800/80 pb-4">
-                        <span class="text-3xl">📊</span> Mathematical Probabilities & Winning Strategies in Ladder Games
+                        <span class="text-3xl"><span class="mi" aria-hidden="true">bar_chart</span></span> Mathematical Probabilities & Winning Strategies in Ladder Games
                     </h2>
                     <div class="space-y-6 text-base text-text-muted dark:text-slate-300 leading-relaxed">
                         <section>
@@ -249,7 +249,7 @@
                             <h3 class="text-lg font-bold text-text-main dark:text-white mb-2">2. Vertical Descent Bias: Why Staying Close to Your Target Yields Higher Success</h3>
                             <p>While often perceived as entirely random, the ladder game possesses a strong <strong>Vertical Descent Bias</strong>. Statistically, a player is far more likely to land on a slot closer to their starting column than one further away.</p>
                             <p class="mt-2">Unless the rung density is infinitely high, the path mimics a bounded <strong>Random Walk</strong>. The probability of starting at column <em>i</em> and ending at column <em>j</em> follows a binomial-like distribution centered around <em>i</em>. The probability decreases exponentially as the horizontal distance <em>|i - j|</em> increases.</p>
-                            <p class="mt-2 text-primary font-bold">💡 Statistical Fact: Under standard rung distributions, the probability of landing on the slot directly below your starting point is approximately 30% to 45%, whereas landing on the opposite edge drops below 5%. Placing yourself directly above your desired target increases your odds of winning significantly.</p>
+                            <p class="mt-2 text-primary font-bold"><span class="mi" aria-hidden="true">lightbulb</span> Statistical Fact: Under standard rung distributions, the probability of landing on the slot directly below your starting point is approximately 30% to 45%, whereas landing on the opposite edge drops below 5%. Placing yourself directly above your desired target increases your odds of winning significantly.</p>
                         </section>
 
                         <section class="border-t border-slate-100 dark:border-slate-800/80 pt-5">
@@ -319,6 +319,6 @@
     }
     </script>
   <script src="/framework/share.js?v=100" defer></script>
-  <script src="/framework/core.js?v=530"></script>
+  <script src="/framework/core.js?v=531"></script>
 </body>
 </html>

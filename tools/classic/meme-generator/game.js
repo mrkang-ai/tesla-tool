@@ -34,7 +34,7 @@ document.addEventListener("DOMContentLoaded", () => {
             bgUrl: "./templates/uncle-drake.png",
             defaults: [
                 {
-                    text: "월요일 아침\n출근길 😩",
+                    text: "월요일 아침\n출근길 ",
                     xPercent: 0.74,
                     yPercent: 0.23,
                     widthPercent: 0.35,
@@ -51,7 +51,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     isText: true
                 },
                 {
-                    text: "금요일 퇴근\n10분 전! 😄",
+                    text: "금요일 퇴근\n10분 전! ",
                     xPercent: 0.74,
                     yPercent: 0.73,
                     widthPercent: 0.35,
@@ -73,7 +73,7 @@ document.addEventListener("DOMContentLoaded", () => {
             bgUrl: "./templates/denim-drake.png",
             defaults: [
                 {
-                    text: "야근하며\n코딩 공부하기 🙅‍♂️",
+                    text: "야근하며\n코딩 공부하기 ‍",
                     xPercent: 0.73,
                     yPercent: 0.22,
                     widthPercent: 0.35,
@@ -90,7 +90,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     isText: true
                 },
                 {
-                    text: "칼퇴하고\n맛있는 닭갈비 먹기 🙆‍♂️",
+                    text: "칼퇴하고\n맛있는 닭갈비 먹기 ‍",
                     xPercent: 0.73,
                     yPercent: 0.72,
                     widthPercent: 0.35,
@@ -112,7 +112,7 @@ document.addEventListener("DOMContentLoaded", () => {
             bgUrl: "./templates/rocket-launch.png",
             defaults: [
                 {
-                    text: "로컬에서\n완벽 작동하는 버그 🚀",
+                    text: "로컬에서\n완벽 작동하는 버그 ",
                     xPercent: 0.76,
                     yPercent: 0.23,
                     widthPercent: 0.35,
@@ -129,7 +129,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     isText: true
                 },
                 {
-                    text: "프로덕션 배포 후\n실행이 안 됨 💥",
+                    text: "프로덕션 배포 후\n실행이 안 됨 ",
                     xPercent: 0.76,
                     yPercent: 0.73,
                     widthPercent: 0.35,
@@ -151,7 +151,7 @@ document.addEventListener("DOMContentLoaded", () => {
             bgUrl: "./templates/tea-grandpa.png",
             defaults: [
                 {
-                    text: "인생은 쓴맛 단맛\n다 맛보고\n즐기는 것이란다 🍵",
+                    text: "인생은 쓴맛 단맛\n다 맛보고\n즐기는 것이란다 ",
                     xPercent: 0.73,
                     yPercent: 0.30,
                     widthPercent: 0.40,
@@ -207,7 +207,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     isText: true
                 },
                 {
-                    text: "치킨은 단백질이니까\n괜찮겠지... 🤔",
+                    text: "치킨은 단백질이니까\n괜찮겠지... ",
                     xPercent: 0.70,
                     yPercent: 0.67,
                     widthPercent: 0.35,

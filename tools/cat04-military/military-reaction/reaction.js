@@ -49,7 +49,7 @@ document.addEventListener('DOMContentLoaded', () => {
         startTime = performance.now();
         playShout();
         testArena.className = "w-full h-80 rounded-2xl bg-yellow-500 text-slate-950 border-2 border-yellow-300 flex flex-col items-center justify-center p-6 text-center cursor-pointer select-none transition-colors shadow-2xl";
-        arenaIcon.textContent = "⚡";
+        arenaIcon.textContent = "";
         arenaTitle.textContent = "야! (지금 클릭!!!)";
         arenaDesc.textContent = "관등성명을 외치세요: 병장! 홍! 길! 동!";
       }, delay);
@@ -59,7 +59,7 @@ document.addEventListener('DOMContentLoaded', () => {
       clearTimeout(timerId);
       state = 'result';
       testArena.className = "w-full h-80 rounded-2xl bg-slate-800 border-2 border-rose-600 flex flex-col items-center justify-center p-6 text-center cursor-pointer select-none shadow-2xl";
-      arenaIcon.textContent = "🚨";
+      arenaIcon.textContent = "";
       arenaTitle.textContent = "부정 출발! (동작 그만!)";
       arenaDesc.textContent = "선임이 부르지도 않았는데 반응했습니다. 다시 클릭하여 재도전하세요.";
       gradeDisplay.textContent = "얼차려 대상 (군기 불량)";
@@ -77,7 +77,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       testArena.className = "w-full h-80 rounded-2xl bg-emerald-950 border-2 border-emerald-500 flex flex-col items-center justify-center p-6 text-center cursor-pointer select-none shadow-2xl";
-      arenaIcon.textContent = "🎖️";
+      arenaIcon.textContent = "";
       arenaTitle.textContent = `${elapsed} ms! 관등성명 완료!`;
       arenaDesc.textContent = "다시 측정하려면 클릭하세요.";
 

@@ -127,7 +127,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 window.ToolBoxShare.openModal({
                     title: '넵병 퇴치 쿠션어 번역기',
                     subtitle: `적용 강도: ${levelDescriptions[level].split(' ')[1]}`,
-                    badge: '💼 K-직장인 생존 키트',
+                    badge: ' K-직장인 생존 키트',
                     metrics: [
                         { label: '원문 길이', value: `${raw.length}자`, highlight: false },
                         { label: '공손함 레벨', value: `Lv ${level}`, highlight: true }

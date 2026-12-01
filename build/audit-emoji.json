@@ -1,0 +1,950 @@
+[
+{
+"p": ".\\404.html",
+"ko": 64,
+"emoji": 0,
+"bytes": 13572
+},
+{
+"p": ".\\about.html",
+"ko": 1100,
+"emoji": 0,
+"bytes": 16791
+},
+{
+"p": ".\\contact.html",
+"ko": 229,
+"emoji": 1,
+"bytes": 13067
+},
+{
+"p": ".\\footer.html",
+"ko": 9,
+"emoji": 0,
+"bytes": 1787
+},
+{
+"p": ".\\header.html",
+"ko": 594,
+"emoji": 87,
+"bytes": 36757
+},
+{
+"p": ".\\index.html",
+"ko": 7446,
+"emoji": 93,
+"bytes": 338014
+},
+{
+"p": ".\\naver417b2da851feacf659bb569a0d29f73c.html",
+"ko": 0,
+"emoji": 0,
+"bytes": 67
+},
+{
+"p": ".\\privacy.html",
+"ko": 1525,
+"emoji": 0,
+"bytes": 19477
+},
+{
+"p": ".\\sitemap.html",
+"ko": 6171,
+"emoji": 40,
+"bytes": 269621
+},
+{
+"p": ".\\terms.html",
+"ko": 561,
+"emoji": 0,
+"bytes": 9628
+},
+{
+"p": ".\\carrot-dodger\\index.html",
+"ko": 67,
+"emoji": 1,
+"bytes": 2664
+},
+{
+"p": ".\\category\\cat01-work\\index.html",
+"ko": 1290,
+"emoji": 33,
+"bytes": 25839
+},
+{
+"p": ".\\category\\cat02-public\\index.html",
+"ko": 1254,
+"emoji": 35,
+"bytes": 25855
+},
+{
+"p": ".\\category\\cat03-campus\\index.html",
+"ko": 1225,
+"emoji": 34,
+"bytes": 25856
+},
+{
+"p": ".\\category\\cat04-military\\index.html",
+"ko": 1222,
+"emoji": 31,
+"bytes": 25866
+},
+{
+"p": ".\\category\\cat05-sns\\index.html",
+"ko": 1250,
+"emoji": 34,
+"bytes": 25839
+},
+{
+"p": ".\\category\\cat06-tech\\index.html",
+"ko": 1270,
+"emoji": 33,
+"bytes": 25894
+},
+{
+"p": ".\\category\\cat07-mind\\index.html",
+"ko": 1279,
+"emoji": 30,
+"bytes": 25891
+},
+{
+"p": ".\\category\\cat08-sf\\index.html",
+"ko": 1255,
+"emoji": 32,
+"bytes": 25761
+},
+{
+"p": ".\\category\\cat09-life\\index.html",
+"ko": 1210,
+"emoji": 37,
+"bytes": 25847
+},
+{
+"p": ".\\category\\cat10-toy\\index.html",
+"ko": 1285,
+"emoji": 30,
+"bytes": 25818
+},
+{
+"p": ".\\eat\\index.html",
+"ko": 67,
+"emoji": 1,
+"bytes": 2628
+},
+{
+"p": ".\\framework\\tool-template.html",
+"ko": 430,
+"emoji": 1,
+"bytes": 4656
+},
+{
+"p": ".\\guides\\decision-making-tools.html",
+"ko": 918,
+"emoji": 2,
+"bytes": 10500
+},
+{
+"p": ".\\guides\\game-theory-and-psychology.html",
+"ko": 1305,
+"emoji": 2,
+"bytes": 12042
+},
+{
+"p": ".\\guides\\korean-byte-character-guide.html",
+"ko": 1210,
+"emoji": 3,
+"bytes": 13138
+},
+{
+"p": ".\\guides\\lotto-mathematics.html",
+"ko": 1121,
+"emoji": 1,
+"bytes": 13668
+},
+{
+"p": ".\\guides\\mechanical-keyboard-guide.html",
+"ko": 1105,
+"emoji": 1,
+"bytes": 11980
+},
+{
+"p": ".\\keycap\\index.html",
+"ko": 73,
+"emoji": 1,
+"bytes": 2654
+},
+{
+"p": ".\\ladder\\index.html",
+"ko": 67,
+"emoji": 1,
+"bytes": 2636
+},
+{
+"p": ".\\lotto\\index.html",
+"ko": 71,
+"emoji": 1,
+"bytes": 2646
+},
+{
+"p": ".\\lotto-simulator\\index.html",
+"ko": 77,
+"emoji": 1,
+"bytes": 2688
+},
+{
+"p": ".\\meme-generator\\index.html",
+"ko": 65,
+"emoji": 1,
+"bytes": 2674
+},
+{
+"p": ".\\Rock-paper-scissors\\index.html",
+"ko": 71,
+"emoji": 1,
+"bytes": 2692
+},
+{
+"p": ".\\roulette\\index.html",
+"ko": 67,
+"emoji": 1,
+"bytes": 2644
+},
+{
+"p": ".\\stairs\\index.html",
+"ko": 67,
+"emoji": 1,
+"bytes": 2636
+},
+{
+"p": ".\\tests\\animal-archetype.html",
+"ko": 736,
+"emoji": 17,
+"bytes": 30901
+},
+{
+"p": ".\\tests\\attachment-style.html",
+"ko": 737,
+"emoji": 19,
+"bytes": 31718
+},
+{
+"p": ".\\tests\\decision-paralysis.html",
+"ko": 620,
+"emoji": 13,
+"bytes": 30642
+},
+{
+"p": ".\\tests\\dopamine-burnout.html",
+"ko": 708,
+"emoji": 13,
+"bytes": 30792
+},
+{
+"p": ".\\tests\\focus-flow.html",
+"ko": 718,
+"emoji": 13,
+"bytes": 31103
+},
+{
+"p": ".\\tests\\meme-level.html",
+"ko": 664,
+"emoji": 13,
+"bytes": 30785
+},
+{
+"p": ".\\tests\\money-persona.html",
+"ko": 672,
+"emoji": 16,
+"bytes": 30476
+},
+{
+"p": ".\\tests\\office-survival.html",
+"ko": 990,
+"emoji": 16,
+"bytes": 34131
+},
+{
+"p": ".\\tests\\social-battery.html",
+"ko": 727,
+"emoji": 13,
+"bytes": 30896
+},
+{
+"p": ".\\tests\\stress-coping.html",
+"ko": 723,
+"emoji": 16,
+"bytes": 31534
+},
+{
+"p": ".\\TextCount\\index.html",
+"ko": 67,
+"emoji": 1,
+"bytes": 2658
+},
+{
+"p": ".\\tools\\cat01-work\\card-budget\\index.html",
+"ko": 1587,
+"emoji": 6,
+"bytes": 18801
+},
+{
+"p": ".\\tools\\cat01-work\\cold-email-diplomat\\index.html",
+"ko": 1615,
+"emoji": 4,
+"bytes": 16810
+},
+{
+"p": ".\\tools\\cat01-work\\corporate-cushion\\index.html",
+"ko": 1801,
+"emoji": 6,
+"bytes": 22104
+},
+{
+"p": ".\\tools\\cat01-work\\dutch-pay-chaser\\index.html",
+"ko": 1661,
+"emoji": 2,
+"bytes": 19258
+},
+{
+"p": ".\\tools\\cat01-work\\escape-office\\index.html",
+"ko": 1810,
+"emoji": 7,
+"bytes": 22889
+},
+{
+"p": ".\\tools\\cat01-work\\fake-update\\index.html",
+"ko": 1610,
+"emoji": 3,
+"bytes": 16950
+},
+{
+"p": ".\\tools\\cat01-work\\meeting-buzzword\\index.html",
+"ko": 1764,
+"emoji": 4,
+"bytes": 16192
+},
+{
+"p": ".\\tools\\cat01-work\\presence-status\\index.html",
+"ko": 1623,
+"emoji": 6,
+"bytes": 15878
+},
+{
+"p": ".\\tools\\cat01-work\\salary-ticker\\index.html",
+"ko": 1765,
+"emoji": 10,
+"bytes": 29969
+},
+{
+"p": ".\\tools\\cat01-work\\stealth-excel\\index.html",
+"ko": 1692,
+"emoji": 2,
+"bytes": 21410
+},
+{
+"p": ".\\tools\\cat02-public\\admin-vocabulary\\index.html",
+"ko": 1585,
+"emoji": 4,
+"bytes": 14540
+},
+{
+"p": ".\\tools\\cat02-public\\audit-checker\\index.html",
+"ko": 1689,
+"emoji": 3,
+"bytes": 16332
+},
+{
+"p": ".\\tools\\cat02-public\\budget-burner\\index.html",
+"ko": 1666,
+"emoji": 2,
+"bytes": 17666
+},
+{
+"p": ".\\tools\\cat02-public\\civil-defense\\index.html",
+"ko": 1664,
+"emoji": 10,
+"bytes": 18047
+},
+{
+"p": ".\\tools\\cat02-public\\closing-bell-timer\\index.html",
+"ko": 1680,
+"emoji": 3,
+"bytes": 17478
+},
+{
+"p": ".\\tools\\cat02-public\\doc-page-adjuster\\index.html",
+"ko": 1555,
+"emoji": 3,
+"bytes": 16121
+},
+{
+"p": ".\\tools\\cat02-public\\hearing-evasion\\index.html",
+"ko": 1683,
+"emoji": 3,
+"bytes": 16510
+},
+{
+"p": ".\\tools\\cat02-public\\official-converter\\index.html",
+"ko": 1651,
+"emoji": 3,
+"bytes": 16821
+},
+{
+"p": ".\\tools\\cat02-public\\press-release-gen\\index.html",
+"ko": 1667,
+"emoji": 2,
+"bytes": 18014
+},
+{
+"p": ".\\tools\\cat02-public\\protocol-seating\\index.html",
+"ko": 1597,
+"emoji": 6,
+"bytes": 15514
+},
+{
+"p": ".\\tools\\cat03-campus\\caffeine-limit\\index.html",
+"ko": 1604,
+"emoji": 2,
+"bytes": 15787
+},
+{
+"p": ".\\tools\\cat03-campus\\campus-lunch\\index.html",
+"ko": 1521,
+"emoji": 4,
+"bytes": 14718
+},
+{
+"p": ".\\tools\\cat03-campus\\commute-misery\\index.html",
+"ko": 1687,
+"emoji": 6,
+"bytes": 15456
+},
+{
+"p": ".\\tools\\cat03-campus\\deadline-panic\\index.html",
+"ko": 1630,
+"emoji": 2,
+"bytes": 15547
+},
+{
+"p": ".\\tools\\cat03-campus\\dear-professor\\index.html",
+"ko": 1697,
+"emoji": 7,
+"bytes": 16513
+},
+{
+"p": ".\\tools\\cat03-campus\\essay-expander\\index.html",
+"ko": 1539,
+"emoji": 2,
+"bytes": 14455
+},
+{
+"p": ".\\tools\\cat03-campus\\exam-hud\\index.html",
+"ko": 1523,
+"emoji": 3,
+"bytes": 15000
+},
+{
+"p": ".\\tools\\cat03-campus\\free-rider-detector\\index.html",
+"ko": 1590,
+"emoji": 5,
+"bytes": 16281
+},
+{
+"p": ".\\tools\\cat03-campus\\genz-slang\\index.html",
+"ko": 1551,
+"emoji": 13,
+"bytes": 15754
+},
+{
+"p": ".\\tools\\cat03-campus\\gpa-recovery\\index.html",
+"ko": 1679,
+"emoji": 8,
+"bytes": 18295
+},
+{
+"p": ".\\tools\\cat04-military\\barracks-meal\\index.html",
+"ko": 1585,
+"emoji": 8,
+"bytes": 15522
+},
+{
+"p": ".\\tools\\cat04-military\\camo-pattern\\index.html",
+"ko": 1559,
+"emoji": 3,
+"bytes": 14452
+},
+{
+"p": ".\\tools\\cat04-military\\discharge-ticker\\index.html",
+"ko": 1586,
+"emoji": 5,
+"bytes": 16457
+},
+{
+"p": ".\\tools\\cat04-military\\military-rank-mind\\index.html",
+"ko": 1594,
+"emoji": 8,
+"bytes": 16987
+},
+{
+"p": ".\\tools\\cat04-military\\military-reaction\\index.html",
+"ko": 1541,
+"emoji": 3,
+"bytes": 14196
+},
+{
+"p": ".\\tools\\cat04-military\\morse-beeper\\index.html",
+"ko": 1502,
+"emoji": 3,
+"bytes": 14520
+},
+{
+"p": ".\\tools\\cat04-military\\mre-timer\\index.html",
+"ko": 1566,
+"emoji": 5,
+"bytes": 14190
+},
+{
+"p": ".\\tools\\cat04-military\\night-guard\\index.html",
+"ko": 1562,
+"emoji": 3,
+"bytes": 14536
+},
+{
+"p": ".\\tools\\cat04-military\\reserve-calendar\\index.html",
+"ko": 1510,
+"emoji": 5,
+"bytes": 13822
+},
+{
+"p": ".\\tools\\cat04-military\\zulu-time\\index.html",
+"ko": 1484,
+"emoji": 2,
+"bytes": 14444
+},
+{
+"p": ".\\tools\\cat05-sns\\fake-followers\\index.html",
+"ko": 1532,
+"emoji": 3,
+"bytes": 14833
+},
+{
+"p": ".\\tools\\cat05-sns\\fake-trending\\index.html",
+"ko": 1560,
+"emoji": 2,
+"bytes": 15648
+},
+{
+"p": ".\\tools\\cat05-sns\\hashtag-optimizer\\index.html",
+"ko": 1629,
+"emoji": 7,
+"bytes": 14915
+},
+{
+"p": ".\\tools\\cat05-sns\\hate-sanitizer\\index.html",
+"ko": 1542,
+"emoji": 4,
+"bytes": 13619
+},
+{
+"p": ".\\tools\\cat05-sns\\influencer-apology\\index.html",
+"ko": 1529,
+"emoji": 8,
+"bytes": 14128
+},
+{
+"p": ".\\tools\\cat05-sns\\insta-caption\\index.html",
+"ko": 1664,
+"emoji": 9,
+"bytes": 14680
+},
+{
+"p": ".\\tools\\cat05-sns\\shorts-script\\index.html",
+"ko": 1559,
+"emoji": 5,
+"bytes": 14638
+},
+{
+"p": ".\\tools\\cat05-sns\\threads-story\\index.html",
+"ko": 1513,
+"emoji": 3,
+"bytes": 14006
+},
+{
+"p": ".\\tools\\cat05-sns\\viral-score\\index.html",
+"ko": 1564,
+"emoji": 3,
+"bytes": 14105
+},
+{
+"p": ".\\tools\\cat05-sns\\youtube-clickbait\\index.html",
+"ko": 1491,
+"emoji": 3,
+"bytes": 13515
+},
+{
+"p": ".\\tools\\cat06-tech\\ai-hallucination\\index.html",
+"ko": 1512,
+"emoji": 4,
+"bytes": 13677
+},
+{
+"p": ".\\tools\\cat06-tech\\ai-job-loss\\index.html",
+"ko": 1639,
+"emoji": 5,
+"bytes": 14753
+},
+{
+"p": ".\\tools\\cat06-tech\\asimov-laws\\index.html",
+"ko": 1490,
+"emoji": 4,
+"bytes": 13898
+},
+{
+"p": ".\\tools\\cat06-tech\\dopamine-blackhole\\index.html",
+"ko": 1527,
+"emoji": 4,
+"bytes": 13390
+},
+{
+"p": ".\\tools\\cat06-tech\\json-beautifier\\index.html",
+"ko": 1478,
+"emoji": 3,
+"bytes": 14179
+},
+{
+"p": ".\\tools\\cat06-tech\\prompt-enhancer\\index.html",
+"ko": 1594,
+"emoji": 3,
+"bytes": 14464
+},
+{
+"p": ".\\tools\\cat06-tech\\qr-steganography\\index.html",
+"ko": 1527,
+"emoji": 3,
+"bytes": 14268
+},
+{
+"p": ".\\tools\\cat06-tech\\quantum-password\\index.html",
+"ko": 1582,
+"emoji": 4,
+"bytes": 14510
+},
+{
+"p": ".\\tools\\cat06-tech\\turing-test\\index.html",
+"ko": 1525,
+"emoji": 2,
+"bytes": 14368
+},
+{
+"p": ".\\tools\\cat06-tech\\visual-regex\\index.html",
+"ko": 1522,
+"emoji": 2,
+"bytes": 14394
+},
+{
+"p": ".\\tools\\cat07-mind\\compliment-gun\\index.html",
+"ko": 1518,
+"emoji": 1,
+"bytes": 14183
+},
+{
+"p": ".\\tools\\cat07-mind\\five-more-minutes\\index.html",
+"ko": 1635,
+"emoji": 1,
+"bytes": 16961
+},
+{
+"p": ".\\tools\\cat07-mind\\fortune-cookie\\index.html",
+"ko": 1532,
+"emoji": 2,
+"bytes": 15174
+},
+{
+"p": ".\\tools\\cat07-mind\\indecision-terminator\\index.html",
+"ko": 1574,
+"emoji": 2,
+"bytes": 15572
+},
+{
+"p": ".\\tools\\cat07-mind\\lotto-planner\\index.html",
+"ko": 1586,
+"emoji": 1,
+"bytes": 16836
+},
+{
+"p": ".\\tools\\cat07-mind\\mbti-clash\\index.html",
+"ko": 1834,
+"emoji": 3,
+"bytes": 20811
+},
+{
+"p": ".\\tools\\cat07-mind\\memento-mori\\index.html",
+"ko": 1606,
+"emoji": 1,
+"bytes": 15518
+},
+{
+"p": ".\\tools\\cat07-mind\\screen-smasher\\index.html",
+"ko": 1532,
+"emoji": 1,
+"bytes": 13940
+},
+{
+"p": ".\\tools\\cat07-mind\\t-vs-f-switcher\\index.html",
+"ko": 1621,
+"emoji": 1,
+"bytes": 16223
+},
+{
+"p": ".\\tools\\cat07-mind\\zen-singing-bowl\\index.html",
+"ko": 1551,
+"emoji": 1,
+"bytes": 16046
+},
+{
+"p": ".\\tools\\cat08-sf\\alien-signal\\index.html",
+"ko": 1516,
+"emoji": 1,
+"bytes": 13720
+},
+{
+"p": ".\\tools\\cat08-sf\\apocalypse-calc\\index.html",
+"ko": 1641,
+"emoji": 2,
+"bytes": 14355
+},
+{
+"p": ".\\tools\\cat08-sf\\galactic-tax\\index.html",
+"ko": 1580,
+"emoji": 1,
+"bytes": 13470
+},
+{
+"p": ".\\tools\\cat08-sf\\horizon-anchor\\index.html",
+"ko": 1637,
+"emoji": 2,
+"bytes": 14292
+},
+{
+"p": ".\\tools\\cat08-sf\\invisibility-sim\\index.html",
+"ko": 1529,
+"emoji": 2,
+"bytes": 12954
+},
+{
+"p": ".\\tools\\cat08-sf\\mosquito-frequency\\index.html",
+"ko": 1507,
+"emoji": 2,
+"bytes": 13249
+},
+{
+"p": ".\\tools\\cat08-sf\\multiverse-id\\index.html",
+"ko": 1535,
+"emoji": 2,
+"bytes": 14443
+},
+{
+"p": ".\\tools\\cat08-sf\\schrodinger-box\\index.html",
+"ko": 1556,
+"emoji": 2,
+"bytes": 12921
+},
+{
+"p": ".\\tools\\cat08-sf\\teleport-drift\\index.html",
+"ko": 1572,
+"emoji": 4,
+"bytes": 13472
+},
+{
+"p": ".\\tools\\cat08-sf\\time-machine-ticket\\index.html",
+"ko": 1610,
+"emoji": 3,
+"bytes": 14884
+},
+{
+"p": ".\\tools\\cat09-life\\barcode-qr-scanner\\index.html",
+"ko": 1496,
+"emoji": 1,
+"bytes": 13728
+},
+{
+"p": ".\\tools\\cat09-life\\case-slug-converter\\index.html",
+"ko": 1462,
+"emoji": 1,
+"bytes": 14558
+},
+{
+"p": ".\\tools\\cat09-life\\color-contrast\\index.html",
+"ko": 1534,
+"emoji": 2,
+"bytes": 14943
+},
+{
+"p": ".\\tools\\cat09-life\\download-time\\index.html",
+"ko": 1562,
+"emoji": 2,
+"bytes": 13726
+},
+{
+"p": ".\\tools\\cat09-life\\ephemeral-notepad\\index.html",
+"ko": 1442,
+"emoji": 2,
+"bytes": 13124
+},
+{
+"p": ".\\tools\\cat09-life\\global-timezone\\index.html",
+"ko": 1568,
+"emoji": 7,
+"bytes": 15437
+},
+{
+"p": ".\\tools\\cat09-life\\korean-age-zodiac\\index.html",
+"ko": 1519,
+"emoji": 1,
+"bytes": 13951
+},
+{
+"p": ".\\tools\\cat09-life\\markdown-scratchpad\\index.html",
+"ko": 1490,
+"emoji": 1,
+"bytes": 13349
+},
+{
+"p": ".\\tools\\cat09-life\\responsive-preview\\index.html",
+"ko": 1518,
+"emoji": 1,
+"bytes": 14582
+},
+{
+"p": ".\\tools\\cat09-life\\unit-converter\\index.html",
+"ko": 1497,
+"emoji": 5,
+"bytes": 13443
+},
+{
+"p": ".\\tools\\cat10-toy\\animal-piano\\index.html",
+"ko": 1597,
+"emoji": 18,
+"bytes": 26728
+},
+{
+"p": ".\\tools\\cat10-toy\\bubble-wrap\\index.html",
+"ko": 1614,
+"emoji": 2,
+"bytes": 25756
+},
+{
+"p": ".\\tools\\cat10-toy\\chiptune-maker\\index.html",
+"ko": 1798,
+"emoji": 24,
+"bytes": 26289
+},
+{
+"p": ".\\tools\\cat10-toy\\cursor-dodger\\index.html",
+"ko": 1490,
+"emoji": 2,
+"bytes": 12607
+},
+{
+"p": ".\\tools\\cat10-toy\\fidget-spinner\\index.html",
+"ko": 1487,
+"emoji": 1,
+"bytes": 13684
+},
+{
+"p": ".\\tools\\cat10-toy\\grand-fireworks\\index.html",
+"ko": 1560,
+"emoji": 6,
+"bytes": 15750
+},
+{
+"p": ".\\tools\\cat10-toy\\invisible-cow\\index.html",
+"ko": 1863,
+"emoji": 13,
+"bytes": 21974
+},
+{
+"p": ".\\tools\\cat10-toy\\neon-particle\\index.html",
+"ko": 1471,
+"emoji": 1,
+"bytes": 11936
+},
+{
+"p": ".\\tools\\cat10-toy\\vintage-typewriter\\index.html",
+"ko": 1530,
+"emoji": 4,
+"bytes": 27184
+},
+{
+"p": ".\\tools\\cat10-toy\\window-wiper\\index.html",
+"ko": 1647,
+"emoji": 17,
+"bytes": 21127
+},
+{
+"p": ".\\tools\\classic\\lotto\\index.html",
+"ko": 2006,
+"emoji": 6,
+"bytes": 49073
+},
+{
+"p": ".\\tools\\classic\\meme-generator\\index.html",
+"ko": 1202,
+"emoji": 24,
+"bytes": 34190
+},
+{
+"p": ".\\tools\\classic\\TextCount\\index.html",
+"ko": 1217,
+"emoji": 8,
+"bytes": 34679
+},
+{
+"p": ".\\tools\\games\\carrot-dodger\\index.html",
+"ko": 1023,
+"emoji": 13,
+"bytes": 34147
+},
+{
+"p": ".\\tools\\games\\eat\\index.html",
+"ko": 1433,
+"emoji": 11,
+"bytes": 29208
+},
+{
+"p": ".\\tools\\games\\keycap\\index.html",
+"ko": 1579,
+"emoji": 0,
+"bytes": 35592
+},
+{
+"p": ".\\tools\\games\\ladder\\index.html",
+"ko": 1349,
+"emoji": 13,
+"bytes": 27593
+},
+{
+"p": ".\\tools\\games\\lotto-simulator\\index.html",
+"ko": 1794,
+"emoji": 10,
+"bytes": 53806
+},
+{
+"p": ".\\tools\\games\\Rock-paper-scissors\\index.html",
+"ko": 656,
+"emoji": 12,
+"bytes": 21649
+},
+{
+"p": ".\\tools\\games\\roulette\\index.html",
+"ko": 887,
+"emoji": 9,
+"bytes": 24681
+},
+{
+"p": ".\\tools\\games\\stairs\\index.html",
+"ko": 795,
+"emoji": 3,
+"bytes": 19582
+}
+]

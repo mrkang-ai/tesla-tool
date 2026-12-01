@@ -521,22 +521,22 @@
     let barColor = 'bg-sky-500';
 
     if (dist < DIFFICULTY_SETTINGS[currentDifficulty].radius) {
-      msg = '🚨 <span class="text-rose-400 font-extrabold animate-pulse">바로 발 밑에 있습니다! 지금 즉시 클릭(터치)하세요!</span>';
+      msg = ' <span class="text-rose-400 font-extrabold animate-pulse">바로 발 밑에 있습니다! 지금 즉시 클릭(터치)하세요!</span>';
       barColor = 'bg-gradient-to-r from-orange-500 to-rose-500 animate-pulse';
     } else if (dist < 80) {
-      msg = '🔥 <span class="text-orange-400 font-bold">초근접! 음메! 음메! (엄청나게 뜨겁습니다!)</span>';
+      msg = ' <span class="text-orange-400 font-bold">초근접! 음메! 음메! (엄청나게 뜨겁습니다!)</span>';
       barColor = 'bg-gradient-to-r from-amber-500 to-orange-500';
     } else if (dist < 150) {
-      msg = '♨️ <span class="text-amber-300 font-semibold">가까워지고 있습니다! 음메~ (따뜻함!)</span>';
+      msg = ' <span class="text-amber-300 font-semibold">가까워지고 있습니다! 음메~ (따뜻함!)</span>';
       barColor = 'bg-amber-400';
     } else if (dist < 260) {
-      msg = '🌤️ <span class="text-emerald-300">미지근함... 음메~ 소리가 선명해집니다</span>';
+      msg = ' <span class="text-emerald-300">미지근함... 음메~ 소리가 선명해집니다</span>';
       barColor = 'bg-emerald-400';
     } else if (dist < 420) {
-      msg = '❄️ <span class="text-sky-300">쌀쌀함... 먼 곳에서 음메... 소리가 들립니다</span>';
+      msg = ' <span class="text-sky-300">쌀쌀함... 먼 곳에서 음메... 소리가 들립니다</span>';
       barColor = 'bg-sky-400';
     } else {
-      msg = '🧊 <span class="text-slate-400">꽁꽁 얼어붙음... 소가 너무 멀리 있습니다</span>';
+      msg = ' <span class="text-slate-400">꽁꽁 얼어붙음... 소가 너무 멀리 있습니다</span>';
       barColor = 'bg-slate-600';
     }
 
@@ -611,7 +611,7 @@
     }
 
     if (radarText) {
-      radarText.innerHTML = '🎉 <span class="text-emerald-300 font-black text-base">축하합니다! 숨어있던 소를 찾아냈습니다!</span>';
+      radarText.innerHTML = ' <span class="text-emerald-300 font-black text-base">축하합니다! 숨어있던 소를 찾아냈습니다!</span>';
     }
 
     // Play triumphant cow moo and fanfare
@@ -627,11 +627,11 @@
   // Determine Rank
   function calculateRank(seconds, clicks) {
     const sec = parseFloat(seconds);
-    if (sec <= 6.0 && clicks <= 2) return { badge: '👑 SSS등급', title: '초감각 청각의 신', desc: '놀라운 직관력과 청력으로 눈 깜짝할 사이에 소를 찾아냈습니다!' };
-    if (sec <= 10.0 && clicks <= 4) return { badge: '🌟 S등급', title: '음향 레이더 마스터', desc: '미세한 음메 소리의 변화를 정확하게 간파했습니다!' };
-    if (sec <= 18.0 && clicks <= 7) return { badge: '🥇 A등급', title: '베테랑 카우보이', desc: '침착하고 정확한 방향 추적으로 완벽하게 승리했습니다!' };
-    if (sec <= 30.0) return { badge: '🥈 B등급', title: '노련한 탐색가', desc: '집중력을 잃지 않고 끝까지 소리를 쫓아 성공했습니다!' };
-    return { badge: '🥉 C등급', title: '근성의 사운드 헌터', desc: '포기하지 않는 끈기로 보이지 않는 소를 발견했습니다!' };
+    if (sec <= 6.0 && clicks <= 2) return { badge: ' SSS등급', title: '초감각 청각의 신', desc: '놀라운 직관력과 청력으로 눈 깜짝할 사이에 소를 찾아냈습니다!' };
+    if (sec <= 10.0 && clicks <= 4) return { badge: ' S등급', title: '음향 레이더 마스터', desc: '미세한 음메 소리의 변화를 정확하게 간파했습니다!' };
+    if (sec <= 18.0 && clicks <= 7) return { badge: ' A등급', title: '베테랑 카우보이', desc: '침착하고 정확한 방향 추적으로 완벽하게 승리했습니다!' };
+    if (sec <= 30.0) return { badge: ' B등급', title: '노련한 탐색가', desc: '집중력을 잃지 않고 끝까지 소리를 쫓아 성공했습니다!' };
+    return { badge: ' C등급', title: '근성의 사운드 헌터', desc: '포기하지 않는 끈기로 보이지 않는 소를 발견했습니다!' };
   }
 
   function showVictoryModal(seconds, clicks, isNewRecord) {
@@ -646,7 +646,7 @@
         <div class="text-2xl font-black text-amber-300 mb-1">${rank.badge}</div>
         <div class="text-sm font-bold text-white mb-0.5">${rank.title}</div>
         <div class="text-xs text-slate-400">${rank.desc}</div>
-        ${isNewRecord ? '<div class="mt-2 text-xs font-bold text-emerald-400 bg-emerald-950/80 border border-emerald-700/60 py-1 px-2.5 rounded-full inline-block">✨ 역대 최고 기록 달성!</div>' : ''}
+        ${isNewRecord ? '<div class="mt-2 text-xs font-bold text-emerald-400 bg-emerald-950/80 border border-emerald-700/60 py-1 px-2.5 rounded-full inline-block"> 역대 최고 기록 달성!</div>' : ''}
       `;
     }
 

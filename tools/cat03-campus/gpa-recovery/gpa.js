@@ -77,22 +77,22 @@ document.addEventListener('DOMContentLoaded', () => {
     finalGpaDisplay.textContent = formatted;
 
     if (finalGpa >= 3.75) {
-      gpaComment.innerHTML = "🏆 <b>상위 10% 우등 졸업 및 성적 장학금권</b> 진입 성공!";
+      gpaComment.innerHTML = " <b>상위 10% 우등 졸업 및 성적 장학금권</b> 진입 성공!";
       m1.querySelector('span:last-child').className = "text-sm font-bold text-emerald-400";
       m2.querySelector('span:last-child').className = "text-sm font-bold text-emerald-400";
       m3.querySelector('span:last-child').className = "text-sm font-bold text-emerald-400";
-      m3.querySelector('span:last-child').textContent = "장학금 유력 👑";
+      m3.querySelector('span:last-child').textContent = "장학금 유력 ";
     } else if (finalGpa >= 3.0) {
-      gpaComment.innerHTML = "🎯 <b>대기업/공기업 공채 서류 프리패스권(3.0 이상)</b> 안착 완료!";
+      gpaComment.innerHTML = " <b>대기업/공기업 공채 서류 프리패스권(3.0 이상)</b> 안착 완료!";
       m1.querySelector('span:last-child').className = "text-sm font-bold text-emerald-400";
       m2.querySelector('span:last-child').className = "text-sm font-bold text-emerald-400";
       m3.querySelector('span:last-child').className = "text-sm font-bold text-yellow-400";
       m3.querySelector('span:last-child').textContent = "근접 (+0.3필요)";
     } else {
-      gpaComment.innerHTML = "⚠️ 아직 3.0 미만입니다. 남은 학기 재수강 과목을 1~2개 더 추가하세요!";
+      gpaComment.innerHTML = " 아직 3.0 미만입니다. 남은 학기 재수강 과목을 1~2개 더 추가하세요!";
       m1.querySelector('span:last-child').className = "text-sm font-bold text-emerald-400";
       m2.querySelector('span:last-child').className = "text-sm font-bold text-rose-400";
-      m2.querySelector('span:last-child').textContent = "미달 위험 🚨";
+      m2.querySelector('span:last-child').textContent = "미달 위험 ";
       m3.querySelector('span:last-child').className = "text-sm font-bold text-slate-500";
       m3.querySelector('span:last-child').textContent = "불가";
     }
@@ -114,9 +114,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const curG = parseFloat(currentGpa.value) || 0;
         const finalG = parseFloat(finalGpaDisplay.textContent.trim()) || 0;
         const scale = scaleType ? scaleType.value : '4.5';
-        const badgeText = finalG >= 3.75 ? '장학금 유력 👑' : (finalG >= 3.0 ? '대기업 프리패스 🎯' : '학점 세탁 진행중 🚀');
+        const badgeText = finalG >= 3.75 ? '장학금 유력 ' : (finalG >= 3.0 ? '대기업 프리패스 ' : '학점 세탁 진행중 ');
         window.ToolBoxShare.openModal({
-          title: '🎓 학점 복구 & 졸업 평점 시뮬레이터',
+          title: ' 학점 복구 & 졸업 평점 시뮬레이터',
           subtitle: `현재 평점 ${curG} → 졸업 목표 ${finalG.toFixed(2)} (${scale} 만점)`,
           badge: badgeText,
           metrics: [

@@ -43,8 +43,8 @@ document.addEventListener('DOMContentLoaded', () => {
     zapCount++;
     zapCountEl.innerText = zapCount;
     playZapSound();
-    moIcon.innerText = "💥";
-    setTimeout(() => { moIcon.innerText = "🦟"; }, 300);
+    moIcon.innerText = "";
+    setTimeout(() => { moIcon.innerText = ""; }, 300);
   });
 
   moIcon.addEventListener('click', () => {

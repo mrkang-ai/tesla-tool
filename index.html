@@ -32,8 +32,8 @@
 <link rel="preload" as="image" href="/images/hero_game_main.webp" fetchpriority="high"/>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="/style.css?v=440" rel="stylesheet">
-<link href="/framework/core.css?v=440" rel="stylesheet"/>
+<link href="/style.css?v=441" rel="stylesheet">
+<link href="/framework/core.css?v=441" rel="stylesheet"/>
 </link>    <!-- Favicon & Mobile PWA -->
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -45,7 +45,7 @@
 <body class="relative flex h-auto min-h-screen w-full flex-col bg-background-light dark:bg-background-dark overflow-x-hidden text-text-main dark:text-[#f0f9ff]">
 <div id="header-placeholder"></div>
 <main class="layout-container flex h-full grow flex-col w-full min-w-0 overflow-x-hidden">
-<!-- 🎮 Game-Style Hero Banner with Sunburst & 3D Toy Puzzle Theme -->
+<!--  Game-Style Hero Banner with Sunburst & 3D Toy Puzzle Theme -->
 <div class="px-3 sm:px-6 lg:px-8 flex flex-1 justify-center py-4 md:py-8 w-full min-w-0">
 <div class="layout-content-container flex flex-col w-full max-w-[1200px] min-w-0 flex-1">
 <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-sky-400 via-sky-500 to-blue-600 dark:from-slate-900 dark:via-sky-950 dark:to-slate-950 text-white p-6 sm:p-10 shadow-[0_20px_50px_rgba(2,132,199,0.25)] border-4 border-white dark:border-sky-500/40">
@@ -55,8 +55,8 @@
 <div class="absolute -bottom-10 -left-10 -right-10 h-24 bg-gradient-to-r from-amber-400 via-orange-400 to-amber-500 rounded-[100%] opacity-35 blur-md pointer-events-none"></div>
 <!-- Floating Toy Screws & Stars Decoration -->
 <div class="absolute top-4 right-1/2 text-2xl animate-game-bob select-none pointer-events-none opacity-80">⭐</div>
-<div class="absolute bottom-16 left-6 text-xl animate-bounce select-none pointer-events-none opacity-75">✨</div>
-<div class="absolute top-6 left-1/3 text-lg select-none pointer-events-none opacity-60">🔩</div>
+<div class="absolute bottom-16 left-6 text-xl animate-bounce select-none pointer-events-none opacity-75"><span class="mi" aria-hidden="true">auto_awesome</span></div>
+<div class="absolute top-6 left-1/3 text-lg select-none pointer-events-none opacity-60"><span class="mi" aria-hidden="true">build</span></div>
 <div class="relative z-10 flex flex-col lg:flex-row items-center gap-8 lg:gap-10">
 <!-- Left: Punchy Game World Intro & CTA -->
 <div class="w-full lg:w-7/12 flex flex-col gap-5 text-left">
@@ -80,30 +80,30 @@
 <!-- Big 3D Tactile Action Buttons -->
 <div class="flex flex-wrap items-center gap-3 pt-2">
 <a class="game-btn-primary px-6 py-3.5 text-sm sm:text-base flex items-center gap-2" href="#arcade-showcase">
-<span class="text-lg">🕹️</span>
+<span class="text-lg"><span class="mi" aria-hidden="true">videogame_asset</span></span>
 <span data-lang-en="Choose Stage (Selector)" data-lang-ko="게임 스테이지 선택하기">게임 스테이지 선택하기</span>
 </a>
 <button class="game-btn-secondary px-6 py-3.5 text-sm sm:text-base flex items-center gap-2" id="hero-random-pick-btn">
-<span class="text-lg">🎲</span>
+<span class="text-lg"><span class="mi" aria-hidden="true">casino</span></span>
 <span data-lang-en="Random Pick!" data-lang-ko="랜덤 뽑기!">랜덤 뽑기!</span>
 </button>
 <a class="px-4 py-3 rounded-2xl bg-white/20 hover:bg-white/30 text-white font-bold text-sm sm:text-sm border border-white/30 backdrop-blur-sm transition-all flex items-center gap-1.5" href="#tools-100">
-<span>🏆</span> <span data-lang-en="100 Tools Master List" data-lang-ko="100대 도구 목록">100대 도구 목록</span>
+<span><span class="mi" aria-hidden="true">emoji_events</span></span> <span data-lang-en="100 Tools Master List" data-lang-ko="100대 도구 목록">100대 도구 목록</span>
 </a>
 </div>
 <!-- Feature Tags / Chips -->
 <div class="flex flex-wrap items-center gap-2 pt-2 text-sm font-extrabold text-white/95">
 <span class="px-3 py-1 rounded-xl bg-black/20 backdrop-blur-sm border border-white/20 flex items-center gap-1.5">
-<span>💼</span> <span data-lang-ko="10대 테마 월드" data-lang-en="10 Themed Worlds">10대 테마 월드</span>
+<span><span class="mi" aria-hidden="true">work</span></span> <span data-lang-ko="10대 테마 월드" data-lang-en="10 Themed Worlds">10대 테마 월드</span>
                                 </span>
 <span class="px-3 py-1 rounded-xl bg-black/20 backdrop-blur-sm border border-white/20 flex items-center gap-1.5">
-<span>🎮</span> <span data-lang-ko="100가지 스테이지" data-lang-en="100 Stage Worlds">100가지 스테이지</span>
+<span><span class="mi" aria-hidden="true">sports_esports</span></span> <span data-lang-ko="100가지 스테이지" data-lang-en="100 Stage Worlds">100가지 스테이지</span>
                                 </span>
 <span class="px-3 py-1 rounded-xl bg-black/20 backdrop-blur-sm border border-white/20 flex items-center gap-1.5">
-<span>⚡</span> <span data-lang-ko="60FPS 랙없는 반응성" data-lang-en="60 FPS Smooth Flow">60FPS 랙없는 반응성</span>
+<span><span class="mi" aria-hidden="true">bolt</span></span> <span data-lang-ko="60FPS 랙없는 반응성" data-lang-en="60 FPS Smooth Flow">60FPS 랙없는 반응성</span>
                                 </span>
 <span class="px-3 py-1 rounded-xl bg-black/20 backdrop-blur-sm border border-white/20 flex items-center gap-1.5">
-<span>🔒</span> <span data-lang-ko="클라이언트 100% 안전" data-lang-en="100% Client-Safe">클라이언트 100% 안전</span>
+<span><span class="mi" aria-hidden="true">lock</span></span> <span data-lang-ko="클라이언트 100% 안전" data-lang-en="100% Client-Safe">클라이언트 100% 안전</span>
                                 </span>
 </div>
 </div>
@@ -112,7 +112,7 @@
 <div class="relative w-full max-w-[420px] rounded-3xl overflow-hidden border-4 border-white shadow-2xl bg-white/10 backdrop-blur-md group game-card-3d">
 <img alt="ToolBox Game World" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500" loading="eager" fetchpriority="high" src="/images/hero_game_main.webp"/>
 <div class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-black/60 backdrop-blur-sm text-sm font-bold text-white border border-white/30 flex items-center gap-1">
-<span>✨</span> <span>ToolBox Game World</span>
+<span><span class="mi" aria-hidden="true">auto_awesome</span></span> <span>ToolBox Game World</span>
 </div>
 </div>
 </div>
@@ -126,7 +126,7 @@
 <!-- Section Header & Subtitle -->
 <div class="px-4 pb-4 pt-2 flex flex-col gap-1">
 <h2 class="text-text-main dark:text-white tracking-tight text-[28px] font-black leading-tight flex items-center gap-2">
-<span>⚡</span>
+<span><span class="mi" aria-hidden="true">bolt</span></span>
 <span data-lang-en="Digital Tools &amp; Game Portal" data-lang-ko="디지털 툴 &amp; 게임 포털">디지털 툴 &amp; 게임 포털</span>
 </h2>
 <p class="text-text-muted dark:text-slate-400 text-sm sm:text-sm" data-lang-en="Explore productivity utilities, decision tools, interactive games, and mathematical guides." data-lang-ko="실생활에 필요한 계산 유틸리티, 결정 도구, 인터랙티브 게임 및 수학·과학 가이드를 만나보세요.">실생활에 필요한 계산 유틸리티, 결정 도구, 인터랙티브 게임 및 수학·과학 가이드를 만나보세요.</p>
@@ -144,50 +144,50 @@
 <!-- Category Filter Buttons: All 10 Groups + Games + Tests + Guides -->
 <div class="flex items-center gap-1.5 overflow-x-auto w-full pb-1 scrollbar-thin" id="category-filter-bar">
 <button class="category-btn active px-3.5 py-2 rounded-xl text-sm font-extrabold transition-all bg-gradient-to-r from-sky-500 to-blue-600 text-white shadow-[0_4px_14px_rgba(14,165,233,0.35)] border-b-2 border-blue-700 cursor-pointer whitespace-nowrap" data-filter="all">
-<span data-lang-en="All 100+" data-lang-ko="🚀 전체 (100+ All)">🚀 전체 (100+ All)</span>
+<span data-lang-en="All 100+" data-lang-ko=" 전체 (100+ All)"><span class="mi" aria-hidden="true">rocket_launch</span> 전체 (100+ All)</span>
 </button>
 <button class="category-btn px-3 py-2 rounded-xl text-sm font-bold transition-all bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-amber-50 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 hover:border-amber-300 cursor-pointer whitespace-nowrap shadow-sm flex items-center gap-1.5" data-filter="favorites" id="filter-favorites-btn">
 <span>⭐</span> <span data-lang-en="Favorites" data-lang-ko="즐겨찾기">즐겨찾기</span>
 <span id="fav-count-badge" class="hidden px-1.5 py-0.5 rounded-full text-sm bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 font-extrabold">0</span>
 </button>
 <button class="category-btn px-3 py-2 rounded-xl text-sm font-bold transition-all bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-sky-50 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 hover:border-sky-300 cursor-pointer whitespace-nowrap shadow-sm" data-filter="cat01">
-                            💼 <span data-lang-en="01. Workplace" data-lang-ko="01. K-직장인">01. K-직장인</span>
+                            <span class="mi" aria-hidden="true">work</span> <span data-lang-en="01. Workplace" data-lang-ko="01. K-직장인">01. K-직장인</span>
 </button>
 <button class="category-btn px-3 py-2 rounded-xl text-sm font-bold transition-all bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-sky-50 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 hover:border-sky-300 cursor-pointer whitespace-nowrap shadow-sm" data-filter="cat02">
-                            🏛️ <span data-lang-en="02. Public &amp; Admin" data-lang-ko="02. 공직·행정">02. 공직·행정</span>
+                            <span class="mi" aria-hidden="true">account_balance</span> <span data-lang-en="02. Public &amp; Admin" data-lang-ko="02. 공직·행정">02. 공직·행정</span>
 </button>
 <button class="category-btn px-3 py-2 rounded-xl text-sm font-bold transition-all bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-sky-50 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 hover:border-sky-300 cursor-pointer whitespace-nowrap shadow-sm" data-filter="cat03">
-                            🎓 <span data-lang-en="03. Campus &amp; Gen-Z" data-lang-ko="03. 캠퍼스·Z">03. 캠퍼스·Z</span>
+                            <span class="mi" aria-hidden="true">school</span> <span data-lang-en="03. Campus &amp; Gen-Z" data-lang-ko="03. 캠퍼스·Z">03. 캠퍼스·Z</span>
 </button>
 <button class="category-btn px-3 py-2 rounded-xl text-sm font-bold transition-all bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-sky-50 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 hover:border-sky-300 cursor-pointer whitespace-nowrap shadow-sm" data-filter="cat04">
-                            🪖 <span data-lang-en="04. Military" data-lang-ko="04. 밀리터리">04. 밀리터리</span>
+                            <span class="mi" aria-hidden="true">military_tech</span> <span data-lang-en="04. Military" data-lang-ko="04. 밀리터리">04. 밀리터리</span>
 </button>
 <button class="category-btn px-3 py-2 rounded-xl text-sm font-bold transition-all bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-sky-50 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 hover:border-sky-300 cursor-pointer whitespace-nowrap shadow-sm" data-filter="cat05">
-                            📱 <span data-lang-en="05. Social &amp; Creator" data-lang-ko="05. SNS·인플루언서">05. SNS·인플루언서</span>
+                            <span class="mi" aria-hidden="true">smartphone</span> <span data-lang-en="05. Social &amp; Creator" data-lang-ko="05. SNS·인플루언서">05. SNS·인플루언서</span>
 </button>
 <button class="category-btn px-3 py-2 rounded-xl text-sm font-bold transition-all bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-sky-50 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 hover:border-sky-300 cursor-pointer whitespace-nowrap shadow-sm" data-filter="cat06">
-                            🤖 <span data-lang-en="06. AI &amp; Tech" data-lang-ko="06. AI·테크">06. AI·테크</span>
+                            <span class="mi" aria-hidden="true">smart_toy</span> <span data-lang-en="06. AI &amp; Tech" data-lang-ko="06. AI·테크">06. AI·테크</span>
 </button>
 <button class="category-btn px-3 py-2 rounded-xl text-sm font-bold transition-all bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-sky-50 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 hover:border-sky-300 cursor-pointer whitespace-nowrap shadow-sm" data-filter="cat07">
-                            🔮 <span data-lang-en="07. Mind &amp; Zen" data-lang-ko="07. 심리·운명">07. 심리·운명</span>
+                            <span class="mi" aria-hidden="true">auto_awesome</span> <span data-lang-en="07. Mind &amp; Zen" data-lang-ko="07. 심리·운명">07. 심리·운명</span>
 </button>
 <button class="category-btn px-3 py-2 rounded-xl text-sm font-bold transition-all bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-sky-50 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 hover:border-sky-300 cursor-pointer whitespace-nowrap shadow-sm" data-filter="cat08">
-                            🛸 <span data-lang-en="08. Sci-Fi &amp; Space" data-lang-ko="08. SF·우주">08. SF·우주</span>
+                            <span class="mi" aria-hidden="true">satellite_alt</span> <span data-lang-en="08. Sci-Fi &amp; Space" data-lang-ko="08. SF·우주">08. SF·우주</span>
 </button>
 <button class="category-btn px-3 py-2 rounded-xl text-sm font-bold transition-all bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-sky-50 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 hover:border-sky-300 cursor-pointer whitespace-nowrap shadow-sm" data-filter="cat09">
-                            🛠️ <span data-lang-en="09. Life Utilities" data-lang-ko="09. 생활 유틸">09. 생활 유틸</span>
+                            <span class="mi" aria-hidden="true">construction</span> <span data-lang-en="09. Life Utilities" data-lang-ko="09. 생활 유틸">09. 생활 유틸</span>
 </button>
 <button class="category-btn px-3 py-2 rounded-xl text-sm font-bold transition-all bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-sky-50 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 hover:border-sky-300 cursor-pointer whitespace-nowrap shadow-sm" data-filter="cat10">
-                            🎮 <span data-lang-en="10. Dopamine Toys" data-lang-ko="10. 긱·토이">10. 긱·토이</span>
+                            <span class="mi" aria-hidden="true">sports_esports</span> <span data-lang-en="10. Dopamine Toys" data-lang-ko="10. 긱·토이">10. 긱·토이</span>
 </button>
 <button class="category-btn px-3 py-2 rounded-xl text-sm font-bold transition-all bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-sky-50 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 hover:border-sky-300 cursor-pointer whitespace-nowrap shadow-sm" data-filter="games">
-                            🎲 <span data-lang-en="Mini Games" data-lang-ko="미니 게임">미니 게임</span>
+                            <span class="mi" aria-hidden="true">casino</span> <span data-lang-en="Mini Games" data-lang-ko="미니 게임">미니 게임</span>
 </button>
 <button class="category-btn px-3 py-2 rounded-xl text-sm font-bold transition-all bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-sky-50 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 hover:border-sky-300 cursor-pointer whitespace-nowrap shadow-sm" data-filter="tests">
-                            🧠 <span data-lang-en="Psych Tests" data-lang-ko="심리 테스트">심리 테스트</span>
+                            <span class="mi" aria-hidden="true">psychology</span> <span data-lang-en="Psych Tests" data-lang-ko="심리 테스트">심리 테스트</span>
 </button>
 <button class="category-btn px-3 py-2 rounded-xl text-sm font-bold transition-all bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-sky-50 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 hover:border-sky-300 cursor-pointer whitespace-nowrap shadow-sm" data-filter="guides">
-                            📚 <span data-lang-en="Knowledge Guides" data-lang-ko="지식 가이드">지식 가이드</span>
+                            <span class="mi" aria-hidden="true">menu_book</span> <span data-lang-en="Knowledge Guides" data-lang-ko="지식 가이드">지식 가이드</span>
 </button>
 </div>
 </div>
@@ -198,7 +198,7 @@
         ⭐
     </div>
     <h3 class="text-lg font-bold text-slate-800 dark:text-slate-100 mb-1" data-lang-ko="즐겨찾기한 도구가 없습니다" data-lang-en="No Favorites Yet">즐겨찾기한 도구가 없습니다</h3>
-    <p class="text-sm sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed" data-lang-ko="자주 사용하는 도구 카드의 오른쪽 위 별표(☆)를 누르면 여기에 등록되어 한눈에 바로 실행할 수 있습니다." data-lang-en="Click the star (☆) in the top-right corner of any tool card to save it here for fast access.">자주 사용하는 도구 카드의 오른쪽 위 별표(☆)를 누르면 여기에 등록되어 한눈에 바로 실행할 수 있습니다.</p>
+    <p class="text-sm sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed" data-lang-ko="자주 사용하는 도구 카드의 오른쪽 위 별표()를 누르면 여기에 등록되어 한눈에 바로 실행할 수 있습니다." data-lang-en="Click the star () in the top-right corner of any tool card to save it here for fast access.">자주 사용하는 도구 카드의 오른쪽 위 별표(<span class="mi" aria-hidden="true">star</span>)를 누르면 여기에 등록되어 한눈에 바로 실행할 수 있습니다.</p>
 </div>
 <div class="hidden p-8 text-center bg-white dark:bg-slate-800/80 rounded-2xl border border-slate-200 dark:border-slate-700 mx-4 my-4" id="no-search-results">
 <span class="material-symbols-outlined text-4xl text-slate-400 mb-2">search_off</span>
@@ -206,13 +206,13 @@
 <p class="text-sm text-text-muted dark:text-slate-400 mt-1" data-lang-en="Try searching for other keywords or select a different category." data-lang-ko="다른 검색어를 입력하시거나 카테고리 필터를 변경해 보세요.">다른 검색어를 입력하시거나 카테고리 필터를 변경해 보세요.</p>
 </div>
 <!-- Tools & Games Grid (3-column responsive preview cards) -->
-<!-- 🚀 100 Tools Project Master Showcase Section -->
+<!--  100 Tools Project Master Showcase Section -->
 <div class="mx-2 sm:mx-4 mb-6 p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-[0_8px_30px_rgba(0,0,0,0.04)] border-2 border-slate-200/90 dark:border-slate-800 relative overflow-hidden w-auto min-w-0" id="tools-100">
 <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
 <div class="flex flex-col gap-2 max-w-2xl">
 <div class="flex flex-wrap items-center gap-2">
 <span class="px-3.5 py-1 rounded-full bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800 text-sm font-black tracking-wider uppercase flex items-center gap-1.5 shadow-sm">
-<span>🚀</span>
+<span><span class="mi" aria-hidden="true">rocket_launch</span></span>
 <span data-lang-en="Project 100 Tools Showcase" data-lang-ko="Project 100 Tools 대기획">Project 100 Tools 대기획</span>
 </span>
 <span class="px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-sm font-black shadow-sm" data-lang-en="Phase 1~10: 100 / 100 Fully Launched (100% Complete!)" data-lang-ko="Phase 1~10: 100 / 100 전체 론칭 완료 (100% 완주 대성공!)">
@@ -241,12 +241,12 @@
 </div>
 </div>
 </div>
-<!-- 🎮 100 TOOLS ARCADE STAGE & CAROUSEL SELECTOR -->
+<!--  100 TOOLS ARCADE STAGE & CAROUSEL SELECTOR -->
 <section class="mx-2 sm:mx-4 mb-10 rounded-3xl bg-white dark:bg-slate-900 border-2 border-slate-200/90 dark:border-slate-800 shadow-[0_15px_45px_rgba(0,0,0,0.05)] overflow-hidden text-slate-900 dark:text-white w-auto min-w-0 relative" id="arcade-showcase">
 <!-- Top Title Bar -->
 <div class="px-6 py-4 bg-slate-50/90 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700/80 flex flex-wrap items-center justify-between gap-3">
 <div class="flex items-center gap-3">
-<span class="text-2xl animate-bounce">🕹️</span>
+<span class="text-2xl animate-bounce"><span class="mi" aria-hidden="true">videogame_asset</span></span>
 <h2 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
 <span>STAGE SELECTOR</span> • <span data-lang-en="100 Tools Interactive Arcade" data-lang-ko="100대 도구 인터랙티브 아케이드">100대 도구 인터랙티브 아케이드</span>
 </h2>
@@ -256,11 +256,11 @@
 </div>
 <div class="flex items-center gap-2 flex-wrap">
 <button class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white text-sm font-black flex items-center gap-1.5 shadow-md active:scale-95 transition-all cursor-pointer" id="arcade-random-btn" title="100개 도구 중 무작위 추첨" type="button">
-<span class="text-sm">🎲</span>
+<span class="text-sm"><span class="mi" aria-hidden="true">casino</span></span>
 <span data-lang-en="Random Tool" data-lang-ko="랜덤 도구 뽑기">랜덤 도구 뽑기</span>
 </button>
 <button class="px-3.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-amber-50 dark:hover:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-300 dark:border-amber-700 text-sm font-black flex items-center gap-1.5 shadow-sm active:scale-95 transition-all cursor-pointer" id="arcade-random-stage-btn" title="10개 스테이지 무작위 이동" type="button">
-<span data-lang-en="🔄 Stage Shuffle" data-lang-ko="🔄 스테이지 셔플">🔄 스테이지 셔플</span>
+<span data-lang-en=" Stage Shuffle" data-lang-ko=" 스테이지 셔플"><span class="mi" aria-hidden="true">sync</span> 스테이지 셔플</span>
 </button>
 <span class="hidden md:inline-block text-sm font-semibold text-slate-500 dark:text-slate-400 ml-1">
 <span data-lang-en="Arrow Keys" data-lang-ko="방향키">방향키</span> <kbd class="px-1.5 py-0.5 rounded-lg bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 font-mono text-sm font-bold text-slate-700 dark:text-slate-200 shadow-sm">◀</kbd> <kbd class="px-1.5 py-0.5 rounded-lg bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 font-mono text-sm font-bold text-slate-700 dark:text-slate-200 shadow-sm">▶</kbd>
@@ -292,10 +292,10 @@
 </div>
 <div class="flex items-center gap-2 flex-wrap">
 <button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/60 dark:hover:bg-amber-900/80 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-sm font-bold transition-all shadow-sm active:scale-95 cursor-pointer" id="stage-shuffle-btn" title="현재 스테이지 안에서 다른 도구 랜덤 추천" type="button">
-<span data-lang-en="✨ Shuffle Tools" data-lang-ko="✨ 다른 도구 셔플">✨ 다른 도구 셔플</span>
+<span data-lang-en=" Shuffle Tools" data-lang-ko=" 다른 도구 셔플"><span class="mi" aria-hidden="true">auto_awesome</span> 다른 도구 셔플</span>
 </button>
 <a class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-sky-50 dark:hover:bg-slate-700 text-sky-700 dark:text-sky-300 border border-slate-200 dark:border-slate-700 text-sm font-bold transition-all shadow-sm" href="/category/cat01-work/" id="stage-hub-link">
-<span>🚀</span>
+<span><span class="mi" aria-hidden="true">rocket_launch</span></span>
 <span data-lang-en="View Theme Hub →" data-lang-ko="테마 서브랜딩 허브 보기 →" id="stage-hub-text">테마 서브랜딩 허브 보기 →</span>
 </a>
 <span class="text-sm font-mono font-black px-3.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 shadow-sm" id="current-tool-index">
@@ -314,7 +314,7 @@
 <div>
 <div class="flex items-center justify-between mb-4">
 <div class="flex items-center gap-3.5">
-<span class="text-4xl sm:text-5xl filter drop-shadow animate-game-bob" id="tool-hero-icon">📊</span>
+<span class="text-4xl sm:text-5xl filter drop-shadow animate-game-bob" id="tool-hero-icon"><span class="mi" aria-hidden="true">bar_chart</span></span>
 <div>
 <span class="text-sm font-mono font-extrabold text-sky-600 dark:text-sky-400 uppercase tracking-widest block" id="tool-hero-num">TOOL #01 // STAGE 01</span>
 <h4 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-0.5 leading-tight" id="tool-hero-title">가짜 엑셀 몰컴 뷰어</h4>
@@ -362,12 +362,12 @@
 </section>
 <div class="space-y-16 mt-8" id="tools-groups-container">
 <!-- ========================================== -->
-<!-- 🎯 CAT-01: K-직장인 생존 키트 (10 TOOLS) -->
+<!--  CAT-01: K-직장인 생존 키트 (10 TOOLS) -->
 <!-- ========================================== -->
 <section class="tool-group-section p-4 sm:p-7 rounded-2xl sm:rounded-3xl w-full min-w-0 bg-slate-50/80 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800/80 shadow-xs" data-group="cat01" id="group-cat01">
 <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-6 mb-6 border-b border-slate-200 dark:border-slate-800 gap-4">
 <div class="flex items-start sm:items-center gap-3.5">
-<span class="text-3xl sm:text-4xl p-2.5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm shrink-0">💼</span>
+<span class="text-3xl sm:text-4xl p-2.5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm shrink-0"><span class="mi" aria-hidden="true">work</span></span>
 <div>
 <div class="flex flex-wrap items-center gap-2 mb-1">
 <span class="text-sm font-mono font-bold px-2 py-0.5 rounded-full bg-sky-100 dark:bg-sky-950/60 text-primary border border-sky-200 dark:border-sky-800">CAT-01</span>
@@ -378,7 +378,7 @@
 </div>
 </div>
 <a class="self-start sm:self-center shrink-0 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-sky-500 text-sm font-bold text-slate-700 dark:text-slate-200 hover:text-primary transition-all flex items-center gap-1.5 shadow-sm" href="#arcade-showcase" onclick="if(window.selectArcadeCategory) window.selectArcadeCategory(0);">
-<span data-lang-en="🎮 View in Arcade" data-lang-ko="🎮 아케이드로 보기">🎮 아케이드로 보기</span>
+<span data-lang-en=" View in Arcade" data-lang-ko=" 아케이드로 보기"><span class="mi" aria-hidden="true">sports_esports</span> 아케이드로 보기</span>
 <span class="material-symbols-outlined text-sm">arrow_forward</span>
 </a>
 </div>
@@ -425,7 +425,7 @@
 <div>
 <div class="flex items-center justify-between gap-2 mb-2.5">
 <div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-700/60 border border-slate-200/70 dark:border-slate-600/50 flex items-center justify-center group-hover:scale-110 transition-transform shrink-0">
-<span class="text-xl leading-none">💩 💸</span>
+<span class="text-xl leading-none"><span class="mi" aria-hidden="true">sentiment_dissatisfied</span> <span class="mi" aria-hidden="true">payments</span></span>
 </div>
 <div class="flex items-center gap-1.5 flex-wrap justify-end">
 <span class="text-sm font-mono font-bold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">#03</span>
@@ -554,7 +554,7 @@
 <div>
 <div class="flex items-center justify-between gap-2 mb-2.5">
 <div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-700/60 border border-slate-200/70 dark:border-slate-600/50 flex items-center justify-center group-hover:scale-110 transition-transform shrink-0">
-<span class="text-xl leading-none">🎧 📊 🤝</span>
+<span class="text-xl leading-none"><span class="mi" aria-hidden="true">headphones</span> <span class="mi" aria-hidden="true">bar_chart</span> <span class="mi" aria-hidden="true">handshake</span></span>
 </div>
 <div class="flex items-center gap-1.5 flex-wrap justify-end">
 <span class="text-sm font-mono font-bold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">#10</span>
@@ -576,18 +576,18 @@
 <span class="toggle-label">나머지 7개 도구 펼쳐보기 (더보기)</span>
 </button>
 <a class="px-4 py-2 rounded-xl bg-sky-50 dark:bg-sky-950/60 hover:bg-primary hover:text-white border border-sky-200 dark:border-sky-800 text-sm font-bold text-primary dark:text-sky-300 flex items-center justify-center gap-1.5 transition-all shadow-xs" href="/category/cat01-work/">
-<span data-lang-en="🚀 Explore All 10 in CAT01 Hub" data-lang-ko="🚀 CAT01 전용 허브에서 10종 모두 보기">🚀 CAT01 전용 허브에서 10종 모두 보기</span>
+<span data-lang-en=" Explore All 10 in CAT01 Hub" data-lang-ko=" CAT01 전용 허브에서 10종 모두 보기"><span class="mi" aria-hidden="true">rocket_launch</span> CAT01 전용 허브에서 10종 모두 보기</span>
 <span class="material-symbols-outlined text-sm">arrow_forward</span>
 </a>
 </div>
 </section>
 <!-- ========================================== -->
-<!-- 🎯 CAT-02: 공직 & 행정 생존기 (10 TOOLS) -->
+<!--  CAT-02: 공직 & 행정 생존기 (10 TOOLS) -->
 <!-- ========================================== -->
 <section class="tool-group-section p-4 sm:p-7 rounded-2xl sm:rounded-3xl w-full min-w-0 bg-slate-50/80 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800/80 shadow-xs" data-group="cat02" id="group-cat02">
 <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-6 mb-6 border-b border-slate-200 dark:border-slate-800 gap-4">
 <div class="flex items-start sm:items-center gap-3.5">
-<span class="text-3xl sm:text-4xl p-2.5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm shrink-0">🏛️</span>
+<span class="text-3xl sm:text-4xl p-2.5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm shrink-0"><span class="mi" aria-hidden="true">account_balance</span></span>
 <div>
 <div class="flex flex-wrap items-center gap-2 mb-1">
 <span class="text-sm font-mono font-bold px-2 py-0.5 rounded-full bg-sky-100 dark:bg-sky-950/60 text-primary border border-sky-200 dark:border-sky-800">CAT-02</span>
@@ -598,7 +598,7 @@
 </div>
 </div>
 <a class="self-start sm:self-center shrink-0 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-sky-500 text-sm font-bold text-slate-700 dark:text-slate-200 hover:text-primary transition-all flex items-center gap-1.5 shadow-sm" href="#arcade-showcase" onclick="if(window.selectArcadeCategory) window.selectArcadeCategory(1);">
-<span data-lang-en="🎮 View in Arcade" data-lang-ko="🎮 아케이드로 보기">🎮 아케이드로 보기</span>
+<span data-lang-en=" View in Arcade" data-lang-ko=" 아케이드로 보기"><span class="mi" aria-hidden="true">sports_esports</span> 아케이드로 보기</span>
 <span class="material-symbols-outlined text-sm">arrow_forward</span>
 </a>
 </div>
@@ -795,18 +795,18 @@
 <span class="toggle-label">나머지 7개 도구 펼쳐보기 (더보기)</span>
 </button>
 <a class="px-4 py-2 rounded-xl bg-sky-50 dark:bg-sky-950/60 hover:bg-primary hover:text-white border border-sky-200 dark:border-sky-800 text-sm font-bold text-primary dark:text-sky-300 flex items-center justify-center gap-1.5 transition-all shadow-xs" href="/category/cat02-public/">
-<span data-lang-en="🚀 Explore All 10 in CAT02 Hub" data-lang-ko="🚀 CAT02 전용 허브에서 10종 모두 보기">🚀 CAT02 전용 허브에서 10종 모두 보기</span>
+<span data-lang-en=" Explore All 10 in CAT02 Hub" data-lang-ko=" CAT02 전용 허브에서 10종 모두 보기"><span class="mi" aria-hidden="true">rocket_launch</span> CAT02 전용 허브에서 10종 모두 보기</span>
 <span class="material-symbols-outlined text-sm">arrow_forward</span>
 </a>
 </div>
 </section>
 <!-- ========================================== -->
-<!-- 🎯 CAT-03: 캠퍼스 & Z/알파 세대 (10 TOOLS) -->
+<!--  CAT-03: 캠퍼스 & Z/알파 세대 (10 TOOLS) -->
 <!-- ========================================== -->
 <section class="tool-group-section p-4 sm:p-7 rounded-2xl sm:rounded-3xl w-full min-w-0 bg-slate-50/80 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800/80 shadow-xs" data-group="cat03" id="group-cat03">
 <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-6 mb-6 border-b border-slate-200 dark:border-slate-800 gap-4">
 <div class="flex items-start sm:items-center gap-3.5">
-<span class="text-3xl sm:text-4xl p-2.5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm shrink-0">🎓</span>
+<span class="text-3xl sm:text-4xl p-2.5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm shrink-0"><span class="mi" aria-hidden="true">school</span></span>
 <div>
 <div class="flex flex-wrap items-center gap-2 mb-1">
 <span class="text-sm font-mono font-bold px-2 py-0.5 rounded-full bg-sky-100 dark:bg-sky-950/60 text-primary border border-sky-200 dark:border-sky-800">CAT-03</span>
@@ -817,7 +817,7 @@
 </div>
 </div>
 <a class="self-start sm:self-center shrink-0 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-sky-500 text-sm font-bold text-slate-700 dark:text-slate-200 hover:text-primary transition-all flex items-center gap-1.5 shadow-sm" href="#arcade-showcase" onclick="if(window.selectArcadeCategory) window.selectArcadeCategory(2);">
-<span data-lang-en="🎮 View in Arcade" data-lang-ko="🎮 아케이드로 보기">🎮 아케이드로 보기</span>
+<span data-lang-en=" View in Arcade" data-lang-ko=" 아케이드로 보기"><span class="mi" aria-hidden="true">sports_esports</span> 아케이드로 보기</span>
 <span class="material-symbols-outlined text-sm">arrow_forward</span>
 </a>
 </div>
@@ -1014,18 +1014,18 @@
 <span class="toggle-label">나머지 7개 도구 펼쳐보기 (더보기)</span>
 </button>
 <a class="px-4 py-2 rounded-xl bg-sky-50 dark:bg-sky-950/60 hover:bg-primary hover:text-white border border-sky-200 dark:border-sky-800 text-sm font-bold text-primary dark:text-sky-300 flex items-center justify-center gap-1.5 transition-all shadow-xs" href="/category/cat03-campus/">
-<span data-lang-en="🚀 Explore All 10 in CAT03 Hub" data-lang-ko="🚀 CAT03 전용 허브에서 10종 모두 보기">🚀 CAT03 전용 허브에서 10종 모두 보기</span>
+<span data-lang-en=" Explore All 10 in CAT03 Hub" data-lang-ko=" CAT03 전용 허브에서 10종 모두 보기"><span class="mi" aria-hidden="true">rocket_launch</span> CAT03 전용 허브에서 10종 모두 보기</span>
 <span class="material-symbols-outlined text-sm">arrow_forward</span>
 </a>
 </div>
 </section>
 <!-- ========================================== -->
-<!-- 🎯 CAT-04: 밀리터리 & 국방 생존기 (10 TOOLS) -->
+<!--  CAT-04: 밀리터리 & 국방 생존기 (10 TOOLS) -->
 <!-- ========================================== -->
 <section class="tool-group-section p-4 sm:p-7 rounded-2xl sm:rounded-3xl w-full min-w-0 bg-slate-50/80 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800/80 shadow-xs" data-group="cat04" id="group-cat04">
 <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-6 mb-6 border-b border-slate-200 dark:border-slate-800 gap-4">
 <div class="flex items-start sm:items-center gap-3.5">
-<span class="text-3xl sm:text-4xl p-2.5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm shrink-0">🪖</span>
+<span class="text-3xl sm:text-4xl p-2.5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm shrink-0"><span class="mi" aria-hidden="true">military_tech</span></span>
 <div>
 <div class="flex flex-wrap items-center gap-2 mb-1">
 <span class="text-sm font-mono font-bold px-2 py-0.5 rounded-full bg-sky-100 dark:bg-sky-950/60 text-primary border border-sky-200 dark:border-sky-800">CAT-04</span>
@@ -1036,7 +1036,7 @@
 </div>
 </div>
 <a class="self-start sm:self-center shrink-0 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-sky-500 text-sm font-bold text-slate-700 dark:text-slate-200 hover:text-primary transition-all flex items-center gap-1.5 shadow-sm" href="#arcade-showcase" onclick="if(window.selectArcadeCategory) window.selectArcadeCategory(3);">
-<span data-lang-en="🎮 View in Arcade" data-lang-ko="🎮 아케이드로 보기">🎮 아케이드로 보기</span>
+<span data-lang-en=" View in Arcade" data-lang-ko=" 아케이드로 보기"><span class="mi" aria-hidden="true">sports_esports</span> 아케이드로 보기</span>
 <span class="material-symbols-outlined text-sm">arrow_forward</span>
 </a>
 </div>
@@ -1233,18 +1233,18 @@
 <span class="toggle-label">나머지 7개 도구 펼쳐보기 (더보기)</span>
 </button>
 <a class="px-4 py-2 rounded-xl bg-sky-50 dark:bg-sky-950/60 hover:bg-primary hover:text-white border border-sky-200 dark:border-sky-800 text-sm font-bold text-primary dark:text-sky-300 flex items-center justify-center gap-1.5 transition-all shadow-xs" href="/category/cat04-military/">
-<span data-lang-en="🚀 Explore All 10 in CAT04 Hub" data-lang-ko="🚀 CAT04 전용 허브에서 10종 모두 보기">🚀 CAT04 전용 허브에서 10종 모두 보기</span>
+<span data-lang-en=" Explore All 10 in CAT04 Hub" data-lang-ko=" CAT04 전용 허브에서 10종 모두 보기"><span class="mi" aria-hidden="true">rocket_launch</span> CAT04 전용 허브에서 10종 모두 보기</span>
 <span class="material-symbols-outlined text-sm">arrow_forward</span>
 </a>
 </div>
 </section>
 <!-- ========================================== -->
-<!-- 🎯 CAT-05: SNS & 인플루언서 랩 (10 TOOLS) -->
+<!--  CAT-05: SNS & 인플루언서 랩 (10 TOOLS) -->
 <!-- ========================================== -->
 <section class="tool-group-section p-4 sm:p-7 rounded-2xl sm:rounded-3xl w-full min-w-0 bg-slate-50/80 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800/80 shadow-xs" data-group="cat05" id="group-cat05">
 <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-6 mb-6 border-b border-slate-200 dark:border-slate-800 gap-4">
 <div class="flex items-start sm:items-center gap-3.5">
-<span class="text-3xl sm:text-4xl p-2.5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm shrink-0">📱</span>
+<span class="text-3xl sm:text-4xl p-2.5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm shrink-0"><span class="mi" aria-hidden="true">smartphone</span></span>
 <div>
 <div class="flex flex-wrap items-center gap-2 mb-1">
 <span class="text-sm font-mono font-bold px-2 py-0.5 rounded-full bg-sky-100 dark:bg-sky-950/60 text-primary border border-sky-200 dark:border-sky-800">CAT-05</span>
@@ -1255,7 +1255,7 @@
 </div>
 </div>
 <a class="self-start sm:self-center shrink-0 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-sky-500 text-sm font-bold text-slate-700 dark:text-slate-200 hover:text-primary transition-all flex items-center gap-1.5 shadow-sm" href="#arcade-showcase" onclick="if(window.selectArcadeCategory) window.selectArcadeCategory(4);">
-<span data-lang-en="🎮 View in Arcade" data-lang-ko="🎮 아케이드로 보기">🎮 아케이드로 보기</span>
+<span data-lang-en=" View in Arcade" data-lang-ko=" 아케이드로 보기"><span class="mi" aria-hidden="true">sports_esports</span> 아케이드로 보기</span>
 <span class="material-symbols-outlined text-sm">arrow_forward</span>
 </a>
 </div>
@@ -1347,7 +1347,7 @@
 </div>
 </div>
 <h4 class="text-base font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors mb-1 line-clamp-1" data-lang-en="30-Second Shorts &amp; Reels Script Condenser" data-lang-ko="쇼츠·릴스 30초 대본 압축기">쇼츠·릴스 30초 대본 압축기</h4>
-<p class="text-sm text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed" data-lang-en="Structures 30-second scripts with high-retention 3-second hooks and rapid-fire visual cues" data-lang-ko="0~3초 후킹과 빠른 전개로 시청 지속 시간을 극대화하는 숏폼 스크립터">후킹(0~3초) ➔ 3대 핵심 요약 ➔ 댓글 유도(CTA)로 어떤 주제든 딱 30초 숏폼 스크립트로 압축.</p>
+<p class="text-sm text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed" data-lang-en="Structures 30-second scripts with high-retention 3-second hooks and rapid-fire visual cues" data-lang-ko="0~3초 후킹과 빠른 전개로 시청 지속 시간을 극대화하는 숏폼 스크립터">후킹(0~3초) <span class="mi" aria-hidden="true">arrow_forward</span> 3대 핵심 요약 <span class="mi" aria-hidden="true">arrow_forward</span> 댓글 유도(CTA)로 어떤 주제든 딱 30초 숏폼 스크립트로 압축.</p>
 </div>
 <div class="mt-3.5 pt-2.5 border-t border-slate-100 dark:border-slate-700/60 flex items-center justify-between text-sm font-semibold text-slate-500 dark:text-slate-400 group-hover:text-primary transition-colors">
 <span data-lang-en="Launch" data-lang-ko="실행하기">실행하기</span>
@@ -1452,18 +1452,18 @@
 <span class="toggle-label">나머지 7개 도구 펼쳐보기 (더보기)</span>
 </button>
 <a class="px-4 py-2 rounded-xl bg-sky-50 dark:bg-sky-950/60 hover:bg-primary hover:text-white border border-sky-200 dark:border-sky-800 text-sm font-bold text-primary dark:text-sky-300 flex items-center justify-center gap-1.5 transition-all shadow-xs" href="/category/cat05-sns/">
-<span data-lang-en="🚀 Explore All 10 in CAT05 Hub" data-lang-ko="🚀 CAT05 전용 허브에서 10종 모두 보기">🚀 CAT05 전용 허브에서 10종 모두 보기</span>
+<span data-lang-en=" Explore All 10 in CAT05 Hub" data-lang-ko=" CAT05 전용 허브에서 10종 모두 보기"><span class="mi" aria-hidden="true">rocket_launch</span> CAT05 전용 허브에서 10종 모두 보기</span>
 <span class="material-symbols-outlined text-sm">arrow_forward</span>
 </a>
 </div>
 </section>
 <!-- ========================================== -->
-<!-- 🎯 CAT-06: AI & 미래 테크 샌드박스 (10 TOOLS) -->
+<!--  CAT-06: AI & 미래 테크 샌드박스 (10 TOOLS) -->
 <!-- ========================================== -->
 <section class="tool-group-section p-4 sm:p-7 rounded-2xl sm:rounded-3xl w-full min-w-0 bg-slate-50/80 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800/80 shadow-xs" data-group="cat06" id="group-cat06">
 <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-6 mb-6 border-b border-slate-200 dark:border-slate-800 gap-4">
 <div class="flex items-start sm:items-center gap-3.5">
-<span class="text-3xl sm:text-4xl p-2.5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm shrink-0">🤖</span>
+<span class="text-3xl sm:text-4xl p-2.5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm shrink-0"><span class="mi" aria-hidden="true">smart_toy</span></span>
 <div>
 <div class="flex flex-wrap items-center gap-2 mb-1">
 <span class="text-sm font-mono font-bold px-2 py-0.5 rounded-full bg-sky-100 dark:bg-sky-950/60 text-primary border border-sky-200 dark:border-sky-800">CAT-06</span>
@@ -1474,7 +1474,7 @@
 </div>
 </div>
 <a class="self-start sm:self-center shrink-0 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-sky-500 text-sm font-bold text-slate-700 dark:text-slate-200 hover:text-primary transition-all flex items-center gap-1.5 shadow-sm" href="#arcade-showcase" onclick="if(window.selectArcadeCategory) window.selectArcadeCategory(5);">
-<span data-lang-en="🎮 View in Arcade" data-lang-ko="🎮 아케이드로 보기">🎮 아케이드로 보기</span>
+<span data-lang-en=" View in Arcade" data-lang-ko=" 아케이드로 보기"><span class="mi" aria-hidden="true">sports_esports</span> 아케이드로 보기</span>
 <span class="material-symbols-outlined text-sm">arrow_forward</span>
 </a>
 </div>
@@ -1671,18 +1671,18 @@
 <span class="toggle-label">나머지 7개 도구 펼쳐보기 (더보기)</span>
 </button>
 <a class="px-4 py-2 rounded-xl bg-sky-50 dark:bg-sky-950/60 hover:bg-primary hover:text-white border border-sky-200 dark:border-sky-800 text-sm font-bold text-primary dark:text-sky-300 flex items-center justify-center gap-1.5 transition-all shadow-xs" href="/category/cat06-tech/">
-<span data-lang-en="🚀 Explore All 10 in CAT06 Hub" data-lang-ko="🚀 CAT06 전용 허브에서 10종 모두 보기">🚀 CAT06 전용 허브에서 10종 모두 보기</span>
+<span data-lang-en=" Explore All 10 in CAT06 Hub" data-lang-ko=" CAT06 전용 허브에서 10종 모두 보기"><span class="mi" aria-hidden="true">rocket_launch</span> CAT06 전용 허브에서 10종 모두 보기</span>
 <span class="material-symbols-outlined text-sm">arrow_forward</span>
 </a>
 </div>
 </section>
 <!-- ========================================== -->
-<!-- 🎯 CAT-07: 심리 & 멘탈 & 운명 도파민 (10 TOOLS) -->
+<!--  CAT-07: 심리 & 멘탈 & 운명 도파민 (10 TOOLS) -->
 <!-- ========================================== -->
 <section class="tool-group-section p-4 sm:p-7 rounded-2xl sm:rounded-3xl w-full min-w-0 bg-slate-50/80 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800/80 shadow-xs" data-group="cat07" id="group-cat07">
 <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-6 mb-6 border-b border-slate-200 dark:border-slate-800 gap-4">
 <div class="flex items-start sm:items-center gap-3.5">
-<span class="text-3xl sm:text-4xl p-2.5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm shrink-0">🔮</span>
+<span class="text-3xl sm:text-4xl p-2.5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm shrink-0"><span class="mi" aria-hidden="true">auto_awesome</span></span>
 <div>
 <div class="flex flex-wrap items-center gap-2 mb-1">
 <span class="text-sm font-mono font-bold px-2 py-0.5 rounded-full bg-sky-100 dark:bg-sky-950/60 text-primary border border-sky-200 dark:border-sky-800">CAT-07</span>
@@ -1693,7 +1693,7 @@
 </div>
 </div>
 <a class="self-start sm:self-center shrink-0 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-sky-500 text-sm font-bold text-slate-700 dark:text-slate-200 hover:text-primary transition-all flex items-center gap-1.5 shadow-sm" href="#arcade-showcase" onclick="if(window.selectArcadeCategory) window.selectArcadeCategory(6);">
-<span data-lang-en="🎮 View in Arcade" data-lang-ko="🎮 아케이드로 보기">🎮 아케이드로 보기</span>
+<span data-lang-en=" View in Arcade" data-lang-ko=" 아케이드로 보기"><span class="mi" aria-hidden="true">sports_esports</span> 아케이드로 보기</span>
 <span class="material-symbols-outlined text-sm">arrow_forward</span>
 </a>
 </div>
@@ -1890,18 +1890,18 @@
 <span class="toggle-label">나머지 7개 도구 펼쳐보기 (더보기)</span>
 </button>
 <a class="px-4 py-2 rounded-xl bg-sky-50 dark:bg-sky-950/60 hover:bg-primary hover:text-white border border-sky-200 dark:border-sky-800 text-sm font-bold text-primary dark:text-sky-300 flex items-center justify-center gap-1.5 transition-all shadow-xs" href="/category/cat07-mind/">
-<span data-lang-en="🚀 Explore All 10 in CAT07 Hub" data-lang-ko="🚀 CAT07 전용 허브에서 10종 모두 보기">🚀 CAT07 전용 허브에서 10종 모두 보기</span>
+<span data-lang-en=" Explore All 10 in CAT07 Hub" data-lang-ko=" CAT07 전용 허브에서 10종 모두 보기"><span class="mi" aria-hidden="true">rocket_launch</span> CAT07 전용 허브에서 10종 모두 보기</span>
 <span class="material-symbols-outlined text-sm">arrow_forward</span>
 </a>
 </div>
 </section>
 <!-- ========================================== -->
-<!-- 🎯 CAT-08: 기상천외 SF & 우주 도구 (10 TOOLS) -->
+<!--  CAT-08: 기상천외 SF & 우주 도구 (10 TOOLS) -->
 <!-- ========================================== -->
 <section class="tool-group-section p-4 sm:p-7 rounded-2xl sm:rounded-3xl w-full min-w-0 bg-slate-50/80 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800/80 shadow-xs" data-group="cat08" id="group-cat08">
 <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-6 mb-6 border-b border-slate-200 dark:border-slate-800 gap-4">
 <div class="flex items-start sm:items-center gap-3.5">
-<span class="text-3xl sm:text-4xl p-2.5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm shrink-0">🛸</span>
+<span class="text-3xl sm:text-4xl p-2.5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm shrink-0"><span class="mi" aria-hidden="true">satellite_alt</span></span>
 <div>
 <div class="flex flex-wrap items-center gap-2 mb-1">
 <span class="text-sm font-mono font-bold px-2 py-0.5 rounded-full bg-sky-100 dark:bg-sky-950/60 text-primary border border-sky-200 dark:border-sky-800">CAT-08</span>
@@ -1912,7 +1912,7 @@
 </div>
 </div>
 <a class="self-start sm:self-center shrink-0 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-sky-500 text-sm font-bold text-slate-700 dark:text-slate-200 hover:text-primary transition-all flex items-center gap-1.5 shadow-sm" href="#arcade-showcase" onclick="if(window.selectArcadeCategory) window.selectArcadeCategory(7);">
-<span data-lang-en="🎮 View in Arcade" data-lang-ko="🎮 아케이드로 보기">🎮 아케이드로 보기</span>
+<span data-lang-en=" View in Arcade" data-lang-ko=" 아케이드로 보기"><span class="mi" aria-hidden="true">sports_esports</span> 아케이드로 보기</span>
 <span class="material-symbols-outlined text-sm">arrow_forward</span>
 </a>
 </div>
@@ -2109,18 +2109,18 @@
 <span class="toggle-label">나머지 7개 도구 펼쳐보기 (더보기)</span>
 </button>
 <a class="px-4 py-2 rounded-xl bg-sky-50 dark:bg-sky-950/60 hover:bg-primary hover:text-white border border-sky-200 dark:border-sky-800 text-sm font-bold text-primary dark:text-sky-300 flex items-center justify-center gap-1.5 transition-all shadow-xs" href="/category/cat08-sf/">
-<span data-lang-en="🚀 Explore All 10 in CAT08 Hub" data-lang-ko="🚀 CAT08 전용 허브에서 10종 모두 보기">🚀 CAT08 전용 허브에서 10종 모두 보기</span>
+<span data-lang-en=" Explore All 10 in CAT08 Hub" data-lang-ko=" CAT08 전용 허브에서 10종 모두 보기"><span class="mi" aria-hidden="true">rocket_launch</span> CAT08 전용 허브에서 10종 모두 보기</span>
 <span class="material-symbols-outlined text-sm">arrow_forward</span>
 </a>
 </div>
 </section>
 <!-- ========================================== -->
-<!-- 🎯 CAT-09: 초경량 실전 일상 유틸리티 (10 TOOLS) -->
+<!--  CAT-09: 초경량 실전 일상 유틸리티 (10 TOOLS) -->
 <!-- ========================================== -->
 <section class="tool-group-section p-4 sm:p-7 rounded-2xl sm:rounded-3xl w-full min-w-0 bg-slate-50/80 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800/80 shadow-xs" data-group="cat09" id="group-cat09">
 <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-6 mb-6 border-b border-slate-200 dark:border-slate-800 gap-4">
 <div class="flex items-start sm:items-center gap-3.5">
-<span class="text-3xl sm:text-4xl p-2.5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm shrink-0">🛠️</span>
+<span class="text-3xl sm:text-4xl p-2.5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm shrink-0"><span class="mi" aria-hidden="true">construction</span></span>
 <div>
 <div class="flex flex-wrap items-center gap-2 mb-1">
 <span class="text-sm font-mono font-bold px-2 py-0.5 rounded-full bg-sky-100 dark:bg-sky-950/60 text-primary border border-sky-200 dark:border-sky-800">CAT-09</span>
@@ -2131,7 +2131,7 @@
 </div>
 </div>
 <a class="self-start sm:self-center shrink-0 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-sky-500 text-sm font-bold text-slate-700 dark:text-slate-200 hover:text-primary transition-all flex items-center gap-1.5 shadow-sm" href="#arcade-showcase" onclick="if(window.selectArcadeCategory) window.selectArcadeCategory(8);">
-<span data-lang-en="🎮 View in Arcade" data-lang-ko="🎮 아케이드로 보기">🎮 아케이드로 보기</span>
+<span data-lang-en=" View in Arcade" data-lang-ko=" 아케이드로 보기"><span class="mi" aria-hidden="true">sports_esports</span> 아케이드로 보기</span>
 <span class="material-symbols-outlined text-sm">arrow_forward</span>
 </a>
 </div>
@@ -2328,18 +2328,18 @@
 <span class="toggle-label">나머지 7개 도구 펼쳐보기 (더보기)</span>
 </button>
 <a class="px-4 py-2 rounded-xl bg-sky-50 dark:bg-sky-950/60 hover:bg-primary hover:text-white border border-sky-200 dark:border-sky-800 text-sm font-bold text-primary dark:text-sky-300 flex items-center justify-center gap-1.5 transition-all shadow-xs" href="/category/cat09-life/">
-<span data-lang-en="🚀 Explore All 10 in CAT09 Hub" data-lang-ko="🚀 CAT09 전용 허브에서 10종 모두 보기">🚀 CAT09 전용 허브에서 10종 모두 보기</span>
+<span data-lang-en=" Explore All 10 in CAT09 Hub" data-lang-ko=" CAT09 전용 허브에서 10종 모두 보기"><span class="mi" aria-hidden="true">rocket_launch</span> CAT09 전용 허브에서 10종 모두 보기</span>
 <span class="material-symbols-outlined text-sm">arrow_forward</span>
 </a>
 </div>
 </section>
 <!-- ========================================== -->
-<!-- 🎯 CAT-10: 킬링타임 & 감각 인터랙티브 토이 (10 TOOLS) -->
+<!--  CAT-10: 킬링타임 & 감각 인터랙티브 토이 (10 TOOLS) -->
 <!-- ========================================== -->
 <section class="tool-group-section p-4 sm:p-7 rounded-2xl sm:rounded-3xl w-full min-w-0 bg-slate-50/80 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800/80 shadow-xs" data-group="cat10" id="group-cat10">
 <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-6 mb-6 border-b border-slate-200 dark:border-slate-800 gap-4">
 <div class="flex items-start sm:items-center gap-3.5">
-<span class="text-3xl sm:text-4xl p-2.5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm shrink-0">🎮</span>
+<span class="text-3xl sm:text-4xl p-2.5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm shrink-0"><span class="mi" aria-hidden="true">sports_esports</span></span>
 <div>
 <div class="flex flex-wrap items-center gap-2 mb-1">
 <span class="text-sm font-mono font-bold px-2 py-0.5 rounded-full bg-sky-100 dark:bg-sky-950/60 text-primary border border-sky-200 dark:border-sky-800">CAT-10</span>
@@ -2350,7 +2350,7 @@
 </div>
 </div>
 <a class="self-start sm:self-center shrink-0 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-sky-500 text-sm font-bold text-slate-700 dark:text-slate-200 hover:text-primary transition-all flex items-center gap-1.5 shadow-sm" href="#arcade-showcase" onclick="if(window.selectArcadeCategory) window.selectArcadeCategory(9);">
-<span data-lang-en="🎮 View in Arcade" data-lang-ko="🎮 아케이드로 보기">🎮 아케이드로 보기</span>
+<span data-lang-en=" View in Arcade" data-lang-ko=" 아케이드로 보기"><span class="mi" aria-hidden="true">sports_esports</span> 아케이드로 보기</span>
 <span class="material-symbols-outlined text-sm">arrow_forward</span>
 </a>
 </div>
@@ -2547,18 +2547,18 @@
 <span class="toggle-label">나머지 7개 도구 펼쳐보기 (더보기)</span>
 </button>
 <a class="px-4 py-2 rounded-xl bg-sky-50 dark:bg-sky-950/60 hover:bg-primary hover:text-white border border-sky-200 dark:border-sky-800 text-sm font-bold text-primary dark:text-sky-300 flex items-center justify-center gap-1.5 transition-all shadow-xs" href="/category/cat10-toy/">
-<span data-lang-en="🚀 Explore All 10 in CAT10 Hub" data-lang-ko="🚀 CAT10 전용 허브에서 10종 모두 보기">🚀 CAT10 전용 허브에서 10종 모두 보기</span>
+<span data-lang-en=" Explore All 10 in CAT10 Hub" data-lang-ko=" CAT10 전용 허브에서 10종 모두 보기"><span class="mi" aria-hidden="true">rocket_launch</span> CAT10 전용 허브에서 10종 모두 보기</span>
 <span class="material-symbols-outlined text-sm">arrow_forward</span>
 </a>
 </div>
 </section>
 <!-- ========================================== -->
-<!-- ⚙️ 클래식 웹 유틸리티 & 생산성 도구 -->
+<!--  클래식 웹 유틸리티 & 생산성 도구 -->
 <!-- ========================================== -->
 <section class="tool-group-section p-3.5 sm:p-8 rounded-2xl sm:rounded-3xl w-full min-w-0 bg-slate-50/80 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800/80 shadow-sm" data-group="classic" id="group-classic">
 <div class="flex items-center justify-between pb-6 mb-6 border-b border-slate-200 dark:border-slate-800">
 <div class="flex items-center gap-3">
-<span class="text-3xl p-2.5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm">⚙️</span>
+<span class="text-3xl p-2.5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm"><span class="mi" aria-hidden="true">settings</span></span>
 <div>
 <h3 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">클래식 실용 유틸리티</h3>
 <p class="text-sm sm:text-sm text-slate-500 dark:text-slate-400">일상에서 가장 자주 찾는 검증된 필수 유틸리티 모음</p>
@@ -2626,12 +2626,12 @@
 </div>
 </section>
 <!-- ========================================== -->
-<!-- 🎲 미니 아케이드 게임 컬렉션 -->
+<!--  미니 아케이드 게임 컬렉션 -->
 <!-- ========================================== -->
 <section class="tool-group-section p-3.5 sm:p-8 rounded-2xl sm:rounded-3xl w-full min-w-0 bg-slate-50/80 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800/80 shadow-sm" data-group="games" id="group-games">
 <div class="flex items-center justify-between pb-6 mb-6 border-b border-slate-200 dark:border-slate-800">
 <div class="flex items-center gap-3">
-<span class="text-3xl p-2.5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm">🎲</span>
+<span class="text-3xl p-2.5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm"><span class="mi" aria-hidden="true">casino</span></span>
 <div>
 <h3 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">미니 아케이드 게임</h3>
 <p class="text-sm sm:text-sm text-slate-500 dark:text-slate-400">심심풀이와 재미, 내기용으로 완벽한 웹 브라우저 게임 모음</p>
@@ -2780,7 +2780,7 @@
 <div class="flex items-center justify-between pb-6">
 <div>
 <h3 class="text-text-main dark:text-white text-2xl font-black tracking-tight flex items-center gap-2">
-<span>🧠</span>
+<span><span class="mi" aria-hidden="true">psychology</span></span>
 <span data-lang-en="Popular Psychology &amp; Viral Tests" data-lang-ko="인기 심리 &amp; 바이럴 테스트 컬렉션">인기 심리 &amp; 바이럴 테스트 컬렉션</span>
 </h3>
 <p class="text-text-muted dark:text-slate-400 text-sm sm:text-sm mt-1" data-lang-en="Discover your hidden archetypes, workplace survival skills, and social battery in 10 questions." data-lang-ko="10~12문항으로 나의 숨겨진 성향, 직장 생존력, 소셜 배터리, 애착 스타일을 진단하고 인스타/카톡 카드를 공유해보세요.">10~12문항으로 나의 숨겨진 성향, 직장 생존력, 소셜 배터리, 애착 스타일을 진단하고 인스타/카톡 카드를 공유해보세요.</p>
@@ -2954,7 +2954,7 @@
 <div class="flex items-center justify-between pb-6">
 <div>
 <h3 class="text-text-main dark:text-white text-2xl font-black tracking-tight flex items-center gap-2">
-<span>📚</span>
+<span><span class="mi" aria-hidden="true">menu_book</span></span>
 <span data-lang-en="Featured Knowledge Guides" data-lang-ko="추천 지식 가이드 &amp; 칼럼">추천 지식 가이드 &amp; 칼럼</span>
 </h3>
 <p class="text-text-muted dark:text-slate-400 text-sm sm:text-sm mt-1" data-lang-en="In-depth editorial articles analyzing the math, science, and use-cases of our tools." data-lang-ko="도구의 수학적 원리, 컴퓨터 과학 이론, 실생활 활용법을 심층 분석한 전문 아티클입니다.">도구의 수학적 원리, 컴퓨터 과학 이론, 실생활 활용법을 심층 분석한 전문 아티클입니다.</p>
@@ -3029,7 +3029,7 @@
 <div id="footer-placeholder"></div>
 <script defer="" src="scripts/hero-3d.js"></script>
 <script defer="" src="scripts/app.js?v=325"></script>
-<script defer="" src="/framework/core.js?v=530"></script>
+<script defer="" src="/framework/core.js?v=531"></script>
 <script defer="" src="/language.js?v=320"></script>
 <script type="application/ld+json">
     [

@@ -106,7 +106,7 @@ document.addEventListener('DOMContentLoaded', () => {
     { std: "포기하지 않는 마음", genz: "중꺾마", stdFormal: "어려움 앞에서도 굴하지 않는 강인한 의지" },
     { std: "포기하지 마세요", genz: "중꺾마 가보자고", stdFormal: "용기를 잃지 마시고 끝까지 완수하시기 바랍니다." },
     { std: "불운이지만 긍정적으로", genz: "오히려 좋아 (완전 럭키비키잖아)", stdFormal: "위기를 전화위복의 기회로 삼는 긍정적 태도" },
-    { std: "긍정적으로 생각하면 오히려 좋다", genz: "완전 럭키비키잖아 🍀 오히려 좋아", stdFormal: "긍정적인 시각으로 재해석하면 도리어 유리합니다." },
+    { std: "긍정적으로 생각하면 오히려 좋다", genz: "완전 럭키비키잖아  오히려 좋아", stdFormal: "긍정적인 시각으로 재해석하면 도리어 유리합니다." },
     { std: "오히려 좋다", genz: "오히려 좋아 (완전 럭키비키잖아)", stdFormal: "전화위복의 좋은 상황입니다." },
     { std: "다 잘될 것이다", genz: "럭키비키하게 가보자고", stdFormal: "모든 일이 순조롭게 해결될 것입니다." },
     { std: "해봅시다", genz: "가보자고", stdFormal: "적극적으로 추진해 봅시다." },
@@ -239,12 +239,12 @@ document.addEventListener('DOMContentLoaded', () => {
   swapModeBtn.addEventListener('click', () => {
     mode = mode === 'toGenz' ? 'toStd' : 'toGenz';
     if (mode === 'toGenz') {
-      directionLabel.textContent = "표준어/꼰대어 ➔ Z세대 힙스터어";
+      directionLabel.textContent = "표준어/꼰대어  Z세대 힙스터어";
       inputLabel.textContent = "입력 문장 (표준어)";
       outputLabel.textContent = "번역 결과 (Z세대/알파어)";
       inputText.placeholder = "예: 오늘 여행 왔는데 풍경이 정말 멋있다. 다음에 또 오고 싶다.";
     } else {
-      directionLabel.textContent = "Z세대 슬랭 ➔ 어른/비즈니스 표준어";
+      directionLabel.textContent = "Z세대 슬랭  어른/비즈니스 표준어";
       inputLabel.textContent = "입력 문장 (Z세대 슬랭/알파어)";
       outputLabel.textContent = "번역 결과 (품격 있는 표준어/비즈니스)";
       inputText.placeholder = "예: 뷰 폼 미쳤다... 오늘 완전 럭키비키잖아. 담에 무조건 재방문 각 뜸 ㅋㅋㅋ";

@@ -136,7 +136,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         ₩ ${c.total.toLocaleString()}
                     </div>
                     <div class="text-sm font-bold ${isZero ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-500'}">
-                        ${isZero ? '🎉 잔액 0원! (완벽한 법카 털기)' : `잔액: ₩ ${c.remaining.toLocaleString()} 남음`}
+                        ${isZero ? ' 잔액 0원! (완벽한 법카 털기)' : `잔액: ₩ ${c.remaining.toLocaleString()} 남음`}
                     </div>
                 </div>
             `;

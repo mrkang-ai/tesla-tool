@@ -40,6 +40,10 @@ def sweep_html(text, stats):
         # 태그와 텍스트 분리
         for tok in re.split(r'(<[^>]*>)', part):
             if tok.startswith('<'):
+                if RAW.search(tok):
+                    n = len(RAW.findall(tok))
+                    stats['attr_removed'] += n
+                    tok = RAW.sub('', tok)
                 out.append(tok)
                 continue
             if not RAW.search(tok):
@@ -83,7 +87,7 @@ def main(argv):
                 if '/node_modules/' in s or '/build/' in s or '/assets/fonts/' in s:
                     continue
                 files.append(f)
-    stats = {'icons': 0, 'unmapped': [], 'script_removed': 0, 'js_removed': 0, 'changed': []}
+    stats = {'icons': 0, 'unmapped': [], 'script_removed': 0, 'js_removed': 0, 'attr_removed': 0, 'changed': []}
     for f in files:
         try:
             text = f.read_text(encoding='utf-8')
@@ -102,6 +106,7 @@ def main(argv):
     print('icons inserted:', stats['icons'])
     print('html script emoji removed:', stats['script_removed'])
     print('js emoji removed:', stats['js_removed'])
+    print('attr/comment emoji removed:', stats['attr_removed'])
     from collections import Counter
     c = Counter(stats['unmapped'])
     print('unmapped distinct:', len(c), '| total', sum(c.values()))

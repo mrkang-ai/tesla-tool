@@ -7,14 +7,14 @@ document.addEventListener('DOMContentLoaded', () => {
   let activeDemoTimeouts = [];
 
   const ANIMAL_INFO = {
-    cat: { name: '야옹이 오케스트라', icon: '🐱', sound: '야옹~🎶', hint: '도레미파솔에 맞춰 귀여운 고양이 울음소리가 울려 퍼집니다!' },
-    dog: { name: '댕댕이 오케스트라', icon: '🐶', sound: '멍멍!🎵', hint: '도레미파솔에 맞춰 활기찬 강아지 짖는 소리가 울려 퍼집니다!' },
-    duck: { name: '오리 오케스트라', icon: '🦆', sound: '꽥꽥!✨', hint: '도레미파솔에 맞춰 깜찍한 오리 꽥꽥 소리가 울려 퍼집니다!' },
-    frog: { name: '개구리 오케스트라', icon: '🐸', sound: '개굴!🌿', hint: '도레미파솔에 맞춰 통통 튀는 개구리 울음소리가 울려 퍼집니다!' },
-    cow: { name: '젖소 오케스트라', icon: '🐮', sound: '음메~🌾', hint: '도레미파솔에 맞춰 구수한 암소 음메 소리가 울려 퍼집니다!' },
-    sheep: { name: '아기양 오케스트라', icon: '🐑', sound: '메에~☁️', hint: '도레미파솔에 맞춰 포근한 아기양 메에 소리가 울려 퍼집니다!' },
-    pig: { name: '꿀꿀이 오케스트라', icon: '🐷', sound: '꿀꿀!🍎', hint: '도레미파솔에 맞춰 사랑스러운 돼지 꿀꿀 소리가 울려 퍼집니다!' },
-    rooster: { name: '꼬꼬댁 오케스트라', icon: '🐓', sound: '꼬끼오!☀️', hint: '도레미파솔에 맞춰 힘찬 수탉 꼬끼오 소리가 울려 퍼집니다!' }
+    cat: { name: '야옹이 오케스트라', icon: '', sound: '야옹~', hint: '도레미파솔에 맞춰 귀여운 고양이 울음소리가 울려 퍼집니다!' },
+    dog: { name: '댕댕이 오케스트라', icon: '', sound: '멍멍!', hint: '도레미파솔에 맞춰 활기찬 강아지 짖는 소리가 울려 퍼집니다!' },
+    duck: { name: '오리 오케스트라', icon: '', sound: '꽥꽥!', hint: '도레미파솔에 맞춰 깜찍한 오리 꽥꽥 소리가 울려 퍼집니다!' },
+    frog: { name: '개구리 오케스트라', icon: '', sound: '개굴!', hint: '도레미파솔에 맞춰 통통 튀는 개구리 울음소리가 울려 퍼집니다!' },
+    cow: { name: '젖소 오케스트라', icon: '', sound: '음메~', hint: '도레미파솔에 맞춰 구수한 암소 음메 소리가 울려 퍼집니다!' },
+    sheep: { name: '아기양 오케스트라', icon: '', sound: '메에~', hint: '도레미파솔에 맞춰 포근한 아기양 메에 소리가 울려 퍼집니다!' },
+    pig: { name: '꿀꿀이 오케스트라', icon: '', sound: '꿀꿀!', hint: '도레미파솔에 맞춰 사랑스러운 돼지 꿀꿀 소리가 울려 퍼집니다!' },
+    rooster: { name: '꼬꼬댁 오케스트라', icon: '', sound: '꼬끼오!', hint: '도레미파솔에 맞춰 힘찬 수탉 꼬끼오 소리가 울려 퍼집니다!' }
   };
 
   const DEMO_SONGS = {

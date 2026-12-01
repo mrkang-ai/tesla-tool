@@ -39,13 +39,13 @@ document.addEventListener('DOMContentLoaded', () => {
         emailProb.textContent = `${prob}%`;
 
         if (prob >= 80) {
-            emailVerdict.textContent = '🚨 "굳이 모여서 소중한 시간을 낭비한 전형적인 영혼 탈곡 회의"';
+            emailVerdict.textContent = ' "굳이 모여서 소중한 시간을 낭비한 전형적인 영혼 탈곡 회의"';
             emailVerdict.className = 'text-sm font-bold text-rose-600 dark:text-rose-400 px-3 py-1 rounded-full bg-rose-50 dark:bg-rose-950/40 border border-rose-200';
         } else if (prob >= 50) {
-            emailVerdict.textContent = '⚠️ "슬랙 스레드 몇 개로 충분히 합의 가능했던 미팅"';
+            emailVerdict.textContent = ' "슬랙 스레드 몇 개로 충분히 합의 가능했던 미팅"';
             emailVerdict.className = 'text-sm font-bold text-amber-600 dark:text-amber-400 px-3 py-1 rounded-full bg-amber-50 dark:bg-amber-950/40 border border-amber-200';
         } else {
-            emailVerdict.textContent = '✅ "실질적인 논의가 오간 나름 유익한 회의"';
+            emailVerdict.textContent = ' "실질적인 논의가 오간 나름 유익한 회의"';
             emailVerdict.className = 'text-sm font-bold text-emerald-600 dark:text-emerald-400 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200';
         }
 

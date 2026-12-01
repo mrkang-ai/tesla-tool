@@ -23,9 +23,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/style.css?v=440">
+    <link rel="stylesheet" href="/style.css?v=441">
   <link rel="canonical" href="https://tossgpt.online/tests/money-persona.html">
-  <link rel="stylesheet" href="/framework/core.css?v=440">
+  <link rel="stylesheet" href="/framework/core.css?v=441">
     <!-- Favicon & Mobile PWA -->
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -57,7 +57,7 @@
             <!-- 1. INTRO VIEW -->
             <div id="test-intro-section" class="text-center py-6 md:py-10 max-w-xl mx-auto">
                 <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-sm md:text-sm font-bold mb-5 border border-emerald-200 dark:border-emerald-800">
-                    <span>💰 머니 페르소나 진단</span>
+                    <span><span class="mi" aria-hidden="true">savings</span> 머니 페르소나 진단</span>
                     <span>•</span>
                     <span>소요 시간 1분 30초</span>
                 </div>
@@ -71,24 +71,24 @@
 
                 <div class="grid grid-cols-3 gap-3 mb-8 text-left">
                     <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 text-center">
-                        <span class="text-2xl mb-1 block">💳</span>
+                        <span class="text-2xl mb-1 block"><span class="mi" aria-hidden="true">credit_card</span></span>
                         <div class="text-sm text-slate-500 dark:text-slate-400">문항 수</div>
                         <div class="text-sm font-bold text-slate-800 dark:text-slate-200">총 8문항</div>
                     </div>
                     <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 text-center">
-                        <span class="text-2xl mb-1 block">🏷️</span>
+                        <span class="text-2xl mb-1 block"><span class="mi" aria-hidden="true">sell</span></span>
                         <div class="text-sm text-slate-500 dark:text-slate-400">결과 제공</div>
                         <div class="text-sm font-bold text-slate-800 dark:text-slate-200">소비 카드</div>
                     </div>
                     <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 text-center">
-                        <span class="text-2xl mb-1 block">✨</span>
+                        <span class="text-2xl mb-1 block"><span class="mi" aria-hidden="true">auto_awesome</span></span>
                         <div class="text-sm text-slate-500 dark:text-slate-400">참여 비용</div>
                         <div class="text-sm font-bold text-slate-800 dark:text-slate-200">무료 진단</div>
                     </div>
                 </div>
 
                 <button id="start-test-btn" class="w-full sm:w-auto px-10 py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-lg font-bold shadow-lg shadow-emerald-600/25 hover:shadow-emerald-600/40 transform hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer">
-                    머니 캐릭터 확인하기 👉
+                    머니 캐릭터 확인하기 <span class="mi" aria-hidden="true">arrow_forward</span>
                 </button>
             </div>
 
@@ -119,7 +119,7 @@
                 <div class="relative size-20 mx-auto mb-6">
                     <div class="absolute inset-0 rounded-full border-4 border-emerald-100 dark:border-slate-800"></div>
                     <div class="absolute inset-0 rounded-full border-4 border-emerald-600 border-t-transparent animate-spin"></div>
-                    <div class="absolute inset-0 flex items-center justify-center text-2xl animate-pulse">💰</div>
+                    <div class="absolute inset-0 flex items-center justify-center text-2xl animate-pulse"><span class="mi" aria-hidden="true">savings</span></div>
                 </div>
                 <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">소비 패턴 분석 중...</h3>
                 <p id="loading-status-msg" class="text-sm text-slate-500 dark:text-slate-400 animate-pulse">
@@ -131,7 +131,7 @@
             <div id="test-result-section" class="hidden max-w-2xl mx-auto py-2">
                 <div class="text-center mb-8">
                     <div class="size-24 rounded-3xl bg-gradient-to-br from-emerald-400 to-teal-700 mx-auto flex items-center justify-center text-5xl shadow-xl shadow-emerald-500/20 mb-4 transform hover:scale-105 transition-transform" id="result-emoji">
-                        🔒
+                        <span class="mi" aria-hidden="true">lock</span>
                     </div>
                     <span id="result-badge" class="inline-block px-4 py-1 rounded-full text-sm font-extrabold bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 mb-2">
                         짠테크 레벨 99
@@ -146,20 +146,20 @@
                 </div>
 
                 <div class="p-6 rounded-2xl bg-white dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 shadow-sm mb-6">
-                    <h3 class="text-sm font-bold text-slate-400 dark:text-slate-400 uppercase tracking-wider mb-3">🔍 소비 심리 심층 분석</h3>
+                    <h3 class="text-sm font-bold text-slate-400 dark:text-slate-400 uppercase tracking-wider mb-3"><span class="mi" aria-hidden="true">search</span> 소비 심리 심층 분석</h3>
                     <div id="result-description" class="text-sm md:text-base text-slate-700 dark:text-slate-200 leading-relaxed space-y-3"></div>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
                     <div class="p-5 rounded-2xl bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200/60 dark:border-emerald-800/40">
                         <h4 class="text-sm font-extrabold text-emerald-800 dark:text-emerald-300 uppercase mb-3 flex items-center gap-1.5">
-                            <span>✨</span> 나의 재테크 강점
+                            <span><span class="mi" aria-hidden="true">auto_awesome</span></span> 나의 재테크 강점
                         </h4>
                         <ul id="result-strengths" class="space-y-2"></ul>
                     </div>
                     <div class="p-5 rounded-2xl bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200/60 dark:border-amber-800/40">
                         <h4 class="text-sm font-extrabold text-amber-800 dark:text-amber-300 uppercase mb-3 flex items-center gap-1.5">
-                            <span>⚠️</span> 주의해야 할 소비 함정
+                            <span><span class="mi" aria-hidden="true">warning</span></span> 주의해야 할 소비 함정
                         </h4>
                         <ul id="result-cautions" class="space-y-2"></ul>
                     </div>
@@ -173,7 +173,7 @@
                 <div id="result-tool-recommend" class="mb-8"></div>
 
                 <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/80 text-center">
-                    <h4 class="text-sm font-bold text-slate-800 dark:text-slate-200 mb-4">📢 내 머니 캐릭터 공유하기</h4>
+                    <h4 class="text-sm font-bold text-slate-800 dark:text-slate-200 mb-4"><span class="mi" aria-hidden="true">campaign</span> 내 머니 캐릭터 공유하기</h4>
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
                         <button id="download-card-btn" class="flex items-center justify-center gap-2 p-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-bold text-sm shadow-md hover:brightness-110 active:scale-95 transition-all cursor-pointer">
                             <span class="material-symbols-outlined text-lg">image</span>
@@ -205,11 +205,11 @@
             <h3 class="text-lg font-bold text-slate-800 dark:text-slate-100 mb-3">소비 유형별 재테크 황금 공식</h3>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 not-prose mb-8">
                 <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700">
-                    <h4 class="font-bold text-sm text-emerald-600 dark:text-emerald-400 mb-1">💡 짠테크 자물쇠형: '행복 예산' 책정하기</h4>
+                    <h4 class="font-bold text-sm text-emerald-600 dark:text-emerald-400 mb-1"><span class="mi" aria-hidden="true">lightbulb</span> 짠테크 자물쇠형: '행복 예산' 책정하기</h4>
                     <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">무조건적인 억제는 결국 극단적인 보상 소비(탕진 폭식)를 유발합니다. 매달 죄책감 없이 자유롭게 쓸 수 있는 10%의 '도파민 예산'을 공식 배정하세요.</p>
                 </div>
                 <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700">
-                    <h4 class="font-bold text-emerald-600 dark:text-emerald-400 text-sm mb-1">💡 도파민 결제러형: 72시간 쿨링다운 법칙</h4>
+                    <h4 class="font-bold text-emerald-600 dark:text-emerald-400 text-sm mb-1"><span class="mi" aria-hidden="true">lightbulb</span> 도파민 결제러형: 72시간 쿨링다운 법칙</h4>
                     <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">충동구매 욕구가 들 때 결제 버튼을 누르기 전 장바구니에 담고 딱 72시간을 기다리세요. 충동 소비의 80%는 3일이 지나면 뇌의 도파민이 가라앉아 구매 욕구가 사라집니다.</p>
                 </div>
             </div>
@@ -320,7 +320,7 @@
                 results: {
                     'lock-saver': {
                         title: '10원 한 닢 자물쇠',
-                        emoji: '🔒',
+                        emoji: '',
                         badge: '짠테크 레벨 99 / 가계부 수호신',
                         tags: ['#짠테크마스터', '#쿠폰수집가', '#티끌모아태산', '#무지출챌린저'],
                         summary: '새는 돈 10원도 용납할 수 없다. 절약이 곧 최고의 재테크다!',
@@ -354,7 +354,7 @@
                     },
                     'flex-hunter': {
                         title: '기분파 도파민 결제러',
-                        emoji: '💳',
+                        emoji: '',
                         badge: '행복 추구 100% / 소확행 헌터',
                         tags: ['#월급은스쳐갈뿐', '#기분파쇼퍼', '#돈으로행복구매', '#스트레스는결제로'],
                         summary: '스트레스는 결제로 푼다! 오늘 나를 위로하는 건 오직 장바구니뿐.',
@@ -388,7 +388,7 @@
                     },
                     'ai-calculator': {
                         title: '가성비 계산기 AI',
-                        emoji: '🧮',
+                        emoji: '',
                         badge: '효율 추구 200% / 냉철한 비교 분석가',
                         tags: ['#최저가검색왕', '#단위당가격계산', '#가성비의화신', '#엑셀가계부'],
                         summary: '가격 대비 성능비가 0.1이라도 낮다면 절대 지갑을 열지 않는다.',
@@ -422,7 +422,7 @@
                     },
                     'future-planner': {
                         title: '미래 배당 플래너',
-                        emoji: '📈',
+                        emoji: '',
                         badge: '자산 증식 99% / 조기 은퇴 꿈나무',
                         tags: ['#복리의마법', '#파이어족꿈나무', '#투자분산러', '#자산빌더'],
                         summary: '소비 대신 자산을 산다. 돈이 나를 위해 일하게 만드는 시스템 구축!',
@@ -490,6 +490,6 @@
     }
     </script>
   <script src="/framework/share.js?v=100" defer></script>
-  <script src="/framework/core.js?v=530"></script>
+  <script src="/framework/core.js?v=531"></script>
 </body>
 </html>

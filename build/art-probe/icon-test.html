@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>icon glyph test</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+<style>
+body{background:#0b1220;color:#e2e8f0;font-family:system-ui,sans-serif;padding:24px}
+.material-symbols-outlined{font-family:'Material Symbols Outlined';font-weight:400;font-style:normal;font-size:28px;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;word-wrap:normal;direction:ltr;font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;vertical-align:middle}
+.cell{display:inline-flex;flex-direction:column;align-items:center;width:110px;margin:6px;padding:8px;background:#111a2e;border-radius:10px;font-size:11px;color:#94a3b8}
+</style></head><body>
+<div id="g"></div>
+<script>
+const names = ["construction","handyman","target","my_location","ads_click","work","account_balance","school","military_tech","shield","smartphone","smart_toy","auto_awesome","rocket_launch","sports_esports","casino","edit_note","image","grid_view","stairs","restaurant","attractions","back_hand","front_hand","savings","paid","psychology","credit_card","explore","eyeglasses","visibility","lightbulb","cookie","language","check","dark_mode","search","nutrition","diamond","bolt","gavel","public","palette","movie","music_note","photo_camera","calculate","translate","menu_book","toys","stadium","directions_car","flight","eco","water_drop","local_fire_department","celebration","emoji_events","redeem","qr_code_2"];
+document.getElementById('g').innerHTML = names.map(n=>`<div class="cell"><span class="material-symbols-outlined">${n}</span><span>${n}</span></div>`).join('');
+</script></body></html>

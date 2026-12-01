@@ -16,9 +16,9 @@ const historyLogElem = document.getElementById('history-log');
 
 const choiceKeys = ['rock', 'scissors', 'paper'];
 const choiceMap = {
-    rock: '✊',
-    scissors: '✌️',
-    paper: '✋'
+    rock: '',
+    scissors: '',
+    paper: ''
 };
 
 let totalRounds = 0;
@@ -61,8 +61,8 @@ function startGame() {
     resetCardStyles();
 
     // Reset hands view
-    userChoiceElem.textContent = '❔';
-    computerChoiceElem.textContent = '✊';
+    userChoiceElem.textContent = '';
+    computerChoiceElem.textContent = '';
 
     // Remove text transitions
     userChoiceElem.classList.remove('scale-110');
@@ -197,13 +197,13 @@ function updateStatusText(result) {
         resultTextElem.className = "text-xl font-black mt-4 text-primary animate-pulse leading-tight min-h-[32px]";
     } else if (gameState === 'RESULT') {
         if (result === 'win') {
-            resultTextElem.textContent = lang === 'en' ? 'YOU WIN! 🎉' : '승리했습니다! 🎉';
+            resultTextElem.textContent = lang === 'en' ? 'YOU WIN! ' : '승리했습니다! ';
             resultTextElem.className = "text-2xl font-black mt-4 text-emerald-500 leading-tight min-h-[32px]";
         } else if (result === 'lose') {
-            resultTextElem.textContent = lang === 'en' ? 'YOU LOSE... 😢' : '패배했습니다... 😢';
+            resultTextElem.textContent = lang === 'en' ? 'YOU LOSE... ' : '패배했습니다... ';
             resultTextElem.className = "text-2xl font-black mt-4 text-rose-500 leading-tight min-h-[32px]";
         } else {
-            resultTextElem.textContent = lang === 'en' ? 'DRAW! 🤝' : '무승부! 🤝';
+            resultTextElem.textContent = lang === 'en' ? 'DRAW! ' : '무승부! ';
             resultTextElem.className = "text-2xl font-black mt-4 text-amber-500 leading-tight min-h-[32px]";
         }
     }
@@ -218,7 +218,7 @@ function updateStartButtonLabel() {
         labelSpan.textContent = lang === 'en' ? 'Fighting...' : '대결 중...';
         iconSpan.textContent = 'sports_kabaddi';
     } else if (gameState === 'RESULT') {
-        labelSpan.textContent = lang === 'en' ? 'Play Again 🔄' : '다시 대결하기 🔄';
+        labelSpan.textContent = lang === 'en' ? 'Play Again ' : '다시 대결하기 ';
         iconSpan.textContent = 'replay';
     } else {
         labelSpan.textContent = lang === 'en' ? 'Start Game' : '게임 시작';

@@ -29,11 +29,11 @@ document.addEventListener('DOMContentLoaded', () => {
     etaTime.innerText = timeStr;
 
     if (seconds < 60) {
-      etaMetaphor.innerText = "⚡ 눈 깜짝할 사이에 끝납니다! 기지개 한 번 켜세요.";
+      etaMetaphor.innerText = " 눈 깜짝할 사이에 끝납니다! 기지개 한 번 켜세요.";
     } else if (seconds < 1200) {
-      etaMetaphor.innerText = "☕ 커피 한 잔 내리고 유튜브 쇼츠 몇 개 보면 완료됩니다.";
+      etaMetaphor.innerText = " 커피 한 잔 내리고 유튜브 쇼츠 몇 개 보면 완료됩니다.";
     } else {
-      etaMetaphor.innerText = "🍱 편안하게 밥 먹고 오거나 다른 게임 한 판 하고 오세요.";
+      etaMetaphor.innerText = " 편안하게 밥 먹고 오거나 다른 게임 한 판 하고 오세요.";
     }
   }
 

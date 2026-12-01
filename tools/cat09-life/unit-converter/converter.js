@@ -20,6 +20,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function updateFootball(m2) {
     const ratio = m2 / 7140;
-    fbText.innerText = `⚽ 국제 축구장 규격(7,140㎡)의 약 ${ratio.toFixed(3)}배 크기입니다.`;
+    fbText.innerText = ` 국제 축구장 규격(7,140㎡)의 약 ${ratio.toFixed(3)}배 크기입니다.`;
   }
 });

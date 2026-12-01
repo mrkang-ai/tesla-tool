@@ -132,7 +132,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 standbyProgressBadge.textContent = diffMs <= 0 ? '출근 전' : `근무 ${Math.round(progressPct)}%`;
             }
             if (standbyCountdownSub) {
-                standbyCountdownSub.textContent = remainMs <= 0 ? '🎉 퇴근 완료' : `퇴근까지 ${remainShort}`;
+                standbyCountdownSub.textContent = remainMs <= 0 ? ' 퇴근 완료' : `퇴근까지 ${remainShort}`;
             }
             if (standbyBar) {
                 standbyBar.style.width = `${progressPct}%`;
@@ -147,7 +147,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     standbyDigitalClock.textContent = `${h}:${m}:${s}`;
                 }
                 if (standbyRemainTime) {
-                    standbyRemainTime.textContent = remainMs <= 0 ? '🎉 수고하셨습니다! 퇴근!' : remainText;
+                    standbyRemainTime.textContent = remainMs <= 0 ? ' 수고하셨습니다! 퇴근!' : remainText;
                 }
             }
         }
@@ -480,7 +480,7 @@ document.addEventListener('DOMContentLoaded', () => {
             poopBtn.classList.replace('bg-rose-600', 'bg-amber-500');
             poopBtn.classList.replace('hover:bg-rose-700', 'hover:bg-amber-600');
             poopBtnText.textContent = '화장실 출발!';
-            alert(`쾌변 축하합니다! 🎉\n이번 화장실 타임 동안 회사가 회원님께 지불한 금액은 총 ${poopMoney.textContent} 입니다!`);
+            alert(`쾌변 축하합니다! \n이번 화장실 타임 동안 회사가 회원님께 지불한 금액은 총 ${poopMoney.textContent} 입니다!`);
         }
     });
 
@@ -497,13 +497,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 window.ToolBoxShare.openModal({
                     title: '초정밀 실시간 연봉 초시계',
                     subtitle: '오늘의 실시간 획득 급여 & 커피값 영수증',
-                    badge: '💸 실시간 금융 치료',
+                    badge: ' 실시간 금융 치료',
                     metrics: [
                         { label: '오늘 번 돈', value: `₩ ${earnedStr}`, highlight: true },
                         { label: '초당 단가', value: `₩ ${secondRate.toFixed(2)}/초`, highlight: false },
                         { label: '통상 시급', value: `₩ ${Math.round(hourlyRate).toLocaleString()}/시`, highlight: false }
                     ],
-                    quote: `☕ 오늘 현재 아메리카노 약 ${coffees}잔 적립 완료!\n숨만 쉬어도 1초마다 통장에 돈이 꽂히고 있습니다. 노동의 고통을 실시간 금융 숫자로 치유하세요.`
+                    quote: ` 오늘 현재 아메리카노 약 ${coffees}잔 적립 완료!\n숨만 쉬어도 1초마다 통장에 돈이 꽂히고 있습니다. 노동의 고통을 실시간 금융 숫자로 치유하세요.`
                 });
             }
         });

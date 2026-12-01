@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const rankData = {
     private: {
-      avatar: "😳",
+      avatar: "",
       title: "이등병 (Private)",
       badge: "긴장도 100%",
       catchphrase: '"이병! 홍! 길! 동! 잘못 들었습니다?!"',
@@ -23,7 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
       strict: 100, savvy: 5, freedom: 2
     },
     corporal1: {
-      avatar: "😮‍💨",
+      avatar: "‍",
       title: "일등병 (Private First Class)",
       badge: "피로도 95%",
       catchphrase: '"제가 하겠습니다! 후임들아 내 뒤로 모여라."',
@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
       strict: 75, savvy: 50, freedom: 25
     },
     corporal2: {
-      avatar: "😎",
+      avatar: "",
       title: "상등병 (Corporal)",
       badge: "전투력 Max",
       catchphrase: '"야, 밑에 애들 관리 똑바로 안 하냐? PX나 가자."',
@@ -39,7 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
       strict: 40, savvy: 85, freedom: 70
     },
     sergeant: {
-      avatar: "😴",
+      avatar: "",
       title: "병장 (Sergeant)",
       badge: "신선 모드",
       catchphrase: '"아.. 오늘 점호 열외 아니었냐? 건드리지 마라."',
@@ -47,7 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
       strict: 5, savvy: 99, freedom: 98
     },
     nco: {
-      avatar: "💸",
+      avatar: "",
       title: "전문하사 (Staff Sergeant Temptation)",
       badge: "영혼 계약",
       catchphrase: '"중대장님이 6개월만 더 하면 월급 250 준다는데..."',
