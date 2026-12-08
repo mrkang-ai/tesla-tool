@@ -17,6 +17,7 @@ const DRY = process.argv.includes("--dry");
 // 설명이 제목과 겹쳐 다시 만든 페이지 — 캐시(1년 immutable) 때문에 파일명을 바꿔야 한다
 const ONLY_ARG = (process.argv.find((a) => a.startsWith("--only=")) || "").slice(7);
 const ONLY = ONLY_ARG ? new Set(ONLY_ARG.split(",").map((x) => x.trim()).filter(Boolean)) : null;
+const V3 = process.argv.includes("--v3");
 const REGEN2 = new Set([
   "about", "privacy", "terms",
   "guides-decision-making-tools", "guides-game-theory-and-psychology", "guides-lotto-mathematics",
@@ -75,54 +76,54 @@ function esc(s) {
 
 function template({ title, desc, cat, rgb, kicker }) {
   const [r, g, b] = rgb.split(",").map(Number);
+  const grad = `linear-gradient(90deg, rgb(${r},${g},${b}), #6366f1)`;
   return `<!doctype html><html><head><meta charset="utf-8"><style>
   *{margin:0;padding:0;box-sizing:border-box}
-  body{width:1200px;height:630px;overflow:hidden;
+  body{width:1200px;height:630px;overflow:hidden;position:relative;
     font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;
-    background:#0a0f1a;color:#fff;position:relative}
-  .glow{position:absolute;width:900px;height:900px;border-radius:50%;
-    left:-260px;top:-420px;
-    background:radial-gradient(circle, rgba(${r},${g},${b},.55) 0%, rgba(${r},${g},${b},.12) 45%, transparent 70%)}
-  .glow2{position:absolute;width:600px;height:600px;border-radius:50%;
-    right:-180px;bottom:-260px;
-    background:radial-gradient(circle, rgba(${r},${g},${b},.30) 0%, transparent 65%)}
-  .grain{position:absolute;inset:0;opacity:.5;
-    background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
-                     linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
-    background-size:60px 60px}
-  .bar{position:absolute;left:0;top:0;width:14px;height:100%;background:rgb(${r},${g},${b})}
-  .wrap{position:relative;padding:76px 84px 0 104px;height:100%;display:flex;flex-direction:column}
-  .pill{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;
-    padding:10px 20px;border-radius:999px;font-size:22px;font-weight:700;letter-spacing:.2px;
-    color:rgb(${r},${g},${b});background:rgba(${r},${g},${b},.14);
-    border:1px solid rgba(${r},${g},${b},.45)}
-  .dot{width:9px;height:9px;border-radius:50%;background:rgb(${r},${g},${b})}
-  .mid{margin-top:auto;margin-bottom:auto;padding-top:6px}
-  h1{font-size:${title.length > 30 ? 50 : title.length > 22 ? 60 : title.length > 15 ? 70 : 80}px;
-    line-height:1.18;font-weight:800;letter-spacing:-1.5px;
-    word-break:keep-all;overflow-wrap:break-word;
-    text-shadow:0 6px 40px rgba(0,0,0,.5);max-width:960px;
+    color:#0f172a;background:linear-gradient(135deg,#ffffff 0%,#eef7ff 60%,#e2f0ff 100%)}
+  .dots{position:absolute;inset:0;
+    background-image:radial-gradient(rgba(15,23,42,.055) 1.4px, transparent 1.4px);
+    background-size:22px 22px;background-position:6px 6px}
+  .card{position:absolute;inset:28px;background:#fff;border-radius:40px;
+    border:1.5px solid #e2eefb;overflow:hidden;
+    box-shadow:0 18px 44px rgba(15,23,42,.10), 0 30px 90px rgba(2,132,199,.13);
+    display:flex;flex-direction:column}
+  .bar{height:8px;flex:0 0 8px;background:${grad}}
+  .wrap{padding:38px 58px 40px;display:flex;flex-direction:column;flex:1}
+  .head{display:flex;align-items:center;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:16px}
+  .mark{width:62px;height:62px;border-radius:18px;background:${grad};color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800}
+  .bname{font-size:33px;font-weight:800;letter-spacing:-.5px;line-height:1.1}
+  .bsub{font-size:16px;font-weight:600;color:#64748b;margin-top:3px}
+  .pill{display:inline-flex;align-items:center;gap:9px;padding:9px 18px;border-radius:999px;
+    font-size:18px;font-weight:700;color:#0369a1;background:#eaf6ff;border:1.5px solid #bae6fd;
+    max-width:420px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dot{width:8px;height:8px;border-radius:50%;background:rgb(${r},${g},${b});flex:0 0 8px}
+  .mid{margin-top:26px;flex:1;display:flex;flex-direction:column;justify-content:center}
+  h1{font-size:${title.length > 34 ? 46 : title.length > 26 ? 54 : title.length > 18 ? 62 : 70}px;
+    line-height:1.16;font-weight:800;letter-spacing:-1.6px;color:#0f172a;
+    word-break:keep-all;overflow-wrap:break-word;max-width:1000px;
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  p{margin-top:24px;font-size:27px;line-height:1.5;color:#a9b6cc;max-width:910px;
+  p{margin-top:16px;font-size:25px;line-height:1.45;font-weight:600;color:#64748b;max-width:940px;
     word-break:keep-all;overflow-wrap:break-word;
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .foot{margin-top:34px;margin-bottom:54px;display:flex;align-items:center;
-    justify-content:space-between;max-width:1000px}
-  .brand{display:flex;align-items:center;gap:14px;font-size:30px;font-weight:800}
-  .mark{width:44px;height:44px;border-radius:12px;background:rgb(${r},${g},${b});
-    display:flex;align-items:center;justify-content:center;font-size:24px}
-  .url{color:#7f8ea8;font-size:24px;font-weight:600}
-  .tag{font-size:21px;color:#8b9ab4;border:1px solid rgba(255,255,255,.16);
-    padding:8px 16px;border-radius:10px}
+  .foot{display:flex;align-items:center;justify-content:space-between;margin-top:18px}
+  .url{font-size:22px;font-weight:700;color:rgb(${r},${g},${b})}
+  .tag{font-size:17px;font-weight:600;color:#94a3b8}
   </style></head><body>
-  <div class="glow"></div><div class="glow2"></div><div class="grain"></div><div class="bar"></div>
-  <div class="wrap">
-    <div class="pill"><span class="dot"></span>${esc(cat || kicker || "ToolBox")}</div>
-    <div class="mid"><h1>${esc(title)}</h1><p>${esc(desc)}</p></div>
-    <div class="foot">
-      <div class="brand"><div class="mark">🛠️</div>ToolBox</div>
-      <div class="tag">무료 · 회원가입 없음</div>
-      <div class="url">tossgpt.online</div>
+  <div class="dots"></div>
+  <div class="card"><div class="bar"></div>
+    <div class="wrap">
+      <div class="head">
+        <div class="brand"><div class="mark">T</div>
+          <div><div class="bname">ToolBox</div><div class="bsub">100+ 무료 도구</div></div>
+        </div>
+        <div class="pill"><span class="dot"></span>${esc(cat || kicker || "ToolBox")}</div>
+      </div>
+      <div class="mid"><h1>${esc(title)}</h1><p>${esc(desc)}</p></div>
+      <div class="foot"><div class="url">tossgpt.online</div><div class="tag">무료 · 회원가입 없음</div></div>
     </div>
   </div></body></html>`;
 }
@@ -188,7 +189,7 @@ for (const f of files) {
   title = cleanTitle(title);
   if (slug === "home") title = "100+ 스마트 도구 · 10대 테마";
   const desc2 = cleanTitle(desc);
-  jobs.push({ rel, slug, title, desc: desc2, cat: kicker, rgb, out: `images/og/${slug}${REGEN2.has(slug) ? "-v2" : ""}.jpg` });
+  jobs.push({ rel, slug, title, desc: desc2, cat: kicker, rgb, out: `images/og/${slug}${V3 ? "-v3" : REGEN2.has(slug) ? "-v2" : ""}.jpg` });
 }
 
 const jobsRun = ONLY ? jobs.filter((j) => ONLY.has(j.slug)) : jobs;

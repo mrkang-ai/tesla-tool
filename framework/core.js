@@ -282,6 +282,67 @@
         return false;
     }
 
+    // --- 4-Zone Shell Sync: 페이지 바탕 밝기를 재서 헤더/푸터 톤을 결정 ---
+    function _parseRgb(str) {
+        if (!str) return null;
+        const m = String(str).match(/rgba?\(([^)]+)\)/i);
+        if (!m) return null;
+        const p = m[1].split(',').map(v => parseFloat(v));
+        if (p.length < 3) return null;
+        const alpha = p.length > 3 ? p[3] : 1;
+        if (alpha === 0) return null; // 투명 배경은 상속 대상
+        return { r: p[0], g: p[1], b: p[2] };
+    }
+
+    function _bodyGroundColor() {
+        let node = document.body;
+        while (node) {
+            const c = _parseRgb(getComputedStyle(node).backgroundColor);
+            if (c) return c;
+            node = node.parentElement;
+        }
+        return null;
+    }
+
+    function syncShellLuminance() {
+        try {
+            const root = document.documentElement;
+            const ground = _bodyGroundColor();
+            let dark;
+            if (!ground) {
+                dark = root.classList.contains('dark') || !!root.dataset.theme && root.dataset.theme === 'dark';
+            } else {
+                const lum = 0.2126 * ground.r + 0.7152 * ground.g + 0.0722 * ground.b;
+                dark = lum < 132; // sRGB 상대휘도 임계값: 어두운 바탕 판정
+            }
+            const next = dark ? 'dark' : 'light';
+            if (root.dataset.shell !== next) root.dataset.shell = next;
+            return next;
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function watchShellLuminance() {
+        syncShellLuminance();
+        let queued = false;
+        const requeue = () => {
+            if (queued) return;
+            queued = true;
+            requestAnimationFrame(() => {
+                queued = false;
+                syncShellLuminance();
+            });
+        };
+        try {
+            const mo = new MutationObserver(requeue);
+            mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'style', 'data-theme'] });
+            if (document.body) mo.observe(document.body, { attributes: true, attributeFilter: ['class', 'style'] });
+            setTimeout(requeue, 300);
+            setTimeout(requeue, 1200);
+        } catch (e) { /* noop */ }
+    }
+
     async function fetchAndMount(url, candidateIds, callback) {
         let targetEl = null;
         for (const id of candidateIds) {
@@ -333,6 +394,17 @@
             if (INLINE_FALLBACKS[fallbackKey]) {
                 targetEl.innerHTML = INLINE_FALLBACKS[fallbackKey];
             }
+        }
+
+        // --- 4-Zone Shell Sync: 헤더 · 푸터를 현재 페이지 바탕색에 맞춘다 ---
+        try {
+            const shellNode = targetEl.querySelector('header') || targetEl.querySelector('footer');
+            if (shellNode) {
+                shellNode.classList.add(shellNode.tagName.toLowerCase() === 'header' ? 'site-header' : 'site-footer');
+                syncShellLuminance();
+            }
+        } catch (shellErr) {
+            console.warn('[ToolBox Framework] Shell sync skipped:', shellErr);
         }
 
         if (callback) {
@@ -1297,41 +1369,27 @@
         },
 
         generateCardCanvas(options) {
+            /* ── B2 라이트 페이퍼 (확정 시안) ──────────────────────────
+               원칙: 배경은 옅게, 글자는 크게, 요소는 적게.
+               작은 크기(300~96px)로 줄여도 제목·핵심 수치가 살아남도록
+               정보 위계를 '제목 → 수치 → 인용 → 주소' 순으로 고정한다. */
             const isStory = options.ratio === '9:16';
-            const width = 1080;
-            const height = isStory ? 1920 : 1080;
+            const W = 1080;
+            const H = isStory ? 1920 : 1080;
             const canvas = document.createElement('canvas');
-            canvas.width = width;
-            canvas.height = height;
+            canvas.width = W;
+            canvas.height = H;
             const ctx = canvas.getContext('2d');
 
-            // 1. Rich Dark Studio Gradient Background
-            const bgGrad = ctx.createLinearGradient(0, 0, width, height);
-            bgGrad.addColorStop(0, '#0a0f1d');
-            bgGrad.addColorStop(0.5, '#111827');
-            bgGrad.addColorStop(1, '#030712');
-            ctx.fillStyle = bgGrad;
-            ctx.fillRect(0, 0, width, height);
+            const FONT = "'Pretendard Variable','Pretendard','Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif";
+            const INK = '#0f172a';
+            const SUB = '#64748b';
+            const MUTE = '#94a3b8';
+            const LINE = '#e2eefb';
+            const ACC = '#0284c7';
+            const ACC2 = '#6366f1';
 
-            // 2. Subtle Glow Orbs
-            const orb1 = ctx.createRadialGradient(width * 0.85, height * 0.18, 50, width * 0.85, height * 0.18, 500);
-            orb1.addColorStop(0, 'rgba(14, 165, 233, 0.28)');
-            orb1.addColorStop(1, 'rgba(14, 165, 233, 0)');
-            ctx.fillStyle = orb1;
-            ctx.beginPath();
-            ctx.arc(width * 0.85, height * 0.18, 500, 0, Math.PI * 2);
-            ctx.fill();
-
-            const orb2 = ctx.createRadialGradient(width * 0.15, height * 0.82, 50, width * 0.15, height * 0.82, 450);
-            orb2.addColorStop(0, 'rgba(99, 102, 241, 0.22)');
-            orb2.addColorStop(1, 'rgba(99, 102, 241, 0)');
-            ctx.fillStyle = orb2;
-            ctx.beginPath();
-            ctx.arc(width * 0.15, height * 0.82, 450, 0, Math.PI * 2);
-            ctx.fill();
-
-            // Helper: Rounded Rect
-            const drawRoundRect = (x, y, w, h, r, fill, stroke) => {
+            const roundRect = (x, y, w, h, r, fill, stroke, lw) => {
                 ctx.beginPath();
                 ctx.moveTo(x + r, y);
                 ctx.arcTo(x + w, y, x + w, y + h, r);
@@ -1340,175 +1398,263 @@
                 ctx.arcTo(x, y, x + w, y, r);
                 ctx.closePath();
                 if (fill) { ctx.fillStyle = fill; ctx.fill(); }
-                if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 2; ctx.stroke(); }
+                if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw || 2; ctx.stroke(); }
+            };
+            const wrap = (text, maxW, font) => {
+                const out = [];
+                ctx.save();
+                ctx.font = font;
+                const paras = String(text).split('\n');
+                paras.forEach((para, pi) => {
+                    if (pi > 0) out.push('');   /* 문단 사이 한 줄 띄움 */
+                    if (!para) { out.push(''); return; }
+                    /* 단어(공백) 단위로 먼저 끊고, 한 단어가 폭을 넘을 때만 글자 단위로 자른다 */
+                    let line = '';
+                    para.split(' ').forEach((word) => {
+                        const cand = line ? line + ' ' + word : word;
+                        if (ctx.measureText(cand).width <= maxW) { line = cand; return; }
+                        if (line) { out.push(line); line = ''; }
+                        if (ctx.measureText(word).width <= maxW) { line = word; return; }
+                        for (const ch of word) {
+                            if (ctx.measureText(line + ch).width > maxW && line) { out.push(line); line = ch; }
+                            else line += ch;
+                        }
+                    });
+                    if (line) out.push(line);
+                });
+                ctx.restore();
+                return out;
+            };
+            const clampLines = (lines, max, maxW, font) => {
+                const cut = lines.slice(0, max);
+                if (lines.length > cut.length) {
+                    let last = cut[cut.length - 1] || '';
+                    ctx.save();
+                    ctx.font = font;
+                    while (last.length > 1 && ctx.measureText(last + '…').width > maxW) last = last.slice(0, -1);
+                    ctx.restore();
+                    cut[cut.length - 1] = last + '…';
+                }
+                return cut;
             };
 
-            // Outer Frame Card Border
-            drawRoundRect(40, 40, width - 80, height - 80, 40, 'rgba(255, 255, 255, 0.02)', 'rgba(255, 255, 255, 0.08)');
+            /* 1) 배경 — 흰색 → 연한 하늘, 미세 격자 */
+            const bg = ctx.createLinearGradient(0, 0, W, H);
+            bg.addColorStop(0, '#ffffff');
+            bg.addColorStop(1, '#e9f4ff');
+            ctx.fillStyle = bg;
+            ctx.fillRect(0, 0, W, H);
+            ctx.fillStyle = 'rgba(15,23,42,.045)';
+            for (let y = 16; y < H; y += 22) {
+                for (let x = 16; x < W; x += 22) {
+                    ctx.beginPath();
+                    ctx.arc(x, y, 1.6, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
 
-            // Brand Header
+            /* 2) 카드 본체 — 2겹 그림자 */
+            const CARD_X = 40, CARD_Y = 40, CARD_W = W - 80, CARD_H = H - 80, CARD_R = 48;
             ctx.save();
-            ctx.fillStyle = '#0ea5e9';
-            drawRoundRect(80, 80, 52, 52, 16, '#0ea5e9');
+            ctx.shadowColor = 'rgba(15,23,42,.10)';
+            ctx.shadowBlur = 24;
+            ctx.shadowOffsetY = 8;
+            roundRect(CARD_X, CARD_Y, CARD_W, CARD_H, CARD_R, '#ffffff');
+            ctx.restore();
+            ctx.save();
+            ctx.shadowColor = 'rgba(2,132,199,.14)';
+            ctx.shadowBlur = 60;
+            ctx.shadowOffsetY = 22;
+            roundRect(CARD_X, CARD_Y, CARD_W, CARD_H, CARD_R, 'rgba(255,255,255,.001)');
+            ctx.restore();
+            roundRect(CARD_X, CARD_Y, CARD_W, CARD_H, CARD_R, null, LINE, 2);
+
+            /* 3) 상단 그라디언트 띠 (카드 모서리에 맞춰 자름) */
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(CARD_X + CARD_R, CARD_Y);
+            ctx.arcTo(CARD_X + CARD_W, CARD_Y, CARD_X + CARD_W, CARD_Y + CARD_H, CARD_R);
+            ctx.arcTo(CARD_X + CARD_W, CARD_Y + CARD_H, CARD_X, CARD_Y + CARD_H, CARD_R);
+            ctx.arcTo(CARD_X, CARD_Y + CARD_H, CARD_X, CARD_Y, CARD_R);
+            ctx.arcTo(CARD_X, CARD_Y, CARD_X + CARD_W, CARD_Y, CARD_R);
+            ctx.closePath();
+            ctx.clip();
+            const barG = ctx.createLinearGradient(CARD_X, 0, CARD_X + CARD_W, 0);
+            barG.addColorStop(0, '#38bdf8');
+            barG.addColorStop(0.45, '#0ea5e9');
+            barG.addColorStop(1, ACC2);
+            ctx.fillStyle = barG;
+            ctx.fillRect(CARD_X, CARD_Y, CARD_W, 10);
+            ctx.restore();
+
+            /* 4) 브랜드 헤더 */
+            const PAD_L = 88;
+            const markY = CARD_Y + 52;
+            const markG = ctx.createLinearGradient(PAD_L, markY, PAD_L + 88, markY + 88);
+            markG.addColorStop(0, '#38bdf8');
+            markG.addColorStop(1, ACC);
+            roundRect(PAD_L, markY, 88, 88, 26, markG);
             ctx.fillStyle = '#ffffff';
-            ctx.font = 'bold 30px sans-serif';
+            ctx.font = `800 46px ${FONT}`;
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
-            // [emoji removed] canvas font icon dropped
+            ctx.fillText('T', PAD_L + 44, markY + 47);
 
             ctx.textAlign = 'left';
-            ctx.font = 'bold 36px sans-serif';
-            ctx.fillStyle = '#ffffff';
-            ctx.fillText('ToolBox', 148, 102);
-            ctx.font = 'bold 22px sans-serif';
-            ctx.fillStyle = '#0ea5e9';
-            ctx.fillText('100+ 온라인 스마트 도구', 148, 130);
+            ctx.textBaseline = 'alphabetic';
+            ctx.fillStyle = INK;
+            ctx.font = `800 44px ${FONT}`;
+            ctx.fillText('ToolBox', PAD_L + 112, markY + 40);
+            ctx.fillStyle = SUB;
+            ctx.font = `600 26px ${FONT}`;
+            ctx.fillText('100+ 무료 도구', PAD_L + 112, markY + 78);
 
-            // Badge Pill
             if (options.badge) {
-                ctx.font = 'bold 24px sans-serif';
-                const badgeText = options.badge;
-                const badgeWidth = ctx.measureText(badgeText).width + 36;
-                drawRoundRect(width - 80 - badgeWidth, 86, badgeWidth, 46, 23, 'rgba(14, 165, 233, 0.15)', 'rgba(14, 165, 233, 0.4)');
-                ctx.fillStyle = '#38bdf8';
+                ctx.font = `700 26px ${FONT}`;
+                const bw = ctx.measureText(options.badge).width + 52;
+                const bh = 56;
+                const bx = CARD_X + CARD_W - PAD_L - bw;
+                roundRect(bx, markY + 16, bw, bh, 28, '#eaf6ff', '#bae6fd', 2);
+                ctx.fillStyle = '#0369a1';
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
-                ctx.fillText(badgeText, width - 80 - badgeWidth / 2, 109);
-            }
-            ctx.restore();
-
-            // Main Content Area Start Y
-            let currentY = isStory ? 260 : 190;
-
-            // Title
-            ctx.save();
-            ctx.textAlign = 'left';
-            ctx.font = '800 52px sans-serif';
-            ctx.fillStyle = '#ffffff';
-            ctx.fillText(options.title || 'ToolBox 결과 카드', 80, currentY);
-            currentY += 45;
-
-            // Subtitle
-            if (options.subtitle) {
-                ctx.font = '500 28px sans-serif';
-                ctx.fillStyle = '#94a3b8';
-                ctx.fillText(options.subtitle, 80, currentY);
-                currentY += 55;
-            } else {
-                currentY += 30;
-            }
-            ctx.restore();
-
-            // Bottom band reserved for QR + short URL + watermark (V3/V5)
-            const bandH = isStory ? 340 : 260;
-            const bandTop = height - bandH;
-
-            // Glass Container Card
-            const cardHeight = bandTop - currentY - 56;
-            drawRoundRect(80, currentY, width - 160, cardHeight, 32, 'rgba(255, 255, 255, 0.04)', 'rgba(255, 255, 255, 0.12)');
-
-            // Pre-wrap quote (레이아웃 측정용)
-            const LINE_H = 42;
-            const textWidth = width - 260;
-            let quoteLines = [];
-            if (options.quote) {
-                ctx.save();
-                ctx.font = '600 28px sans-serif';
-                options.quote.split('\n').forEach(paragraph => {
-                    let curLine = '';
-                    for (let c of paragraph) {
-                        if (ctx.measureText(curLine + c).width > textWidth) {
-                            quoteLines.push(curLine);
-                            curLine = c;
-                        } else {
-                            curLine += c;
-                        }
-                    }
-                    if (curLine) quoteLines.push(curLine);
-                });
-                ctx.restore();
+                ctx.fillText(options.badge, bx + bw / 2, markY + 16 + bh / 2 + 1);
+                ctx.textAlign = 'left';
+                ctx.textBaseline = 'alphabetic';
             }
 
-            const metricsBlockH = (options.metrics && options.metrics.length > 0) ? 156 : 0;
-            const quoteContentH = quoteLines.length * LINE_H + 56;
-            let innerY = currentY + 36;
-            if (isStory) {
-                innerY = currentY + Math.max(36, Math.floor((cardHeight - metricsBlockH - quoteContentH) / 2) - 24);
+            /* 5) 레이아웃 예산 — 제목·타일 크기를 단계적으로 줄여 인용 공간을 확보
+               (제목 2줄 + 수치 타일 + 긴 인용이 한 장에 들어가야 하므로
+                고정 좌표 대신 '조합'을 먼저 고른 뒤 그린다) */
+            const CONTENT_W = CARD_W - PAD_L * 2;
+            const titleText = options.title || 'ToolBox 결과 카드';
+            const subFont = `600 34px ${FONT}`;
+            const subLines = options.subtitle
+                ? clampLines(wrap(options.subtitle, CONTENT_W, subFont), 2, CONTENT_W, subFont)
+                : [];
+            const metrics = Array.isArray(options.metrics) ? options.metrics.slice(0, 3) : [];
+
+            const bandH = isStory ? 330 : 268;
+            const bandTop = CARD_Y + CARD_H - bandH - 24;
+            const contentBottom = bandTop - 28;
+
+            let LAY = null;
+            for (const combo of [[76, 138, 54], [70, 128, 52], [64, 120, 50], [58, 112, 48]]) {
+                const fs = combo[0], th = combo[1], gapT = combo[2];
+                const tf = `800 ${fs}px ${FONT}`;
+                const tl = clampLines(wrap(titleText, CONTENT_W, tf), 2, CONTENT_W, tf);
+                const lead = Math.round(fs * (isStory ? 1.24 : 1.18));
+                let yy = markY + 178 + (tl.length - 1) * lead + gapT + (tl.length === 1 ? 10 : 0);
+                if (subLines.length) yy += (subLines.length - 1) * 46 + 54;
+                const est = contentBottom - (yy + (metrics.length ? th + 26 : 0));
+                LAY = { fs: fs, tf: tf, tl: tl, th: th, gapT: gapT, lead: lead, est: est };
+                if (!options.quote || est >= 170) break;
             }
 
-            // Metrics Box (Key highlight stats)
-            if (options.metrics && options.metrics.length > 0) {
-                const metricCount = options.metrics.length;
-                const colWidth = (width - 160 - 40 - (metricCount - 1) * 20) / metricCount;
-                options.metrics.forEach((m, idx) => {
-                    const boxX = 100 + idx * (colWidth + 20);
-                    drawRoundRect(boxX, innerY, colWidth, 124, 20, 'rgba(15, 23, 42, 0.6)', 'rgba(255, 255, 255, 0.08)');
+            /* 6) 제목 · 부제 */
+            let y = markY + 178;
+            ctx.fillStyle = INK;
+            ctx.font = LAY.tf;
+            LAY.tl.forEach((ln, i) => ctx.fillText(ln, PAD_L, y + i * LAY.lead));
+            y += (LAY.tl.length - 1) * LAY.lead + LAY.gapT + (LAY.tl.length === 1 ? 10 : 0);
+            if (subLines.length) {
+                ctx.fillStyle = SUB;
+                ctx.font = subFont;
+                subLines.forEach((ln, i) => ctx.fillText(ln, PAD_L, y + i * 46));
+                y += (subLines.length - 1) * 46 + 54;
+            }
 
+            /* 7) 핵심 수치 타일 */
+            const tileH = LAY.th;
+            let blockTop = y;
+            if (isStory || !options.quote) {
+                /* 9:16 이거나 인용이 없으면 남는 세로 공간에 블록을 가운데 놓는다
+                   (아래가 텅 비어 보이는 것 방지) */
+                const quoteFontTmp = `600 34px ${FONT}`;
+                const qLinesTmp = options.quote ? wrap(options.quote, CONTENT_W - 96, quoteFontTmp).length : 0;
+                const needH = (metrics.length ? tileH + 26 : 0) + (qLinesTmp ? Math.min(qLinesTmp, 8) * 52 + 96 : 0);
+                blockTop = Math.max(y, y + Math.floor((contentBottom - y - needH) / 2));
+            }
+            let cursor = blockTop;
+            if (metrics.length) {
+                const gap = 24;
+                const tw = (CONTENT_W - gap * (metrics.length - 1)) / metrics.length;
+                metrics.forEach((m, i) => {
+                    const tx = PAD_L + i * (tw + gap);
+                    roundRect(tx, cursor, tw, tileH, 28, '#f4f9ff', '#dbeafe', 2);
                     ctx.save();
                     ctx.textAlign = 'center';
-                    ctx.font = 'bold 23px sans-serif';
-                    ctx.fillStyle = '#94a3b8';
-                    ctx.fillText(m.label, boxX + colWidth / 2, innerY + 40);
-
-                    ctx.font = '800 37px sans-serif';
-                    ctx.fillStyle = m.highlight ? '#38bdf8' : '#ffffff';
-                    ctx.fillText(m.value, boxX + colWidth / 2, innerY + 94);
+                    ctx.fillStyle = SUB;
+                    ctx.font = `600 26px ${FONT}`;
+                    ctx.fillText(String(m.label || ''), tx + tw / 2, cursor + 50);
+                    ctx.fillStyle = m.highlight ? ACC : '#0b2a4a';
+                    ctx.font = `800 ${isStory ? 56 : 52}px ${FONT}`;
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(String(m.value || ''), tx + tw / 2, cursor + 96);
                     ctx.restore();
                 });
-                innerY += 156;
+                cursor += tileH + 26;
             }
 
-            // Quote Box
+            /* 8) 인용/본문 박스 */
             if (options.quote) {
-                const quoteTop = innerY;
-                const quoteBottom = currentY + cardHeight - 26;
-                const availH = quoteBottom - quoteTop;
-                const maxLines = Math.max(2, Math.floor((availH - 56) / LINE_H));
-                let shownLines = quoteLines.slice(0, maxLines);
-                if (quoteLines.length > shownLines.length) {
-                    let last = shownLines[shownLines.length - 1];
-                    while (last.length > 1 && ctx.measureText(last + '…').width > textWidth) {
-                        last = last.slice(0, -1);
+                /* 인용 박스는 '남은 높이'를 절대 넘지 않는다.
+                   제목이 2줄이면 공간이 줄어드므로 글자를 단계적으로 줄이고,
+                   한 줄도 안 들어가면 박스를 아예 그리지 않는다(밴드 침범 방지). */
+                const boxPadY = 28;
+                const availH = contentBottom - cursor;
+                let qFont = null, qLH = 0, maxLines = 0, raw = [];
+                for (const cand of [[34, 50], [29, 44], [25, 38]]) {
+                    const fnt = `600 ${cand[0]}px ${FONT}`;
+                    const lh = cand[1];
+                    const cap = Math.floor((availH - boxPadY * 2) / lh);
+                    if (cap >= 1) {
+                        qFont = fnt; qLH = lh; maxLines = cap;
+                        raw = wrap(options.quote, CONTENT_W - 96, fnt);
+                        if (raw.length <= cap) break;
                     }
-                    shownLines[shownLines.length - 1] = last + '…';
                 }
-                const quoteBoxHeight = isStory ? Math.min(availH, shownLines.length * LINE_H + 56) : availH;
-                drawRoundRect(100, quoteTop, width - 200, quoteBoxHeight, 20, 'rgba(14, 165, 233, 0.08)', 'rgba(14, 165, 233, 0.25)');
-
-                ctx.save();
-                ctx.font = '600 28px sans-serif';
-                ctx.fillStyle = '#e2e8f0';
-                const contentH = shownLines.length * LINE_H;
-                const padTop = Math.max(46, Math.floor((quoteBoxHeight - contentH) / 2 + 10));
-                shownLines.forEach((line, lIdx) => {
-                    ctx.fillText(line, 130, quoteTop + padTop + lIdx * LINE_H);
-                });
-                ctx.restore();
+                if (qFont) {
+                    const lines = clampLines(raw, maxLines, CONTENT_W - 96, qFont);
+                    const boxH = Math.min(availH, lines.length * qLH + boxPadY * 2);
+                    roundRect(PAD_L, cursor, CONTENT_W, boxH, 32, '#ffffff', LINE, 2);
+                    const accentG = ctx.createLinearGradient(0, cursor, 0, cursor + boxH);
+                    accentG.addColorStop(0, '#38bdf8');
+                    accentG.addColorStop(1, ACC2);
+                    roundRect(PAD_L, cursor + 20, 8, Math.max(10, boxH - 40), 4, accentG);
+                    ctx.fillStyle = '#334155';
+                    ctx.font = qFont;
+                    lines.forEach((ln, i) => ctx.fillText(ln, PAD_L + 48, cursor + boxPadY + 34 + i * qLH));
+                    cursor += boxH + 24;
+                }
+            } else if (!metrics.length) {
+                ctx.fillStyle = MUTE;
+                ctx.font = `600 30px ${FONT}`;
+                ctx.fillText('결과를 이미지로 저장해 보세요', PAD_L, cursor + 40);
             }
 
-            // ---- Bottom band: QR + short URL + watermark (V3/V5) ----
+            /* 9) QR · 주소 밴드 */
             const shareUrl = this.getShareUrl(options);
-            const qrSize = isStory ? 156 : 136;
-            const qrX = 80;
-            const qrY = bandTop + 24;
-
-            drawRoundRect(qrX, qrY, qrSize, qrSize, 18, '#ffffff');
-            const qrInner = qrSize - 24;
+            const qrSize = isStory ? 168 : 156;
+            const qrX = PAD_L;
+            const qrY = bandTop + 12;
+            roundRect(qrX, qrY, qrSize, qrSize, 24, '#ffffff', LINE, 2);
+            const qrInner = qrSize - 28;
             const qrCv = this._qrCanvas(shareUrl, qrInner);
             if (qrCv) {
-                ctx.drawImage(qrCv, qrX + 12, qrY + 12, qrInner, qrInner);
+                ctx.drawImage(qrCv, qrX + 14, qrY + 14, qrInner, qrInner);
             } else {
                 ctx.save();
-                ctx.fillStyle = '#0f172a';
-                ctx.font = 'bold 24px sans-serif';
+                ctx.fillStyle = INK;
+                ctx.font = `800 26px ${FONT}`;
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
                 ctx.fillText('QR', qrX + qrSize / 2, qrY + qrSize / 2);
                 ctx.restore();
             }
 
-            const textX = qrX + qrSize + 30;
-            const textMax = width - 80 - textX;
+            const textX = qrX + qrSize + 40;
+            const textMax = CARD_X + CARD_W - PAD_L - textX;
             const host = shareUrl.replace(/^https?:\/\//, '').split('/')[0];
             const pathRaw = shareUrl.replace(/^https?:\/\/[^/]+/, '').replace(/\/index\.html$/, '/').replace(/^\//, '');
             const pathLabel = pathRaw && pathRaw !== '/' ? pathRaw.replace(/\?r=.*$/, '') : '100+ 무료 도구';
@@ -1516,49 +1662,157 @@
             ctx.save();
             ctx.textAlign = 'left';
             ctx.textBaseline = 'alphabetic';
-
-            // 1) 브랜드 도메인 크게
-            let hostFont = 34;
-            ctx.font = `800 ${hostFont}px sans-serif`;
-            while (ctx.measureText(host).width > textMax && hostFont > 20) {
+            let hostFont = 40;
+            ctx.font = `800 ${hostFont}px ${FONT}`;
+            while (ctx.measureText(host).width > textMax && hostFont > 22) {
                 hostFont -= 2;
-                ctx.font = `800 ${hostFont}px sans-serif`;
+                ctx.font = `800 ${hostFont}px ${FONT}`;
             }
-            ctx.fillStyle = '#f8fafc';
-            ctx.fillText(host, textX, qrY + 52);
+            ctx.fillStyle = '#0b2a4a';
+            ctx.fillText(host, textX, qrY + 62);
 
-            // 2) 경로(작게, 필요 시 말줄임)
-            ctx.font = '600 20px sans-serif';
+            ctx.font = `600 24px ${FONT}`;
             let pathOut = pathLabel;
-            while (ctx.measureText(pathOut + '…').width > textMax && pathOut.length > 3) {
-                pathOut = pathOut.slice(0, -1);
-            }
+            while (ctx.measureText(pathOut + '…').width > textMax && pathOut.length > 3) pathOut = pathOut.slice(0, -1);
             if (pathOut !== pathLabel) pathOut += '…';
-            ctx.fillStyle = '#94a3b8';
-            ctx.fillText(pathOut, textX, qrY + 86);
+            ctx.fillStyle = SUB;
+            ctx.fillText(pathOut, textX, qrY + 104);
 
-            // 3) 스캔 안내
-            ctx.font = '600 21px sans-serif';
-            ctx.fillStyle = '#64748b';
-            ctx.fillText('카메라로 스캔하면 결과가 그대로 열려요', textX, qrY + 122);
+            ctx.font = `600 24px ${FONT}`;
+            let hint = '카메라로 스캔하면 결과가 그대로 열려요';
+            while (ctx.measureText(hint).width > textMax && hint.length > 6) hint = hint.slice(0, -1);
+            ctx.fillStyle = MUTE;
+            ctx.fillText(hint === '카메라로 스캔하면 결과가 그대로 열려요' ? hint : hint.trim() + '…', textX, qrY + 146);
             ctx.restore();
 
-            // Footer watermark & timestamp
+            /* 10) 바닥 워터마크 */
+            const footY = CARD_Y + CARD_H - 44;
             ctx.save();
-            const footerY = height - 56;
-            ctx.font = '700 24px sans-serif';
-            ctx.fillStyle = '#38bdf8';
             ctx.textAlign = 'left';
-            ctx.fillText('tossgpt.online', 80, footerY);
-
-            ctx.textAlign = 'right';
-            ctx.font = '600 22px sans-serif';
-            ctx.fillStyle = '#475569';
+            ctx.fillStyle = ACC;
+            ctx.font = `700 26px ${FONT}`;
+            ctx.fillText('tossgpt.online', PAD_L, footY);
             const now = new Date();
-            const timeStr = `${now.getFullYear()}.${String(now.getMonth()+1).padStart(2,'0')}.${String(now.getDate()).padStart(2,'0')}`;
-            ctx.fillText(timeStr, width - 80, footerY);
+            ctx.textAlign = 'right';
+            ctx.fillStyle = MUTE;
+            ctx.font = `600 24px ${FONT}`;
+            ctx.fillText(`${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, '0')}.${String(now.getDate()).padStart(2, '0')}`,
+                CARD_X + CARD_W - PAD_L, footY);
             ctx.restore();
 
+            return canvas;
+        },
+
+        /* ── 소형 전용 카드(400px) ─────────────────────────────────
+           썸네일·즐겨찾기처럼 96~160px로 보이는 자리용.
+           큰 카드를 줄이면 6px 글자가 되므로, 처음부터 작게 그려
+           축소율을 낮추고 요소를 '브랜드 + 제목 + 핵심 수치'로 줄인다. */
+        generateCompactCanvas(options = {}) {
+            const S = 400;
+            const canvas = document.createElement('canvas');
+            canvas.width = S;
+            canvas.height = S;
+            const ctx = canvas.getContext('2d');
+            const FONT = "'Pretendard Variable','Pretendard','Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif";
+            const roundRect = (x, y, w, h, r, fill, stroke, lw) => {
+                ctx.beginPath();
+                ctx.moveTo(x + r, y);
+                ctx.arcTo(x + w, y, x + w, y + h, r);
+                ctx.arcTo(x + w, y + h, x, y + h, r);
+                ctx.arcTo(x, y + h, x, y, r);
+                ctx.arcTo(x, y, x + w, y, r);
+                ctx.closePath();
+                if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+                if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw || 2; ctx.stroke(); }
+            };
+
+            const bg = ctx.createLinearGradient(0, 0, S, S);
+            bg.addColorStop(0, '#ffffff');
+            bg.addColorStop(1, '#e9f4ff');
+            ctx.fillStyle = bg;
+            ctx.fillRect(0, 0, S, S);
+            ctx.fillStyle = 'rgba(15,23,42,.04)';
+            for (let y = 10; y < S; y += 16) for (let x = 10; x < S; x += 16) ctx.fillRect(x, y, 1.4, 1.4);
+
+            const X = 16, Y = 16, CW = S - 32, CH = S - 32, R = 26;
+            ctx.save();
+            ctx.shadowColor = 'rgba(15,23,42,.10)'; ctx.shadowBlur = 12; ctx.shadowOffsetY = 4;
+            roundRect(X, Y, CW, CH, R, '#ffffff');
+            ctx.restore();
+            roundRect(X, Y, CW, CH, R, null, '#e2eefb', 2);
+
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(X + R, Y);
+            ctx.arcTo(X + CW, Y, X + CW, Y + CH, R);
+            ctx.arcTo(X + CW, Y + CH, X, Y + CH, R);
+            ctx.arcTo(X, Y + CH, X, Y, R);
+            ctx.arcTo(X, Y, X + CW, Y, R);
+            ctx.closePath();
+            ctx.clip();
+            const barG = ctx.createLinearGradient(X, 0, X + CW, 0);
+            barG.addColorStop(0, '#38bdf8'); barG.addColorStop(0.45, '#0ea5e9'); barG.addColorStop(1, '#6366f1');
+            ctx.fillStyle = barG;
+            ctx.fillRect(X, Y, CW, 7);
+            ctx.restore();
+
+            const markG = ctx.createLinearGradient(40, 36, 86, 82);
+            markG.addColorStop(0, '#38bdf8'); markG.addColorStop(1, '#0284c7');
+            roundRect(40, 36, 46, 46, 13, markG);
+            ctx.fillStyle = '#fff';
+            ctx.font = `800 24px ${FONT}`;
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.fillText('T', 63, 60);
+            ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+            ctx.fillStyle = '#0f172a'; ctx.font = `800 26px ${FONT}`;
+            ctx.fillText('ToolBox', 100, 68);
+            ctx.fillStyle = '#64748b'; ctx.font = `600 15px ${FONT}`;
+            ctx.fillText(options.badge ? String(options.badge) : '100+ 무료 도구', 100, 90);
+
+            /* 제목 — 최대 2줄, 44px (96px로 줄여도 11px) */
+            const titleFont = `800 44px ${FONT}`;
+            ctx.font = titleFont;
+            const maxW = CW - 56;
+            const words = String(options.title || 'ToolBox').replace(/\n/g, ' ').split(' ');
+            const lines = [];
+            let line = '';
+            words.forEach((w) => {
+                const tryLine = line ? line + ' ' + w : w;
+                if (ctx.measureText(tryLine).width > maxW && line) { lines.push(line); line = w; }
+                else line = tryLine;
+            });
+            if (line) lines.push(line);
+            const shown = lines.slice(0, 2);
+            if (lines.length > 2) {
+                let last = shown[1];
+                while (last.length > 1 && ctx.measureText(last + '…').width > maxW) last = last.slice(0, -1);
+                shown[1] = last + '…';
+            }
+            ctx.fillStyle = '#0f172a';
+            shown.forEach((ln, i) => ctx.fillText(ln, 44, 148 + i * 50));
+
+            /* 핵심 수치 — 큰 값 3개까지만 */
+            const vals = Array.isArray(options.metrics) && options.metrics.length
+                ? options.metrics.slice(0, 3).map((m) => String(m.value))
+                : null;
+            if (vals) {
+                ctx.font = `800 46px ${FONT}`;
+                const step = (CW - 56) / vals.length;
+                vals.forEach((v, i) => {
+                    ctx.fillStyle = i === 0 ? '#0b2a4a' : '#0284c7';
+                    ctx.fillText(v, 44 + i * step, 306);
+                });
+            } else if (options.quote) {
+                ctx.fillStyle = '#334155';
+                ctx.font = `700 30px ${FONT}`;
+                let q = String(options.quote).split('\n')[0];
+                while (q.length > 1 && ctx.measureText(q).width > maxW) q = q.slice(0, -1);
+                ctx.fillText(q + (q.length < String(options.quote).length ? '…' : ''), 44, 316);
+            }
+
+            ctx.fillStyle = '#0284c7';
+            ctx.font = `700 15px ${FONT}`;
+            ctx.fillText('tossgpt.online', 44, 362);
             return canvas;
         },
 
@@ -1612,6 +1866,9 @@
                             <button type="button" id="share-btn-copy" class="p-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white font-bold text-sm border border-slate-700 transition-all cursor-pointer" title="결과 텍스트 및 링크 복사">
                                 <span class="material-symbols-outlined mi">content_paste</span>
                             </button>
+                            <button type="button" id="share-btn-compact" class="p-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white font-bold text-sm border border-slate-700 transition-all cursor-pointer" title="썸네일용(400px) 저장">
+                                <span class="material-symbols-outlined mi">grid_view</span>
+                            </button>
                         </div>
                     </div>
                 `;
@@ -1633,6 +1890,7 @@
             const btnDownload = modal.querySelector('#share-btn-download');
             const btnNative = modal.querySelector('#share-btn-native');
             const btnCopy = modal.querySelector('#share-btn-copy');
+            const btnCompact = modal.querySelector('#share-btn-compact');
 
             const render = () => {
                 const fullCanvas = ToolBoxShare.generateCardCanvas({ ...options, ratio: currentRatio });
@@ -1654,6 +1912,22 @@
                 btn916.className = 'px-4 py-1.5 rounded-lg bg-primary text-white shadow-sm transition-all';
                 btn11.className = 'px-4 py-1.5 rounded-lg hover:text-white transition-all';
                 render();
+            };
+
+            // 썸네일(400px) 저장 — 작은 자리에서 읽히도록 따로 그린 카드
+            btnCompact.onclick = () => {
+                const cv = ToolBoxShare.generateCompactCanvas(options);
+                cv.toBlob((blob) => {
+                    if (!blob) return;
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    const cleanSlug = getCurrentToolSlug() || 'toolbox';
+                    a.download = `ToolBox_${cleanSlug}_thumb400_${Date.now()}.png`;
+                    a.href = url;
+                    a.click();
+                    URL.revokeObjectURL(url);
+                    showToast('썸네일(400px)이 저장되었습니다!', '');
+                });
             };
 
             // Download Handler
@@ -2631,6 +2905,7 @@
     // ===================================================================
     function initFramework() {
         ThemeEngine.init();
+        watchShellLuminance();
 
         // Mount Header
         fetchAndMount('header.html', ['header-placeholder', 'header', 'site-header'], (headerEl) => {

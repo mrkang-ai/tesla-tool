@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>ToolBox 카드 스타일 3종 — 비교 시안</title>
+<style>
+  :root{color-scheme:dark}
+  body{margin:0;background:#0b1020;color:#e5e7eb;font-family:"Plus Jakarta Sans","Malgun Gothic","Apple SD Gothic Neo",sans-serif;padding:24px}
+  h1{font-size:18px;margin:0 0 4px;font-weight:800}
+  p{margin:0 0 18px;font-size:13px;color:#94a3b8}
+  .grid{display:flex;flex-wrap:wrap;gap:20px}
+  figure{margin:0;background:#111827;border:1px solid #1f2937;border-radius:16px;padding:12px}
+  figcaption{font-size:13px;margin-bottom:10px;color:#7dd3fc;font-weight:700}
+  canvas{width:520px;height:520px;border-radius:12px;display:block}
+</style>
+</head>
+<body>
+<h1>결과 카드 스타일 3종 (동일 데이터)</h1>
+<p>로또 번호 생성기 결과로 비교. 글자·숫자·QR 은 전부 코드로 그린 것(오탈자 0).</p>
+<div class="grid">
+  <figure><figcaption>A. 다크 스튜디오 (현재 톤 정돈)</figcaption><canvas id="cvA" width="1080" height="1080"></canvas></figure>
+  <figure><figcaption>B. 라이트 페이퍼 (사이트 라이트 셸과 동일 톤)</figcaption><canvas id="cvB" width="1080" height="1080"></canvas></figure>
+  <figure><figcaption>C. 브랜드 블록 (SNS 임팩트형)</figcaption><canvas id="cvC" width="1080" height="1080"></canvas></figure>
+</div>
+<script src="../../framework/qr.js"></script>
+<script>
+const W = 1080, H = 1080;
+const FONT = '"Plus Jakarta Sans","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif';
+const URL_TEXT = 'https://tossgpt.online/tools/classic/lotto/?r=031117243241';
+const DATA = {
+  title: '오늘의 행운 번호',
+  subtitle: '로또 6/45 번호 생성기 · 2026.12.01',
+  badge: 'LUCKY 6',
+  numbers: ['03','11','17','24','32','41'],
+  metrics: [['합계','128',''],['홀짝','3 : 3',''],['구간','1·2·3','강조']],
+  host: 'tossgpt.online',
+  path: 'tools/classic/lotto'
+};
+
+function rr(ctx,x,y,w,h,r,fill,stroke,lw){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.arcTo(x+w,y,x+w,y+h,r);
+  ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);
+  ctx.arcTo(x,y,x+w,y,r);
+  ctx.closePath();
+  if(fill){ctx.fillStyle=fill;ctx.fill();}
+  if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw||2;ctx.stroke();}
+}
+function qrCanvas(text,px){
+  try{
+    if(typeof qrcode!=='function') return null;
+    const qr=qrcode(0,'M'); qr.addData(text); qr.make();
+    const n=qr.getModuleCount(), quiet=4;             // 조용한 여백 4모듈 (표준)
+    const cell=Math.max(2, Math.floor(px/(n+quiet*2))); // 모듈 정수 배율 → 픽셀 번짐 방지
+    const side=cell*(n+quiet*2);
+    const cv=document.createElement('canvas'); cv.width=cv.height=side;
+    const c=cv.getContext('2d');
+    c.imageSmoothingEnabled=false;
+    c.fillStyle='#ffffff'; c.fillRect(0,0,side,side);
+    c.fillStyle='#0b1220';                             // 순수 흑백에 가깝게 (대비 확보)
+    for(let r=0;r<n;r++)for(let k=0;k<n;k++)
+      if(qr.isDark(r,k)) c.fillRect((quiet+k)*cell,(quiet+r)*cell,cell,cell);
+    return cv;
+  }catch(e){return null;}
+}
+function drawQR(ctx,x,y,size){
+  const cv=qrCanvas(URL_TEXT,size);
+  if(cv){const dx=x+(size-cv.width)/2, dy=y+(size-cv.height)/2;ctx.imageSmoothingEnabled=false;ctx.drawImage(cv,dx,dy,cv.width,cv.height);ctx.imageSmoothingEnabled=true;return;}
+  rr(ctx,x,y,size,size,8,'#fff');
+  ctx.fillStyle='#0f172a';ctx.font=`700 ${Math.round(size*0.18)}px ${FONT}`;
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillText('QR',x+size/2,y+size/2);
+  ctx.textAlign='left';ctx.textBaseline='alphabetic';
+}
+
+/* ── A. 다크 스튜디오 ─────────────────────────── */
+function drawA(ctx){
+  const g=ctx.createLinearGradient(0,0,W,H);
+  g.addColorStop(0,'#0a0f1d'); g.addColorStop(.5,'#111827'); g.addColorStop(1,'#030712');
+  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  let o=ctx.createRadialGradient(W*.86,H*.16,40,W*.86,H*.16,460);
+  o.addColorStop(0,'rgba(14,165,233,.30)'); o.addColorStop(1,'rgba(14,165,233,0)');
+  ctx.fillStyle=o; ctx.beginPath(); ctx.arc(W*.86,H*.16,460,0,7); ctx.fill();
+  o=ctx.createRadialGradient(W*.10,H*.88,40,W*.10,H*.88,420);
+  o.addColorStop(0,'rgba(99,102,241,.22)'); o.addColorStop(1,'rgba(99,102,241,0)');
+  ctx.fillStyle=o; ctx.beginPath(); ctx.arc(W*.10,H*.88,420,0,7); ctx.fill();
+
+  rr(ctx,40,40,W-80,H-80,40,'rgba(255,255,255,.02)','rgba(255,255,255,.08)',2);
+
+  rr(ctx,80,84,48,48,14,'#0ea5e9');
+  ctx.fillStyle='#fff'; ctx.font=`800 24px ${FONT}`; ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText('T',104,109);
+  ctx.textAlign='left'; ctx.textBaseline='alphabetic';
+  ctx.fillStyle='#fff'; ctx.font=`800 33px ${FONT}`; ctx.fillText('ToolBox',146,108);
+  ctx.fillStyle='#38bdf8'; ctx.font=`700 20px ${FONT}`; ctx.fillText('100+ 온라인 스마트 도구',146,132);
+
+  ctx.font=`700 22px ${FONT}`;
+  const bw=ctx.measureText(DATA.badge).width+38;
+  rr(ctx,W-80-bw,88,bw,44,22,'rgba(14,165,233,.15)','rgba(14,165,233,.40)',2);
+  ctx.fillStyle='#7dd3fc'; ctx.textAlign='center'; ctx.fillText(DATA.badge,W-80-bw/2,117);
+  ctx.textAlign='left';
+
+  ctx.fillStyle='#fff'; ctx.font=`800 56px ${FONT}`; ctx.fillText(DATA.title,80,236);
+  ctx.fillStyle='#94a3b8'; ctx.font=`500 26px ${FONT}`; ctx.fillText(DATA.subtitle,80,282);
+
+  /* 번호 6개 */
+  const nY=326, nD=104, gap=20, total=6*nD+5*gap, nX=80;
+  DATA.numbers.forEach((n,i)=>{
+    const x=nX+i*(nD+gap);
+    rr(ctx,x,nY,nD,nD,52,'rgba(14,165,233,.16)','rgba(56,189,248,.55)',2);
+    ctx.fillStyle='#e0f2fe'; ctx.font=`800 42px ${FONT}`;
+    ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText(n,x+nD/2,nY+nD/2+2);
+  });
+  ctx.textAlign='left'; ctx.textBaseline='alphabetic';
+
+  /* 지표 3칸 */
+  const mY=472, colW=(W-160-40)/3;
+  DATA.metrics.forEach((m,i)=>{
+    const x=80+i*(colW+20);
+    rr(ctx,x,mY,colW,120,22,'rgba(255,255,255,.045)','rgba(255,255,255,.10)',2);
+    ctx.fillStyle='#94a3b8'; ctx.font=`700 21px ${FONT}`; ctx.fillText(m[0],x+26,mY+44);
+    ctx.fillStyle=m[2]?'#38bdf8':'#fff'; ctx.font=`800 40px ${FONT}`; ctx.fillText(m[1],x+26,mY+94);
+  });
+
+  /* 안내 박스 */
+  const qY=624, qH=176;
+  rr(ctx,80,qY,W-160,qH,24,'rgba(14,165,233,.08)','rgba(14,165,233,.28)',2);
+  ctx.fillStyle='#38bdf8'; ctx.font=`800 22px ${FONT}`; ctx.fillText('내 번호 그대로 다시 뽑기',112,qY+50);
+  ctx.fillStyle='#e2e8f0'; ctx.font=`600 28px ${FONT}`;
+  ctx.fillText('아래 링크를 열면 같은 번호가 그대로 뜹니다.',112,qY+96);
+  ctx.fillStyle='#64748b'; ctx.font=`500 23px ${FONT}`;
+  ctx.fillText('QR 을 찍거나 주소를 복사하세요. 저장 없이 바로 열립니다.',112,qY+136);
+
+  /* 하단 밴드 */
+  const by=H-236;
+  drawQR(ctx,80,by+18,138);
+  ctx.fillStyle='#fff'; ctx.font=`800 38px ${FONT}`; ctx.fillText(DATA.host,250,by+64);
+  ctx.fillStyle='#94a3b8'; ctx.font=`500 23px ${FONT}`; ctx.fillText(DATA.path,250,by+102);
+  ctx.fillStyle='#38bdf8'; ctx.font=`700 21px ${FONT}`; ctx.fillText('무료 · 회원가입 없음 · 설치 없음',250,by+140);
+  ctx.fillStyle='rgba(255,255,255,.10)'; ctx.fillRect(80,by-26,W-160,2);
+}
+
+/* ── B. 라이트 페이퍼 ─────────────────────────── */
+function drawB(ctx){
+  ctx.fillStyle='#f8fafc'; ctx.fillRect(0,0,W,H);
+  /* 아주 옅은 점 격자 */
+  ctx.fillStyle='rgba(15,23,42,.055)';
+  for(let y=28;y<H;y+=34)for(let x=28;x<W;x+=34)ctx.fillRect(x,y,2,2);
+
+  /* 헤더 */
+  ctx.fillStyle='#fff'; ctx.fillRect(0,0,W,112);
+  ctx.fillStyle='#e2e8f0'; ctx.fillRect(0,111,W,1);
+  rr(ctx,64,40,44,44,12,'#0ea5e9');
+  ctx.fillStyle='#fff'; ctx.font=`800 22px ${FONT}`; ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText('T',86,63);
+  ctx.textAlign='left'; ctx.textBaseline='alphabetic';
+  ctx.fillStyle='#0f172a'; ctx.font=`800 30px ${FONT}`; ctx.fillText('ToolBox',124,72);
+  ctx.fillStyle='#0284c7'; ctx.font=`700 19px ${FONT}`; ctx.fillText('100+ 무료 도구',252,71);
+
+  ctx.font=`700 20px ${FONT}`;
+  const bw=ctx.measureText(DATA.badge).width+34;
+  rr(ctx,W-64-bw,42,bw,40,20,'#e0f2fe',null,0);
+  ctx.fillStyle='#0369a1'; ctx.textAlign='center'; ctx.fillText(DATA.badge,W-64-bw/2,69);
+  ctx.textAlign='left';
+
+  /* 제목 */
+  ctx.fillStyle='#0f172a'; ctx.font=`800 58px ${FONT}`; ctx.fillText(DATA.title,64,214);
+  ctx.fillStyle='#0ea5e9'; ctx.fillRect(64,238,86,5);
+  ctx.fillStyle='#64748b'; ctx.font=`500 25px ${FONT}`; ctx.fillText(DATA.subtitle,64,282);
+
+  /* 메인 카드 */
+  const cX=64, cY=318, cW=W-128, cH=486;
+  ctx.save();
+  ctx.shadowColor='rgba(15,23,42,.10)'; ctx.shadowBlur=40; ctx.shadowOffsetY=14;
+  rr(ctx,cX,cY,cW,cH,28,'#ffffff');
+  ctx.restore();
+  ctx.strokeStyle='#e2e8f0'; ctx.lineWidth=1.5; rr(ctx,cX,cY,cW,cH,28,null,'#e2e8f0',1.5);
+
+  ctx.fillStyle='#94a3b8'; ctx.font=`700 19px ${FONT}`; ctx.fillText('생성된 번호', cX+40, cY+52);
+
+  /* 번호 6개 — 흰 카드 안 */
+  const nD=104, gap=20, nX=cX+40, nY=cY+82;
+  DATA.numbers.forEach((n,i)=>{
+    const x=nX+i*(nD+gap);
+    rr(ctx,x,nY,nD,nD,20,'#f1f5f9','#e2e8f0',2);
+    ctx.fillStyle='#0f172a'; ctx.font=`800 40px ${FONT}`;
+    ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText(n,x+nD/2,nY+nD/2+2);
+  });
+  ctx.textAlign='left'; ctx.textBaseline='alphabetic';
+
+  /* 지표 3칸 — 구분선 */
+  const mY=cY+232;
+  DATA.metrics.forEach((m,i)=>{
+    const x=cX+40+i*((cW-80)/3);
+    if(i){ctx.fillStyle='#e2e8f0'; ctx.fillRect(x-20,mY,1,86);}
+    ctx.fillStyle='#64748b'; ctx.font=`700 20px ${FONT}`; ctx.fillText(m[0],x,mY+24);
+    ctx.fillStyle=m[2]?'#0284c7':'#0f172a'; ctx.font=`800 38px ${FONT}`; ctx.fillText(m[1],x,mY+74);
+  });
+
+  /* 안내 */
+  ctx.fillStyle='#e2e8f0'; ctx.fillRect(cX+40,mY+116,cW-80,1);
+  ctx.fillStyle='#0284c7'; ctx.font=`800 21px ${FONT}`; ctx.fillText('내 번호 그대로 다시 뽑기',cX+40,mY+162);
+  ctx.fillStyle='#334155'; ctx.font=`600 26px ${FONT}`;
+  ctx.fillText('아래 링크를 열면 같은 번호가 그대로 뜹니다.',cX+40,mY+204);
+
+  /* 하단 */
+  const by=H-206;
+  ctx.fillStyle='#fff'; rr(ctx,64,by,W-128,158,22,'#ffffff');
+  ctx.strokeStyle='#e2e8f0'; ctx.lineWidth=1.5; rr(ctx,64,by,W-128,158,22,null,'#e2e8f0',1.5);
+  drawQR(ctx,84,by+16,126);
+  ctx.fillStyle='#0f172a'; ctx.font=`800 34px ${FONT}`; ctx.fillText(DATA.host,238,by+58);
+  ctx.fillStyle='#64748b'; ctx.font=`500 22px ${FONT}`; ctx.fillText(DATA.path,238,by+94);
+  ctx.fillStyle='#0284c7'; ctx.font=`700 20px ${FONT}`; ctx.fillText('무료 · 로그인 없음',238,by+128);
+}
+
+/* ── C. 브랜드 블록 ───────────────────────────── */
+function drawC(ctx){
+  ctx.fillStyle='#0284c7'; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='rgba(255,255,255,.09)'; ctx.beginPath(); ctx.arc(W-30,30,320,0,7); ctx.fill();
+  ctx.fillStyle='rgba(2,6,23,.16)'; ctx.beginPath(); ctx.arc(40,H-30,240,0,7); ctx.fill();
+
+  /* 흰 패널 + 오프셋 그림자 */
+  ctx.fillStyle='#020617'; rr(ctx,74,94,W-144,790,38,'#020617');
+  ctx.fillStyle='#ffffff'; rr(ctx,60,76,W-144,790,38,'#ffffff');
+
+  rr(ctx,96,108,44,44,12,'#0284c7');
+  ctx.fillStyle='#fff'; ctx.font=`800 22px ${FONT}`; ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText('T',118,131);
+  ctx.textAlign='left'; ctx.textBaseline='alphabetic';
+  ctx.fillStyle='#0f172a'; ctx.font=`800 31px ${FONT}`; ctx.fillText('ToolBox',156,143);
+
+  /* 스티커 */
+  ctx.save(); ctx.translate(W-232,132); ctx.rotate(-0.06);
+  rr(ctx,-124,-31,248,62,16,'#facc15','#020617',4);
+  ctx.fillStyle='#020617'; ctx.font=`800 22px ${FONT}`; ctx.textAlign='center';
+  ctx.fillText(DATA.badge,0,9); ctx.restore(); ctx.textAlign='left';
+
+  ctx.fillStyle='#0f172a'; ctx.font=`900 58px ${FONT}`; ctx.fillText(DATA.title,96,256);
+  ctx.fillStyle='#0369a1'; ctx.font=`700 24px ${FONT}`; ctx.fillText(DATA.subtitle,96,300);
+
+  /* 번호 — 검은 원형 */
+  const nD=104, gap=18, nX=96, nY=340;
+  DATA.numbers.forEach((n,i)=>{
+    const cx=nX+i*(nD+gap)+nD/2, cy=nY+nD/2;
+    ctx.fillStyle='#0f172a'; ctx.beginPath(); ctx.arc(cx,cy,nD/2,0,7); ctx.fill();
+    ctx.fillStyle='#facc15'; ctx.font=`800 40px ${FONT}`;
+    ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(n,cx,cy+2);
+  });
+  ctx.textAlign='left'; ctx.textBaseline='alphabetic';
+
+  /* 지표 — 색면 3칸 */
+  const cols=['#e0f2fe','#fef9c3','#dcfce7'];
+  const mY=482, colW=(W-192-32)/3;
+  DATA.metrics.forEach((m,i)=>{
+    const x=96+i*(colW+16);
+    rr(ctx,x,mY,colW,116,20,cols[i],'#020617',4);
+    ctx.fillStyle='#334155'; ctx.font=`700 20px ${FONT}`; ctx.fillText(m[0],x+22,mY+40);
+    ctx.fillStyle='#0f172a'; ctx.font=`900 36px ${FONT}`; ctx.fillText(m[1],x+22,mY+90);
+  });
+
+  /* 안내 — 검은 박스 */
+  const qY=666, qH=136;
+  rr(ctx,96,qY,W-192,qH,24,'#0f172a');
+  ctx.fillStyle='#facc15'; ctx.font=`800 26px ${FONT}`; ctx.fillText('내 번호 그대로 다시 뽑기 →',124,qY+52);
+  ctx.fillStyle='#cbd5e1'; ctx.font=`600 23px ${FONT}`; ctx.fillText('아래 QR 을 찍으면 같은 결과가 바로 열립니다.',124,qY+98);
+
+  /* 하단 검은 밴드 */
+  const by=H-190;
+  ctx.fillStyle='#0f172a'; ctx.fillRect(0,by,W,H-by);
+  drawQR(ctx,60,by+26,140);
+  ctx.fillStyle='#fff'; ctx.font=`800 38px ${FONT}`; ctx.fillText(DATA.host,232,by+80);
+  ctx.fillStyle='#94a3b8'; ctx.font=`500 22px ${FONT}`; ctx.fillText(DATA.path,232,by+118);
+  ctx.fillStyle='#facc15'; ctx.font=`800 22px ${FONT}`; ctx.fillText('무료 · 회원가입 없음',232,by+156);
+  ctx.textAlign='right'; ctx.fillStyle='#fff'; ctx.font=`900 26px ${FONT}`;
+  ctx.fillText('TOOLBOX',W-60,by+166); ctx.textAlign='left';
+}
+
+[['cvA',drawA],['cvB',drawB],['cvC',drawC]].forEach(([id,fn])=>{
+  const c=document.getElementById(id).getContext('2d');
+  c.textBaseline='alphabetic';
+  fn(c);
+});
+</script>
+</body>
+</html>

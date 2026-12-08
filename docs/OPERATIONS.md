@@ -152,7 +152,7 @@ npm run sitemap # 사이트맵 재생성
 
 | 항목 | 확인 명령 | 정상 값 |
 |---|---|---|
-| OG 이미지 | `curl -sI https://tossgpt.online/images/og/home.jpg` | `200`, `Cache-Control: public, max-age=31536000, immutable` |
+| OG 이미지 | `curl -sI https://tossgpt.online/images/og/home-v3.jpg` | `200`, `Cache-Control: public, max-age=31536000, immutable` |
 | `_headers` 비노출 | `curl -s -o /dev/null -w "%{http_code}" https://tossgpt.online/_headers` | `404` (Pages 가 파일 자체는 서빙하지 않음) |
 | 공유 바 | `curl -s <도구URL> | grep -o 'framework/share.js?v=[0-9]*'` | 1건 |
 | 분석 로더 | `curl -s <도구URL> | grep -c 'analytics.js'` | 1 (홈·밈 생성기는 자체 gtag 스니펫이라 0 이 정상) |

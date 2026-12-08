@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>B2 라이트 페이퍼 강화형 — 효과 + 작은 크기 대응</title>
+<style>
+  :root{color-scheme:dark}
+  *{box-sizing:border-box}
+  body{margin:0;background:#0b1020;color:#e5e7eb;
+       font-family:"Plus Jakarta Sans","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+       padding:32px 36px 44px}
+  .head{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+  .tag{font-size:13px;font-weight:800;letter-spacing:.12em;color:#0b1020;background:#7dd3fc;
+       padding:5px 11px;border-radius:999px}
+  h1{font-size:26px;margin:0;font-weight:800}
+  .sub{font-size:14.5px;color:#94a3b8;margin:8px 0 24px;line-height:1.65;max-width:1020px}
+  h2{font-size:15px;color:#7dd3fc;margin:26px 0 12px;font-weight:800}
+  .row{display:flex;gap:24px;align-items:flex-start}
+  .stage{flex:0 0 528px}
+  .stage canvas{width:528px;height:528px;border-radius:18px;display:block;
+                box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06)}
+  .cap{font-size:12.5px;color:#64748b;margin-top:8px}
+  .side{flex:1;min-width:0}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:9px 11px;border-bottom:1px solid #1e293b;line-height:1.5}
+  th{color:#7dd3fc;font-weight:800;font-size:13px;white-space:nowrap;width:104px}
+  td b{color:#fff}
+  .ok{color:#4ade80;font-weight:800}.warn{color:#fbbf24;font-weight:800}.bad{color:#f87171;font-weight:800}
+  .cmp{display:flex;gap:34px;align-items:flex-end;flex-wrap:wrap}
+  .cmp figure{margin:0;text-align:center}
+  .cmp canvas{display:block;border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,.45)}
+  .cmp figcaption{font-size:12.5px;color:#94a3b8;margin-top:7px;line-height:1.45}
+  .lane{font-size:12.5px;color:#7dd3fc;font-weight:800;margin:14px 0 8px;letter-spacing:.03em}
+  .note{font-size:14px;color:#cbd5e1;line-height:1.75;background:#0f172a;border:1px solid #1e293b;
+        border-radius:14px;padding:14px 18px;margin-top:10px}
+  .note b{color:#fff}
+  .grid2{display:flex;gap:30px;align-items:flex-start}
+</style>
+</head>
+<body>
+<div class="head"><span class="tag">B2</span><h1>라이트 페이퍼 — 효과 추가 + 작은 크기 대응</h1></div>
+<div class="sub">왼쪽이 실제 배포 크기(1080×1080)입니다. 아래 비교는 <b>원래 B</b>와 <b>B2</b>를 300·160·96px로 나란히 줄인 것입니다.</div>
+
+<div class="row">
+  <div class="stage">
+    <canvas id="big" width="1080" height="1080"></canvas>
+    <div class="cap">브랜드 바 · 2겹 그림자 · 유리 번호 타일 · 그라디언트 포인트</div>
+  </div>
+  <div class="side">
+    <h2 style="margin-top:0">추가한 효과 6가지</h2>
+    <table id="fx"></table>
+  </div>
+</div>
+
+<h2>작은 크기 비교 — 원래 B vs B2</h2>
+<div class="lane">원래 B (작은 글자까지 다 넣은 판)</div>
+<div class="cmp" id="laneB"></div>
+<div class="lane">B2 (핵심만 크게 남긴 판)</div>
+<div class="cmp" id="laneB2"></div>
+
+<h2>소형 전용 — 중요한 것만 남긴 판 (브랜드 + 제목 + 번호)</h2>
+<div class="cmp" id="laneC"></div>
+<div class="note" style="margin-top:14px">북마크·탭·메신저 미리보기처럼 작게 보이는 자리에는 <b>글자를 다 넣은 카드를 줄이는 대신</b>, 처음부터 작은 크기(400px)로 그린 전용 이미지를 씁니다. 줄어드는 비율이 작아서 제목이 살아남습니다.</div>
+
+<h2>실측 — 이 크기에서 실제로 몇 px인가</h2>
+<table id="leg"></table>
+
+<div class="note">
+<b>남은 한계는 정직하게 말씀드립니다.</b> 96px(브라우저 탭)에서는 1080px 카드의 글자가 0.09배로 줄어 제목조차 6px이 됩니다. 어떤 디자인도 여기서 글자를 살릴 수 없습니다.
+그래서 B2는 96px에서 <b>글자를 포기하고 형태(번호 6개 블록 + 파란 포인트)로 알아보게</b> 만들었습니다. 탭·북마크용으로는 카드와 별개인 <b>전용 아이콘</b>이 필요하고, 그건 다음 단계에서 만들 수 있습니다.
+</div>
+
+<script src="../../framework/qr.js"></script>
+<script>
+const DATA = {
+  title:'오늘의 행운 번호', subtitle:'로또 6/45 번호 생성기 · 2026.12.01', badge:'LUCKY 6',
+  numbers:['03','11','17','24','32','41'],
+  metrics:[['합계','128',false],['홀짝','3 : 3',false],['구간','1·2·3',true]],
+  cta:'내 번호 그대로 다시 뽑기', ctaSub:'QR 을 찍으면 같은 번호가 그대로 열립니다',
+  host:'tossgpt.online', path:'tools/classic/lotto', foot:'무료 · 회원가입 없음 · 설치 없음',
+  shareUrl:'https://tossgpt.online/tools/classic/lotto/?r=031117243241'
+};
+const W=1080,H=1080;
+const FONT='"Plus Jakarta Sans","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif';
+
+function rr(ctx,x,y,w,h,r,fill,stroke,lw){
+  ctx.beginPath(); ctx.moveTo(x+r,y);
+  ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath();
+  if(fill){ctx.fillStyle=fill;ctx.fill();}
+  if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw||1;ctx.stroke();}
+}
+function qrCanvas(text,px){
+  try{
+    if(typeof qrcode!=='function') return null;
+    const qr=qrcode(0,'M'); qr.addData(text); qr.make();
+    const n=qr.getModuleCount(), quiet=4, cell=Math.max(2,Math.floor(px/(n+quiet*2)));
+    const side=cell*(n+quiet*2);
+    const cv=document.createElement('canvas'); cv.width=cv.height=side;
+    const c=cv.getContext('2d'); c.imageSmoothingEnabled=false;
+    c.fillStyle='#fff'; c.fillRect(0,0,side,side); c.fillStyle='#0b1220';
+    for(let r=0;r<n;r++)for(let k=0;k<n;k++) if(qr.isDark(r,k)) c.fillRect((quiet+k)*cell,(quiet+r)*cell,cell,cell);
+    return cv;
+  }catch(e){return null;}
+}
+function drawQR(ctx,x,y,size){
+  const cv=qrCanvas(DATA.shareUrl,size);
+  if(cv){ const dx=x+(size-cv.width)/2, dy=y+(size-cv.height)/2;
+    ctx.imageSmoothingEnabled=false; ctx.drawImage(cv,dx,dy,cv.width,cv.height); ctx.imageSmoothingEnabled=true; return; }
+  rr(ctx,x,y,size,size,8,'#fff');
+}
+
+/* ══════════ 원래 B (비교용 원본) ══════════ */
+function drawB(ctx){
+  ctx.fillStyle='#f8fafc'; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='rgba(15,23,42,.055)';
+  for(let y=28;y<H;y+=34)for(let x=28;x<W;x+=34)ctx.fillRect(x,y,2,2);
+  ctx.fillStyle='#fff'; ctx.fillRect(0,0,W,112);
+  ctx.fillStyle='#e2e8f0'; ctx.fillRect(0,111,W,1);
+  rr(ctx,64,40,44,44,12,'#0ea5e9');
+  ctx.fillStyle='#fff'; ctx.font=`800 24px ${FONT}`; ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText('T',86,63); ctx.textAlign='left'; ctx.textBaseline='alphabetic';
+  ctx.fillStyle='#0f172a'; ctx.font=`800 30px ${FONT}`; ctx.fillText('ToolBox',120,73);
+  ctx.fillStyle='#0284c7'; ctx.font=`700 19px ${FONT}`; ctx.fillText('100+ 무료 도구',248,71);
+  ctx.font=`700 20px ${FONT}`;
+  const bw=ctx.measureText(DATA.badge).width+34;
+  rr(ctx,W-64-bw,42,bw,40,20,'#e0f2fe',null,0);
+  ctx.fillStyle='#0369a1'; ctx.textAlign='center'; ctx.fillText(DATA.badge,W-64-bw/2,69);
+  ctx.textAlign='left';
+  ctx.fillStyle='#0f172a'; ctx.font=`800 58px ${FONT}`; ctx.fillText(DATA.title,64,214);
+  ctx.fillStyle='#0ea5e9'; ctx.fillRect(64,238,86,5);
+  ctx.fillStyle='#64748b'; ctx.font=`500 25px ${FONT}`; ctx.fillText(DATA.subtitle,64,282);
+  const cX=64,cY=318,cW=W-128,cH=486;
+  ctx.save(); ctx.shadowColor='rgba(15,23,42,.10)'; ctx.shadowBlur=40; ctx.shadowOffsetY=14;
+  rr(ctx,cX,cY,cW,cH,28,'#ffffff'); ctx.restore();
+  rr(ctx,cX,cY,cW,cH,28,null,'#e2e8f0',1.5);
+  ctx.fillStyle='#64748b'; ctx.font=`700 19px ${FONT}`; ctx.fillText('생성된 번호',cX+40,cY+52);
+  const nD=104,gap=20,nX=cX+40,nY=cY+82;
+  DATA.numbers.forEach((n,i)=>{
+    const x=nX+i*(nD+gap);
+    rr(ctx,x,nY,nD,nD,20,'#f1f5f9','#e2e8f0',2);
+    ctx.fillStyle='#0f172a'; ctx.font=`800 40px ${FONT}`;
+    ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(n,x+nD/2,nY+nD/2+2);
+  });
+  ctx.textAlign='left'; ctx.textBaseline='alphabetic';
+  const mY=cY+232;
+  DATA.metrics.forEach((m,i)=>{
+    const x=cX+40+i*((cW-80)/3);
+    if(i){ctx.fillStyle='#e2e8f0'; ctx.fillRect(x-20,mY,1,86);}
+    ctx.fillStyle='#64748b'; ctx.font=`700 20px ${FONT}`; ctx.fillText(m[0],x,mY+24);
+    ctx.fillStyle=m[2]?'#0284c7':'#0f172a'; ctx.font=`800 38px ${FONT}`; ctx.fillText(m[1],x,mY+74);
+  });
+  ctx.fillStyle='#e2e8f0'; ctx.fillRect(cX+40,mY+116,cW-80,1);
+  ctx.fillStyle='#0284c7'; ctx.font=`800 21px ${FONT}`; ctx.fillText(DATA.cta,cX+40,mY+162);
+  ctx.fillStyle='#334155'; ctx.font=`600 26px ${FONT}`; ctx.fillText('아래 링크를 열면 같은 번호가 그대로 뜹니다.',cX+40,mY+204);
+  const by=H-224;
+  rr(ctx,64,by,W-128,180,22,'#ffffff');
+  rr(ctx,64,by,W-128,180,22,null,'#e2e8f0',1.5);
+  drawQR(ctx,80,by+6,168);
+  ctx.fillStyle='#0f172a'; ctx.font=`800 34px ${FONT}`; ctx.fillText(DATA.host,268,by+62);
+  ctx.fillStyle='#64748b'; ctx.font=`500 22px ${FONT}`; ctx.fillText(DATA.path,268,by+100);
+  ctx.fillStyle='#0284c7'; ctx.font=`700 20px ${FONT}`; ctx.fillText('무료 · 로그인 없음',268,by+138);
+}
+
+/* ══════════ B2 : 효과 + 작은 크기 대응 ══════════ */
+const B2 = { nD:130, title:74, num:56, metric:46, host:38 };
+function drawB2(ctx){
+  /* ① 배경: 대각 그라디언트 + 상단 파란 광 */
+  const bg=ctx.createLinearGradient(0,0,W,H);
+  bg.addColorStop(0,'#ffffff'); bg.addColorStop(.55,'#f7fbff'); bg.addColorStop(1,'#eef6ff');
+  ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
+  const glow=ctx.createRadialGradient(W*.82,H*.06,20,W*.82,H*.06,620);
+  glow.addColorStop(0,'rgba(14,165,233,.13)'); glow.addColorStop(1,'rgba(14,165,233,0)');
+  ctx.fillStyle=glow; ctx.beginPath(); ctx.arc(W*.82,H*.06,620,0,7); ctx.fill();
+  /* ② 미세 격자 */
+  ctx.fillStyle='rgba(15,23,42,.035)';
+  for(let y=26;y<H;y+=32)for(let x=26;x<W;x+=32)ctx.fillRect(x,y,2,2);
+
+  /* ③ 카드: 2겹 그림자 */
+  const CX=56,CY=56,CW=W-112,CH=H-112,R=36;
+  ctx.save(); ctx.shadowColor='rgba(15,23,42,.07)'; ctx.shadowBlur=16; ctx.shadowOffsetY=4;
+  rr(ctx,CX,CY,CW,CH,R,'#ffffff'); ctx.restore();
+  ctx.save(); ctx.shadowColor='rgba(2,132,199,.10)'; ctx.shadowBlur=54; ctx.shadowOffsetY=22;
+  rr(ctx,CX,CY,CW,CH,R,'rgba(255,255,255,.001)'); ctx.restore();
+  rr(ctx,CX,CY,CW,CH,R,null,'#e6eef8',1.5);
+
+  /* ④ 상단 그라디언트 브랜드 바 — 카드 곡면에 정확히 물리도록 클립 */
+  ctx.save();
+  ctx.beginPath(); ctx.moveTo(CX+R,CY);
+  ctx.arcTo(CX+CW,CY,CX+CW,CY+CH,R); ctx.arcTo(CX+CW,CY+CH,CX,CY+CH,R);
+  ctx.arcTo(CX,CY+CH,CX,CY,R); ctx.arcTo(CX,CY,CX+CW,CY,R); ctx.closePath();
+  ctx.clip();
+  const barG=ctx.createLinearGradient(CX,0,CX+CW,0);
+  barG.addColorStop(0,'#38bdf8'); barG.addColorStop(.45,'#0ea5e9'); barG.addColorStop(1,'#6366f1');
+  ctx.fillStyle=barG; ctx.fillRect(CX,CY,CW,12);
+  ctx.restore();
+
+  /* 헤더 */
+  const lg=ctx.createLinearGradient(96,96,148,148);
+  lg.addColorStop(0,'#38bdf8'); lg.addColorStop(1,'#0284c7');
+  ctx.save(); ctx.shadowColor='rgba(2,132,199,.35)'; ctx.shadowBlur=14; ctx.shadowOffsetY=5;
+  rr(ctx,96,96,52,52,15,lg); ctx.restore();
+  ctx.fillStyle='rgba(255,255,255,.85)'; ctx.fillRect(96+13,96+8,26,2.5);
+  ctx.fillStyle='#fff'; ctx.font=`800 27px ${FONT}`; ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText('T',122,123); ctx.textAlign='left'; ctx.textBaseline='alphabetic';
+  ctx.fillStyle='#0f172a'; ctx.font=`800 33px ${FONT}`; ctx.fillText('ToolBox',166,124);
+  ctx.fillStyle='#64748b'; ctx.font=`600 20px ${FONT}`; ctx.fillText('100+ 무료 도구',166,152);
+
+  /* 배지: 그라디언트 + 테두리 */
+  ctx.font=`800 21px ${FONT}`;
+  const bw=ctx.measureText(DATA.badge).width+42;
+  const bx=CX+CW-44-bw;
+  const bgd=ctx.createLinearGradient(bx,0,bx+bw,0);
+  bgd.addColorStop(0,'#e0f2fe'); bgd.addColorStop(1,'#f0f9ff');
+  rr(ctx,bx,102,bw,50,25,bgd,'#bae6fd',2);
+  ctx.fillStyle='#0284c7'; ctx.beginPath(); ctx.arc(bx+24,127,4.5,0,7); ctx.fill();
+  const tw=ctx.measureText(DATA.badge).width;
+  ctx.fillStyle='#0369a1'; ctx.textAlign='left'; ctx.fillText(DATA.badge,bx+24+12,133);
+
+  /* 헤더 구분선 */
+  ctx.fillStyle='#eef4fb'; ctx.fillRect(96,176,CW-80,1.5);
+
+  /* ⑤ 제목: 크게 + 그라디언트 포인트 */
+  ctx.fillStyle='#0f172a'; ctx.font=`800 ${B2.title}px ${FONT}`; ctx.fillText(DATA.title,96,262);
+  const pat=ctx.createLinearGradient(96,0,96+132,0);
+  pat.addColorStop(0,'#0ea5e9'); pat.addColorStop(1,'#6366f1');
+  rr(ctx,96,286,132,8,4,pat);
+  ctx.fillStyle='#64748b'; ctx.font=`500 26px ${FONT}`; ctx.fillText(DATA.subtitle,96,332);
+
+  /* ⑥ 번호: 유리 타일 (그라디언트 + 하이라이트 + 그림자) */
+  const n=DATA.numbers.length, nD=B2.nD, gap=8;
+  const totalW=n*nD+(n-1)*gap, nx=(W-totalW)/2, ny=372;
+  DATA.numbers.forEach((v,i)=>{
+    const x=nx+i*(nD+gap);
+    ctx.save(); ctx.shadowColor='rgba(2,132,199,.16)'; ctx.shadowBlur=18; ctx.shadowOffsetY=7;
+    const tg=ctx.createLinearGradient(x,ny,x,ny+nD);
+    tg.addColorStop(0,'#ffffff'); tg.addColorStop(1,'#e8f3ff');
+    rr(ctx,x,ny,nD,nD,28,tg,'#cfe6fb',2.5); ctx.restore();
+    ctx.save(); rr(ctx,x,ny,nD,nD,28,'rgba(0,0,0,0)');
+    ctx.clip();
+    ctx.fillStyle='rgba(255,255,255,.95)'; ctx.fillRect(x+8,ny+7,nD-16,3);
+    const sh=ctx.createLinearGradient(x,ny+nD-40,x,ny+nD);
+    sh.addColorStop(0,'rgba(2,132,199,0)'); sh.addColorStop(1,'rgba(2,132,199,.09)');
+    ctx.fillStyle=sh; ctx.fillRect(x,ny+nD-40,nD,40); ctx.restore();
+    ctx.fillStyle='#0b2a4a'; ctx.font=`800 ${B2.num}px ${FONT}`;
+    ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(v,x+nD/2,ny+nD/2+3);
+  });
+  ctx.textAlign='left'; ctx.textBaseline='alphabetic';
+
+  /* ⑦ 지표: 라벨 작게 / 숫자 크게 */
+  const mY=546, mW=(CW-80)/3, mX=96;
+  DATA.metrics.forEach((m,i)=>{
+    const x=mX+i*mW;
+    if(i){const d=ctx.createLinearGradient(0,mY,0,mY+96);
+      d.addColorStop(0,'rgba(226,232,240,0)'); d.addColorStop(.5,'#e2e8f0'); d.addColorStop(1,'rgba(226,232,240,0)');
+      ctx.fillStyle=d; ctx.fillRect(x-18,mY,1.5,96);}
+    ctx.fillStyle='#7c8ba1'; ctx.font=`700 21px ${FONT}`; ctx.fillText(m[0],x,mY+22);
+    ctx.fillStyle=m[2]?'#0284c7':'#0f172a'; ctx.font=`800 ${B2.metric}px ${FONT}`; ctx.fillText(m[1],x,mY+78);
+  });
+
+  /* ⑧ CTA: 옅은 그라디언트 띠 + 좌측 포인트 바 */
+  const cY=664, cH=104;
+  const cg=ctx.createLinearGradient(96,cY,96+CW-80,cY);
+  cg.addColorStop(0,'#eef8ff'); cg.addColorStop(1,'#f7fbff');
+  rr(ctx,96,cY,CW-80,cH,22,cg,'#d8ecfd',1.5);
+  const pv=ctx.createLinearGradient(0,cY,0,cY+cH);
+  pv.addColorStop(0,'#38bdf8'); pv.addColorStop(1,'#6366f1');
+  rr(ctx,96,cY,7,cH,3.5,pv);
+  ctx.fillStyle='#0c4a6e'; ctx.font=`800 27px ${FONT}`; ctx.fillText(DATA.cta,128,cY+44);
+  ctx.fillStyle='#5b7c95'; ctx.font=`600 23px ${FONT}`; ctx.fillText(DATA.ctaSub,128,cY+80);
+
+  /* ⑨ 하단: 구분선 + QR + 주소 */
+  const dl=ctx.createLinearGradient(96,0,CX+CW-96,0);
+  dl.addColorStop(0,'rgba(226,232,240,0)'); dl.addColorStop(.35,'#e2ebf5');
+  dl.addColorStop(.65,'#e2ebf5'); dl.addColorStop(1,'rgba(226,232,240,0)');
+  ctx.fillStyle=dl; ctx.fillRect(96,806,CW-80,1.5);
+  drawQR(ctx,96,830,168);
+  ctx.fillStyle='#0f172a'; ctx.font=`800 ${B2.host}px ${FONT}`; ctx.fillText(DATA.host,300,882);
+  ctx.fillStyle='#64748b'; ctx.font=`600 23px ${FONT}`; ctx.fillText(DATA.path,300,920);
+  const fw=ctx.measureText(DATA.foot).width+40;
+  rr(ctx,300,940,fw,40,20,'#e8f4ff','#cfe6fb',1.5);
+  ctx.fillStyle='#0284c7'; ctx.font=`700 19px ${FONT}`; ctx.fillText(DATA.foot,320,966);
+}
+
+
+/* ══════════ C : 소형 전용(400 기준) — 중요한 것만 남김 ══════════ */
+function drawC(ctx){
+  const S=400;
+  const bg=ctx.createLinearGradient(0,0,S,S);
+  bg.addColorStop(0,'#ffffff'); bg.addColorStop(1,'#e9f4ff');
+  ctx.fillStyle=bg; ctx.fillRect(0,0,S,S);
+  ctx.fillStyle='rgba(15,23,42,.04)';
+  for(let y=10;y<S;y+=16)for(let x=10;x<S;x+=16)ctx.fillRect(x,y,1.4,1.4);
+  const CX=16,CY=16,CW=S-32,CH=S-32,R=26;
+  ctx.save(); ctx.shadowColor='rgba(15,23,42,.10)'; ctx.shadowBlur=10; ctx.shadowOffsetY=3;
+  rr(ctx,CX,CY,CW,CH,R,'#ffffff'); ctx.restore();
+  ctx.save(); ctx.shadowColor='rgba(2,132,199,.14)'; ctx.shadowBlur=26; ctx.shadowOffsetY=10;
+  rr(ctx,CX,CY,CW,CH,R,'rgba(255,255,255,.001)'); ctx.restore();
+  rr(ctx,CX,CY,CW,CH,R,null,'#e2eefb',1);
+  ctx.save();
+  ctx.beginPath(); ctx.moveTo(CX+R,CY);
+  ctx.arcTo(CX+CW,CY,CX+CW,CY+CH,R); ctx.arcTo(CX+CW,CY+CH,CX,CY+CH,R);
+  ctx.arcTo(CX,CY+CH,CX,CY,R); ctx.arcTo(CX,CY,CX+CW,CY,R); ctx.closePath(); ctx.clip();
+  const barG=ctx.createLinearGradient(CX,0,CX+CW,0);
+  barG.addColorStop(0,'#38bdf8'); barG.addColorStop(.45,'#0ea5e9'); barG.addColorStop(1,'#6366f1');
+  ctx.fillStyle=barG; ctx.fillRect(CX,CY,CW,7); ctx.restore();
+  const lg=ctx.createLinearGradient(40,36,86,82);
+  lg.addColorStop(0,'#38bdf8'); lg.addColorStop(1,'#0284c7');
+  rr(ctx,40,36,46,46,13,lg);
+  ctx.fillStyle='#fff'; ctx.font=`800 24px ${FONT}`; ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText('T',63,60); ctx.textAlign='left'; ctx.textBaseline='alphabetic';
+  ctx.fillStyle='#0f172a'; ctx.font=`800 26px ${FONT}`; ctx.fillText('ToolBox',100,68);
+  ctx.fillStyle='#64748b'; ctx.font=`600 15px ${FONT}`; ctx.fillText('100+ 무료 도구',100,90);
+  ctx.fillStyle='#0f172a'; ctx.font=`800 44px ${FONT}`; ctx.fillText('오늘의',44,148);
+  ctx.fillText('행운 번호',44,200);
+  /* 작은 크기에서는 밑줄이 글자에 붙어 보여서 뺀다 */
+  /* 번호는 3+3 두 줄 — 한 줄에 6개 넣으면 잘리고, 두 줄이면 글자가 더 크다 */
+  ctx.fillStyle='#0b2a4a'; ctx.font=`800 46px ${FONT}`;
+  DATA.numbers.forEach((v,i)=>{
+    const x=44+(i%3)*104, y=(i<3?268:322);
+    ctx.fillText(v,x,y);
+  });
+  ctx.fillStyle='#0284c7'; ctx.font=`700 15px ${FONT}`; ctx.fillText('tossgpt.online',44,362);
+  ctx.fillStyle='#94a3b8'; ctx.font=`600 13px ${FONT}`; ctx.textAlign='right';
+  ctx.fillText('LOTTO 6/45',356,362); ctx.textAlign='left';
+}
+
+/* ── 렌더 ── */
+const big=document.getElementById('big').getContext('2d'); big.textBaseline='alphabetic'; drawB2(big);
+
+function thumbTo(parent, drawFn, px, label){
+  const fig=document.createElement('figure');
+  const cv=document.createElement('canvas'); cv.width=px; cv.height=px;
+  const src=document.createElement('canvas'); src.width=W; src.height=H;
+  const sc=src.getContext('2d'); sc.textBaseline='alphabetic'; drawFn(sc);
+  const c=cv.getContext('2d'); c.imageSmoothingEnabled=true; c.imageSmoothingQuality='high';
+  c.drawImage(src,0,0,px,px);
+  const cap=document.createElement('figcaption'); cap.innerHTML=label;
+  fig.appendChild(cv); fig.appendChild(cap); parent.appendChild(fig);
+}
+const laneB=document.getElementById('laneB'), laneB2=document.getElementById('laneB2');
+[300,160,96].forEach(px=>thumbTo(laneB, drawB, px, `<b>${px}px</b>`));
+[300,160,96].forEach(px=>thumbTo(laneB2, drawB2, px, `<b>${px}px</b>`));
+const laneC=document.getElementById('laneC');
+[400,200,128,96].forEach(px=>{
+  const fig=document.createElement('figure');
+  const cv=document.createElement('canvas'); cv.width=px; cv.height=px;
+  const c=cv.getContext('2d');
+  if(px===400){ c.textBaseline='alphabetic'; drawC(c); }
+  else{ const src=document.createElement('canvas'); src.width=400; src.height=400;
+        const sc=src.getContext('2d'); sc.textBaseline='alphabetic'; drawC(sc);
+        c.imageSmoothingEnabled=true; c.imageSmoothingQuality='high';
+        c.drawImage(src,0,0,px,px); }
+  const cap=document.createElement('figcaption');
+  cap.innerHTML=`<b>${px}px</b><br>${px===96?'제목 11px ✅':px===128?'제목 15px ✅':px===200?'제목 25px ✅':'기준 원본'}`;
+  fig.appendChild(cv); fig.appendChild(cap); laneC.appendChild(fig);
+});
+
+/* 효과 표 — 아래 문자열은 이 파일 안의 고정 문구만 사용(외부 입력 없음) */
+document.getElementById('fx').innerHTML=[
+ ['브랜드 바','카드 상단에 하늘→남색 그라디언트 띠. 작게 줄여도 <b>색으로 먼저 인식</b>'],
+ ['2겹 그림자','가까운 그림자 + 파란 확산 그림자. 카드가 종이처럼 떠 보임'],
+ ['유리 타일','번호 칸에 위→아래 그라디언트 + 상단 흰 하이라이트 + 아래 파란 음영'],
+ ['포인트 라인','제목 밑 밑줄이 하늘→남색 그라디언트 (단색 대신)'],
+ ['CTA 띠','옅은 파란 그라디언트 + 좌측 세로 포인트 바'],
+ ['미세 격자·광','배경에 0.035 격자와 우상단 파란 광. 단조로움 제거']
+].map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('');
+
+/* 가독성 실측 표 */
+const SIZES=[1080,300,160,96];
+const ELEMS=[
+ ['제목',B2.title,'#0f172a'],
+ ['번호',B2.num,'#0b2a4a'],
+ ['지표 숫자',B2.metric,'#0f172a'],
+ ['주소',B2.host,'#0f172a'],
+ ['부제',26,'#64748b'],
+ ['본문(CTA)',27,'#0c4a6e'],
+ ['설명·경로',23,'#64748b'],
+ ['작은 배지',19,'#0284c7']
+];
+function mark(px){
+  if(px>=12) return '<span class="ok">✅ 읽힘</span>';
+  if(px>=8) return '<span class="warn">⚠️ 흐릿</span>';
+  return '<span class="bad">❌ 불가</span>';
+}
+document.getElementById('leg').innerHTML=
+ '<tr><th>요소(기준 px)</th>'+SIZES.map(s=>`<th style="width:auto;color:#7dd3fc">${s}px로 볼 때</th>`).join('')+'</tr>'+
+ ELEMS.map(e=>{
+   const cells=SIZES.map(s=>{
+     const eff=e[1]*s/1080;
+     const txt=s===1080?`${e[1]}px`:`${eff.toFixed(1)}px`;
+     return `<td>${txt} ${mark(eff)}</td>`;
+   }).join('');
+   return `<tr><th>${e[0]} <span style="color:#64748b">(${e[1]})</span></th>${cells}</tr>`;
+ }).join('');
+</script>
+</body>
+</html>

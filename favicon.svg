@@ -5,28 +5,13 @@
       <stop offset="50%" stop-color="#0ea5e9" />
       <stop offset="100%" stop-color="#0284c7" />
     </linearGradient>
-    <filter id="glow" x="-10%" y="-10%" width="120%" height="120%">
-      <feDropShadow dx="0" dy="8" stdDeviation="16" flood-color="#0284c7" flood-opacity="0.35" />
-    </filter>
   </defs>
-  <!-- Squircle Base -->
-  <rect x="32" y="32" width="448" height="448" rx="112" fill="url(#toolboxGrad)" filter="url(#glow)" />
+  <!-- Squircle Base (그림자 필터 제거: 16px에서 뿌옇게 번짐) -->
+  <rect x="16" y="16" width="480" height="480" rx="120" fill="url(#toolboxGrad)" />
   <!-- Inner Highlight -->
-  <rect x="36" y="36" width="440" height="440" rx="108" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="6" />
-  
-  <!-- Toolbox Glyph -->
-  <g fill="none" stroke="#ffffff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round">
-    <!-- Handle -->
-    <path d="M200 130 V100 A24 24 0 0 1 224 76 H288 A24 24 0 0 1 312 100 V130" />
-    <!-- Lid Top -->
-    <path d="M130 144 H382" />
-    <!-- Lid Body -->
-    <path d="M110 230 V174 A24 24 0 0 1 134 150 H378 A24 24 0 0 1 402 174 V230" />
-    <!-- Horizontal Divider Latches -->
-    <path d="M100 230 H412" />
-    <!-- Bottom Chest -->
-    <path d="M110 230 V350 A32 32 0 0 0 142 382 H370 A32 32 0 0 0 402 350 V230" />
-    <!-- Center Clasp Latch -->
-    <rect x="228" y="214" width="56" height="44" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="12" />
-  </g>
+  <rect x="20" y="20" width="472" height="472" rx="116" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="6" />
+
+  <!-- T 심볼: 작은 크기에서도 형태가 남도록 굵은 획 두 개로만 그린다 -->
+  <rect x="132" y="132" width="248" height="78" rx="16" fill="#ffffff" />
+  <rect x="218" y="210" width="76" height="182" rx="16" fill="#ffffff" />
 </svg>
