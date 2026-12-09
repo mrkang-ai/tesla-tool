@@ -141,30 +141,37 @@
     var menu = root.querySelector('#tbs-menu');
     fab.style.background = accent();
 
-    // 하단 플로팅 독(z-45)·PWA 설치 배너(z-9990)와 겹치지 않게 위로 비켜준다
+    // 하단 플로팅 독(z-45)·PWA 설치 배너(z-9990)와 겹치지 않게 위로 비켜준다.
+    // bottom 대신 transform 을 쓴다: bottom 은 transition/에뮬레이션 환경에서 계산이 굳는 사례가 있었다.
     function syncOffset() {
       var mobile = window.matchMedia('(max-width:640px)').matches;
-      var base = mobile ? 12 : 16;
+      var base = mobile ? 12 : 16; // CSS 상 기본 위치(#tbs-root)
+      var need = base;
       var dock = document.getElementById('fw-floating-dock');
       if (dock) {
         var dr = dock.getBoundingClientRect();
         if (dr.height > 0 && dr.bottom > window.innerHeight - 160) {
-          base = Math.max(base, Math.round(window.innerHeight - dr.top + 10));
+          need = Math.max(need, Math.round(window.innerHeight - dr.top + 10));
         }
       }
       var banner = document.getElementById('toolbox-pwa-banner');
       if (banner) {
         var br = banner.getBoundingClientRect();
-        if (br.height > 0) base = Math.max(base, Math.round(window.innerHeight - br.top + 10));
+        if (br.height > 0) need = Math.max(need, Math.round(window.innerHeight - br.top + 10));
       }
-      root.style.bottom = base + 'px';
+      var lift = Math.max(0, Math.round(need - base));
+      root.style.setProperty('transform', lift ? 'translateY(-' + lift + 'px)' : 'none', 'important');
     }
     syncOffset();
     new MutationObserver(syncOffset).observe(document.body, { childList: true, subtree: true });
     window.addEventListener('resize', syncOffset);
     window.addEventListener('load', syncOffset);
-    setTimeout(syncOffset, 350);
-    setTimeout(syncOffset, 1200);
+    // 독·설치배너는 늦게 생성될 수 있다 → 8초간 0.5초 간격으로 재계산해 수렴시킨다
+    var _syncTries = 0;
+    var _syncTimer = setInterval(function () {
+      syncOffset();
+      if (++_syncTries > 16) clearInterval(_syncTimer);
+    }, 500);
 
     function close() {
       menu.setAttribute('data-open', '0');
