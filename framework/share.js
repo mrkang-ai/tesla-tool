@@ -141,21 +141,30 @@
     var menu = root.querySelector('#tbs-menu');
     fab.style.background = accent();
 
-    // PWA 설치 배너(bottom-4, z-9990)가 떠 있으면 그 위로 비켜준다
+    // 하단 플로팅 독(z-45)·PWA 설치 배너(z-9990)와 겹치지 않게 위로 비켜준다
     function syncOffset() {
-      var banner = document.getElementById('toolbox-pwa-banner');
       var mobile = window.matchMedia('(max-width:640px)').matches;
       var base = mobile ? 12 : 16;
-      if (banner && banner.getBoundingClientRect().height > 0) {
-        var br = banner.getBoundingClientRect();
-        root.style.bottom = Math.max(base, window.innerHeight - br.top + 10) + 'px';
-      } else {
-        root.style.bottom = base + 'px';
+      var dock = document.getElementById('fw-floating-dock');
+      if (dock) {
+        var dr = dock.getBoundingClientRect();
+        if (dr.height > 0 && dr.bottom > window.innerHeight - 160) {
+          base = Math.max(base, Math.round(window.innerHeight - dr.top + 10));
+        }
       }
+      var banner = document.getElementById('toolbox-pwa-banner');
+      if (banner) {
+        var br = banner.getBoundingClientRect();
+        if (br.height > 0) base = Math.max(base, Math.round(window.innerHeight - br.top + 10));
+      }
+      root.style.bottom = base + 'px';
     }
     syncOffset();
-    new MutationObserver(syncOffset).observe(document.body, { childList: true });
+    new MutationObserver(syncOffset).observe(document.body, { childList: true, subtree: true });
     window.addEventListener('resize', syncOffset);
+    window.addEventListener('load', syncOffset);
+    setTimeout(syncOffset, 350);
+    setTimeout(syncOffset, 1200);
 
     function close() {
       menu.setAttribute('data-open', '0');

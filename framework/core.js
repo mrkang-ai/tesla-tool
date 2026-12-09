@@ -2693,6 +2693,14 @@
             const banner = document.createElement('div');
             banner.id = 'toolbox-pwa-banner';
             banner.className = 'fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-md z-[9990] bg-slate-900/95 dark:bg-white/95 text-white dark:text-slate-900 border border-slate-700/80 dark:border-slate-200 p-4 rounded-3xl shadow-2xl backdrop-blur-md flex items-center justify-between gap-3 animate-fade-in-up';
+            // 모바일에서는 하단 플로팅 독 위로 올린다(내비 가림 방지). 인라인이라 Tailwind 빌드와 무관.
+            try {
+                if (window.matchMedia('(max-width: 640px)').matches) {
+                    const dock = document.getElementById('fw-floating-dock');
+                    const dh = dock ? Math.min(96, Math.max(56, dock.getBoundingClientRect().height)) : 56;
+                    banner.style.bottom = Math.round(dh + 20) + 'px';
+                }
+            } catch (e) {}
             banner.innerHTML = `
                 <div class="flex items-center gap-3 overflow-hidden">
                     <div class="w-10 h-10 rounded-2xl bg-primary flex items-center justify-center text-white text-xl shrink-0 shadow-md">
