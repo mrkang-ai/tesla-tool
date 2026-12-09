@@ -195,3 +195,11 @@ npm run sitemap # 사이트맵 재생성
 - [ ] GSC 색인 오류·Core Web Vitals 알림 확인
 - [ ] Lighthouse 모바일 1회 측정(홈 + 도구 1개)
 - [ ] 애드센스 승인 상태(가동 시) 정책 위반 알림 확인
+
+## 9. 배포 기록
+
+| 날짜(KST) | 커밋 | 내용 | 라이브 확인 |
+|---|---|---|---|
+| 2026-12-09 | `b75c3de` | 공유 카드 B2 라이트 페이퍼 + 소형 400px 판, OG **142장 v3** 리디자인, 파비콘 5종, 최소 폰트 14px | og `-v3` 200 + `immutable`, 파비콘 200, SW `v9`, 라이브 카드 넘침 0·QR 정상, 내부링크 137개 오류 0 |
+
+**남은 정리 후보(대표 승인 필요)**: 옛 주소 11개(`/eat/`, `/lotto/`, `/roulette/`, `/keycap/`, `/ladder/`, `/stairs/`, `/TextCount/`, `/meme-generator/`, `/lotto-simulator/`, `/carrot-dodger/`, `/Rock-paper-scissors/`)는 내용 없이 이동 안내만 있는 페이지다. 현재는 canonical 로만 원본을 가리킨다. → `_redirects` 에 **301** 을 넣고 스텁 폴더를 지우면 색인·공유가 원본으로 완전히 합쳐진다. 삭제가 포함되므로 승인 후 진행.
