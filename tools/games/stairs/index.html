@@ -182,17 +182,16 @@
                 <!-- English Version -->
                 <div class="lang-only-en">
                     <h2 class="text-2xl font-extrabold text-text-main dark:text-white mb-6 flex items-center gap-2 border-b border-slate-100 dark:border-slate-800/80 pb-4">
-                        <span class="text-3xl"><span class="mi" aria-hidden="true">hiking</span></span> Health Benefits & Caloric Science of Stair Climbing
-                    </h2>
+                        <span class="text-3xl"><span class="mi" aria-hidden="true">hiking</span></span> 계단 오르기의 건강 효과와 열량 과학</h2>
                     <div class="space-y-6 text-base text-text-muted dark:text-slate-300 leading-relaxed">
                         <section>
-                            <h3 class="text-lg font-bold text-text-main dark:text-white mb-2">1. Massive Caloric Expenditure of Stair Climbing</h3>
-                            <p>Stair climbing is a highly efficient hybrid of cardiorespiratory and lower-body strength training. Lifting your body mass vertically against gravity burns approximately <strong>3 times more calories</strong> than walking on flat ground. An average 70kg (154 lbs) individual can burn 250-300 calories in just 30 minutes, outperforming moderate jogging or lap swimming.</p>
+                            <h3 class="text-lg font-bold text-text-main dark:text-white mb-2">1. 계단 오르기의 큰 열량 소모</h3>
+                            <p>계단 오르기는 유산소와 하체 근력 운동을 합친 매우 효율적인 운동입니다. 체중을 중력에 맞서 위로 올리면 평지 걷기보다 약 <strong>3배 많은 열량</strong>을 소모합니다. 평균 70kg 성인이 30분만 오르면 250~300kcal를 태워 가벼운 조깅이나 수영보다 효과적입니다.</p>
                         </section>
 
                         <section class="border-t border-slate-100 dark:border-slate-800/80 pt-5">
-                            <h3 class="text-lg font-bold text-text-main dark:text-white mb-2">2. Muscular Activation and Joint Health Tips</h3>
-                            <p>Each step targets the quadriceps, glutes, hamstrings, and calves. It forces your heart and lungs to deliver oxygen rapidly, strengthening cardiorespiratory endurance. To prevent knee strain, experts advise <strong>climbing up but using elevators to go down</strong>, as descent puts multiple times your body weight of impact on the patellar tendon and cartilage.</p>
+                            <h3 class="text-lg font-bold text-text-main dark:text-white mb-2">2. 근육 활성화와 무릎 건강 요령</h3>
+                            <p>한 발짝마다 대퇴사두근·둔근·햄스트링·종아리가 쓰이며, 심폐가 산소를 빠르게 공급해 심폐 지구력을 키웁니다. 무릎 부담을 줄이려면 전문가는 <strong>오르막은 걸어도 내려갈 때는 엘리베이터를 쓰라</strong>고 권합니다. 내려갈 때는 체중의 몇 배가 무릎 힘줄과 연골에 충격으로 걸립니다.</p>
                         </section>
 
                         <!-- FAQ Section (EN) -->
@@ -202,8 +201,8 @@
                             </h3>
                             <div class="space-y-3 text-sm">
                                 <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
-                                    <h4 class="font-bold text-text-main dark:text-white mb-1">Q. How do I achieve higher scores?</h4>
-                                    <p class="text-text-muted dark:text-slate-400">Anticipate patterns 2-3 steps ahead instead of focusing solely on your current character position, and maximize Fever Mode duration.</p>
+                                    <h4 class="font-bold text-text-main dark:text-white mb-1">Q. 점수를 더 높이려면 어떻게 해야 하나요?</h4>
+                                    <p class="text-text-muted dark:text-slate-400">현재 위치만 보지 말고 2~3칸 앞의 패턴을 예측하고, 피버 모드 시간을 최대한 유지하세요.</p>
                                 </div>
                             </div>
                         </section>
@@ -218,41 +217,47 @@
 
     <script src="game.js" defer></script>
     <script src="/language.js?v=320" defer></script>
-    <script type="application/ld+json">
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
+      "@type": "WebPage",
+      "@id": "https://tossgpt.online/tools/games/stairs/index.html",
+      "name": "무한의 계단 게임 - 온라인 도구모음",
+      "description": "온라인 무한의 계단 아케이드 게임입니다. 신속한 방향 전환과 계단 오르기로 최고 기록과 피버 콤보에 도전하세요.",
+      "url": "https://tossgpt.online/tools/games/stairs/index.html"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
         {
-          "@type": "WebPage",
-          "@id": "https://tossgpt.online/tools/games/stairs/index.html",
-          "name": "무한의 계단 게임 - 온라인 도구모음",
-          "description": "온라인 무한의 계단 아케이드 게임입니다. 신속한 방향 전환과 계단 오르기로 최고 기록과 피버 콤보에 도전하세요.",
-          "url": "https://tossgpt.online/tools/games/stairs/index.html"
+          "@type": "Question",
+          "name": "Q. 모바일과 데스크톱 모두에서 60FPS로 부드럽게 작동하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네, 본 게임은 HTML5 Canvas와 requestAnimationFrame 엔진을 채택하여 저사양 스마트폰에서도 지연 없이 60프레임의 부드러운 화면과 터치 반응을 지원합니다."
+          }
         },
         {
-          "@type": "FAQPage",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "모바일 기기에서도 부드럽게 작동하나요?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "HTML5 캔버스와 60FPS 최적화 렌더링을 적용하여 모바일 터치 환경에서도 지연 없이 부드럽게 실행됩니다."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "고득점을 위한 핵심 공략법은 무엇인가요?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "2~3칸 앞의 패턴을 미리 읽는 시야 확장과 피버 모드 타이밍을 활용하는 것이 핵심입니다."
-              }
-            }
-          ]
+          "@type": "Question",
+          "name": "Q. 고득점을 기록하기 위한 공략법은 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "계단을 1칸씩 보지 말고 2~3칸 앞의 지그재그 패턴을 미리 인지하는 '시야 확장'이 중요합니다. 또한 콤보를 유지하면 발동하는 '피버 모드'에서 게이지 감소 속도가 일시 정지되므로 이때 빠르게 계단을 공략하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Q. 점수를 더 높이려면 어떻게 해야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "현재 위치만 보지 말고 2~3칸 앞의 패턴을 예측하고, 피버 모드 시간을 최대한 유지하세요."
+          }
         }
       ]
     }
-    </script>
+  ]
+}</script>
   <script src="/framework/share.js?v=104" defer></script>
   <script src="/framework/core.js?v=534"></script>
 </body>
