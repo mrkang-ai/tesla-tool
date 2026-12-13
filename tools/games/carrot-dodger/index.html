@@ -336,39 +336,6 @@
             </section>
         </div>
     </main>
-    <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Q1. '당근 피하기'는 어떤 게임인가요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "A1. '당근 피하기' 화면은 바나나와 고기를 먹어 점수를 올리면서 떨어지는 당근 폭탄을 피하는 아케이드입니다."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Q2. '당근 피하기' 화면에서 점수는 어떻게 확인하나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "A2. 생존 시간·현재 점수·연속 콤보가 '당근 피하기' 화면 상단에 숫자로 표시됩니다."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Q3. 판이 끝난 뒤 기록은 어떻게 남기나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "A3. '당근 피하기' 화면의 점수 저장 버튼을 누르면 그 판의 기록을 남길 수 있습니다."
-      }
-    }
-  ]
-}
-    </script>
-
 
     
         <section class="container-guide mx-auto mt-12 px-4 sm:px-6 py-8 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm tool-guide-container mb-12">
@@ -395,7 +362,7 @@
             <div>
                 <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
                     <span class="text-primary font-mono">02</span> 시작부터 기록까지 화면 흐름</h3>
-                <p class="leading-relaxed text-slate-600 dark:text-slate-300">'당근 피하기' 화면 상단에는 생존 시간, 현재 점수, 연속 콤보가 숫자로 표시되어 판이 진행되는 동안 계속 바뀝니다. 이동은 화면의 왼쪽 이동·오른쪽 이동 버튼으로 하고, 판이 끝나면 '당근 피하기' 화면에 점수 저장 버튼이 나타납니다. 결과를 만드는 코드는 사용자 기기에서만 실행되므로 '당근 피하기' 화면에서 쌓은 점수는 서버로 보내지 않습니다.</p>
+                <p class="leading-relaxed text-slate-600 dark:text-slate-300">'당근 피하기' 화면 상단에는 생존 시간, 현재 점수, 연속 콤보가 숫자로 표시되어 판이 진행되는 동안 계속 바뀝니다. 이동은 키보드 방향키(A/D), 마우스 커서, 모바일 화면 터치를 모두 지원하며 판이 끝나면 '당근 피하기' 화면에 점수 저장 버튼이 나타납니다. 결과를 만드는 코드는 사용자 기기에서만 실행되므로 '당근 피하기' 화면에서 쌓은 점수는 서버로 보내지 않습니다.</p>
             </div>
 
                 <!-- 3. 실전 200% 활용 꿀팁 -->
@@ -432,41 +399,47 @@
     <!-- Scripts -->
     <script src="/language.js?v=320" defer></script>
     <script src="game.js?v=460"></script>
-    <script type="application/ld+json">
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
+      "@type": "WebPage",
+      "@id": "https://tossgpt.online/tools/games/carrot-dodger/index.html",
+      "name": "당근 피하기 아케이드 게임 - 온라인 도구모음",
+      "description": "귀여운 토끼 캐릭터를 조작하여 낙하하는 당근을 피하는 흥미진진한 아케이드 게임과 당근의 영양학적 건강 가이드입니다.",
+      "url": "https://tossgpt.online/tools/games/carrot-dodger/index.html"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
         {
-          "@type": "WebPage",
-          "@id": "https://tossgpt.online/tools/games/carrot-dodger/index.html",
-          "name": "당근 피하기 아케이드 게임 - 온라인 도구모음",
-          "description": "귀여운 토끼 캐릭터를 조작하여 낙하하는 당근을 피하는 흥미진진한 아케이드 게임과 당근의 영양학적 건강 가이드입니다.",
-          "url": "https://tossgpt.online/tools/games/carrot-dodger/index.html"
+          "@type": "Question",
+          "name": "Q1. '당근 피하기'는 어떤 게임인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A1. '당근 피하기' 화면은 바나나와 고기를 먹어 점수를 올리면서 떨어지는 당근 폭탄을 피하는 아케이드입니다."
+          }
         },
         {
-          "@type": "FAQPage",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "모바일 환경에서 캐릭터 조작 방법은 무엇인가요?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "모바일에서는 하단 온스크린 터치 버튼 또는 캔버스 터치를 통해 캐릭터를 좌우로 조작할 수 있습니다."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "당근의 영양소를 가장 효과적으로 흡수하는 조리법은 무엇인가요?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "베타카로틴은 지용성이므로 기름과 함께 가열 조리하여 껍질째 섭취할 때 체내 흡수율이 60% 이상으로 극대화됩니다."
-              }
-            }
-          ]
+          "@type": "Question",
+          "name": "Q2. '당근 피하기' 화면에서 점수는 어떻게 확인하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A2. 생존 시간·현재 점수·연속 콤보가 '당근 피하기' 화면 상단에 숫자로 표시됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Q3. 판이 끝난 뒤 기록은 어떻게 남기나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A3. '당근 피하기' 화면의 점수 저장 버튼을 누르면 그 판의 기록을 남길 수 있습니다."
+          }
         }
       ]
     }
-    </script>
+  ]
+}</script>
   <script src="/framework/share.js?v=104" defer></script>
   <script src="/framework/core.js?v=534"></script>
 </body>

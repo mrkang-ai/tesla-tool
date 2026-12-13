@@ -359,39 +359,6 @@
             </div>
         </div>
     </main>
-    <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Q1. '밈 생성기' 처음 쓸 때 무엇부터 눌러야 하나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "A1. '인기 밈 템플릿에 나만의 텍스트를 더하고 자유롭게 편집해 고화질로 저장하세요'에 해당하는 결과를 화면에서 바로 확인할 수 있고 '밈 생성기' 페이지에서 값을 넣으면 끝입니다."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Q2. 스마트폰에서도 '밈 생성기' 화면이 똑같이 동작하나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "A2. 휴대폰과 태블릿 모두 '밈 생성기' 페이지를 그대로 쓰며 가로 스크롤이 생기지 않도록 폭을 맞춰 두었습니다."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Q3. '밈 생성기' 결과를 다른 사람에게 보내도 되나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "A3. 결과를 공유하는 것은 자유이고 '인기 밈 템플릿에 나만의 텍스트를 더하고 자유롭게 편집해 고화질로 저장하세요'처럼 기준이 있는 계산이라면 조건을 함께 적어 두는 편이 좋습니다."
-      }
-    }
-  ]
-}
-    </script>
-
 
     
         <section class="container-guide mx-auto mt-12 px-4 sm:px-6 py-8 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm tool-guide-container mb-12">
@@ -453,33 +420,47 @@
     <div id="footer-placeholder"></div>
     <script src="/language.js?v=320" defer></script>
     <script src="game.js" defer></script>
-    <script type="application/ld+json">
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
+      "@type": "WebApplication",
+      "@id": "https://tossgpt.online/tools/classic/meme-generator/index.html",
+      "name": "밈 생성기 - 온라인 도구모음",
+      "description": "인기 밈 템플릿에 글자와 이미지를 오버레이하여 나만의 밈을 쉽고 빠르게 디자인해 보세요.",
+      "url": "https://tossgpt.online/tools/classic/meme-generator/index.html"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
         {
-          "@type": "WebApplication",
-          "@id": "https://tossgpt.online/tools/classic/meme-generator/index.html",
-          "name": "밈 생성기 - 온라인 도구모음",
-          "description": "인기 밈 템플릿에 글자와 이미지를 오버레이하여 나만의 밈을 쉽고 빠르게 디자인해 보세요.",
-          "url": "https://tossgpt.online/tools/classic/meme-generator/index.html"
+          "@type": "Question",
+          "name": "Q1. '밈 생성기' 처음 쓸 때 무엇부터 눌러야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A1. '인기 밈 템플릿에 나만의 텍스트를 더하고 자유롭게 편집해 고화질로 저장하세요'에 해당하는 결과를 화면에서 바로 확인할 수 있고 '밈 생성기' 페이지에서 값을 넣으면 끝입니다."
+          }
         },
         {
-          "@type": "FAQPage",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "내가 업로드한 사진이나 제작한 밈이 서버에 저장되나요?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "아닙니다. 모든 캔버스 연산은 브라우저 내부에서만 실행되므로 사진이 서버로 전송되지 않습니다."
-              }
-            }
-          ]
+          "@type": "Question",
+          "name": "Q2. 스마트폰에서도 '밈 생성기' 화면이 똑같이 동작하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A2. 휴대폰과 태블릿 모두 '밈 생성기' 페이지를 그대로 쓰며 가로 스크롤이 생기지 않도록 폭을 맞춰 두었습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Q3. '밈 생성기' 결과를 다른 사람에게 보내도 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A3. 결과를 공유하는 것은 자유이고 '인기 밈 템플릿에 나만의 텍스트를 더하고 자유롭게 편집해 고화질로 저장하세요'처럼 기준이 있는 계산이라면 조건을 함께 적어 두는 편이 좋습니다."
+          }
         }
       ]
     }
-    </script>
+  ]
+}</script>
   <script src="/framework/share.js?v=104" defer></script>
   <script src="/framework/core.js?v=534"></script>
 </body>
