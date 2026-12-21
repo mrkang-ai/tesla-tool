@@ -132,6 +132,24 @@
         pointer-events: none;
         border-radius: 9999px;
       }
+      /* 통계 바: 320px 폭에서 지표 3개(시간·클릭·최고기록)가 한 줄에 안 들어가면 줄바꿈.
+         (기존 nowrap flex + min-width:auto → 최고기록·기록값이 뷰포트 밖으로 잘림) */
+      .cow-stats {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 16px;
+        min-width: 0;
+      }
+      .cow-stat {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        white-space: nowrap;
+      }
+      @media (min-width: 640px) {
+        .cow-stats { flex-wrap: nowrap; column-gap: 24px; }
+      }
     </style>
     <link rel="stylesheet" href="/assets/tailwind.css?v=461"/>
   <script src="/framework/analytics.js?v=100" defer></script>
@@ -159,18 +177,18 @@
     <!-- Status & Stats Bar -->
     <div class="w-full max-w-3xl mb-4 p-3 sm:p-4 rounded-2xl bg-slate-900/90 border border-slate-800/90 shadow-xl flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
       <!-- Left Stats: Time, Clicks, Best -->
-      <div class="flex items-center gap-4 sm:gap-6">
-        <div class="flex items-center gap-2">
+      <div class="cow-stats">
+        <div class="cow-stat">
           <i class="fa-solid fa-stopwatch text-emerald-400"></i>
           <span class="text-slate-400">시간:</span>
           <span id="cowTimer" class="font-mono font-bold text-white text-sm sm:text-base">0.0s</span>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="cow-stat">
           <i class="fa-solid fa-arrow-pointer text-sky-400"></i>
           <span class="text-slate-400">클릭:</span>
           <span id="cowClicks" class="font-mono font-bold text-white text-sm sm:text-base">0회</span>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="cow-stat">
           <i class="fa-solid fa-trophy text-amber-400"></i>
           <span class="text-slate-400">최고기록:</span>
           <span id="cowBestTime" class="font-mono font-bold text-amber-300 text-sm sm:text-base">--.-s</span>
