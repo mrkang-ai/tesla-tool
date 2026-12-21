@@ -827,5 +827,47 @@ html[data-shell="light"] .site-footer {
   color: #64748b;
 }
 
+/* ===================================================================
+   6. 데스크톱 헤더 우측 클러스터 (1024px 이상) — 2026-12-21 잘림 수정
+   -------------------------------------------------------------------
+   문제: 헤더 안쪽 컨테이너는 max-w-7xl(1280px) + 좌우 32px 이라
+         1280px 이상에서 쓸 수 있는 내용 폭은 항상 1216px 뿐이다.
+         좌측(브랜드+내비) 733px + 우측 클러스터 625~694px = 1358~1427px 이라
+         우측 끝이 1280/1366/1440/1600 에서 18~108px 넘어가 마지막 버튼이 잘렸다.
+         (1024~1279 구간도 영어 모드에서 'English' 라벨 때문에 14px 넘쳤다.)
+   해결: 데스크톱(1024px 이상)에서는 우측 라벨을 숨기고(아이콘 전용),
+         간격·좌우 여백을 줄인다. 라벨 기능은 title 툴팁 + aria-label 로
+         유지하므로 기능·접근성 변화는 없다.
+   왜 core.css 인가: assets/tailwind.css 는 최소 글자 14px 로 수동 보정돼
+         있어 `npm run css` 로 재빌드하면 그 보정이 통째로 사라진다.
+         헤더 반응형 규칙은 여기에 두고 header.html 에는 hdr-* 클래스만 붙인다.
+   선택자 우선순위: header.site-header .hdr-* (0,2,1) > Tailwind 유틸(0,1,0)
+   =================================================================== */
+@media (min-width: 1024px) {
+  /* 우측 라벨: 검색 · 도구 건의 · 출석 · 언어 · 복사 */
+  header.site-header .hdr-label {
+    display: none;
+  }
+
+  header.site-header .hdr-right {
+    gap: 0.25rem; /* sm:gap-1.5(6px) → 4px */
+  }
+
+  header.site-header .hdr-right > #header-search-btn,
+  header.site-header .hdr-right > #header-feedback-btn,
+  header.site-header .hdr-right > #header-streak-btn,
+  header.site-header .hdr-right > #copy-link-btn,
+  header.site-header .hdr-right #language-dropdown-btn {
+    padding-left: 0.5rem;  /* px-2.5(10px) → 8px */
+    padding-right: 0.5rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  header.site-header .hdr-left {
+    gap: 1rem; /* xl:gap-6(24px) → 16px */
+  }
+}
+
 
 

@@ -211,8 +211,20 @@
         },
         updateIcons() {
             const isDark = document.documentElement.classList.contains('dark');
+            const glyph = isDark ? 'light_mode' : 'dark_mode';
             document.querySelectorAll('.theme-toggle-icon').forEach(icon => {
-                icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+                // header.html: <span class="theme-toggle-icon"><span class="mi">dark_mode</span></span>
+                //  → 안쪽 .mi 글리프만 바꾼다. 바깥 스팬에 textContent 를 넣으면 .mi 래퍼가
+                //    사라져 아이콘 폰트가 풀리고 'dark_mode' 라는 글자가 36px 버튼 밖으로
+                //    삐져나와 옆 버튼(복사)을 가린다. (2026-12-21 실측)
+                //  인라인 폴백 헤더는 스팬 자체에 material-symbols-outlined 가 붙어 있어
+                //  (mi === icon) 기존처럼 textContent 를 쓴다.
+                const mi = icon.querySelector('.mi, .material-symbols-outlined');
+                if (mi && mi !== icon) {
+                    mi.textContent = glyph;
+                } else {
+                    icon.textContent = glyph;
+                }
             });
         }
     };
@@ -374,7 +386,7 @@
 
         for (const ep of endpoints) {
             try {
-                const res = await fetch(ep + '?v=455', { cache: 'no-cache' });
+                const res = await fetch(ep + '?v=456', { cache: 'no-cache' });
                 if (!res.ok) continue;
                 const text = await res.text();
                 if (!isInvalidPartialHtml(text)) {

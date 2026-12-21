@@ -3,7 +3,7 @@
 // Provides high-performance static asset caching & offline capability
 // ===========================================================================
 
-const CACHE_NAME = 'toolbox-pwa-v10';
+const CACHE_NAME = 'toolbox-pwa-v11';
 
 const STATIC_PRECACHE = [
   '/',
