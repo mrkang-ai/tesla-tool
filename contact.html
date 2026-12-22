@@ -72,7 +72,7 @@
                             <span class="material-symbols-outlined text-primary text-2xl mb-2">alternate_email</span>
                             <h3 class="font-bold text-sm text-text-main dark:text-white mb-1" data-lang-ko="공식 이메일" data-lang-en="Official Email">공식 이메일</h3>
                             <p class="text-sm text-text-muted dark:text-slate-400 mb-2" data-lang-ko="운영사: LeadMeta (leadmeta.xyz)" data-lang-en="Operator: LeadMeta (leadmeta.xyz)">운영사: LeadMeta (leadmeta.xyz)</p>
-                            <a href="mailto:contact@leadmeta.xyz" class="text-sm font-bold text-primary hover:underline break-all">contact@leadmeta.xyz</a>
+                            <a href="mailto:support@leadmeta.xyz" class="text-sm font-bold text-primary hover:underline break-all">support@leadmeta.xyz</a>
                         </div>
 
                         <div class="p-5 rounded-2xl bg-purple-50/60 dark:bg-slate-800/60 border border-purple-100 dark:border-slate-700">
@@ -141,13 +141,16 @@
             if (form) {
                 form.addEventListener('submit', (e) => {
                     e.preventDefault();
-                    if (window.SoundFX) window.SoundFX.playWin();
-                    if (window.triggerConfetti) window.triggerConfetti({ count: 40 });
+                    const name = (document.getElementById('contact-name')?.value || '').trim();
+                    const email = (document.getElementById('contact-email')?.value || '').trim();
+                    const type = (document.getElementById('contact-type')?.value || 'other').trim();
+                    const message = (document.getElementById('contact-message')?.value || '').trim();
+                    const subject = encodeURIComponent(`[ToolBox ${type}] ${name || '문의'}`);
+                    const body = encodeURIComponent(`이름: ${name}\n회신 이메일: ${email}\n유형: ${type}\n\n${message}`);
+                    const mailtoUrl = `mailto:support@leadmeta.xyz?subject=${subject}&body=${body}`;
+                    successBox.innerHTML = `이메일 앱으로 문의를 작성할 수 있도록 연결했습니다. 자동으로 열리지 않으면 <a href="${mailtoUrl}" class="underline font-black">support@leadmeta.xyz로 바로 보내기</a>를 눌러주세요.`;
                     successBox.classList.remove('hidden');
-                    form.reset();
-                    setTimeout(() => {
-                        successBox.scrollIntoView({ behavior: 'smooth' });
-                    }, 100);
+                    window.location.href = mailtoUrl;
                 });
             }
         });
@@ -163,7 +166,7 @@
         "@type": "Organization",
         "name": "LeadMeta",
         "url": "https://leadmeta.xyz",
-        "email": "contact@leadmeta.xyz"
+        "email": "support@leadmeta.xyz"
       }
     }
     </script>

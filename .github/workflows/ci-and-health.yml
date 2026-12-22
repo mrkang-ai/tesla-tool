@@ -1,0 +1,85 @@
+name: CI & Weekly Live Health Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    # 매주 월요일 09:00 KST (UTC 00:00)
+    - cron: '0 0 * * 1'
+  workflow_dispatch:
+
+jobs:
+  link-and-sitemap-check:
+    name: Internal Links & Sitemap Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run internal link checker
+        run: node build/check-links.mjs
+
+      - name: Validate sitemap.xml
+        run: |
+          node -e "
+            const fs = require('fs');
+            const xml = fs.readFileSync('sitemap.xml', 'utf8');
+            const locs = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
+            console.log('sitemap.xml URLs:', locs.length);
+            if (locs.length < 20) throw new Error('Too few URLs in sitemap.xml: ' + locs.length);
+            const dupes = locs.length - new Set(locs).size;
+            if (dupes > 0) throw new Error('Duplicate URLs in sitemap.xml: ' + dupes);
+          "
+
+  live-health-check:
+    name: Live Site Health Check (tossgpt.online)
+    runs-on: ubuntu-latest
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    steps:
+      - name: Check core live URLs and SEO guardrails
+        run: |
+          node -e "
+            const urls = [
+              'https://tossgpt.online/',
+              'https://tossgpt.online/about',
+              'https://tossgpt.online/contact',
+              'https://tossgpt.online/privacy',
+              'https://tossgpt.online/terms',
+              'https://tossgpt.online/guide',
+              'https://tossgpt.online/faq',
+              'https://tossgpt.online/guides/korean-byte-character-guide',
+              'https://tossgpt.online/tools/cat01-work/corporate-cushion/',
+              'https://tossgpt.online/tools/classic/TextCount/',
+              'https://tossgpt.online/tools/games/eat/',
+              'https://tossgpt.online/sitemap.xml',
+            ];
+            (async () => {
+              let failed = 0;
+              for (const u of urls) {
+                const res = await fetch(u, { redirect: 'follow' });
+                console.log(res.status, u);
+                if (res.status !== 200) failed++;
+              }
+              const sm = await (await fetch('https://tossgpt.online/sitemap.xml')).text();
+              const cnt = (sm.match(/<loc>/g) || []).length;
+              console.log('Live sitemap URLs:', cnt);
+              if (cnt < 20 || cnt > 80) { console.error('Unexpected sitemap count:', cnt); failed++; }
+
+              const about = await (await fetch('https://tossgpt.online/about')).text();
+              if (about.includes('수익형 블로그')) { console.error('/about contains MFA phrasing!'); failed++; }
+              if (!about.includes('support@leadmeta.xyz')) { console.error('/about missing support@leadmeta.xyz!'); failed++; }
+
+              const q = await (await fetch('https://tossgpt.online/tools/cat08-sf/galactic-tax/')).text();
+              if (!/noindex/i.test(q)) { console.error('galactic-tax missing noindex!'); failed++; }
+              if (/adsbygoogle/i.test(q)) { console.error('galactic-tax still loads adsbygoogle!'); failed++; }
+
+              if (failed > 0) process.exit(1);
+            })().catch(e => { console.error(e); process.exit(1); });
+          "

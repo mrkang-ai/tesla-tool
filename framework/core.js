@@ -2872,7 +2872,7 @@
                             </button>
                             <div class="flex items-center justify-between text-xs text-slate-400 px-1 pt-1">
                                 <span>개인정보는 안전하게 보호됩니다.</span>
-                                <a href="mailto:support@tossgpt.online?subject=[ToolBox 도구 건의]" class="hover:text-primary transition-colors">이메일 직접 문의 →</a>
+                                <a href="mailto:support@leadmeta.xyz?subject=[ToolBox 도구 건의]" class="hover:text-primary transition-colors">이메일 직접 문의 →</a>
                             </div>
                         </div>
                     </form>

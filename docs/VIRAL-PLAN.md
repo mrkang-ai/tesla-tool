@@ -119,6 +119,29 @@ GA4 이벤트 4개를 추가한다.
 
 **다음(2주차)**: V3(결과 카드 짧은 주소·QR), V5(결과 카드 워터마크) → 쇼츠 2편·블로그 2편.
 
+---
+
+## 11. 전략 A 이후 마케팅 재가동 계획 (2026-12-23 갱신)
+
+전략 A(`8cb2325`)로 색인 대상을 **143 → 46 URL(핵심 도구 28개 + 가이드 5편)**로 압축했으므로, 이제 마케팅도 **검색·실사용 가치가 검증된 핵심 28개**에만 집중한다.
+
+### 측정 업데이트 (`framework/analytics.js`)
+- `tool_run` 자동 계측 추가: `/tools/*` `<main>` 안 첫 상호작용(버튼/입력/선택/캔버스) 1회 전송 (`tool_category`, `tool_slug`, `page_path`)
+- `outbound_click` 자동 계측 추가: 외부 링크 클릭 시 `link_domain`, `link_url` 전송
+- 기존 `share_click`과 합쳐 **주간 3대 지표**: ① 주간 신규 사용자 ② `tool_run` 수 ③ `share_click` 수
+
+### 4주 재가동 캘린더 (핵심 28개 집중)
+| 주 | 검색형 블로그 (네이버 주 2회) | 숏폼/스레드 (주 2회) | 정기 점검 (매주 월 09:00 KST) |
+|---|---|---|---|
+| **1주차** | `TextCount`(글자수·UTF-8/EUC-KR) + `korean-age-zodiac`(만 나이 통일법) | `corporate-cushion`(쿠션어 5단계) + `cold-email-diplomat` | GitHub Actions 라이브 체크 + GSC 색인 감소 확인 |
+| **2주차** | `discharge-ticker`(군별 복무기간) + `reserve-calendar`(예비군·민방위 연차) | `eat`(오늘 뭐 먹지?) + `ladder`(사다리 공정성) | `tool_run` 상위 5개 도구 확인 |
+| **3주차** | `color-contrast`(WCAG 2.1 명도 대비) + `json-beautifier`(JSON 오류 5가지) | `official-converter`(공문서 말투) + `press-release-gen` | `support@leadmeta.xyz` 문의/제보 반영 |
+| **4주차** | `gpa-recovery`(재수강 계산) + `unit-converter`(평/㎡/근) | `visual-regex` + `quantum-password`(엔트로피) | 애드센스 재심사 타이밍 판정(배포 후 4~6주) |
+
+### 자동화 & 정기 운영 루틴
+- **CI / 주간 라이브 헬스 체크**: `.github/workflows/ci-and-health.yml` (푸시 시 링크·사이트맵 검증, 매주 월요일 09:00 KST 라이브 상태·`noindex`·이메일 가드레일 자동 점검)
+- **수동 주간 체크 (10분)**: ① GA4 상위 `tool_run` 5개 ② Search Console 검색어/색인 변화 ③ `support@leadmeta.xyz` 접수 건 확인
+
 ## 11. 2주차 실행 기록 (2026-11-30)
 
 | # | 작업 | 결과 | 검증 |

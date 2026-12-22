@@ -552,13 +552,14 @@ html.dark .fw-quick-launcher-popover {
 html.dark .fw-related-strip,
 body.bg-slate-900 .fw-related-strip,
 body.bg-slate-950 .fw-related-strip {
-  background: rgba(15, 23, 42, 0.92);
+  background: rgba(15, 23, 42, 0.94);
   border-bottom-color: rgba(51, 65, 85, 0.85);
+  color: #e2e8f0;
 }
-body.bg-slate-900 .fw-related-strip a,
-body.bg-slate-950 .fw-related-strip a,
-body.bg-slate-900 .fw-related-strip span,
-body.bg-slate-950 .fw-related-strip span {
+body.bg-slate-900 .fw-related-strip > div a:not(.bg-white):not(.fw-tool-chip),
+body.bg-slate-950 .fw-related-strip > div a:not(.bg-white):not(.fw-tool-chip),
+body.bg-slate-900 .fw-related-strip > div span:not(.text-primary),
+body.bg-slate-950 .fw-related-strip > div span:not(.text-primary) {
   color: #e2e8f0;
 }
 body.bg-slate-900 .fw-related-strip .fw-tool-chip,
@@ -572,6 +573,39 @@ body.bg-slate-950 .fw-related-strip .fw-tool-chip.is-current {
   background: #0ea5e9;
   border-color: #0ea5e9;
   color: #ffffff;
+}
+/* 다크 전용 페이지(body.bg-slate-900/950)에서 라이트 드롭다운 메뉴 글자가 흰색으로 묻히는 현상 방지 */
+.fw-dropdown-menu {
+  background-color: #ffffff;
+  color: #1e293b;
+}
+.fw-dropdown-menu .lang-select-option {
+  color: #1e293b;
+}
+.fw-dropdown-menu .lang-select-option:hover {
+  background-color: #f0f9ff;
+  color: #0284c7;
+}
+html.dark .fw-dropdown-menu {
+  background-color: #0f172a;
+  color: #e2e8f0;
+  border-color: #334155;
+}
+html.dark .fw-dropdown-menu .lang-select-option {
+  color: #e2e8f0;
+}
+html.dark .fw-dropdown-menu .lang-select-option:hover {
+  background-color: #1e293b;
+  color: #38bdf8;
+}
+/* 다크 전용 바의 흰색 액션 버튼(도구 목록·전체화면) 대비 보장 */
+body.bg-slate-900 .fw-related-strip button.bg-white,
+body.bg-slate-950 .fw-related-strip button.bg-white,
+body.bg-slate-900 .fw-related-strip a.bg-white,
+body.bg-slate-950 .fw-related-strip a.bg-white {
+  background: rgba(30, 41, 59, 0.95);
+  color: #e2e8f0;
+  border-color: rgba(71, 85, 105, 0.85);
 }
 
 .fw-chips-scroll {
@@ -804,6 +838,25 @@ html[data-shell="dark"] .site-header {
   -webkit-backdrop-filter: saturate(140%) blur(12px);
   backdrop-filter: saturate(140%) blur(12px);
   color: #e2e8f0 !important;
+}
+
+html[data-shell="dark"] .site-header .fw-dropdown-menu,
+html[data-shell="dark"] .site-header .dropdown-content {
+  background: #0f172a !important;
+  border-color: #334155 !important;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.55);
+}
+
+html[data-shell="dark"] .site-header .fw-dropdown-menu a,
+html[data-shell="dark"] .site-header .fw-dropdown-menu button,
+html[data-shell="dark"] .site-header .fw-dropdown-menu span {
+  color: #e2e8f0 !important;
+}
+
+html[data-shell="dark"] .site-header .fw-dropdown-menu a:hover,
+html[data-shell="dark"] .site-header .fw-dropdown-menu button:hover {
+  background: #1e293b !important;
+  color: #38bdf8 !important;
 }
 
 html[data-shell="dark"] .site-header a,
