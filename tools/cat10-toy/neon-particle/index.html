@@ -2,8 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-<meta name="google-adsense-account" content="ca-pub-4357372719394664">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4357372719394664" crossorigin="anonymous"></script>
+  <meta name="robots" content="noindex, follow">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>네온 파티클 분수 캔버스 | Neon Particle Fountain - ToolBox</title>
   <meta name="description" content="마우스 궤적을 따라 화면 가득 쏟아져 내리는 중력 파티클 인터랙티브 아트" data-lang-ko="마우스 궤적을 따라 화면 가득 쏟아져 내리는 중력 파티클 인터랙티브 아트" data-lang-en="Interactive fluid art canvas spewing physics-based glowing particles following your mouse pointer">
@@ -74,40 +73,7 @@
   "featureList": "100% 무설치 웹 구동, 실시간 연산, 반응형 모바일 지원, 개인정보 서버 비저장"
 }
   </script>
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Q1. '네온 파티클 분수 캔버스' 계산 기록이 외부로 전송되나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "A1. '네온 파티클 분수 캔버스' 화면에서 넣은 값은 서버로 전송되지 않고 계산은 브라우저 안에서만 돌다가 창을 닫으면 함께 사라집니다."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Q2. 모바일에서 '네온 파티클 분수 캔버스' 기능이 모두 동작하나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "A2. 모바일에서도 '네온 파티클 분수 캔버스' 화면의 입력과 결과 확인이 모두 되고 버튼은 작은 화면 기준으로 한 줄에 맞춰져 있습니다."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Q3. '네온 파티클 분수 캔버스' 결과를 상업적으로 활용할 수 있나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "A3. '네온 파티클 분수 캔버스'에서 나온 결과는 문서나 보고서에 붙여 쓰는 용도로 제한하지 않으므로 숫자의 근거가 필요하면 계산 조건도 함께 적어 두세요."
-      }
-    }
-  ]
-}
-</script>
-
-    <!-- Favicon & Mobile PWA -->
+  <!-- Favicon & Mobile PWA -->
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -126,64 +92,7 @@
     <canvas id="particleCanvas" class="w-full h-full flex-grow cursor-crosshair"></canvas>
   </main>
 
-    <!-- 1,000+ Char In-Depth Guide Section -->
-    <section class="container-guide mx-auto mt-12 px-4 sm:px-6 py-8 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm tool-guide-container mb-12">
-        <div class="border-b border-slate-100 dark:border-slate-800 pb-4 mb-6">
-            <div class="flex items-center gap-2 mb-1.5">
-                <span class="text-sm font-bold px-2.5 py-0.5 rounded-full bg-sky-100 dark:bg-sky-950/60 text-primary font-mono">10 킬링타임 & 감각 인터랙티브 토이</span>
-                <span class="text-sm font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 font-mono">비주얼 아트</span>
-            </div>
-            <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white flex items-center gap-2">
-                <span><span class="mi" aria-hidden="true">auto_awesome</span></span> <span>네온 파티클 분수 캔버스 활용 매뉴얼: 기획 배경과 실전 팁</span>
-            </h2>
-            <p class="text-sm sm:text-sm text-slate-500 dark:text-slate-400 mt-1">마우스 궤적을 따라 화면 가득 쏟아져 내리는 중력 파티클 인터랙티브 아트 — 실제로 쓰는 순서와 주의할 점을 아래에 정리했습니다.</p>
-        </div>
-        
-        <div class="space-y-6 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
-            <!-- 1. 기획 의도 및 배경 -->
-            <div>
-                <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
-                    <span class="text-primary font-mono">01</span> 네온 파티클 분수 캔버스 기획 의도와 해결하려는 문제 (게임 &amp; 놀이 연구소)</h3>
-                <p class="leading-relaxed text-slate-600 dark:text-slate-300">'네온 파티클 분수 캔버스' 화면에서 하는 일은 정해져 있습니다 — '마우스 궤적을 따라 화면 가득 쏟아져 내리는 중력 파티클 인터랙티브 아트'. 짧게 쉬어 가고 싶은 순간 — 대개 손으로 맞춰 보다 지치는 일이고 '네온 파티클 분수 캔버스' 화면은 그 지점을 한 번에 넘겨 주려고 만들었습니다. 결과를 만드는 계산은 브라우저 안에서 돌고 '네온 파티클 분수 캔버스' 화면의 입력값은 서버로 보내지 않습니다.</p>
-            </div>
-
-            <!-- 2. 핵심 기능 및 작동 알고리즘 -->
-            <div>
-                <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
-                    <span class="text-primary font-mono">02</span> 작동 방식 — 입력부터 결과까지</h3>
-                <p class="leading-relaxed text-slate-600 dark:text-slate-300">'네온 파티클 분수 캔버스' 화면의 구조는 단순합니다 — 값을 고르면 그 자리에서 계산이 끝나고 결과가 같은 화면의 카드로 나타납니다. '마우스 궤적을 따라 화면 가득 쏟아져 내리는 중력 파티클 인터랙티브 아트' — 이 계산에 필요한 값만 남기고 나머지 항목은 접어 두어서 처음 열었을 때 시선이 결과 카드로 바로 갑니다.</p>
-            </div>
-
-            <!-- 3. 실전 200% 활용 꿀팁 -->
-            <div>
-                <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
-                    <span class="text-primary font-mono">03</span> 활용 시나리오와 실전 요령</h3>
-                <p class="leading-relaxed text-slate-600 dark:text-slate-300">'네온 파티클 분수 캔버스' 화면을 즐겨찾기에 넣어 두면 필요한 순간 브라우저에서 한 번에 열립니다. '네온 파티클 분수 캔버스' 화면에서 계산이 끝난 뒤 브라우저를 닫으면 기록이 남지 않으므로 필요한 결과는 그때 복사해 두세요. '네온 파티클 분수 캔버스' 화면에 값을 일부러 극단으로 넣어 보면 이 도구가 어디까지 감당하는지 금방 드러납니다.</p>
-            </div>
-
-            <!-- 4. 자주 묻는 질문 FAQ -->
-            <div class="pt-2">
-                <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
-                    <span class="text-primary font-mono">04</span> FAQ — 사용 전에 확인할 것</h3>
-                <div class="space-y-3">
-                    <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
-                        <h4 class="font-bold text-sm text-slate-900 dark:text-white mb-1">Q1. '네온 파티클 분수 캔버스' 계산 기록이 외부로 전송되나요?</h4>
-                        <p class="text-sm sm:text-sm text-slate-600 dark:text-slate-400">A1. '네온 파티클 분수 캔버스' 화면에서 넣은 값은 서버로 전송되지 않고 계산은 브라우저 안에서만 돌다가 창을 닫으면 함께 사라집니다.</p>
-                    </div>
-                    <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
-                        <h4 class="font-bold text-sm text-slate-900 dark:text-white mb-1">Q2. 모바일에서 '네온 파티클 분수 캔버스' 기능이 모두 동작하나요?</h4>
-                        <p class="text-sm sm:text-sm text-slate-600 dark:text-slate-400">A2. 모바일에서도 '네온 파티클 분수 캔버스' 화면의 입력과 결과 확인이 모두 되고 버튼은 작은 화면 기준으로 한 줄에 맞춰져 있습니다.</p>
-                    </div>
-                    <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
-                        <h4 class="font-bold text-sm text-slate-900 dark:text-white mb-1">Q3. '네온 파티클 분수 캔버스' 결과를 상업적으로 활용할 수 있나요?</h4>
-                        <p class="text-sm sm:text-sm text-slate-600 dark:text-slate-400">A3. '네온 파티클 분수 캔버스'에서 나온 결과는 문서나 보고서에 붙여 쓰는 용도로 제한하지 않으므로 숫자의 근거가 필요하면 계산 조건도 함께 적어 두세요.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    
-  <div id="footer-placeholder"></div>
+<div id="footer-placeholder"></div>
   <script src="/language.js?v=320"></script>
   <script src="particle.js"></script>
   <script src="/framework/share.js?v=104" defer></script>

@@ -75,40 +75,7 @@
   "featureList": "100% 무설치 웹 구동, 실시간 연산, 반응형 모바일 지원, 개인정보 서버 비저장"
 }
   </script>
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Q1. 모바일에서 '군용 모스 부호 번역기 & 오디오 비퍼' 기능이 모두 동작하나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "A1. '군용 모스 부호 번역기 & 오디오 비퍼' 페이지는 좁은 화면 폭에 맞춰 카드가 세로로 쌓이고 휴대폰에서도 같은 계산이 돌기 때문에 결과는 동일합니다."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Q2. '군용 모스 부호 번역기 & 오디오 비퍼' 계산 기록이 외부로 전송되나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "A2. '군용 모스 부호 번역기 & 오디오 비퍼' 페이지에는 입력값을 모으는 기능이 없고 결과를 만드는 코드가 사용자 기기에서만 실행됩니다."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Q3. '군용 모스 부호 번역기 & 오디오 비퍼'에서 무엇을 확인할 수 있나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "A3. 'SOS, 점/선 모스부호를 700Hz 표준 군용 정현파 오디오 톤으로 재생'에 해당하는 결과를 화면에서 바로 확인할 수 있고 '군용 모스 부호 번역기 & 오디오 비퍼' 페이지에서 값을 넣으면 끝입니다."
-      }
-    }
-  ]
-}
-</script>
-
-    <!-- Favicon & Mobile PWA -->
+  <!-- Favicon & Mobile PWA -->
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -164,65 +131,29 @@
     </div>
   </main>
 
-  
-    <!-- 1,000+ Char In-Depth Guide Section -->
-    <section class="container-guide mx-auto mt-12 px-4 sm:px-6 py-8 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm tool-guide-container mb-12">
-        <div class="border-b border-slate-100 dark:border-slate-800 pb-4 mb-6">
-            <div class="flex items-center gap-2 mb-1.5">
-                <span class="text-sm font-bold px-2.5 py-0.5 rounded-full bg-sky-100 dark:bg-sky-950/60 text-primary font-mono">04 밀리터리 & 국방 생존기</span>
-                <span class="text-sm font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 font-mono">통신병</span>
-            </div>
-            <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white flex items-center gap-2">
-                <span><span class="mi" aria-hidden="true">radio</span></span> <span>군용 모스 부호 번역기 &amp; 오디오 비퍼 이렇게 쓰세요: 기능, 예시, FAQ</span>
-            </h2>
-            <p class="text-sm sm:text-sm text-slate-500 dark:text-slate-400 mt-1">SOS, 점/선 모스부호를 700Hz 표준 군용 정현파 오디오 톤으로 재생 — 기획 배경부터 실전 활용법, 자주 묻는 질문까지 한 번에 정리했습니다.</p>
-        </div>
+    <section class="container-guide mx-auto mt-10 mb-12 px-4 sm:px-6 py-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+      <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
+        <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-sky-100 dark:bg-sky-950/70 text-primary mb-2">ITU 국제 모스 부호 표준</span>
+        <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">모스 부호의 시간 비율 규칙과 대표 신호 정리</h2>
+      </div>
+      <div class="space-y-5 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
         
-        <div class="space-y-6 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
-            <!-- 1. 기획 의도 및 배경 -->
-            <div>
-                <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
-                    <span class="text-primary font-mono">01</span> 왜 만들었나 — 군용 모스 부호 번역기 &amp; 오디오 비퍼 상황과 목적</h3>
-                <p class="leading-relaxed text-slate-600 dark:text-slate-300">도구 이름은 '군용 모스 부호 번역기 &amp; 오디오 비퍼', 하는 일은 'SOS, 점/선 모스부호를 700Hz 표준 군용 정현파 오디오 톤으로 재생'입니다. 규율과 통제가 강한 조직 생활 — 군 생활·국방 관련 종사자에게는 매번 되풀이되는 숙제라서 '군용 모스 부호 번역기 &amp; 오디오 비퍼' 화면은 그 반복을 줄이는 데서 출발했습니다. '군용 모스 부호 번역기 &amp; 오디오 비퍼' 화면에서 값을 바꾸면 결과가 즉시 갱신됩니다.</p>
-            </div>
-
-            <!-- 2. 핵심 기능 및 작동 알고리즘 -->
-            <div>
-                <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
-                    <span class="text-primary font-mono">02</span> 입력, 계산, 표시의 흐름</h3>
-                <p class="leading-relaxed text-slate-600 dark:text-slate-300">'군용 모스 부호 번역기 &amp; 오디오 비퍼' 화면의 계산은 페이지를 열 때 함께 실려 오는 스크립트가 맡아서 서버 호출 없이 화면 안에서 끝납니다. 'SOS, 점/선 모스부호를 700Hz 표준 군용 정현파 오디오 톤으로 재생' — 이 계산에 필요한 값만 남기고 나머지 항목은 접어 두어서 처음 열었을 때 시선이 결과 카드로 바로 갑니다. 화면에서 먼저 보이는 입력 칸은 텍스트 입력 (영문 / 숫자 / SOS), 모스 부호 (Morse Code) — '군용 모스 부호 번역기 &amp; 오디오 비퍼' 계산에 필요한 값만 남겨 두었습니다.</p>
-            </div>
-
-            <!-- 3. 실전 200% 활용 꿀팁 -->
-            <div>
-                <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
-                    <span class="text-primary font-mono">03</span> 군용 모스 부호 번역기 &amp; 오디오 비퍼 이렇게 쓰면 더 빠릅니다</h3>
-                <p class="leading-relaxed text-slate-600 dark:text-slate-300">'군용 모스 부호 번역기 &amp; 오디오 비퍼' 화면을 즐겨찾기에 넣어 두면 필요한 순간 브라우저에서 한 번에 열립니다. 휴대폰에서는 '군용 모스 부호 번역기 &amp; 오디오 비퍼' 화면의 카드가 한 줄씩 쌓이므로 가로로 돌리면 더 넓게 보입니다. '군용 모스 부호 번역기 &amp; 오디오 비퍼' 화면에 값을 일부러 극단으로 넣어 보면 이 도구가 어디까지 감당하는지 금방 드러납니다.</p>
-            </div>
-
-            <!-- 4. 자주 묻는 질문 FAQ -->
-            <div class="pt-2">
-                <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
-                    <span class="text-primary font-mono">04</span> 사용자 질문과 답변</h3>
-                <div class="space-y-3">
-                    <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
-                        <h4 class="font-bold text-sm text-slate-900 dark:text-white mb-1">Q1. 모바일에서 '군용 모스 부호 번역기 &amp; 오디오 비퍼' 기능이 모두 동작하나요?</h4>
-                        <p class="text-sm sm:text-sm text-slate-600 dark:text-slate-400">A1. '군용 모스 부호 번역기 &amp; 오디오 비퍼' 페이지는 좁은 화면 폭에 맞춰 카드가 세로로 쌓이고 휴대폰에서도 같은 계산이 돌기 때문에 결과는 동일합니다.</p>
-                    </div>
-                    <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
-                        <h4 class="font-bold text-sm text-slate-900 dark:text-white mb-1">Q2. '군용 모스 부호 번역기 &amp; 오디오 비퍼' 계산 기록이 외부로 전송되나요?</h4>
-                        <p class="text-sm sm:text-sm text-slate-600 dark:text-slate-400">A2. '군용 모스 부호 번역기 &amp; 오디오 비퍼' 페이지에는 입력값을 모으는 기능이 없고 결과를 만드는 코드가 사용자 기기에서만 실행됩니다.</p>
-                    </div>
-                    <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
-                        <h4 class="font-bold text-sm text-slate-900 dark:text-white mb-1">Q3. '군용 모스 부호 번역기 &amp; 오디오 비퍼'에서 무엇을 확인할 수 있나요?</h4>
-                        <p class="text-sm sm:text-sm text-slate-600 dark:text-slate-400">A3. 'SOS, 점/선 모스부호를 700Hz 표준 군용 정현파 오디오 톤으로 재생'에 해당하는 결과를 화면에서 바로 확인할 수 있고 '군용 모스 부호 번역기 &amp; 오디오 비퍼' 페이지에서 값을 넣으면 끝입니다.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
+        <p>국제 모스 부호(ITU-R M.1677-1)는 <strong>단점(Dot, ·) 1단위</strong>를 기준으로 모든 신호와 쉼의 길이를 정합니다. 그래서 숙련된 수신자는 속도가 빨라져도 일정한 리듬으로 문자를 구분할 수 있습니다.</p>
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>단점(·):</strong> 1 단위</li>
+          <li><strong>장점(—):</strong> 3 단위</li>
+          <li><strong>같은 글자 안의 점·선 사이 간격:</strong> 1 단위</li>
+          <li><strong>글자와 글자 사이 간격:</strong> 3 단위</li>
+          <li><strong>단어와 단어 사이 간격:</strong> 7 단위</li>
+        </ul>
+        <p>가장 널리 알려진 조난 신호 <code>SOS</code>는 세 글자를 띄워 치는 것이 아니라 끊지 않고 하나의 신호(<code>··· ——— ···</code>)로 연속 송출합니다. 영어 빈도가 가장 높은 <code>E(·)</code>와 <code>T(—)</code>에 가장 짧은 부호를 배정한 것도 통신 효율을 높이기 위한 설계입니다.</p>
+        
+      </div>
     </section>
-    
-    <div id="footer-placeholder"></div>
+
+
+  
+<div id="footer-placeholder"></div>
   <script src="/language.js?v=320"></script>
   <script src="morse.js"></script>
   <script src="/framework/share.js?v=104" defer></script>

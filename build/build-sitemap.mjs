@@ -10,7 +10,7 @@
  * 사용법: npm run sitemap
  */
 import { execFileSync } from 'node:child_process';
-import { readdirSync, statSync, writeFileSync, existsSync } from 'node:fs';
+import { readdirSync, statSync, writeFileSync, readFileSync } from 'node:fs';
 import { join, relative, sep, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -53,6 +53,8 @@ function walk(dir, out = []) {
       if (LEGACY_STUBS.has(rel)) continue;
       walk(full, out);
     } else if (name.endsWith('.html') && !EXCLUDE_EXACT.has(rel)) {
+      const content = readFileSync(full, 'utf8');
+      if (/<meta[^>]+name=["']robots["'][^>]+content=["'][^"']*noindex/i.test(content)) continue;
       out.push(rel);
     }
   }

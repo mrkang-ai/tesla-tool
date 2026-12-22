@@ -171,64 +171,35 @@
     </div>
   </main>
 
-    <!-- 1,000+ Char In-Depth Guide Section -->
-    <section class="container-guide mx-auto mt-12 px-4 sm:px-6 py-8 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm tool-guide-container mb-12">
-        <div class="border-b border-slate-100 dark:border-slate-800 pb-4 mb-6">
-            <div class="flex items-center gap-2 mb-1.5">
-                <span class="text-sm font-bold px-2.5 py-0.5 rounded-full bg-sky-100 dark:bg-sky-950/60 text-primary font-mono">09 초경량 실전 일상 유틸리티</span>
-                <span class="text-sm font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 font-mono">웹접근성</span>
-            </div>
-            <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white flex items-center gap-2">
-                <span><span class="mi" aria-hidden="true">visibility</span></span> <span>색상 명도 대비(WCAG) 판정기 상세 안내</span>
-            </h2>
-            <p class="text-sm sm:text-sm text-slate-500 dark:text-slate-400 mt-1">텍스트와 배경색의 명도 대비율을 측정해 AA(4.5:1), AAA(7:1) 합격 여부 판정 — 무엇을 넣고 무엇을 얻는지 처음 쓰는 분 기준으로 설명합니다.</p>
-        </div>
+    <section class="container-guide mx-auto mt-10 mb-12 px-4 sm:px-6 py-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+      <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
+        <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-sky-100 dark:bg-sky-950/70 text-primary mb-2">W3C WCAG 2.1 웹 접근성 기준</span>
+        <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">명도 대비(Contrast Ratio) 공식과 AA / AAA 통과 기준</h2>
+      </div>
+      <div class="space-y-5 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
         
-        <div class="space-y-6 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
-            <!-- 1. 기획 의도 및 배경 -->
-            <div>
-                <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
-                    <span class="text-primary font-mono">01</span> 색상 명도 대비(WCAG) 판정기 기획 의도와 해결하려는 문제 (초경량 실전 일상 유틸리티)</h3>
-                <p class="leading-relaxed text-slate-600 dark:text-slate-300">'텍스트와 배경색의 명도 대비율을 측정해 AA(4.5:1), AAA(7:1) 합격 여부 판정' — '색상 명도 대비(WCAG) 판정기' 화면이 다루는 전부입니다. 집안일·이동·돈 계산 같은 자잘한 일 때문에 시간을 쓰는 일이 잦다면 '색상 명도 대비(WCAG) 판정기' 화면이 그 앞단을 줄여 줍니다. 입력과 결과가 한 페이지에 있어서 '색상 명도 대비(WCAG) 판정기' 화면에서 값을 고치고 결과를 바로 비교할 수 있습니다.</p>
-            </div>
-
-            <!-- 2. 핵심 기능 및 작동 알고리즘 -->
-            <div>
-                <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
-                    <span class="text-primary font-mono">02</span> 입력, 계산, 표시의 흐름</h3>
-                <p class="leading-relaxed text-slate-600 dark:text-slate-300">'색상 명도 대비(WCAG) 판정기' 화면의 동작은 입력, 계산, 표시 세 단계이며 중간에 저장 버튼을 누를 필요가 없습니다. 결과를 만드는 코드는 사용자 기기에서만 실행되므로 '텍스트와 배경색의 명도 대비율을 측정해 AA(4.5:1), AAA(7:1) 합격 여부 판정'에 같은 값을 다시 넣으면 같은 결과가 나옵니다. '색상 명도 대비(WCAG) 판정기' 화면의 입력 칸 이름은 글자색 (Foreground), 배경색 (Background)처럼 되어 있어 처음 열어도 무엇을 넣을지 헷갈리지 않습니다.</p>
-            </div>
-
-            <!-- 3. 실전 200% 활용 꿀팁 -->
-            <div>
-                <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
-                    <span class="text-primary font-mono">03</span> 색상 명도 대비(WCAG) 판정기 실전 200% 활용 시나리오와 꿀팁</h3>
-                <p class="leading-relaxed text-slate-600 dark:text-slate-300">초경량 실전 일상 유틸리티 상황이라면 자주 쓰는 조건을 먼저 정해 두고 '색상 명도 대비(WCAG) 판정기' 화면에 그대로 옮겨 넣으세요. '색상 명도 대비(WCAG) 판정기' 화면에서 여러 조건을 비교할 때는 값을 바꾼 뒤 결과 카드만 따로 적어 두면 편합니다. '텍스트와 배경색의 명도 대비율을 측정해 AA(4.5:1), AAA(7:1) 합격 여부 판정'에 해당하지 않는 상황이라면 값을 0으로 두고 '색상 명도 대비(WCAG) 판정기' 화면에서 결과가 어떻게 바뀌는지 보는 것도 방법입니다.</p>
-            </div>
-
-            <!-- 4. 자주 묻는 질문 FAQ -->
-            <div class="pt-2">
-                <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
-                    <span class="text-primary font-mono">04</span> 질문으로 정리한 사용 안내</h3>
-                <div class="space-y-3">
-                    <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
-                        <h4 class="font-bold text-sm text-slate-900 dark:text-white mb-1">Q1. '색상 명도 대비(WCAG) 판정기' 계산 기록이 외부로 전송되나요?</h4>
-                        <p class="text-sm sm:text-sm text-slate-600 dark:text-slate-400">A1. '색상 명도 대비(WCAG) 판정기' 화면에서 넣은 값은 서버로 전송되지 않고 계산은 브라우저 안에서만 돌다가 창을 닫으면 함께 사라집니다.</p>
-                    </div>
-                    <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
-                        <h4 class="font-bold text-sm text-slate-900 dark:text-white mb-1">Q2. '색상 명도 대비(WCAG) 판정기'에서 무엇을 확인할 수 있나요?</h4>
-                        <p class="text-sm sm:text-sm text-slate-600 dark:text-slate-400">A2. 프리셋을 하나 고른 뒤 필요한 값만 고치면 '색상 명도 대비(WCAG) 판정기' 화면에서 결과가 즉시 갱신됩니다.</p>
-                    </div>
-                    <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
-                        <h4 class="font-bold text-sm text-slate-900 dark:text-white mb-1">Q3. 모바일에서 '색상 명도 대비(WCAG) 판정기' 기능이 모두 동작하나요?</h4>
-                        <p class="text-sm sm:text-sm text-slate-600 dark:text-slate-400">A3. '색상 명도 대비(WCAG) 판정기' 페이지는 좁은 화면 폭에 맞춰 카드가 세로로 쌓이고 휴대폰에서도 같은 계산이 돌기 때문에 결과는 동일합니다.</p>
-                    </div>
-                </div>
-            </div>
+        <p>WCAG(Web Content Accessibility Guidelines) 2.1은 텍스트와 배경 사이의 가독성을 <strong>상대 휘도(Relative Luminance, L)</strong> 기반 명도 대비로 판정합니다. 범위는 <code>1:1</code>(동일 색)부터 <code>21:1</code>(검정과 흰색)까지입니다.</p>
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 font-mono text-sm">
+          명도 대비 = (L<sub>밝은 색</sub> + 0.05) ÷ (L<sub>어두운 색</sub> + 0.05)
         </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm border-collapse border border-slate-200 dark:border-slate-700">
+            <thead class="bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white">
+              <tr><th class="p-2.5 border border-slate-200 dark:border-slate-700">등급</th><th class="p-2.5 border border-slate-200 dark:border-slate-700">일반 텍스트</th><th class="p-2.5 border border-slate-200 dark:border-slate-700">큰 텍스트 (18pt/24px↑ 또는 굵은 14pt/18.6px↑)</th></tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+              <tr><td class="p-2.5 font-semibold">WCAG AA (권장 표준)</td><td class="p-2.5 font-bold">4.5 : 1 이상</td><td class="p-2.5 font-bold">3.0 : 1 이상</td></tr>
+              <tr><td class="p-2.5 font-semibold">WCAG AAA (강화 기준)</td><td class="p-2.5">7.0 : 1 이상</td><td class="p-2.5">4.5 : 1 이상</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>버튼 테두리·아이콘·차트 같은 <strong>비텍스트 UI 요소</strong>도 WCAG 2.1 기준 인접 배경과 최소 <code>3.0:1</code> 대비를 맞추는 것이 좋습니다. 특히 밝은 회색 안내문(<code>#9ca3af</code> on <code>#ffffff</code> ≈ <code>2.5:1</code>)은 디자인은 깔끔해 보이지만 모바일 야외 화면과 저시력 사용자에게 거의 읽히지 않으므로 <code>#64748b</code> 이하로 어둡게 조정하세요.</p>
+        
+      </div>
     </section>
-    
-  <div id="footer-placeholder"></div>
+
+
+<div id="footer-placeholder"></div>
   <script src="/language.js?v=320"></script>
   <script src="contrast.js"></script>
   <script src="/framework/share.js?v=104" defer></script>
