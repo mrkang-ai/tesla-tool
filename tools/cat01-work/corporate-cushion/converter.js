@@ -76,7 +76,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const text = rawInput.value.trim();
         const level = parseInt(levelSlider.value);
         levelLabel.textContent = levelDescriptions[level];
-        toneBadge.textContent = `적용 레벨 ${level}: ` + levelDescriptions[level].split(' ')[1];
+        toneBadge.textContent = levelDescriptions[level].split(' (')[0];
 
         if (!text) {
             outputText.textContent = '속마음을 입력하시면 여기에 우아한 쿠션어가 생성됩니다.';

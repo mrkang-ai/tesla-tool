@@ -549,9 +549,29 @@ html.dark .fw-quick-launcher-popover {
   transition: all 0.2s ease;
 }
 
-html.dark .fw-related-strip {
-  background: rgba(15, 23, 42, 0.85);
-  border-bottom-color: rgba(51, 65, 85, 0.8);
+html.dark .fw-related-strip,
+body.bg-slate-900 .fw-related-strip,
+body.bg-slate-950 .fw-related-strip {
+  background: rgba(15, 23, 42, 0.92);
+  border-bottom-color: rgba(51, 65, 85, 0.85);
+}
+body.bg-slate-900 .fw-related-strip a,
+body.bg-slate-950 .fw-related-strip a,
+body.bg-slate-900 .fw-related-strip span,
+body.bg-slate-950 .fw-related-strip span {
+  color: #e2e8f0;
+}
+body.bg-slate-900 .fw-related-strip .fw-tool-chip,
+body.bg-slate-950 .fw-related-strip .fw-tool-chip {
+  background: rgba(30, 41, 59, 0.95);
+  border-color: rgba(71, 85, 105, 0.8);
+  color: #e2e8f0;
+}
+body.bg-slate-900 .fw-related-strip .fw-tool-chip.is-current,
+body.bg-slate-950 .fw-related-strip .fw-tool-chip.is-current {
+  background: #0ea5e9;
+  border-color: #0ea5e9;
+  color: #ffffff;
 }
 
 .fw-chips-scroll {

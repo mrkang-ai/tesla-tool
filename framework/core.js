@@ -2700,34 +2700,37 @@
         showBanner() {
             if (this.isDismissed()) return;
             if (window.matchMedia('(display-mode: standalone)').matches) return;
+            // 데스크톱에서 실제 설치 프롬프트 없이 콘텐츠·버튼을 가리는 플로팅 배너는 띄우지 않는다.
+            if (!deferredInstallPrompt && !/iPad|iPhone|iPod/.test(navigator.userAgent)) return;
             if (document.getElementById('toolbox-pwa-banner')) return;
 
             const banner = document.createElement('div');
             banner.id = 'toolbox-pwa-banner';
-            banner.className = 'fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-md z-[9990] bg-slate-900/95 dark:bg-white/95 text-white dark:text-slate-900 border border-slate-700/80 dark:border-slate-200 p-4 rounded-3xl shadow-2xl backdrop-blur-md flex items-center justify-between gap-3 animate-fade-in-up';
-            // 모바일에서는 하단 플로팅 독 위로 올린다(내비 가림 방지). 인라인이라 Tailwind 빌드와 무관.
+            banner.className = 'fixed left-4 right-4 sm:left-auto sm:right-6 sm:max-w-sm z-[9990] bg-slate-900/95 dark:bg-white/95 text-white dark:text-slate-900 border border-slate-700/80 dark:border-slate-200 px-3.5 py-2.5 rounded-2xl shadow-2xl backdrop-blur-md flex items-center justify-between gap-2.5 animate-fade-in-up';
+            // 하단 플로팅 독(모바일) 및 관련 도구 FAB(데스크톱)과 겹치지 않도록 상단 오프셋을 항상 확보한다.
+            banner.style.bottom = '84px';
             try {
                 if (window.matchMedia('(max-width: 640px)').matches) {
                     const dock = document.getElementById('fw-floating-dock');
                     const dh = dock ? Math.min(96, Math.max(56, dock.getBoundingClientRect().height)) : 56;
-                    banner.style.bottom = Math.round(dh + 20) + 'px';
+                    banner.style.bottom = Math.round(dh + 24) + 'px';
                 }
             } catch (e) {}
             banner.innerHTML = `
-                <div class="flex items-center gap-3 overflow-hidden">
-                    <div class="w-10 h-10 rounded-2xl bg-primary flex items-center justify-center text-white text-xl shrink-0 shadow-md">
-                        <span class="material-symbols-outlined" style="font-size:56px;line-height:1">construction</span>
+                <div class="flex items-center gap-2.5 overflow-hidden">
+                    <div class="w-9 h-9 rounded-xl bg-primary flex items-center justify-center text-white shrink-0 shadow-md">
+                        <span class="material-symbols-outlined" style="font-size:22px;line-height:1">construction</span>
                     </div>
                     <div class="overflow-hidden">
-                        <div class="font-extrabold text-sm truncate">ToolBox 앱 홈 화면 추가</div>
-                        <div class="text-xs text-slate-300 dark:text-slate-600 truncate">설치 용량 0MB • 1초 만에 실행</div>
+                        <div class="font-extrabold text-xs truncate">ToolBox 앱 홈 화면 추가</div>
+                        <div class="text-[11px] text-slate-300 dark:text-slate-600 truncate">설치 용량 0MB • 1초 만에 실행</div>
                     </div>
                 </div>
-                <div class="flex items-center gap-1.5 shrink-0">
-                    <button type="button" id="pwa-install-action-btn" class="px-3.5 py-1.5 rounded-xl bg-primary hover:bg-sky-500 text-white font-bold text-xs shadow-md transition-colors cursor-pointer">
+                <div class="flex items-center gap-1 shrink-0">
+                    <button type="button" id="pwa-install-action-btn" class="px-3 py-1.5 rounded-xl bg-primary hover:bg-sky-500 text-white font-bold text-xs shadow-md transition-colors cursor-pointer whitespace-nowrap">
                         앱 설치
                     </button>
-                    <button type="button" id="pwa-install-close-btn" class="p-1.5 text-slate-400 hover:text-white dark:hover:text-slate-900 rounded-lg transition-colors cursor-pointer">
+                    <button type="button" id="pwa-install-close-btn" class="p-1 text-slate-400 hover:text-white dark:hover:text-slate-900 rounded-lg transition-colors cursor-pointer" aria-label="닫기">
                         <span class="material-symbols-outlined mi">close</span>
                     </button>
                 </div>
