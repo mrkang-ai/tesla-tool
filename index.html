@@ -126,27 +126,27 @@
 <div class="px-3 sm:px-6 lg:px-8 flex flex-1 justify-center py-4 md:py-6 w-full min-w-0">
 <div class="layout-content-container flex flex-col w-full max-w-[1200px] min-w-0 flex-1">
 <!-- Section Header & Subtitle -->
-<div class="px-4 pb-4 pt-2 flex flex-col gap-1">
-<h2 class="text-text-main dark:text-white tracking-tight text-[28px] font-black leading-tight flex items-center gap-2">
-<span><span class="mi" aria-hidden="true">bolt</span></span>
-<span data-lang-en="Digital Tools &amp; Game Portal" data-lang-ko="디지털 툴 &amp; 게임 포털">디지털 툴 &amp; 게임 포털</span>
+<div class="px-4 pb-3 pt-1 flex flex-col gap-1">
+<h2 class="text-slate-900 dark:text-white tracking-tight text-2xl sm:text-[28px] font-extrabold leading-tight">
+<span data-lang-en="Tools &amp; Games" data-lang-ko="도구 &amp; 게임">도구 &amp; 게임</span>
 </h2>
-<p class="text-text-muted dark:text-slate-400 text-sm sm:text-sm" data-lang-en="Explore productivity utilities, decision tools, interactive games, and mathematical guides." data-lang-ko="실생활에 필요한 계산 유틸리티, 결정 도구, 인터랙티브 게임 및 수학·과학 가이드를 만나보세요.">실생활에 필요한 계산 유틸리티, 결정 도구, 인터랙티브 게임 및 수학·과학 가이드를 만나보세요.</p>
+<p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed" data-lang-en="Practical calculators, converters, interactive games, and guides — free in your browser." data-lang-ko="설치·로그인 없이 브라우저에서 바로 쓰는 실무 계산기, 변환기, 게임, 가이드">설치·로그인 없이 브라우저에서 바로 쓰는 실무 계산기, 변환기, 게임, 가이드</p>
 </div>
 <!-- Instant Search & Category Filter Bar -->
-<div class="px-4 mb-6 flex flex-col md:flex-row gap-3.5 justify-between items-center">
+<div class="px-4 mb-5 flex flex-col md:flex-row gap-3 justify-between items-stretch md:items-center">
 <!-- Search Input -->
-<div class="relative w-full md:w-80">
-<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-sky-500 text-lg">search</span>
-<input class="w-full pl-10 pr-9 py-2.5 rounded-2xl border-2 border-sky-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm text-text-main dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-200 transition-all shadow-sm" data-lang-en-ph="Search tools, games, guides..." data-lang-ko-ph="도구, 게임, 가이드 검색..." id="portal-search-input" placeholder="도구, 게임, 가이드 검색..." type="text"/>
-<button class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer" id="search-clear-btn">
+<div class="relative w-full md:w-80 shrink-0">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-lg pointer-events-none">search</span>
+<input class="w-full pl-10 pr-9 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-sky-600 focus:ring-2 focus:ring-sky-500/20 transition-all" data-lang-en-ph="Search tools, games, guides..." data-lang-ko-ph="도구, 게임, 가이드 검색..." id="portal-search-input" placeholder="도구, 게임, 가이드 검색..." type="text"/>
+<button class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer" id="search-clear-btn" aria-label="검색어 지우기">
 <span class="material-symbols-outlined text-base">cancel</span>
 </button>
+<div id="portal-search-dropdown" class="hidden absolute left-0 right-0 top-[calc(100%+6px)] z-50 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl overflow-hidden max-h-80 overflow-y-auto" role="listbox" aria-label="검색 결과"></div>
 </div>
 <!-- Category Filter Buttons: All 10 Groups + Games + Tests + Guides -->
-<div class="flex items-center gap-1.5 overflow-x-auto w-full pb-1 scrollbar-thin" id="category-filter-bar">
-<button class="category-btn active px-3.5 py-2 rounded-xl text-sm font-extrabold transition-all bg-gradient-to-r from-sky-500 to-blue-600 text-white shadow-[0_4px_14px_rgba(14,165,233,0.35)] border-b-2 border-blue-700 cursor-pointer whitespace-nowrap" data-filter="all">
-<span data-lang-en="All 100+" data-lang-ko=" 전체 (100+ All)"><span class="mi" aria-hidden="true">rocket_launch</span> 전체 (100+ All)</span>
+<div class="flex items-center gap-1.5 overflow-x-auto w-full pb-1" id="category-filter-bar">
+<button class="category-btn active px-3.5 py-2 rounded-lg text-sm font-bold transition-colors bg-sky-600 text-white cursor-pointer whitespace-nowrap" data-filter="all">
+<span data-lang-en="All" data-lang-ko="전체">전체</span>
 </button>
 <button class="category-btn px-3 py-2 rounded-xl text-sm font-bold transition-all bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-amber-50 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 hover:border-amber-300 cursor-pointer whitespace-nowrap shadow-sm flex items-center gap-1.5" data-filter="favorites" id="filter-favorites-btn">
 <span>⭐</span> <span data-lang-en="Favorites" data-lang-ko="즐겨찾기">즐겨찾기</span>
@@ -208,140 +208,99 @@
 <p class="text-sm text-text-muted dark:text-slate-400 mt-1" data-lang-en="Try searching for other keywords or select a different category." data-lang-ko="다른 검색어를 입력하시거나 카테고리 필터를 변경해 보세요.">다른 검색어를 입력하시거나 카테고리 필터를 변경해 보세요.</p>
 </div>
 <!-- Tools & Games Grid (3-column responsive preview cards) -->
-<!--  100 Tools Project Master Showcase Section -->
-<div class="mx-2 sm:mx-4 mb-6 p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-[0_8px_30px_rgba(0,0,0,0.04)] border-2 border-slate-200/90 dark:border-slate-800 relative overflow-hidden w-auto min-w-0" id="tools-100">
-<div class="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-<div class="flex flex-col gap-2 max-w-2xl">
-<div class="flex flex-wrap items-center gap-2">
-<span class="px-3.5 py-1 rounded-full bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800 text-sm font-black tracking-wider uppercase flex items-center gap-1.5 shadow-sm">
-<span><span class="mi" aria-hidden="true">rocket_launch</span></span>
-<span data-lang-en="Project 100 Tools Showcase" data-lang-ko="Project 100 Tools 대기획">Project 100 Tools 대기획</span>
-</span>
-<span class="px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-sm font-black shadow-sm" data-lang-en="Phase 1~10: 100 / 100 Fully Launched (100% Complete!)" data-lang-ko="Phase 1~10: 100 / 100 전체 론칭 완료 (100% 완주 대성공!)">
-                                    Phase 1~10: 100 / 100 전체 론칭 완료 (100% 완주 대성공!)
-                                </span>
-</div>
-<h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight" data-lang-en="Everyday, Office, Social, AI &amp; Web Toys: 100 Tools Collection" data-lang-ko="일상·오피스·SNS·AI·웹토이 100대 도구 컬렉션">
-                                일상·오피스·SNS·AI·웹토이 100대 도구 컬렉션
-                            </h2>
-<p class="text-sm sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed" data-lang-en="Explore 100 smart web tools and interactive games across 10 playful themes: Office, Public, Campus, Military, Social, AI, Mind, Sci-Fi, Utilities, and Toys 100% free with zero install!" data-lang-ko="전 세계 최신 트렌드를 망라한 100가지 기상천외하고 유용한 웹 도구를 순차 제작합니다. 지금 바로 직장인·공공·학생·군사·SNS·AI·심리·SF·유틸·토이 10대 테마 총 100개 도구를 무료로 체험해 보세요!">
-                                전 세계 최신 트렌드를 망라한 100가지 기상천외하고 유용한 웹 도구를 순차 제작합니다. 
-                                지금 바로 <strong class="text-sky-600 dark:text-sky-400 font-bold">직장인·공공·학생·군사·SNS·AI·심리·SF·유틸·토이 10대 테마 총 100개 도구</strong>를 무료로 체험해 보세요!
-                            </p>
-</div>
-<!-- Progress Circle / Status HUD -->
-<div class="flex items-center gap-4 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 self-stretch md:self-auto justify-around sm:justify-start shadow-sm">
-<div class="flex flex-col items-center">
-<span class="text-3xl font-black font-mono text-sky-600 dark:text-sky-400">100%</span>
-<span class="text-sm text-slate-500 dark:text-slate-400 uppercase tracking-wider font-bold" data-lang-en="Completion (100/100)" data-lang-ko="달성률 (100/100)">달성률 (100/100)</span>
-</div>
-<div class="h-10 w-px bg-slate-200 dark:bg-slate-700"></div>
-<div class="flex flex-col items-start text-sm">
-<span class="font-black text-slate-900 dark:text-white" data-lang-en="All Open: 10 Themed Categories &amp; 100 Tools" data-lang-ko="전체 오픈: 10개 카테고리 100대 도구 완비">전체 오픈: 10개 카테고리 100대 도구 완비</span>
-<span class="text-sm text-emerald-600 dark:text-emerald-400 font-bold" data-lang-en="100/100 Services Live" data-lang-ko="100/100 서비스 오픈 중">100/100 서비스 오픈 중</span>
-</div>
-</div>
-</div>
-</div>
-<!--  100 TOOLS ARCADE STAGE & CAROUSEL SELECTOR -->
-<section class="mx-2 sm:mx-4 mb-10 rounded-3xl bg-white dark:bg-slate-900 border-2 border-slate-200/90 dark:border-slate-800 shadow-[0_15px_45px_rgba(0,0,0,0.05)] overflow-hidden text-slate-900 dark:text-white w-auto min-w-0 relative" id="arcade-showcase">
+<!-- Compact anchor preserving #tools-100 deep links without bulky launch-tracker card -->
+<div id="tools-100" class="sr-only" aria-hidden="true"></div>
+<!-- Clean Theme Selector & Tool Explorer -->
+<section class="mx-2 sm:mx-4 mb-8 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden text-slate-900 dark:text-white w-auto min-w-0 relative" id="arcade-showcase">
 <!-- Top Title Bar -->
-<div class="px-6 py-4 bg-slate-50/90 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700/80 flex flex-wrap items-center justify-between gap-3">
-<div class="flex flex-wrap items-center gap-2 sm:gap-3">
-<span class="text-2xl animate-bounce shrink-0"><span class="mi" aria-hidden="true">videogame_asset</span></span>
-<h2 class="text-base sm:text-xl font-black text-slate-900 dark:text-white tracking-tight flex flex-wrap items-center gap-x-2 gap-y-0.5">
-<span>STAGE SELECTOR</span><span class="hidden sm:inline" aria-hidden="true">•</span><span data-lang-en="100 Tools Interactive Arcade" data-lang-ko="100대 도구 인터랙티브 아케이드">100대 도구 인터랙티브 아케이드</span>
-</h2>
-<span class="text-xs sm:text-sm px-2.5 sm:px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-700/80 font-black uppercase shadow-sm whitespace-nowrap shrink-0" data-lang-en="10 STAGES READY" data-lang-ko="10개 스테이지">
-                                10 STAGES READY
-                            </span>
-</div>
-<div class="flex items-center gap-2 flex-wrap">
-<button class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white text-sm font-black flex items-center gap-1.5 shadow-md active:scale-95 transition-all cursor-pointer" id="arcade-random-btn" title="100개 도구 중 무작위 추첨" type="button">
-<span class="text-sm"><span class="mi" aria-hidden="true">casino</span></span>
-<span data-lang-en="Random Tool" data-lang-ko="랜덤 도구 뽑기">랜덤 도구 뽑기</span>
+<div class="px-4 sm:px-5 py-3 bg-slate-50/80 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+<h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white tracking-tight" data-lang-en="Browse by Theme" data-lang-ko="테마별 도구 탐색">테마별 도구 탐색</h2>
+<div class="flex items-center gap-1.5 flex-wrap">
+<button class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold flex items-center gap-1 active:scale-95 transition-colors cursor-pointer whitespace-nowrap" id="arcade-random-btn" title="무작위 도구 열기" type="button">
+<span class="mi text-sm" aria-hidden="true">casino</span>
+<span data-lang-en="Random" data-lang-ko="랜덤 뽑기">랜덤 뽑기</span>
 </button>
-<button class="px-3.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-amber-50 dark:hover:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-300 dark:border-amber-700 text-sm font-black flex items-center gap-1.5 shadow-sm active:scale-95 transition-all cursor-pointer" id="arcade-random-stage-btn" title="10개 스테이지 무작위 이동" type="button">
-<span data-lang-en=" Stage Shuffle" data-lang-ko=" 스테이지 셔플"><span class="mi" aria-hidden="true">sync</span> 스테이지 셔플</span>
+<button class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-bold flex items-center gap-1 active:scale-95 transition-colors cursor-pointer whitespace-nowrap" id="arcade-random-stage-btn" title="다른 테마로 이동" type="button">
+<span class="mi text-sm" aria-hidden="true">sync</span>
+<span data-lang-en="Shuffle Theme" data-lang-ko="테마 셔플">테마 셔플</span>
 </button>
-<span class="hidden md:inline-block text-sm font-semibold text-slate-500 dark:text-slate-400 ml-1">
-<span data-lang-en="Arrow Keys" data-lang-ko="방향키">방향키</span> <kbd class="px-1.5 py-0.5 rounded-lg bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 font-mono text-sm font-bold text-slate-700 dark:text-slate-200 shadow-sm">◀</kbd> <kbd class="px-1.5 py-0.5 rounded-lg bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 font-mono text-sm font-bold text-slate-700 dark:text-slate-200 shadow-sm">▶</kbd>
+<span class="hidden md:inline-block text-xs font-medium text-slate-400 ml-1">
+<kbd class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono text-xs text-slate-600 dark:text-slate-300">◀</kbd> <kbd class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono text-xs text-slate-600 dark:text-slate-300">▶</kbd>
 </span>
 </div>
 </div>
 <!-- Main Arcade Split Layout -->
-<div class="flex flex-col lg:flex-row min-h-[500px] w-full min-w-0">
+<div class="flex flex-col lg:flex-row min-h-0 lg:min-h-[440px] w-full min-w-0">
 <!-- Left: Vertical Category Selector (10 Groups) -->
-<div class="w-full lg:w-1/3 xl:w-1/4 bg-slate-50/50 dark:bg-slate-900/50 border-b lg:border-b-0 lg:border-r border-slate-200 dark:border-slate-800 p-2.5 sm:p-4 flex flex-row lg:flex-col gap-2 overflow-x-auto lg:overflow-y-auto max-h-[620px] min-w-0 max-w-full scrollbar-thin scrollbar-thumb-slate-300 dark:scrollbar-thumb-slate-700">
-<div class="text-sm font-black text-sky-600 dark:text-sky-400 px-2 py-1 uppercase tracking-wider hidden lg:flex items-center gap-1.5">
-<span>⭐</span> <span data-lang-en="Select Stage 01~10" data-lang-ko="스테이지 01~10 선택">스테이지 01~10 선택</span>
+<div class="w-full lg:w-1/3 xl:w-1/4 bg-slate-50/50 dark:bg-slate-900/50 border-b lg:border-b-0 lg:border-r border-slate-200 dark:border-slate-800 p-2 sm:p-4 flex flex-row lg:flex-col gap-2 overflow-x-auto lg:overflow-y-auto max-h-[560px] min-w-0 max-w-full">
+<div class="text-xs font-bold text-slate-500 dark:text-slate-400 px-2 py-1 hidden lg:flex items-center gap-1.5">
+<span data-lang-en="Themes" data-lang-ko="테마 목록">테마 목록</span>
 </div>
 <div class="flex flex-row lg:flex-col gap-2 w-full" id="category-cards-list">
 <!-- Generated dynamically via JS -->
 </div>
 </div>
 <!-- Center/Right: Game-like Stage / Tool Carousel -->
-<div class="flex-1 p-4 sm:p-8 flex flex-col justify-between bg-gradient-to-b from-sky-50/30 via-white to-slate-50/40 dark:from-slate-900 dark:via-slate-900 dark:to-slate-950 relative overflow-hidden min-w-0 max-w-full">
+<div class="flex-1 p-3 sm:p-6 flex flex-col justify-between bg-slate-50/40 dark:bg-slate-900 relative overflow-hidden min-w-0 max-w-full">
 <!-- Background Themed Game Art Backdrop with Smooth Transition (clean watermark style) -->
-<div class="absolute inset-0 bg-cover bg-center opacity-15 pointer-events-none transition-all duration-500" id="stage-bg-backdrop" style="background-image: url('/images/bg_cat01_work.webp');"></div>
+<div class="absolute inset-0 bg-cover bg-center opacity-10 pointer-events-none transition-all duration-500" id="stage-bg-backdrop" style="background-image: url('/images/bg_cat01_work.webp');"></div>
 <!-- Stage Header Info -->
-<div class="flex flex-wrap items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-4 mb-6 z-10 gap-3">
-<div>
-<div class="text-sm font-black font-mono text-sky-600 dark:text-sky-400 mb-1 flex items-center gap-1.5" id="stage-cat-badge">
+<div class="flex flex-wrap items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-2.5 sm:pb-3 mb-3 sm:mb-4 z-10 gap-2">
+<div class="min-w-0">
+<div class="text-xs font-mono font-bold text-sky-600 dark:text-sky-400 mb-0.5 flex items-center gap-1.5" id="stage-cat-badge">
 <span>STAGE 01</span> • <span>10 TOOLS</span>
 </div>
-<h3 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white" id="stage-cat-name">K-직장인 생존 키트</h3>
+<h3 class="text-base sm:text-xl font-extrabold text-slate-900 dark:text-white truncate" id="stage-cat-name">K-직장인 생존 키트</h3>
 </div>
-<div class="flex items-center gap-2 flex-wrap">
-<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/60 dark:hover:bg-amber-900/80 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-sm font-bold transition-all shadow-sm active:scale-95 cursor-pointer" id="stage-shuffle-btn" title="현재 스테이지 안에서 다른 도구 랜덤 추천" type="button">
-<span data-lang-en=" Shuffle Tools" data-lang-ko=" 다른 도구 셔플"><span class="mi" aria-hidden="true">auto_awesome</span> 다른 도구 셔플</span>
+<div class="flex items-center gap-1.5 flex-wrap">
+<button class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs font-bold transition-colors cursor-pointer whitespace-nowrap" id="stage-shuffle-btn" title="현재 테마 안에서 다른 도구 보기" type="button">
+<span data-lang-en="Shuffle" data-lang-ko="셔플"><span class="mi text-sm" aria-hidden="true">auto_awesome</span> 셔플</span>
 </button>
-<a class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-sky-50 dark:hover:bg-slate-700 text-sky-700 dark:text-sky-300 border border-slate-200 dark:border-slate-700 text-sm font-bold transition-all shadow-sm" href="/category/cat01-work/" id="stage-hub-link">
-<span><span class="mi" aria-hidden="true">rocket_launch</span></span>
-<span data-lang-en="View Theme Hub →" data-lang-ko="테마 서브랜딩 허브 보기 →" id="stage-hub-text">테마 서브랜딩 허브 보기 →</span>
+<a class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 hover:bg-sky-50 dark:hover:bg-slate-700 text-sky-700 dark:text-sky-300 border border-slate-200 dark:border-slate-700 text-xs font-bold transition-colors whitespace-nowrap" href="/category/cat01-work/" id="stage-hub-link">
+<span data-lang-en="Theme Hub →" data-lang-ko="허브 보기 →" id="stage-hub-text">허브 보기 →</span>
 </a>
-<span class="text-sm font-mono font-black px-3.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 shadow-sm" id="current-tool-index">
+<span class="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300" id="current-tool-index">
 01 / 10
 </span>
 </div>
 </div>
 <!-- Central Game Card Display -->
-<div class="flex-1 flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-6 z-10 my-auto py-2 sm:py-4 w-full min-w-0">
+<div class="flex-1 flex flex-col md:flex-row items-center justify-between gap-3 sm:gap-5 z-10 my-auto py-1 sm:py-2 w-full min-w-0">
 <!-- Desktop Prev Arrow Button -->
-<button class="hidden md:flex w-14 h-14 rounded-2xl game-btn-primary items-center justify-center transition-all hover:scale-110 active:scale-95 shadow-xl group cursor-pointer shrink-0" id="arcade-prev-btn" title="이전 도구 (Arrow Left)">
-<span class="material-symbols-outlined text-2xl group-hover:-translate-x-1 transition-transform">arrow_back_ios_new</span>
+<button class="hidden md:flex w-11 h-11 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-sky-500 text-slate-700 dark:text-slate-200 items-center justify-center transition-colors cursor-pointer shrink-0" id="arcade-prev-btn" title="이전 도구 (Arrow Left)">
+<span class="material-symbols-outlined text-xl">arrow_back_ios_new</span>
 </button>
 <!-- Active Tool Big Showcase Card -->
-<div class="flex-1 max-w-xl w-full bg-white dark:bg-slate-800 rounded-3xl border-2 border-slate-200/90 dark:border-slate-700 p-6 sm:p-8 shadow-[0_12px_36px_rgba(0,0,0,0.06)] hover:border-sky-300 dark:hover:border-sky-500 transition-all duration-300 flex flex-col justify-between min-h-[280px] sm:min-h-[320px] min-w-0 game-card-3d" id="active-tool-card">
+<div class="flex-1 max-w-xl w-full bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-4 sm:p-6 shadow-sm hover:border-sky-400 dark:hover:border-sky-500 transition-colors flex flex-col justify-between min-h-[190px] sm:min-h-[250px] min-w-0" id="active-tool-card">
 <div>
-<div class="flex items-center justify-between mb-4">
-<div class="flex items-center gap-3.5">
-<span class="text-4xl sm:text-5xl filter drop-shadow animate-game-bob" id="tool-hero-icon"><span class="mi" aria-hidden="true">bar_chart</span></span>
-<div>
-<span class="text-sm font-mono font-extrabold text-sky-600 dark:text-sky-400 uppercase tracking-widest block" id="tool-hero-num">TOOL #01 // STAGE 01</span>
-<h4 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-0.5 leading-tight" id="tool-hero-title">가짜 엑셀 몰컴 뷰어</h4>
+<div class="flex items-start justify-between gap-2 mb-2.5">
+<div class="flex items-center gap-3 min-w-0">
+<span class="text-3xl sm:text-4xl shrink-0" id="tool-hero-icon"><span class="mi" aria-hidden="true">bar_chart</span></span>
+<div class="min-w-0">
+<span class="text-xs font-mono font-bold text-sky-600 dark:text-sky-400 block" id="tool-hero-num">TOOL #01 // STAGE 01</span>
+<h4 class="text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5 leading-snug truncate" id="tool-hero-title">가짜 엑셀 몰컴 뷰어</h4>
 </div>
 </div>
-<span class="px-3.5 py-1 rounded-full bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-800 text-sm font-black shadow-sm" id="tool-hero-badge">인기 TOP</span>
+<span class="px-2.5 py-0.5 rounded-full bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800 text-xs font-bold shrink-0 whitespace-nowrap" id="tool-hero-badge">인기 TOP</span>
 </div>
-<p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed my-4 font-normal" id="tool-hero-desc">
+<p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed my-2 line-clamp-2 sm:line-clamp-3" id="tool-hero-desc">
                                              사무실에서 상사 눈치를 피하며 몰래 웹서핑/유튜브를 즐기는 엑셀 위장 화면. F2키나 스페이스바로 즉시 화면이 전환됩니다.
                                         </p>
 </div>
-<div class="pt-4 border-t border-slate-100 dark:border-slate-700/80 flex flex-col sm:flex-row items-center justify-between gap-4 mt-2">
-<div class="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400 font-semibold">
-<span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-<span data-lang-en="Zero Install • 100% Free Web App" data-lang-ko="무설치 웹 앱 • 100% 무료">무설치 웹 앱 • 100% 무료</span>
+<div class="pt-3 border-t border-slate-100 dark:border-slate-700/80 flex items-center justify-between gap-3 mt-2">
+<div class="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 font-medium">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span data-lang-en="Free • No Install" data-lang-ko="무설치 • 무료">무설치 • 무료</span>
 </div>
-<a class="w-full sm:w-auto game-btn-secondary px-7 py-3 text-sm flex items-center justify-center gap-2" href="/tools/cat01-work/stealth-excel/" id="tool-hero-link">
-<span>PLAY</span>
-<span class="material-symbols-outlined text-base font-bold">play_arrow</span>
+<a class="px-5 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-sm font-bold flex items-center gap-1 transition-colors whitespace-nowrap" href="/tools/cat01-work/stealth-excel/" id="tool-hero-link">
+<span>열기</span>
+<span class="material-symbols-outlined text-base">arrow_forward</span>
 </a>
 </div>
 </div>
 <!-- Desktop Next Arrow Button -->
-<button class="hidden md:flex w-14 h-14 rounded-2xl game-btn-primary items-center justify-center transition-all hover:scale-110 active:scale-95 shadow-xl group cursor-pointer shrink-0" id="arcade-next-btn" title="다음 도구 (Arrow Right)">
-<span class="material-symbols-outlined text-2xl group-hover:translate-x-1 transition-transform">arrow_forward_ios</span>
+<button class="hidden md:flex w-11 h-11 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-sky-500 text-slate-700 dark:text-slate-200 items-center justify-center transition-colors cursor-pointer shrink-0" id="arcade-next-btn" title="다음 도구 (Arrow Right)">
+<span class="material-symbols-outlined text-xl">arrow_forward_ios</span>
 </button>
 </div>
 <!-- Mobile Prev/Next Controls (visible below md) -->

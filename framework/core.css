@@ -598,14 +598,45 @@ html.dark .fw-dropdown-menu .lang-select-option:hover {
   background-color: #1e293b;
   color: #38bdf8;
 }
-/* 다크 전용 바의 흰색 액션 버튼(도구 목록·전체화면) 대비 보장 */
+/* 다크 전용 바의 모든 액션 버튼(도구 목록·전체화면·이전/다음) 대비 보장 */
 body.bg-slate-900 .fw-related-strip button.bg-white,
 body.bg-slate-950 .fw-related-strip button.bg-white,
 body.bg-slate-900 .fw-related-strip a.bg-white,
-body.bg-slate-950 .fw-related-strip a.bg-white {
-  background: rgba(30, 41, 59, 0.95);
-  color: #e2e8f0;
-  border-color: rgba(71, 85, 105, 0.85);
+body.bg-slate-950 .fw-related-strip a.bg-white,
+body.bg-slate-900 .fw-related-strip .fw-open-drawer-btn,
+body.bg-slate-950 .fw-related-strip .fw-open-drawer-btn,
+body.bg-slate-900 .fw-related-strip .fw-fullscreen-btn,
+body.bg-slate-950 .fw-related-strip .fw-fullscreen-btn,
+html[data-shell="dark"] .fw-related-strip .fw-open-drawer-btn,
+html[data-shell="dark"] .fw-related-strip .fw-fullscreen-btn {
+  background: rgba(30, 41, 59, 0.96) !important;
+  color: #f1f5f9 !important;
+  border-color: rgba(71, 85, 105, 0.9) !important;
+}
+html[data-shell="dark"] .fw-related-strip .fw-open-drawer-btn span,
+html[data-shell="dark"] .fw-related-strip .fw-fullscreen-btn span,
+body.bg-slate-900 .fw-related-strip .fw-open-drawer-btn span,
+body.bg-slate-950 .fw-related-strip .fw-open-drawer-btn span,
+body.bg-slate-900 .fw-related-strip .fw-fullscreen-btn span,
+body.bg-slate-950 .fw-related-strip .fw-fullscreen-btn span {
+  color: #f1f5f9 !important;
+}
+/* 모바일/데스크톱 카테고리 칩 가로 스크롤바 숨김 + 부드러운 스냅 */
+#category-filter-bar,
+.fw-chips-scroll,
+#category-cards-list {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+}
+#category-filter-bar::-webkit-scrollbar,
+.fw-chips-scroll::-webkit-scrollbar,
+#category-cards-list::-webkit-scrollbar {
+  display: none;
+}
+#category-filter-bar > button {
+  scroll-snap-align: start;
 }
 
 .fw-chips-scroll {

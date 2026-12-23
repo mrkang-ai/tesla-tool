@@ -477,6 +477,44 @@ document.addEventListener("DOMContentLoaded", function() {
             }
         };
 
+        const dropdown = document.getElementById('portal-search-dropdown');
+        const renderSearchDropdown = (rawQ) => {
+            if (!dropdown) return;
+            const q = (rawQ || '').trim().toLowerCase();
+            if (!q) {
+                dropdown.innerHTML = '';
+                dropdown.classList.add('hidden');
+                return;
+            }
+            const matches = [];
+            cards.forEach((card) => {
+                const titleEl = card.querySelector('h3, h4') || card.querySelector('.font-bold');
+                const linkEl = card.tagName === 'A' ? card : card.querySelector('a[href]');
+                const href = linkEl ? linkEl.getAttribute('href') : '';
+                if (!href) return;
+                const title = (titleEl ? titleEl.textContent : '').replace(/\s+/g, ' ').trim();
+                const keywords = (card.getAttribute('data-keywords') || '').toLowerCase();
+                const fullText = (card.textContent || '').toLowerCase() + ' ' + keywords;
+                if (title && (title.toLowerCase().includes(q) || fullText.includes(q))) {
+                    const catRaw = (card.getAttribute('data-category') || '').trim().split(/\s+/);
+                    const cat = catRaw[catRaw.length - 1] || '';
+                    matches.push({ title, href, cat });
+                }
+            });
+            const top = matches.slice(0, 8);
+            if (!top.length) {
+                dropdown.innerHTML = `<div class="px-4 py-3 text-sm text-slate-500 dark:text-slate-400">일치하는 도구가 없습니다.</div>`;
+            } else {
+                dropdown.innerHTML = top.map((m) =>
+                    `<a href="${m.href}" class="flex items-center justify-between gap-3 px-4 py-2.5 text-sm hover:bg-sky-50 dark:hover:bg-slate-800 border-b border-slate-100 dark:border-slate-800 last:border-b-0 transition-colors">
+                        <span class="font-semibold text-slate-900 dark:text-white truncate">${m.title}</span>
+                        <span class="text-xs font-mono text-slate-400 shrink-0">${m.cat}</span>
+                    </a>`
+                ).join('');
+            }
+            dropdown.classList.remove('hidden');
+        };
+
         if (searchInput) {
             searchInput.addEventListener('input', (e) => {
                 currentQuery = e.target.value;
@@ -488,6 +526,23 @@ document.addEventListener("DOMContentLoaded", function() {
                     }
                 }
                 filterItems();
+                renderSearchDropdown(currentQuery);
+            });
+            searchInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && dropdown) {
+                    dropdown.classList.add('hidden');
+                } else if (e.key === 'Enter' && dropdown && !dropdown.classList.contains('hidden')) {
+                    const first = dropdown.querySelector('a[href]');
+                    if (first) {
+                        e.preventDefault();
+                        window.location.href = first.getAttribute('href');
+                    }
+                }
+            });
+            document.addEventListener('click', (e) => {
+                if (dropdown && !dropdown.contains(e.target) && e.target !== searchInput) {
+                    dropdown.classList.add('hidden');
+                }
             });
         }
 
@@ -498,6 +553,7 @@ document.addEventListener("DOMContentLoaded", function() {
                     currentQuery = '';
                     clearBtn.classList.add('hidden');
                     filterItems();
+                    renderSearchDropdown('');
                     searchInput.focus();
                 }
             });
@@ -508,11 +564,11 @@ document.addEventListener("DOMContentLoaded", function() {
             buttons.forEach(btn => {
                 btn.addEventListener('click', () => {
                     buttons.forEach(b => {
-                        b.classList.remove('active', 'bg-primary', 'text-white');
-                        b.classList.add('bg-white', 'dark:bg-slate-800', 'text-text-muted', 'dark:text-slate-300');
+                        b.classList.remove('active', 'bg-primary', 'bg-sky-600', 'text-white');
+                        b.classList.add('bg-white', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
                     });
-                    btn.classList.add('active', 'bg-primary', 'text-white');
-                    btn.classList.remove('bg-white', 'dark:bg-slate-800', 'text-text-muted', 'dark:text-slate-300');
+                    btn.classList.add('active', 'bg-sky-600', 'text-white');
+                    btn.classList.remove('bg-white', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
 
                     currentCategory = btn.getAttribute('data-filter') || 'all';
                     filterItems();

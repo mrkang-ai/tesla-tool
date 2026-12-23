@@ -67,7 +67,7 @@
       'background:#111827;color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;',
       'font-weight:600;opacity:0;pointer-events:none;transition:.2s ease;z-index:61}',
       '.tbs-toast[data-show="1"]{opacity:1;transform:translateX(-50%) translateY(0)}',
-      '@media (max-width:640px){.tbs-fab{width:50px;height:50px}#tbs-root{left:12px;bottom:12px}}'
+      '@media (max-width:640px){.tbs-fab{width:40px;height:40px;opacity:.9;box-shadow:0 4px 12px rgba(0,0,0,.22)}.tbs-fab svg{width:18px;height:18px}#tbs-root{left:10px;bottom:10px}}'
     ].join('');
     document.head.appendChild(s);
   }
