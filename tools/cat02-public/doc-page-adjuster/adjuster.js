@@ -41,7 +41,7 @@ document.addEventListener('DOMContentLoaded', () => {
     { from: /지속적으로 모니터링을 실시함/g, to: "상시 점검" },
     { from: /대단히 중요한 사항으로 판단됩니다/g, to: "핵심 과제임" },
     { from: /~에 관하여/g, to: "~관련" },
-    { from: /~을/를 통한/g, to: "~기반" }
+    { from: /~을\/를 통한/g, to: "~기반" }
   ];
 
   const expandRules = [
