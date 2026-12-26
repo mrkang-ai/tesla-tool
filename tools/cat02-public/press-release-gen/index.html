@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" class="dark" style="--c-primary: 59 130 246">
+<html lang="ko" style="--c-primary: 59 130 246">
 <head>
   <meta name="description" content="공공기관 규격에 맞춘 엠바고, 헤드라인, 본문 6하원칙 표준 보도자료 생성" data-lang-ko="공공기관 규격에 맞춘 엠바고, 헤드라인, 본문 6하원칙 표준 보도자료 생성" data-lang-en="Formats press releases following official government standards with 5W1H structure and embargo tags">
   <meta charset="UTF-8">
@@ -84,22 +84,22 @@
     <link rel="stylesheet" href="/assets/tailwind.css?v=461"/>
   <script src="/framework/analytics.js?v=100" defer></script>
 </head>
-<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col font-sans">
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-sans">
   <div id="header-placeholder"></div>
 
   <main class="flex-grow container-tool py-8 sm:py-12">
-    <div class="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-slate-700 pb-4">
+    <div class="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-700 pb-4">
       <div>
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 text-blue-400 text-sm font-semibold uppercase tracking-wider mb-2 border border-blue-500/20">
           <i class="fa-solid fa-newspaper"></i> CAT-02 / No.14
         </div>
         <h1 class="text-2xl sm:text-3xl font-bold" data-lang-ko=" 공공기관 공식 보도자료 생성기" data-lang-en=" Official Press Release Generator"><span class="mi" aria-hidden="true">newspaper</span> 공공기관 공식 보도자료 생성기</h1>
-        <p class="text-slate-400 text-sm mt-1" data-lang-ko="거창한 수식어와 엠바고, 3단 개조식(배경·골자·기대효과)으로 완성하는 100% 공공기관 표준 보도자료" data-lang-en="Generate flawless government-style press releases with grand rhetoric, embargo headers, and 3-tier bullet points">
+        <p class="text-slate-600 dark:text-slate-400 text-sm mt-1" data-lang-ko="거창한 수식어와 엠바고, 3단 개조식(배경·골자·기대효과)으로 완성하는 100% 공공기관 표준 보도자료" data-lang-en="Generate flawless government-style press releases with grand rhetoric, embargo headers, and 3-tier bullet points">
           거창한 수식어와 엠바고, 3단 개조식(배경·골자·기대효과)으로 완성하는 100% 공공기관 표준 보도자료
         </p>
       </div>
       <div class="flex items-center gap-2">
-        <button id="sampleBtn" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm font-medium text-slate-300 border border-slate-700 transition">
+        <button id="sampleBtn" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-700 text-sm font-medium text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition">
           <i class="fa-solid fa-wand-magic-sparkles text-amber-400 mr-1"></i> 예시 불러오기
         </button>
       </div>
@@ -107,31 +107,31 @@
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
       <!-- Input Panel -->
-      <div class="lg:col-span-5 bg-slate-800/80 backdrop-blur rounded-xl p-5 border border-slate-700 space-y-4">
+      <div class="lg:col-span-5 bg-white dark:bg-slate-800/80 backdrop-blur rounded-xl p-5 border border-slate-200 dark:border-slate-700 space-y-4">
         <h2 class="text-sm font-bold text-blue-400 uppercase tracking-wider flex items-center gap-2">
           <i class="fa-solid fa-sliders"></i> 보도자료 기본 정보
         </h2>
 
         <div>
-          <label class="block text-sm font-semibold text-slate-300 mb-1">배포 일시 및 엠바고</label>
+          <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1">배포 일시 및 엠바고</label>
           <div class="grid grid-cols-2 gap-2">
-            <select id="embargoType" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-blue-500 focus:outline-none">
+            <select id="embargoType" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-blue-500 focus:outline-none">
               <option value="즉시">즉시 배포 가능</option>
               <option value="조간">석간/조간 엠바고</option>
               <option value="지정">지정 일시 엠바고</option>
             </select>
-            <input type="text" id="deptName" value="디지털혁신추진단 스마트행정팀" placeholder="담당 부서명" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-blue-500 focus:outline-none">
+            <input type="text" id="deptName" value="디지털혁신추진단 스마트행정팀" placeholder="담당 부서명" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-blue-500 focus:outline-none">
           </div>
         </div>
 
         <div>
-          <label class="block text-sm font-semibold text-slate-300 mb-1">핵심 사업/정책명</label>
-          <input type="text" id="projectName" value="AI 기반 대민 원스톱 민원 스마트 고도화 사업" placeholder="예: 구내식당 메뉴 자율개선제" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-blue-500 focus:outline-none">
+          <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1">핵심 사업/정책명</label>
+          <input type="text" id="projectName" value="AI 기반 대민 원스톱 민원 스마트 고도화 사업" placeholder="예: 구내식당 메뉴 자율개선제" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-blue-500 focus:outline-none">
         </div>
 
         <div>
-          <label class="block text-sm font-semibold text-slate-300 mb-1">주요 수식어 톤앤매너</label>
-          <select id="toneStyle" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-blue-500 focus:outline-none">
+          <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1">주요 수식어 톤앤매너</label>
+          <select id="toneStyle" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-sm focus:ring-1 focus:ring-blue-500 focus:outline-none">
             <option value="grand">초대형 혁신형 (선도적, 패러다임 전환, 도약의 발판)</option>
             <option value="warm">체감·상생형 (국민 눈높이, 든든한 동반자, 온기 확산)</option>
             <option value="emergency">비상 대응·안전형 (총력 대응, 촘촘한 안전망, 무관용 원칙)</option>
@@ -139,15 +139,15 @@
         </div>
 
         <div>
-          <label class="block text-sm font-semibold text-slate-300 mb-1">핵심 골자 3가지 (줄바꿈 구분)</label>
-          <textarea id="keyPoints" rows="3" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-sm focus:ring-1 focus:ring-blue-500 focus:outline-none" placeholder="1. 민원 처리 시간 50% 감축&#10;2. 모바일 원클릭 서류 발급 체계 신설&#10;3. 전담 지원 헬프데스크 상시 가동"></textarea>
+          <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1">핵심 골자 3가지 (줄바꿈 구분)</label>
+          <textarea id="keyPoints" rows="3" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg p-2 text-sm focus:ring-1 focus:ring-blue-500 focus:outline-none" placeholder="1. 민원 처리 시간 50% 감축&#10;2. 모바일 원클릭 서류 발급 체계 신설&#10;3. 전담 지원 헬프데스크 상시 가동"></textarea>
         </div>
 
         <div>
-          <label class="block text-sm font-semibold text-slate-300 mb-1">담당자/문의처</label>
+          <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1">담당자/문의처</label>
           <div class="grid grid-cols-2 gap-2">
-            <input type="text" id="contactPerson" value="홍길동 사무관" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm">
-            <input type="text" id="contactTel" value="02-1234-5678" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm">
+            <input type="text" id="contactPerson" value="홍길동 사무관" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-sm">
+            <input type="text" id="contactTel" value="02-1234-5678" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-sm">
           </div>
         </div>
 
@@ -179,9 +179,9 @@
         </div>
 
         <div class="mt-6 pt-4 border-t border-slate-300 flex items-center justify-between font-sans">
-          <span class="text-sm text-slate-400">공공누리 제1유형 출처표시 조건</span>
+          <span class="text-sm text-slate-600 dark:text-slate-400">공공누리 제1유형 출처표시 조건</span>
           <div class="flex gap-2">
-            <button id="copyBtn" class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold rounded-lg transition flex items-center gap-1.5">
+            <button id="copyBtn" class="px-4 py-2 bg-white dark:bg-slate-900 hover:bg-slate-800 text-slate-900 dark:text-white text-sm font-semibold rounded-lg transition flex items-center gap-1.5">
               <i class="fa-regular fa-copy"></i> 전체 복사
             </button>
             <button id="printBtn" class="px-3 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 text-sm font-semibold rounded-lg transition">

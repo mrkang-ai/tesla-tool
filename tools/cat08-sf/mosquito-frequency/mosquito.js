@@ -15,6 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function playZapSound() {
+    if (window.ToolBoxAudio && window.ToolBoxAudio.play('electric_zap')) return;
     initAudio();
     const t = audioCtx.currentTime;
     const bufferSize = audioCtx.sampleRate * 0.12;
@@ -30,7 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
     filter.frequency.value = 3000;
 
     const gain = audioCtx.createGain();
-    gain.gain.setValueAtTime(0.8, t);
+    gain.gain.setValueAtTime(0.6, t);
     gain.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
 
     noise.connect(filter);
@@ -43,8 +44,12 @@ document.addEventListener('DOMContentLoaded', () => {
     zapCount++;
     zapCountEl.innerText = zapCount;
     playZapSound();
-    moIcon.innerText = "";
-    setTimeout(() => { moIcon.innerText = ""; }, 300);
+    moIcon.style.transform = 'rotate(-14deg) scale(1.08)';
+    moIcon.style.boxShadow = '0 0 0 4px rgba(56, 189, 248, 0.55)';
+    setTimeout(() => {
+      moIcon.style.transform = '';
+      moIcon.style.boxShadow = '';
+    }, 180);
   });
 
   moIcon.addEventListener('click', () => {

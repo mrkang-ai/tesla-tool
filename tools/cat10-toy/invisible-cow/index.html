@@ -120,7 +120,7 @@
     <link rel="stylesheet" href="/assets/tailwind.css?v=461"/>
   <script src="/framework/analytics.js?v=100" defer></script>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col select-none">
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col select-none">
   <div id="header-placeholder"></div>
   <main class="flex-grow container-tool py-6 sm:py-10 flex flex-col items-center">
     <!-- Canvas for Confetti -->
@@ -135,7 +135,7 @@
       <h1 class="text-3xl sm:text-4xl font-black mb-2.5 text-emerald-400 tracking-tight flex items-center justify-center gap-2">
         <span><span class="mi" aria-hidden="true">pets</span></span> <span>보이지 않는 숨은 소 찾기</span>
       </h1>
-      <p class="text-slate-400 text-xs sm:text-sm leading-relaxed px-4">
+      <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm leading-relaxed px-4">
         화면 어딘가에 투명한 소가 숨어있습니다! 가까워질수록 진짜 암소의 <span class="text-emerald-400 font-bold">"음메~"</span> 소리가 커지고 긴박해집니다. 소리의 음량과 주기를 단서로 소를 찾아 클릭(터치)하세요!
       </p>
     </div>
@@ -146,17 +146,17 @@
       <div class="cow-stats">
         <div class="cow-stat">
           <i class="fa-solid fa-stopwatch text-emerald-400"></i>
-          <span class="text-slate-400">시간:</span>
-          <span id="cowTimer" class="font-mono font-bold text-white text-sm sm:text-base">0.0s</span>
+          <span class="text-slate-600 dark:text-slate-400">시간:</span>
+          <span id="cowTimer" class="font-mono font-bold text-slate-900 dark:text-white text-sm sm:text-base">0.0s</span>
         </div>
         <div class="cow-stat">
           <i class="fa-solid fa-arrow-pointer text-sky-400"></i>
-          <span class="text-slate-400">클릭:</span>
-          <span id="cowClicks" class="font-mono font-bold text-white text-sm sm:text-base">0회</span>
+          <span class="text-slate-600 dark:text-slate-400">클릭:</span>
+          <span id="cowClicks" class="font-mono font-bold text-slate-900 dark:text-white text-sm sm:text-base">0회</span>
         </div>
         <div class="cow-stat">
           <i class="fa-solid fa-trophy text-amber-400"></i>
-          <span class="text-slate-400">최고기록:</span>
+          <span class="text-slate-600 dark:text-slate-400">최고기록:</span>
           <span id="cowBestTime" class="font-mono font-bold text-amber-300 text-sm sm:text-base">--.-s</span>
         </div>
       </div>
@@ -164,30 +164,30 @@
       <!-- Right Controls: Difficulty & Volume -->
       <div class="flex items-center gap-3 ml-auto">
         <div class="flex items-center gap-1.5">
-          <label for="cowDiffSelect" class="text-slate-400 text-xs">난이도:</label>
-          <select id="cowDiffSelect" class="bg-slate-800 text-slate-200 border border-slate-700 rounded-lg px-2.5 py-1 text-xs focus:ring-1 focus:ring-emerald-500 focus:outline-none">
+          <label for="cowDiffSelect" class="text-slate-600 dark:text-slate-400 text-xs">난이도:</label>
+          <select id="cowDiffSelect" class="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1 text-xs focus:ring-1 focus:ring-emerald-500 focus:outline-none">
             <option value="easy">쉬움 (반경 65px)</option>
             <option value="normal" selected>보통 (반경 42px)</option>
             <option value="hard">어려움 (반경 25px)</option>
           </select>
         </div>
-        <div class="hidden sm:flex items-center gap-2 pl-2 border-l border-slate-800">
-          <i class="fa-solid fa-volume-high text-slate-400 text-xs"></i>
+        <div class="hidden sm:flex items-center gap-2 pl-2 border-l border-slate-200 dark:border-slate-800">
+          <i class="fa-solid fa-volume-high text-slate-600 dark:text-slate-400 text-xs"></i>
           <input id="cowVolSlider" type="range" min="0" max="100" value="85" class="w-16 h-1.5 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-emerald-500">
-          <span id="cowVolVal" class="text-slate-400 font-mono text-xs w-7">85%</span>
+          <span id="cowVolVal" class="text-slate-600 dark:text-slate-400 font-mono text-xs w-7">85%</span>
         </div>
       </div>
     </div>
 
     <!-- Game Arena -->
-    <div id="cowArena" class="w-full max-w-3xl h-[340px] sm:h-[440px] bg-slate-900 rounded-3xl border-2 border-slate-800 shadow-2xl relative cursor-crosshair flex flex-col items-center justify-between p-4 sm:p-5 overflow-hidden touch-none select-none">
+    <div id="cowArena" class="w-full max-w-3xl h-[340px] sm:h-[440px] bg-white dark:bg-slate-900 rounded-3xl border-2 border-slate-200 dark:border-slate-800 shadow-2xl relative cursor-crosshair flex flex-col items-center justify-between p-4 sm:p-5 overflow-hidden touch-none select-none">
       
       <!-- Top Radar Bar Inside Arena -->
       <div class="w-full max-w-md flex flex-col items-center z-10 pointer-events-none">
         <div id="tempBar" class="w-full h-2.5 bg-slate-800/90 rounded-full overflow-hidden border border-slate-700/60 shadow-inner mb-2">
           <div id="tempFill" class="h-full w-0 rounded-full transition-all duration-150 bg-slate-600"></div>
         </div>
-        <div id="soundRadar" class="text-xs sm:text-sm font-mono text-slate-400 text-center tracking-wide px-3 py-1 rounded-full bg-slate-950/60 border border-slate-800/70 shadow-sm backdrop-blur-sm">
+        <div id="soundRadar" class="text-xs sm:text-sm font-mono text-slate-600 dark:text-slate-400 text-center tracking-wide px-3 py-1 rounded-full bg-slate-950/60 border border-slate-800/70 shadow-sm backdrop-blur-sm">
           화면 위를 터치하거나 마우스를 움직여 <span class="text-emerald-400 font-bold">"음메~"</span> 소리를 따라가세요!
         </div>
       </div>
@@ -201,8 +201,8 @@
       <!-- Start Overlay (shown before game start) -->
       <div id="arenaOverlay" class="absolute inset-0 bg-slate-950/85 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center z-30 cursor-pointer transition-opacity">
         <div class="text-5xl sm:text-6xl mb-4 animate-bounce"><span class="mi" aria-hidden="true">headphones</span></div>
-        <h2 class="text-xl sm:text-2xl font-black text-white mb-2">사운드 레이더를 켤 준비가 되셨나요?</h2>
-        <p class="text-slate-400 text-xs sm:text-sm max-w-sm mb-6 leading-relaxed">
+        <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mb-2">사운드 레이더를 켤 준비가 되셨나요?</h2>
+        <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm max-w-sm mb-6 leading-relaxed">
           화면 어딘가에 투명한 소가 숨어있습니다.<br>
           스피커나 이어폰 볼륨을 켜고 터치/클릭하여 탐색을 시작하세요!
         </p>
@@ -227,25 +227,25 @@
     </div>
 
     <!-- Sound Mode & Mobile Guidance Cards -->
-    <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-3 w-full max-w-3xl text-xs text-slate-400">
-      <div class="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800 flex items-start gap-2.5">
+    <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-3 w-full max-w-3xl text-xs text-slate-600 dark:text-slate-400">
+      <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 flex items-start gap-2.5">
         <span class="text-lg"><span class="mi" aria-hidden="true">pets</span></span>
         <div>
-          <span class="font-bold text-slate-200 block mb-0.5">리얼 암소 음성</span>
+          <span class="font-bold text-slate-800 dark:text-slate-200 block mb-0.5">리얼 암소 음성</span>
           인공 전자음이 아닌 실제 암소의 울음소리 음향 샘플을 Web Audio 엔진으로 실시간 믹싱합니다.
         </div>
       </div>
-      <div class="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800 flex items-start gap-2.5">
+      <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 flex items-start gap-2.5">
         <span class="text-lg"><span class="mi" aria-hidden="true">bolt</span></span>
         <div>
-          <span class="font-bold text-slate-200 block mb-0.5">거리 비례 다이내믹스</span>
+          <span class="font-bold text-slate-800 dark:text-slate-200 block mb-0.5">거리 비례 다이내믹스</span>
           거리가 좁혀질수록 재생 간격(1200ms→140ms), 피치(0.8x→1.4x), 음량이 동시에 급상승합니다.
         </div>
       </div>
-      <div class="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800 flex items-start gap-2.5">
+      <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 flex items-start gap-2.5">
         <span class="text-lg"><span class="mi" aria-hidden="true">smartphone</span></span>
         <div>
-          <span class="font-bold text-slate-200 block mb-0.5">모바일 터치 & 햅틱</span>
+          <span class="font-bold text-slate-800 dark:text-slate-200 block mb-0.5">모바일 터치 & 햅틱</span>
           터치 드래그 스크롤 방지 및 모바일 스마트폰 진동 햅틱 피드백을 완벽하게 지원합니다.
         </div>
       </div>
@@ -253,21 +253,21 @@
 
     <!-- Victory Modal -->
     <div id="victoryModal" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-md z-50 items-center justify-center p-4">
-      <div class="bg-slate-900 border-2 border-emerald-500/60 rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl text-center relative overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+      <div class="bg-white dark:bg-slate-900 border-2 border-emerald-500/60 rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl text-center relative overflow-hidden animate-in fade-in zoom-in-95 duration-200">
         <!-- Glow header -->
         <div class="w-20 h-20 mx-auto mb-4 bg-emerald-500/20 border-2 border-emerald-400/80 rounded-full flex items-center justify-center text-4xl shadow-inner">
           <span class="mi" aria-hidden="true">pets</span>
         </div>
-        <h3 class="text-2xl sm:text-3xl font-black text-white mb-1">소를 찾았습니다!</h3>
+        <h3 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mb-1">소를 찾았습니다!</h3>
         <p class="text-emerald-400 font-bold text-sm mb-6">"음메~~~~~~~~~~! <span class="mi" aria-hidden="true">celebration</span>"</p>
 
         <!-- Stats Grid -->
-        <div class="grid grid-cols-2 gap-3 mb-6 bg-slate-950/60 p-4 rounded-2xl border border-slate-800">
+        <div class="grid grid-cols-2 gap-3 mb-6 bg-slate-950/60 p-4 rounded-2xl border border-slate-200 dark:border-slate-800">
           <div class="p-2">
             <span class="text-xs text-slate-500 block mb-1">소요 시간</span>
             <span id="victoryTime" class="text-xl sm:text-2xl font-black font-mono text-emerald-400">0.0초</span>
           </div>
-          <div class="p-2 border-l border-slate-800">
+          <div class="p-2 border-l border-slate-200 dark:border-slate-800">
             <span class="text-xs text-slate-500 block mb-1">클릭 횟수</span>
             <span id="victoryClicks" class="text-xl sm:text-2xl font-black font-mono text-sky-400">0회</span>
           </div>
@@ -276,8 +276,8 @@
         <!-- Rank Card -->
         <div id="victoryRank" class="mb-6 p-4 rounded-2xl bg-gradient-to-b from-amber-500/10 to-transparent border border-amber-500/30">
           <div class="text-2xl font-black text-amber-300 mb-1"><span class="mi" aria-hidden="true">star</span> S등급</div>
-          <div class="text-sm font-bold text-white mb-0.5">음향 레이더 마스터</div>
-          <div class="text-xs text-slate-400">미세한 음메 소리의 변화를 정확하게 간파했습니다!</div>
+          <div class="text-sm font-bold text-slate-900 dark:text-white mb-0.5">음향 레이더 마스터</div>
+          <div class="text-xs text-slate-600 dark:text-slate-400">미세한 음메 소리의 변화를 정확하게 간파했습니다!</div>
         </div>
 
         <!-- Action Button -->

@@ -3,6 +3,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let audioCtx = null;
 
   function playCrackSound() {
+    if (window.ToolBoxAudio && window.ToolBoxAudio.play('cookie_crack')) return;
     try {
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       // Noise burst for crunchy crack
@@ -57,8 +58,8 @@ document.addEventListener('DOMContentLoaded', () => {
   cookieBtn.addEventListener('click', () => {
     if (paperBox.classList.contains('hidden')) {
       playCrackSound();
-      cookieIcon.classList.add('animate-crack');
-      cookieIcon.innerText = "";
+      cookieIcon.style.transform = 'scale(1.08) rotate(-6deg)';
+      cookieIcon.style.opacity = '0.88';
       clickPrompt.classList.add('hidden');
 
       const randFortune = fortunes[Math.floor(Math.random() * fortunes.length)];
@@ -82,7 +83,8 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   resetBtn.addEventListener('click', () => {
-    cookieIcon.innerText = "";
+    cookieIcon.style.transform = '';
+    cookieIcon.style.opacity = '1';
     clickPrompt.classList.remove('hidden');
     paperBox.classList.add('hidden');
     resetBtn.classList.add('hidden');

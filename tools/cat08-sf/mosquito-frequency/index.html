@@ -115,7 +115,7 @@
     <link rel="stylesheet" href="/assets/tailwind.css?v=461"/>
   <script src="/framework/analytics.js?v=100" defer></script>
 </head>
-<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col font-sans">
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-sans">
   <div id="header-placeholder"></div>
   <main class="flex-grow container-tool py-8 sm:py-12 flex flex-col items-center">
     <div class="text-center mb-6">
@@ -124,26 +124,26 @@
         <span>여름철 해충 박멸 사운드 랩</span>
       </div>
       <h1 class="text-3xl sm:text-4xl font-black mb-2 text-red-400">모기 퇴치 초음파 & 전기 파리채</h1>
-      <p class="text-slate-400 text-sm">17.4kHz 고주파 사운드와 통쾌한 전기 감전 '치지직!' 사운드 토이</p>
+      <p class="text-slate-600 dark:text-slate-400 text-sm">17.4kHz 고주파 사운드와 통쾌한 전기 감전 '치지직!' 사운드 토이</p>
     </div>
 
     <!-- Swatter Arena -->
-    <div class="w-full bg-slate-800 rounded-3xl border border-red-500/30 p-8 flex flex-col items-center justify-center min-h-[360px] shadow-2xl relative mb-6">
-      <div id="buzzingMosquito" class="text-6xl cursor-pointer select-none transition-transform hover:scale-125 mb-6">
-        <span class="mi" aria-hidden="true">pest_control</span>
+    <div class="w-full max-w-xl bg-white dark:bg-slate-800 rounded-3xl border border-slate-200 dark:border-slate-700 p-6 sm:p-8 flex flex-col items-center justify-center shadow-sm relative mb-6">
+      <div id="buzzingMosquito" class="w-56 h-56 sm:w-64 sm:h-64 rounded-2xl overflow-hidden bg-white border border-slate-100 dark:border-slate-700 shadow-sm cursor-pointer select-none transition-transform duration-150 hover:scale-105 active:scale-95 mb-6 flex items-center justify-center">
+        <img src="/images/tools/electric-swatter.jpg" alt="전기 파리채와 모기 일러스트" class="w-full h-full object-contain pointer-events-none" />
       </div>
 
-      <div class="flex flex-wrap gap-4 justify-center">
-        <button id="zapBtn" class="px-6 py-3.5 bg-gradient-to-r from-red-600 to-amber-600 hover:from-red-500 hover:to-amber-500 text-white font-black rounded-xl text-base shadow-lg transition-all flex items-center gap-2">
+      <div class="flex flex-wrap gap-3 justify-center">
+        <button id="zapBtn" class="px-5 py-3 bg-amber-500 hover:bg-amber-600 text-slate-950 font-black rounded-xl text-sm sm:text-base shadow-sm transition-all flex items-center gap-2 cursor-pointer">
           <i class="fa-solid fa-bolt"></i> 전기 파리채 스윙 (치직!)
         </button>
-        <button id="ultraBtn" class="px-6 py-3.5 bg-slate-700 hover:bg-slate-600 text-white font-bold rounded-xl text-base transition-all flex items-center gap-2">
+        <button id="ultraBtn" class="px-5 py-3 bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-800 dark:text-white border border-slate-200 dark:border-slate-600 font-bold rounded-xl text-sm sm:text-base transition-all flex items-center gap-2 cursor-pointer">
           <i class="fa-solid fa-wave-square"></i> 17.4kHz 초음파 재생
         </button>
       </div>
 
-      <div class="mt-6 text-sm text-slate-400 font-mono">
-        퇴치한 모기 수: <span id="zapCount" class="text-red-400 font-bold text-lg">0</span>마리
+      <div class="mt-5 text-sm text-slate-600 dark:text-slate-300 font-mono">
+        퇴치한 모기 수: <span id="zapCount" class="text-rose-600 dark:text-rose-400 font-black text-lg">0</span>마리
       </div>
     </div>
   </main>

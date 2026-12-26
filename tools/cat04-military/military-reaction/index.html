@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" class="dark" style="--c-primary: 234 179 8">
+<html lang="ko" style="--c-primary: 234 179 8">
 <head>
   <meta name="description" content="&#x27;김 병장님!&#x27; 부름에 0.1초 만에 &#x27;이병 홍길동!&#x27; 클릭하는 순발력 테스트" data-lang-ko="&#x27;김 병장님!&#x27; 부름에 0.1초 만에 &#x27;이병 홍길동!&#x27; 클릭하는 순발력 테스트" data-lang-en="Tests how fast you can snap into military attention when your commanding officer barks your name">
   <meta charset="UTF-8">
@@ -83,47 +83,47 @@
     <link rel="stylesheet" href="/assets/tailwind.css?v=461"/>
   <script src="/framework/analytics.js?v=100" defer></script>
 </head>
-<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col font-sans">
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-sans">
   <div id="header-placeholder"></div>
 
   <main class="flex-grow container-tool py-8 sm:py-12">
-    <div class="mb-6 border-b border-slate-700 pb-4 flex flex-wrap justify-between items-center gap-4">
+    <div class="mb-6 border-b border-slate-200 dark:border-slate-700 pb-4 flex flex-wrap justify-between items-center gap-4">
       <div>
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-yellow-500/10 text-yellow-400 text-sm font-semibold uppercase tracking-wider mb-2 border border-yellow-500/20">
           <i class="fa-solid fa-bolt"></i> CAT-04 / No.32
         </div>
         <h1 class="text-2xl sm:text-3xl font-bold" data-lang-ko=" 군대 관등성명 초음속 반사속도 측정기" data-lang-en=" Rank & Name Reaction Speed Test"><span class="mi" aria-hidden="true">bolt</span> 군대 관등성명 초음속 반사속도 측정기</h1>
-        <p class="text-slate-400 text-sm mt-1" data-lang-ko="선임의 불시 '야!' 부름에 0.1초 만에 관등성명 복창! 당신의 군기 레벨(ms) 측정" data-lang-en="Test your reaction time responding to a surprise call from senior officers">
+        <p class="text-slate-600 dark:text-slate-400 text-sm mt-1" data-lang-ko="선임의 불시 '야!' 부름에 0.1초 만에 관등성명 복창! 당신의 군기 레벨(ms) 측정" data-lang-en="Test your reaction time responding to a surprise call from senior officers">
           선임의 불시 '야!' 부름에 0.1초 만에 관등성명 복창! 당신의 군기 레벨(ms) 측정
         </p>
       </div>
     </div>
 
     <!-- Big Interactive Arena -->
-    <div id="testArena" class="w-full h-80 rounded-2xl bg-slate-800 border-2 border-slate-700 flex flex-col items-center justify-center p-6 text-center cursor-pointer select-none transition-colors shadow-2xl relative">
+    <div id="testArena" class="w-full h-80 rounded-2xl bg-slate-100 dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 flex flex-col items-center justify-center p-6 text-center cursor-pointer select-none transition-colors shadow-2xl relative">
       <div id="arenaIcon" class="text-5xl mb-3 text-slate-500">
         <span class="mi" aria-hidden="true">military_tech</span>
       </div>
-      <h2 id="arenaTitle" class="text-xl sm:text-2xl font-black text-slate-200">
+      <h2 id="arenaTitle" class="text-xl sm:text-2xl font-black text-slate-800 dark:text-slate-200">
         화면을 클릭하여 훈련을 시작하세요
       </h2>
-      <p id="arenaDesc" class="text-sm text-slate-400 mt-2">
+      <p id="arenaDesc" class="text-sm text-slate-600 dark:text-slate-400 mt-2">
         화면이 <b class="text-yellow-400">노란색</b>으로 바뀌고 "야!" 소리가 나는 순간 즉시 클릭하세요!
       </p>
     </div>
 
     <!-- Result & Rank History -->
     <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm text-center">
-      <div class="p-4 bg-slate-800/80 rounded-xl border border-slate-700">
-        <span class="text-slate-400 block text-sm">최근 반응 속도</span>
+      <div class="p-4 bg-white dark:bg-slate-800/80 rounded-xl border border-slate-200 dark:border-slate-700">
+        <span class="text-slate-600 dark:text-slate-400 block text-sm">최근 반응 속도</span>
         <span id="recentScore" class="text-2xl font-black font-mono text-yellow-400 mt-1 block">--- ms</span>
       </div>
-      <div class="p-4 bg-slate-800/80 rounded-xl border border-slate-700">
-        <span class="text-slate-400 block text-sm">판정 군기 등급</span>
-        <span id="gradeDisplay" class="text-sm font-bold text-slate-300 mt-2 block">측정 대기 중</span>
+      <div class="p-4 bg-white dark:bg-slate-800/80 rounded-xl border border-slate-200 dark:border-slate-700">
+        <span class="text-slate-600 dark:text-slate-400 block text-sm">판정 군기 등급</span>
+        <span id="gradeDisplay" class="text-sm font-bold text-slate-700 dark:text-slate-300 mt-2 block">측정 대기 중</span>
       </div>
-      <div class="p-4 bg-slate-800/80 rounded-xl border border-slate-700">
-        <span class="text-slate-400 block text-sm">최고 기록</span>
+      <div class="p-4 bg-white dark:bg-slate-800/80 rounded-xl border border-slate-200 dark:border-slate-700">
+        <span class="text-slate-600 dark:text-slate-400 block text-sm">최고 기록</span>
         <span id="bestScore" class="text-2xl font-black font-mono text-emerald-400 mt-1 block">--- ms</span>
       </div>
     </div>

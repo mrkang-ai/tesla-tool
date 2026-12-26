@@ -82,7 +82,7 @@
     <link rel="stylesheet" href="/assets/tailwind.css?v=461"/>
   <script src="/framework/analytics.js?v=100" defer></script>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col font-sans">
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-sans">
   <div id="header-placeholder"></div>
   <main class="flex-grow container-tool py-8 sm:py-12 flex flex-col items-center">
     <div class="text-center mb-6">
@@ -91,19 +91,22 @@
         <span>TIME DISPLACEMENT TRANSPORT</span>
       </div>
       <h1 class="text-3xl sm:text-4xl font-black mb-2 text-cyan-400">타임머신 탑승권 발권 시스템</h1>
-      <p class="text-slate-400 text-sm">목적지 시간대를 선택하고 시공간 왜곡 탑승 티켓을 발권받으세요.</p>
+      <p class="text-slate-600 dark:text-slate-400 text-sm">목적지 시간대를 선택하고 시공간 왜곡 탑승 티켓을 발권받으세요.</p>
     </div>
 
     <!-- Ticket Form -->
-    <div class="w-full bg-slate-900 border border-cyan-500/30 rounded-2xl p-6 mb-8">
+    <div class="w-full bg-white dark:bg-slate-900 border border-cyan-500/30 rounded-2xl p-6 mb-8">
+      <div class="flex justify-center mb-4">
+        <img src="/images/tools/time-ticket.jpg" alt="타임머신 시공간 탑승권 일러스트" class="w-full max-w-md h-40 rounded-xl bg-white border border-cyan-100 dark:border-slate-700 object-contain shadow-sm" />
+      </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
         <div>
           <label class="block text-sm font-bold text-cyan-400 mb-1">여행자 성명</label>
-          <input type="text" id="travelerName" value="시간 여행자" class="w-full p-2.5 bg-slate-950 border border-slate-700 rounded-lg text-white font-bold text-sm">
+          <input type="text" id="travelerName" value="시간 여행자" class="w-full p-2.5 bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white font-bold text-sm">
         </div>
         <div>
           <label class="block text-sm font-bold text-cyan-400 mb-1">도착 목표 시간대</label>
-          <select id="timeTarget" class="w-full p-2.5 bg-slate-950 border border-slate-700 rounded-lg text-white font-bold text-sm">
+          <select id="timeTarget" class="w-full p-2.5 bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white font-bold text-sm">
             <option value="btc">2010년 5월 22일 (비트코인 1만개 피자데이)</option>
             <option value="dino">기원전 6,500만년 (티라노사우루스 서식기)</option>
             <option value="rome">서기 44년 (율리우스 카이사르 시대)</option>
@@ -117,7 +120,7 @@
     </div>
 
     <!-- Printed Boarding Pass -->
-    <div id="boardingPass" class="w-full  bg-gradient-to-r from-cyan-950 via-slate-900 to-cyan-950 border-2 border-dashed border-cyan-400 rounded-2xl p-6 shadow-2xl relative">
+    <div id="boardingPass" class="w-full bg-gradient-to-r from-cyan-950 via-slate-900 to-cyan-950 border-2 border-dashed border-cyan-400 rounded-2xl p-6 shadow-2xl relative">
       <div class="flex justify-between items-center border-b border-cyan-800 pb-3 mb-4">
         <div class="flex items-center gap-2">
           <i class="fa-solid fa-shuttle-space text-cyan-400 text-xl"></i>
@@ -128,15 +131,15 @@
 
       <div class="grid grid-cols-2 gap-4 text-sm font-mono mb-4">
         <div>
-          <span class="text-slate-400 block">TRAVELER:</span>
-          <span id="passName" class="text-base font-bold text-white">시간 여행자</span>
+          <span class="text-slate-600 dark:text-slate-400 block">TRAVELER:</span>
+          <span id="passName" class="text-base font-bold text-slate-900 dark:text-white">시간 여행자</span>
         </div>
         <div>
-          <span class="text-slate-400 block">GATE / SEAT:</span>
+          <span class="text-slate-600 dark:text-slate-400 block">GATE / SEAT:</span>
           <span class="text-base font-bold text-cyan-400">GATE T-42 / SEAT 01A</span>
         </div>
         <div class="col-span-2">
-          <span class="text-slate-400 block">DESTINATION TIME:</span>
+          <span class="text-slate-600 dark:text-slate-400 block">DESTINATION TIME:</span>
           <span id="passDest" class="text-sm font-bold text-amber-300">2010-05-22 비트코인 피자데이</span>
         </div>
       </div>

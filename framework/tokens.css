@@ -1,0 +1,101 @@
+/* ToolBox Platform Shell v2 — Semantic Design Tokens (Light-First, Dark-Ready)
+ * All new and migrated tool pages consume these tokens so a single `html.dark`
+ * toggle switches every surface, border, input, and text color cleanly.
+ */
+:root {
+  color-scheme: light;
+  --tb-bg: #f8fafc;
+  --tb-surface: #ffffff;
+  --tb-subtle: #f1f5f9;
+  --tb-border: #e2e8f0;
+  --tb-border-strong: #cbd5e1;
+  --tb-text: #0f172a;
+  --tb-text-secondary: #334155;
+  --tb-muted: #64748b;
+  --tb-accent: #0284c7;
+  --tb-accent-hover: #0369a1;
+  --tb-accent-soft: #e0f2fe;
+  --tb-accent-text: #0369a1;
+  --tb-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03);
+}
+
+html.dark {
+  color-scheme: dark;
+  --tb-bg: #0b1120;
+  --tb-surface: #111827;
+  --tb-subtle: #1e293b;
+  --tb-border: #263244;
+  --tb-border-strong: #334155;
+  --tb-text: #f1f5f9;
+  --tb-text-secondary: #cbd5e1;
+  --tb-muted: #94a3b8;
+  --tb-accent: #38bdf8;
+  --tb-accent-hover: #0ea5e9;
+  --tb-accent-soft: rgba(14, 165, 233, 0.16);
+  --tb-accent-text: #7dd3fc;
+  --tb-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+
+/* Platform Shell utility classes */
+.tb-page {
+  background-color: var(--tb-bg);
+  color: var(--tb-text);
+}
+
+.tb-card {
+  background-color: var(--tb-surface);
+  color: var(--tb-text);
+  border: 1px solid var(--tb-border);
+  border-radius: 1rem;
+  box-shadow: var(--tb-shadow);
+}
+
+.tb-subtle {
+  background-color: var(--tb-subtle);
+  color: var(--tb-text-secondary);
+  border: 1px solid var(--tb-border);
+}
+
+.tb-input {
+  background-color: var(--tb-surface);
+  color: var(--tb-text);
+  border: 1px solid var(--tb-border-strong);
+  border-radius: 0.75rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tb-input:focus {
+  outline: none;
+  border-color: var(--tb-accent);
+  box-shadow: 0 0 0 3px var(--tb-accent-soft);
+}
+
+.tb-btn-primary {
+  background-color: var(--tb-accent);
+  color: #ffffff;
+  border-radius: 0.75rem;
+  font-weight: 700;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.tb-btn-primary:hover {
+  background-color: var(--tb-accent-hover);
+}
+
+html.dark .tb-btn-primary {
+  color: #0b1120;
+}
+
+.tb-btn-ghost {
+  background-color: var(--tb-subtle);
+  color: var(--tb-text-secondary);
+  border: 1px solid var(--tb-border);
+  border-radius: 0.75rem;
+  font-weight: 600;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.tb-btn-ghost:hover {
+  border-color: var(--tb-border-strong);
+  color: var(--tb-text);
+}

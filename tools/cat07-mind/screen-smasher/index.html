@@ -87,7 +87,7 @@
     <link rel="stylesheet" href="/assets/tailwind.css?v=461"/>
   <script src="/framework/analytics.js?v=100" defer></script>
 </head>
-<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col select-none">
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col select-none">
   <div id="header-placeholder"></div>
   <main class="flex-grow container-tool py-8 sm:py-12 flex flex-col items-center">
     <div class="text-center mb-4">
@@ -95,15 +95,15 @@
         <i class="fa-solid fa-hammer"></i>
         <span data-lang-ko="분노 조절 & 스트레스 해소 토이" data-lang-en="Rage Control & Stress Relief Toy">분노 조절 & 스트레스 해소 토이</span>
       </div>
-      <h1 class="text-3xl font-black text-white" data-lang-ko="분노의 모니터 부수기 펀치" data-lang-en="Stress Screen Smasher">분노의 모니터 부수기 펀치</h1>
-      <p class="text-slate-400 text-sm mt-1" data-lang-ko="화면 안쪽을 클릭하거나 연타하세요! 유리가 쩍쩍 깨지며 타격음과 함께 스트레스가 폭발합니다." data-lang-en="Click or mash anywhere on the screen below to shatter the glass with crunch sounds!">화면 안쪽을 클릭하거나 연타하세요! 유리가 쩍쩍 깨지며 타격음과 함께 스트레스가 폭발합니다.</p>
+      <h1 class="text-3xl font-black text-slate-900 dark:text-white" data-lang-ko="분노의 모니터 부수기 펀치" data-lang-en="Stress Screen Smasher">분노의 모니터 부수기 펀치</h1>
+      <p class="text-slate-600 dark:text-slate-400 text-sm mt-1" data-lang-ko="화면 안쪽을 클릭하거나 연타하세요! 유리가 쩍쩍 깨지며 타격음과 함께 스트레스가 폭발합니다." data-lang-en="Click or mash anywhere on the screen below to shatter the glass with crunch sounds!">화면 안쪽을 클릭하거나 연타하세요! 유리가 쩍쩍 깨지며 타격음과 함께 스트레스가 폭발합니다.</p>
     </div>
 
     <!-- Toolbar -->
     <div class="w-full flex items-center justify-between mb-3 px-2">
       <div class="flex items-center gap-4 text-sm font-bold">
-        <span class="text-rose-400"><i class="fa-solid fa-burst mr-1"></i> <span data-lang-ko="타격 수" data-lang-en="Smash Count">타격 수</span>: <span id="smashCount" class="text-white text-lg font-mono">0</span></span>
-        <span class="text-amber-400"><i class="fa-solid fa-heart-pulse mr-1"></i> <span data-lang-ko="화면 내구도" data-lang-en="Screen HP">화면 내구도</span>: <span id="screenHp" class="text-white text-lg font-mono">100%</span></span>
+        <span class="text-rose-400"><i class="fa-solid fa-burst mr-1"></i> <span data-lang-ko="타격 수" data-lang-en="Smash Count">타격 수</span>: <span id="smashCount" class="text-slate-900 dark:text-white text-lg font-mono">0</span></span>
+        <span class="text-amber-400"><i class="fa-solid fa-heart-pulse mr-1"></i> <span data-lang-ko="화면 내구도" data-lang-en="Screen HP">화면 내구도</span>: <span id="screenHp" class="text-slate-900 dark:text-white text-lg font-mono">100%</span></span>
       </div>
       <div class="flex items-center gap-2">
         <button id="repairBtn" class="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold transition-colors">
@@ -113,8 +113,8 @@
     </div>
 
     <!-- Screen Canvas Container (Looks like a realistic desktop monitor) -->
-    <div class="w-full bg-slate-800 p-3 rounded-2xl shadow-2xl border-4 border-slate-700 relative flex flex-col items-center">
-      <canvas id="glassCanvas" class="w-full h-[450px] sm:h-[520px] rounded-xl bg-slate-950 border border-slate-800 shadow-inner"></canvas>
+    <div class="w-full bg-slate-100 dark:bg-slate-800 p-3 rounded-2xl shadow-2xl border-4 border-slate-200 dark:border-slate-700 relative flex flex-col items-center">
+      <canvas id="glassCanvas" class="w-full h-[450px] sm:h-[520px] rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 shadow-inner"></canvas>
       <div class="w-24 h-4 bg-slate-700 mt-2 rounded-t"></div>
       <div class="w-48 h-2.5 bg-slate-600 rounded-full"></div>
     </div>

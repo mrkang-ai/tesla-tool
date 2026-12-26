@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" class="dark" style="--c-primary: 34 197 94">
+<html lang="ko" style="--c-primary: 34 197 94">
 <head>
   <meta name="description" content="소수점 7자리 실시간 복무율 HUD 및 남은 짬밥 그릇 수 카운트다운" data-lang-ko="소수점 7자리 실시간 복무율 HUD 및 남은 짬밥 그릇 수 카운트다운" data-lang-en="Precision HUD displaying service completion percentage to 7 decimals and remaining mess-hall meals">
   <meta charset="UTF-8">
@@ -117,17 +117,17 @@
     <link rel="stylesheet" href="/assets/tailwind.css?v=461"/>
   <script src="/framework/analytics.js?v=100" defer></script>
 </head>
-<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col font-sans">
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-sans">
   <div id="header-placeholder"></div>
 
   <main class="flex-grow container-tool py-8 sm:py-12">
-    <div class="mb-6 border-b border-slate-700 pb-4 flex flex-wrap justify-between items-center gap-4">
+    <div class="mb-6 border-b border-slate-200 dark:border-slate-700 pb-4 flex flex-wrap justify-between items-center gap-4">
       <div>
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 text-sm font-semibold uppercase tracking-wider mb-2 border border-emerald-500/20">
           <i class="fa-solid fa-person-military-rifle"></i> CAT-04 / No.31
         </div>
         <h1 class="text-2xl sm:text-3xl font-bold" data-lang-ko=" 초정밀 전역일 & 복무율 실시간 소수점 티커" data-lang-en=" Military Discharge Realtime Ticker"><span class="mi" aria-hidden="true">military_tech</span> 초정밀 전역일 & 복무율 실시간 소수점 티커</h1>
-        <p class="text-slate-400 text-sm mt-1" data-lang-ko="소수점 7자리까지 실시간 1초 단위로 올라가는 복무 진행률 HUD & 남은 짬밥 그릇 수 계산기" data-lang-en="Track military service progress down to 7 decimal places in real-time with remaining barracks meal counters">
+        <p class="text-slate-600 dark:text-slate-400 text-sm mt-1" data-lang-ko="소수점 7자리까지 실시간 1초 단위로 올라가는 복무 진행률 HUD & 남은 짬밥 그릇 수 계산기" data-lang-en="Track military service progress down to 7 decimal places in real-time with remaining barracks meal counters">
           소수점 7자리까지 실시간 1초 단위로 올라가는 복무 진행률 HUD & 남은 짬밥 그릇 수 계산기
         </p>
       </div>
@@ -139,8 +139,8 @@
     </div>
 
     <!-- Main HUD Card -->
-    <div class="bg-slate-800/80 rounded-2xl p-6 sm:p-8 border border-slate-700 text-center space-y-6 shadow-2xl">
-      <div class="flex justify-center items-center gap-2 text-sm font-bold text-slate-400">
+    <div class="bg-white dark:bg-slate-800/80 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-700 text-center space-y-6 shadow-2xl">
+      <div class="flex justify-center items-center gap-2 text-sm font-bold text-slate-600 dark:text-slate-400">
         <i class="fa-solid fa-clock-rotate-left text-emerald-400"></i>
         <span>실시간 복무 달성률 (Military Progress)</span>
       </div>
@@ -151,26 +151,26 @@
       </div>
 
       <!-- Progress Bar -->
-      <div class="w-full bg-slate-900 rounded-full h-4 overflow-hidden border border-slate-700">
+      <div class="w-full bg-white dark:bg-slate-900 rounded-full h-4 overflow-hidden border border-slate-200 dark:border-slate-700">
         <div id="progressBar" class="bg-emerald-500 h-full w-[68%] transition-all duration-300"></div>
       </div>
 
       <!-- Stats Grid -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm">
-        <div class="p-3 bg-slate-900 rounded-xl border border-slate-700">
-          <span class="text-slate-400 block text-sm">남은 복무 일수</span>
-          <span id="daysLeft" class="text-lg font-mono font-bold text-slate-100">172 일</span>
+        <div class="p-3 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700">
+          <span class="text-slate-600 dark:text-slate-400 block text-sm">남은 복무 일수</span>
+          <span id="daysLeft" class="text-lg font-mono font-bold text-slate-900 dark:text-slate-100">172 일</span>
         </div>
-        <div class="p-3 bg-slate-900 rounded-xl border border-slate-700">
-          <span class="text-slate-400 block text-sm">남은 짬밥 끼니 수</span>
+        <div class="p-3 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700">
+          <span class="text-slate-600 dark:text-slate-400 block text-sm">남은 짬밥 끼니 수</span>
           <span id="mealsLeft" class="text-lg font-mono font-bold text-amber-400">516 끼</span>
         </div>
-        <div class="p-3 bg-slate-900 rounded-xl border border-slate-700">
-          <span class="text-slate-400 block text-sm">남은 불침번/당직 횟수</span>
+        <div class="p-3 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700">
+          <span class="text-slate-600 dark:text-slate-400 block text-sm">남은 불침번/당직 횟수</span>
           <span id="guardLeft" class="text-lg font-mono font-bold text-indigo-400">약 42 회</span>
         </div>
-        <div class="p-3 bg-slate-900 rounded-xl border border-slate-700">
-          <span class="text-slate-400 block text-sm">국방부 시계 속도</span>
+        <div class="p-3 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700">
+          <span class="text-slate-600 dark:text-slate-400 block text-sm">국방부 시계 속도</span>
           <span class="text-lg font-mono font-bold text-emerald-400">1.00x 정상</span>
         </div>
       </div>
@@ -185,24 +185,24 @@
     </div>
 
     <!-- Inputs -->
-    <div class="mt-6 bg-slate-800/80 rounded-xl p-5 border border-slate-700">
+    <div class="mt-6 bg-white dark:bg-slate-800/80 rounded-xl p-5 border border-slate-200 dark:border-slate-700">
       <h2 class="text-sm font-bold text-emerald-400 uppercase tracking-wider mb-3">입대 및 전역일 설정</h2>
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
         <div>
-          <label class="block text-slate-300 mb-1">군종 선택</label>
-          <select id="branchType" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm">
+          <label class="block text-slate-700 dark:text-slate-300 mb-1">군종 선택</label>
+          <select id="branchType" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-sm">
             <option value="18">육군 / 해병대 (18개월)</option>
             <option value="20">해군 (20개월)</option>
             <option value="21">공군 / 사회복무요원 (21개월)</option>
           </select>
         </div>
         <div>
-          <label class="block text-slate-300 mb-1">입대일</label>
-          <input type="date" id="enlistDate" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm">
+          <label class="block text-slate-700 dark:text-slate-300 mb-1">입대일</label>
+          <input type="date" id="enlistDate" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-sm">
         </div>
         <div>
-          <label class="block text-slate-300 mb-1">전역 예정일</label>
-          <input type="date" id="dischargeDate" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm">
+          <label class="block text-slate-700 dark:text-slate-300 mb-1">전역 예정일</label>
+          <input type="date" id="dischargeDate" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-sm">
         </div>
       </div>
     </div>

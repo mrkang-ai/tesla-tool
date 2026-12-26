@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" class="dark" style="--c-primary: 34 197 94">
+<html lang="ko" style="--c-primary: 34 197 94">
 <head>
   <meta name="description" content="KST 기준 시간과 전 세계 연합군 군용 작전 시간(UTC+0 Zulu) 실시간 변환" data-lang-ko="KST 기준 시간과 전 세계 연합군 군용 작전 시간(UTC+0 Zulu) 실시간 변환" data-lang-en="Real-time dual clock synchronizing local time with universal military operational coordinates (UTC Zulu)">
   <meta charset="UTF-8">
@@ -116,24 +116,24 @@
     <link rel="stylesheet" href="/assets/tailwind.css?v=461"/>
   <script src="/framework/analytics.js?v=100" defer></script>
 </head>
-<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col font-sans">
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-sans">
   <div id="header-placeholder"></div>
 
   <main class="flex-grow container-tool py-8 sm:py-12">
-    <div class="mb-6 border-b border-slate-700 pb-4 flex flex-wrap justify-between items-center gap-4">
+    <div class="mb-6 border-b border-slate-200 dark:border-slate-700 pb-4 flex flex-wrap justify-between items-center gap-4">
       <div>
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 text-sm font-semibold uppercase tracking-wider mb-2 border border-emerald-500/20">
           <i class="fa-solid fa-compass"></i> CAT-04 / No.37
         </div>
         <h1 class="text-2xl sm:text-3xl font-bold" data-lang-ko=" 밀리터리 24시간제 & 줄루 타임(Zulu) 변환기" data-lang-en=" Military 24h & Zulu Time Converter"><span class="mi" aria-hidden="true">explore</span> 밀리터리 24시간제 & 줄루 타임(Zulu) 변환기</h1>
-        <p class="text-slate-400 text-sm mt-1" data-lang-ko="작전 표준시 Zulu(UTC 0), 한국군 KST(Item 타임), 24시간제 군용 레이더 컴파스 시계" data-lang-en="Convert standard time to Military 24-hour format and NATO phonetic Zulu/India timezones">
+        <p class="text-slate-600 dark:text-slate-400 text-sm mt-1" data-lang-ko="작전 표준시 Zulu(UTC 0), 한국군 KST(Item 타임), 24시간제 군용 레이더 컴파스 시계" data-lang-en="Convert standard time to Military 24-hour format and NATO phonetic Zulu/India timezones">
           작전 표준시 Zulu(UTC 0), 한국군 KST(Item 타임), 24시간제 군용 레이더 컴파스 시계
         </p>
       </div>
     </div>
 
     <!-- Green Radar Style Clock Display -->
-    <div class="bg-slate-950 rounded-2xl p-6 sm:p-8 border border-emerald-500/40 shadow-[0_0_30px_rgba(16,185,129,0.15)] text-center space-y-6">
+    <div class="bg-slate-100 dark:bg-slate-950 rounded-2xl p-6 sm:p-8 border border-emerald-500/40 shadow-[0_0_30px_rgba(16,185,129,0.15)] text-center space-y-6">
       <div class="flex justify-center items-center gap-2 text-sm font-mono text-emerald-400 uppercase tracking-widest">
         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
         <span>TACTICAL RADAR CLOCK (GRID ACTIVE)</span>
@@ -146,7 +146,7 @@
           <div id="zuluClock" class="text-3xl sm:text-4xl font-black text-emerald-300">
             1547Z HRS
           </div>
-          <span class="text-sm text-slate-400 block">국제 연합작전 표준 작전시</span>
+          <span class="text-sm text-slate-600 dark:text-slate-400 block">국제 연합작전 표준 작전시</span>
         </div>
 
         <!-- Local KST / India -->
@@ -155,12 +155,12 @@
           <div id="kstClock" class="text-3xl sm:text-4xl font-black text-emerald-300">
             0047I HRS
           </div>
-          <span class="text-sm text-slate-400 block">대한민국 표준 군용 24시간제</span>
+          <span class="text-sm text-slate-600 dark:text-slate-400 block">대한민국 표준 군용 24시간제</span>
         </div>
       </div>
 
       <!-- NATO Phonetic Callout -->
-      <div class="p-3 bg-slate-900/60 rounded-xl border border-slate-800 text-sm text-slate-300 font-mono">
+      <div class="p-3 bg-slate-50 dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-800 text-sm text-slate-700 dark:text-slate-300 font-mono">
         <span class="text-emerald-400 font-bold">음성 교신 발음법:</span> <span id="phoneticReadout">Zero-Zero-Four-Seven Hours India</span>
       </div>
     </div>

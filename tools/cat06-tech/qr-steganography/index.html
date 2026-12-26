@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" class="dark">
+<html lang="ko">
 <head>
   <meta name="description" content="비밀번호를 입력해야만 본래의 비밀 텍스트가 해독되어 나타나는 암호 QR" data-lang-ko="비밀번호를 입력해야만 본래의 비밀 텍스트가 해독되어 나타나는 암호 QR" data-lang-en="Generates encrypted QR codes that reveal hidden text payloads only upon entering the correct PIN">
   <meta charset="UTF-8">
@@ -84,17 +84,17 @@
     <link rel="stylesheet" href="/assets/tailwind.css?v=461"/>
   <script src="/framework/analytics.js?v=100" defer></script>
 </head>
-<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col font-sans">
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-sans">
   <div id="header-placeholder"></div>
 
   <main class="flex-grow container-tool py-8 sm:py-12">
-    <div class="mb-6 border-b border-slate-700 pb-4 flex flex-wrap justify-between items-center gap-4">
+    <div class="mb-6 border-b border-slate-200 dark:border-slate-700 pb-4 flex flex-wrap justify-between items-center gap-4">
       <div>
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 text-sky-400 text-sm font-semibold uppercase tracking-wider mb-2 border border-sky-500/20">
           <i class="fa-solid fa-qrcode"></i> CAT-06 / No.56
         </div>
         <h1 class="text-2xl sm:text-3xl font-bold" data-lang-ko=" 예술적 QR & 비밀 텍스트 은닉기" data-lang-en=" Artistic QR & Secret Steganography"><span class="mi" aria-hidden="true">crop_square</span> 예술적 QR & 비밀 텍스트 은닉기</h1>
-        <p class="text-slate-400 text-sm mt-1" data-lang-ko="커스텀 컬러 QR 코드 생성 및 이미지 픽셀 속에 비밀 암호 텍스트를 숨기는 스테가노그래피 툴" data-lang-en="Generate stylish custom QR codes and encode secret hidden messages into image pixels">
+        <p class="text-slate-600 dark:text-slate-400 text-sm mt-1" data-lang-ko="커스텀 컬러 QR 코드 생성 및 이미지 픽셀 속에 비밀 암호 텍스트를 숨기는 스테가노그래피 툴" data-lang-en="Generate stylish custom QR codes and encode secret hidden messages into image pixels">
           커스텀 컬러 QR 코드 생성 및 이미지 픽셀 속에 비밀 암호 텍스트를 숨기는 스테가노그래피 툴
         </p>
       </div>
@@ -102,20 +102,20 @@
 
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
       <!-- Input Left -->
-      <div class="bg-slate-800/80 rounded-xl p-5 border border-slate-700 space-y-4">
+      <div class="bg-white dark:bg-slate-800/80 rounded-xl p-5 border border-slate-200 dark:border-slate-700 space-y-4">
         <div>
-          <label class="block text-sm font-bold text-slate-300 mb-1">QR 인코딩 URL / 비밀 텍스트</label>
-          <input type="text" id="qrText" value="https://tossgpt.online" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200">
+          <label class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1">QR 인코딩 URL / 비밀 텍스트</label>
+          <input type="text" id="qrText" value="https://tossgpt.online" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-800 dark:text-slate-200">
         </div>
 
         <div class="grid grid-cols-2 gap-2">
           <div>
-            <label class="block text-sm text-slate-300 mb-1">QR 전경 색상</label>
-            <input type="color" id="qrColor" value="#0ea5e9" class="w-full h-8 bg-slate-900 border border-slate-700 rounded cursor-pointer p-1">
+            <label class="block text-sm text-slate-700 dark:text-slate-300 mb-1">QR 전경 색상</label>
+            <input type="color" id="qrColor" value="#0ea5e9" class="w-full h-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded cursor-pointer p-1">
           </div>
           <div>
-            <label class="block text-sm text-slate-300 mb-1">배경 색상</label>
-            <input type="color" id="qrBgColor" value="#0f172a" class="w-full h-8 bg-slate-900 border border-slate-700 rounded cursor-pointer p-1">
+            <label class="block text-sm text-slate-700 dark:text-slate-300 mb-1">배경 색상</label>
+            <input type="color" id="qrBgColor" value="#0f172a" class="w-full h-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded cursor-pointer p-1">
           </div>
         </div>
 
@@ -125,9 +125,9 @@
       </div>
 
       <!-- Result Right -->
-      <div class="bg-slate-800/80 rounded-xl p-6 border border-slate-700 flex flex-col items-center justify-center text-center space-y-4">
-        <div id="qrcode" class="p-4 bg-slate-900 rounded-2xl border border-slate-700 shadow-xl flex items-center justify-center"></div>
-        <p class="text-sm text-slate-400">스마트폰 카메라로 즉시 스캔 가능합니다.</p>
+      <div class="bg-white dark:bg-slate-800/80 rounded-xl p-6 border border-slate-200 dark:border-slate-700 flex flex-col items-center justify-center text-center space-y-4">
+        <div id="qrcode" class="p-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-xl flex items-center justify-center"></div>
+        <p class="text-sm text-slate-600 dark:text-slate-400">스마트폰 카메라로 즉시 스캔 가능합니다.</p>
       </div>
     </div>
   </main>

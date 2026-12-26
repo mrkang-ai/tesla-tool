@@ -12,6 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let isFlipping = false;
 
   function playTossSound() {
+    if (window.ToolBoxAudio && window.ToolBoxAudio.play('coin_flip')) return;
     try {
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       const osc = audioCtx.createOscillator();
@@ -55,11 +56,9 @@ document.addEventListener('DOMContentLoaded', () => {
     decisionResult.classList.add('hidden');
     playTossSound();
 
-    coin.classList.remove('flipping');
-    void coin.offsetWidth; // trigger reflow
-    coin.classList.add('flipping');
-
+    coin.style.transform = 'rotateY(720deg) scale(1.08)';
     setTimeout(() => {
+      coin.style.transform = '';
       const isA = Math.random() < 0.5;
       const textA = choiceA.value.trim() || "앞면 A";
       const textB = choiceB.value.trim() || "뒷면 B";
@@ -72,10 +71,11 @@ document.addEventListener('DOMContentLoaded', () => {
         winningText.innerText = ` ${textB}`;
       }
 
-      playCatchSound();
+      if (window.ToolBoxAudio) window.ToolBoxAudio.play('success');
+      else playCatchSound();
       decisionResult.classList.remove('hidden');
       isFlipping = false;
-    }, 1200);
+    }, 650);
   }
 
   tossBtn.addEventListener('click', flip);

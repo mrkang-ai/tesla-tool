@@ -91,7 +91,7 @@
     <link rel="stylesheet" href="/assets/tailwind.css?v=461"/>
   <script src="/framework/analytics.js?v=100" defer></script>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
   <div id="header-placeholder"></div>
   <main class="flex-grow container-tool py-8 sm:py-12 flex flex-col items-center">
     <div class="text-center mb-8">
@@ -100,11 +100,11 @@
         <span data-lang-ko="마인드풀니스 & 힐링 사운드" data-lang-en="Mindfulness & Healing Sound">마인드풀니스 & 힐링 사운드</span>
       </div>
       <h1 class="text-3xl sm:text-4xl font-extrabold mb-2" data-lang-ko="432Hz 싱잉볼 & 앰비언트 믹서" data-lang-en="432Hz Zen Singing Bowl & White Noise">432Hz 싱잉볼 & 앰비언트 믹서</h1>
-      <p class="text-slate-400 text-sm" data-lang-ko="맑고 깊은 놋쇠 싱잉볼 타종음과 자연의 백색소음으로 지친 뇌를 편안하게 비워내세요." data-lang-en="Cleanse your mind with pure 432Hz Tibetan singing bowl resonance and ambient sounds.">맑고 깊은 놋쇠 싱잉볼 타종음과 자연의 백색소음으로 지친 뇌를 편안하게 비워내세요.</p>
+      <p class="text-slate-600 dark:text-slate-400 text-sm" data-lang-ko="맑고 깊은 놋쇠 싱잉볼 타종음과 자연의 백색소음으로 지친 뇌를 편안하게 비워내세요." data-lang-en="Cleanse your mind with pure 432Hz Tibetan singing bowl resonance and ambient sounds.">맑고 깊은 놋쇠 싱잉볼 타종음과 자연의 백색소음으로 지친 뇌를 편안하게 비워내세요.</p>
     </div>
 
     <!-- Main Singing Bowl Interactive -->
-    <div class="w-full bg-slate-900/80 rounded-3xl border border-slate-800 p-8 flex flex-col items-center justify-center mb-8 shadow-2xl relative overflow-hidden">
+    <div class="w-full bg-white/90 dark:bg-slate-900/80 rounded-3xl border border-slate-200 dark:border-slate-800 p-8 flex flex-col items-center justify-center mb-8 shadow-2xl relative overflow-hidden">
       <!-- Glow background -->
       <div class="absolute inset-0 bg-radial from-amber-500/10 to-transparent pointer-events-none"></div>
 
@@ -119,31 +119,31 @@
     </div>
 
     <!-- Ambient Sound Controls -->
-    <div class="w-full bg-slate-900/60 rounded-2xl border border-slate-800 p-6">
-      <h3 class="text-lg font-bold text-slate-200 mb-4 flex items-center gap-2">
+    <div class="w-full bg-slate-50 dark:bg-slate-900/60 rounded-2xl border border-slate-200 dark:border-slate-800 p-6">
+      <h3 class="text-lg font-bold text-slate-800 dark:text-slate-200 mb-4 flex items-center gap-2">
         <i class="fa-solid fa-sliders text-amber-400"></i>
         <span data-lang-ko="배경 백색소음 믹싱" data-lang-en="Ambient Background Noise Mixer">배경 백색소음 믹싱</span>
       </h3>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
         <!-- Rain sound -->
-        <div class="bg-slate-800/60 p-4 rounded-xl border border-slate-700/60">
+        <div class="bg-slate-50 dark:bg-slate-800/60 p-4 rounded-xl border border-slate-700/60">
           <div class="flex items-center justify-between mb-2">
             <span class="text-sm font-bold flex items-center gap-2 text-cyan-300">
               <i class="fa-solid fa-cloud-showers-heavy"></i> <span data-lang-ko="차분한 빗소리" data-lang-en="Gentle Rain">차분한 빗소리</span>
             </span>
-            <button id="rainToggle" class="px-3 py-1 text-sm rounded-full bg-slate-700 text-slate-300 font-bold hover:bg-cyan-600 transition-colors">OFF</button>
+            <button id="rainToggle" class="px-3 py-1 text-sm rounded-full bg-slate-700 text-slate-700 dark:text-slate-300 font-bold hover:bg-cyan-600 transition-colors">OFF</button>
           </div>
           <input type="range" id="rainVol" min="0" max="1" step="0.05" value="0.5" class="w-full h-1.5 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-cyan-500">
         </div>
 
         <!-- Fireplace sound -->
-        <div class="bg-slate-800/60 p-4 rounded-xl border border-slate-700/60">
+        <div class="bg-slate-50 dark:bg-slate-800/60 p-4 rounded-xl border border-slate-700/60">
           <div class="flex items-center justify-between mb-2">
             <span class="text-sm font-bold flex items-center gap-2 text-orange-400">
               <i class="fa-solid fa-fire-burner"></i> <span data-lang-ko="타닥타닥 장작불" data-lang-en="Campfire Crackle">타닥타닥 장작불</span>
             </span>
-            <button id="fireToggle" class="px-3 py-1 text-sm rounded-full bg-slate-700 text-slate-300 font-bold hover:bg-orange-600 transition-colors">OFF</button>
+            <button id="fireToggle" class="px-3 py-1 text-sm rounded-full bg-slate-700 text-slate-700 dark:text-slate-300 font-bold hover:bg-orange-600 transition-colors">OFF</button>
           </div>
           <input type="range" id="fireVol" min="0" max="1" step="0.05" value="0.5" class="w-full h-1.5 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-orange-500">
         </div>

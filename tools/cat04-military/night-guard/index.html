@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" class="dark" style="--c-primary: 99 102 241">
+<html lang="ko" style="--c-primary: 99 102 241">
 <head>
   <meta name="description" content="퐁당퐁당 당직 시비를 없애는 암호학적 난수 기반 공평 근무표 배정기" data-lang-ko="퐁당퐁당 당직 시비를 없애는 암호학적 난수 기반 공평 근무표 배정기" data-lang-en="Cryptographically fair random roster generator to eliminate arguments over undesirable shifts">
   <meta charset="UTF-8">
@@ -83,17 +83,17 @@
     <link rel="stylesheet" href="/assets/tailwind.css?v=461"/>
   <script src="/framework/analytics.js?v=100" defer></script>
 </head>
-<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col font-sans">
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-sans">
   <div id="header-placeholder"></div>
 
   <main class="flex-grow container-tool py-8 sm:py-12">
-    <div class="mb-6 border-b border-slate-700 pb-4 flex flex-wrap justify-between items-center gap-4">
+    <div class="mb-6 border-b border-slate-200 dark:border-slate-700 pb-4 flex flex-wrap justify-between items-center gap-4">
       <div>
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-400 text-sm font-semibold uppercase tracking-wider mb-2 border border-indigo-500/20">
           <i class="fa-solid fa-moon"></i> CAT-04 / No.34
         </div>
         <h1 class="text-2xl sm:text-3xl font-bold" data-lang-ko=" 불침번 & 당직 공평무사 난수 추첨기" data-lang-en=" Fair Night Guard Shift Allocator"><span class="mi" aria-hidden="true">dark_mode</span> 불침번 & 당직 공평무사 난수 추첨기</h1>
-        <p class="text-slate-400 text-sm mt-1" data-lang-ko="새벽 02:00~04:00 헬 타임 불만을 종식시키는 암호학적 난수(CSPRNG) 공평 근무표 생성기" data-lang-en="Cryptographic RNG shift generator to fairly allocate dreadful 2AM-4AM night watch hours">
+        <p class="text-slate-600 dark:text-slate-400 text-sm mt-1" data-lang-ko="새벽 02:00~04:00 헬 타임 불만을 종식시키는 암호학적 난수(CSPRNG) 공평 근무표 생성기" data-lang-en="Cryptographic RNG shift generator to fairly allocate dreadful 2AM-4AM night watch hours">
           새벽 02:00~04:00 헬 타임 불만을 종식시키는 암호학적 난수(CSPRNG) 공평 근무표 생성기
         </p>
       </div>
@@ -101,12 +101,12 @@
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
       <!-- Left Config -->
-      <div class="lg:col-span-5 bg-slate-800/80 rounded-xl p-5 border border-slate-700 space-y-4">
+      <div class="lg:col-span-5 bg-white dark:bg-slate-800/80 rounded-xl p-5 border border-slate-200 dark:border-slate-700 space-y-4">
         <h2 class="text-sm font-bold text-indigo-400 uppercase tracking-wider flex items-center gap-1.5">
           <i class="fa-solid fa-users"></i> 생활관 근무 대상 인원 (줄바꿈 구분)
         </h2>
 
-        <textarea id="guardMembers" rows="7" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-sm leading-relaxed text-slate-200 font-mono focus:outline-none focus:ring-1 focus:ring-indigo-500">김병장
+        <textarea id="guardMembers" rows="7" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg p-2.5 text-sm leading-relaxed text-slate-800 dark:text-slate-200 font-mono focus:outline-none focus:ring-1 focus:ring-indigo-500">김병장
 이수석
 박상병
 최일병
@@ -121,17 +121,17 @@
       </div>
 
       <!-- Right Shift Table -->
-      <div class="lg:col-span-7 bg-slate-800/80 rounded-xl p-5 border border-slate-700 flex flex-col space-y-3">
-        <div class="flex justify-between items-center pb-2 border-b border-slate-700">
-          <span class="text-sm font-bold text-slate-300">오늘 밤 불침번 순번표</span>
-          <button id="copyShiftBtn" class="px-2.5 py-1 bg-slate-700 hover:bg-slate-600 text-sm rounded text-slate-200">
+      <div class="lg:col-span-7 bg-white dark:bg-slate-800/80 rounded-xl p-5 border border-slate-200 dark:border-slate-700 flex flex-col space-y-3">
+        <div class="flex justify-between items-center pb-2 border-b border-slate-200 dark:border-slate-700">
+          <span class="text-sm font-bold text-slate-700 dark:text-slate-300">오늘 밤 불침번 순번표</span>
+          <button id="copyShiftBtn" class="px-2.5 py-1 bg-slate-700 hover:bg-slate-600 text-sm rounded text-slate-800 dark:text-slate-200">
             근무표 복사
           </button>
         </div>
 
         <div class="overflow-x-auto">
           <table class="w-full text-left text-sm">
-            <thead class="bg-slate-900 text-slate-400 border-b border-slate-700">
+            <thead class="bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border-b border-slate-200 dark:border-slate-700">
               <tr>
                 <th class="py-2 px-3">초번/순번</th>
                 <th class="py-2 px-3">근무 시간대</th>

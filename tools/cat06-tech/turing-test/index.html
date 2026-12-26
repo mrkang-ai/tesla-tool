@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" class="dark" style="--c-primary: 59 130 246">
+<html lang="ko" style="--c-primary: 59 130 246">
 <head>
   <meta name="description" content="화면 속 대화 상대가 사람인지 최신 AI 모델인지 3초 안에 맞히는 퀴즈" data-lang-ko="화면 속 대화 상대가 사람인지 최신 AI 모델인지 3초 안에 맞히는 퀴즈" data-lang-en="Guess whether you are conversing with a real human or an advanced language model within 3 seconds">
   <meta charset="UTF-8">
@@ -116,17 +116,17 @@
     <link rel="stylesheet" href="/assets/tailwind.css?v=461"/>
   <script src="/framework/analytics.js?v=100" defer></script>
 </head>
-<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col font-sans">
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-sans">
   <div id="header-placeholder"></div>
 
   <main class="flex-grow container-tool py-8 sm:py-12">
-    <div class="mb-6 border-b border-slate-700 pb-4 flex flex-wrap justify-between items-center gap-4">
+    <div class="mb-6 border-b border-slate-200 dark:border-slate-700 pb-4 flex flex-wrap justify-between items-center gap-4">
       <div>
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 text-blue-400 text-sm font-semibold uppercase tracking-wider mb-2 border border-blue-500/20">
           <i class="fa-solid fa-robot"></i> CAT-06 / No.53
         </div>
         <h1 class="text-2xl sm:text-3xl font-bold" data-lang-ko=" 인간 vs AI 블라인드 튜링 테스트" data-lang-en=" Human vs AI Blind Turing Test"><span class="mi" aria-hidden="true">smart_toy</span> 인간 vs AI 블라인드 튜링 테스트</h1>
-        <p class="text-slate-400 text-sm mt-1" data-lang-ko="두 개의 답변 중 어느 쪽이 실제 인간이고 어느 쪽이 AI일까요? 당신의 인공지능 감별력 측정" data-lang-en="Read two texts and guess which one was written by a real human and which by AI">
+        <p class="text-slate-600 dark:text-slate-400 text-sm mt-1" data-lang-ko="두 개의 답변 중 어느 쪽이 실제 인간이고 어느 쪽이 AI일까요? 당신의 인공지능 감별력 측정" data-lang-en="Read two texts and guess which one was written by a real human and which by AI">
           두 개의 답변 중 어느 쪽이 실제 인간이고 어느 쪽이 AI일까요? 당신의 인공지능 감별력 측정
         </p>
       </div>
@@ -136,19 +136,19 @@
     </div>
 
     <!-- Question Context -->
-    <div class="bg-slate-800/80 rounded-xl p-4 border border-slate-700 mb-6 text-center">
-      <span class="text-sm text-slate-400 uppercase font-bold">주어진 질문</span>
-      <h2 id="quizQuestion" class="text-base sm:text-lg font-bold text-slate-100 mt-1">
+    <div class="bg-white dark:bg-slate-800/80 rounded-xl p-4 border border-slate-200 dark:border-slate-700 mb-6 text-center">
+      <span class="text-sm text-slate-600 dark:text-slate-400 uppercase font-bold">주어진 질문</span>
+      <h2 id="quizQuestion" class="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100 mt-1">
         "비 오는 월요일 아침, 출근길에 대한 솔직한 심정은?"
       </h2>
     </div>
 
     <!-- Choice Cards -->
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-      <div id="cardA" class="choice-card bg-slate-800/80 hover:bg-slate-800 rounded-2xl p-6 border-2 border-slate-700 cursor-pointer transition flex flex-col justify-between space-y-4">
+      <div id="cardA" class="choice-card bg-white dark:bg-slate-800/80 hover:bg-slate-800 rounded-2xl p-6 border-2 border-slate-200 dark:border-slate-700 cursor-pointer transition flex flex-col justify-between space-y-4">
         <div>
           <span class="text-sm font-bold text-blue-400 block mb-2 font-mono">[ 텍스트 A ]</span>
-          <p id="textA" class="text-sm sm:text-sm leading-relaxed text-slate-200">
+          <p id="textA" class="text-sm sm:text-sm leading-relaxed text-slate-800 dark:text-slate-200">
             <!-- text A -->
           </p>
         </div>
@@ -157,10 +157,10 @@
         </button>
       </div>
 
-      <div id="cardB" class="choice-card bg-slate-800/80 hover:bg-slate-800 rounded-2xl p-6 border-2 border-slate-700 cursor-pointer transition flex flex-col justify-between space-y-4">
+      <div id="cardB" class="choice-card bg-white dark:bg-slate-800/80 hover:bg-slate-800 rounded-2xl p-6 border-2 border-slate-200 dark:border-slate-700 cursor-pointer transition flex flex-col justify-between space-y-4">
         <div>
           <span class="text-sm font-bold text-blue-400 block mb-2 font-mono">[ 텍스트 B ]</span>
-          <p id="textB" class="text-sm sm:text-sm leading-relaxed text-slate-200">
+          <p id="textB" class="text-sm sm:text-sm leading-relaxed text-slate-800 dark:text-slate-200">
             <!-- text B -->
           </p>
         </div>

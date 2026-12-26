@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" class="dark" style="--c-primary: 100 116 139">
+<html lang="ko" style="--c-primary: 100 116 139">
 <head>
   <meta name="description" content="검은 옷, 90도 인사, 노메이크업 클리셰가 완벽하게 적용된 사과문 생성" data-lang-ko="검은 옷, 90도 인사, 노메이크업 클리셰가 완벽하게 적용된 사과문 생성" data-lang-en="Generates dramatic public apology statements incorporating all classic apology tropes">
   <meta charset="UTF-8">
@@ -116,33 +116,33 @@
     <link rel="stylesheet" href="/assets/tailwind.css?v=461"/>
   <script src="/framework/analytics.js?v=100" defer></script>
 </head>
-<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col font-sans">
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-sans">
   <div id="header-placeholder"></div>
 
   <main class="flex-grow container-tool py-8 sm:py-12">
-    <div class="mb-6 border-b border-slate-700 pb-4 flex flex-wrap justify-between items-center gap-4">
+    <div class="mb-6 border-b border-slate-200 dark:border-slate-700 pb-4 flex flex-wrap justify-between items-center gap-4">
       <div>
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-500/10 text-slate-400 text-sm font-semibold uppercase tracking-wider mb-2 border border-slate-500/20">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-500/10 text-slate-600 dark:text-slate-400 text-sm font-semibold uppercase tracking-wider mb-2 border border-slate-500/20">
           <i class="fa-solid fa-person-praying"></i> CAT-05 / No.47
         </div>
         <h1 class="text-2xl sm:text-3xl font-bold" data-lang-ko="‍ 인플루언서 4K 공식 사과문 생성기" data-lang-en="‍ Influencer 4K Official Apology Generator"><span class="mi" aria-hidden="true">self_improvement</span>‍<span class="mi" aria-hidden="true">male</span> 인플루언서 4K 공식 사과문 생성기</h1>
-        <p class="text-slate-400 text-sm mt-1" data-lang-ko="검은 화면, 진지한 명조체, '수익 창출 중지 및 자숙' 등 법적 리스크를 회피하는 교과서적 사과문 빌더" data-lang-en="Generate classic black-screen textbook influencer apology statements with legal evasion phrasing">
+        <p class="text-slate-600 dark:text-slate-400 text-sm mt-1" data-lang-ko="검은 화면, 진지한 명조체, '수익 창출 중지 및 자숙' 등 법적 리스크를 회피하는 교과서적 사과문 빌더" data-lang-en="Generate classic black-screen textbook influencer apology statements with legal evasion phrasing">
           검은 화면, 진지한 명조체, '수익 창출 중지 및 자숙' 등 법적 리스크를 회피하는 교과서적 사과문 빌더
         </p>
       </div>
       <div>
-        <button id="copyApologyBtn" class="px-3.5 py-1.5 bg-slate-700 hover:bg-slate-600 text-slate-200 font-bold text-sm rounded-lg transition">
+        <button id="copyApologyBtn" class="px-3.5 py-1.5 bg-slate-700 hover:bg-slate-600 text-slate-800 dark:text-slate-200 font-bold text-sm rounded-lg transition">
           사과문 복사
         </button>
       </div>
     </div>
 
     <!-- 4K Black Screen Box -->
-    <div class="bg-black text-slate-300 rounded-2xl p-8 sm:p-12 border border-slate-800 shadow-2xl font-serif space-y-6 text-center">
-      <h2 class="text-xl sm:text-2xl font-black text-white tracking-widest uppercase">
+    <div class="bg-black text-slate-700 dark:text-slate-300 rounded-2xl p-8 sm:p-12 border border-slate-200 dark:border-slate-800 shadow-2xl font-serif space-y-6 text-center">
+      <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-widest uppercase">
         죄송합니다.
       </h2>
-      <div id="apologyBody" class="text-sm sm:text-sm leading-relaxed text-slate-400 max-w-2xl mx-auto space-y-4 text-left whitespace-pre-wrap">
+      <div id="apologyBody" class="text-sm sm:text-sm leading-relaxed text-slate-600 dark:text-slate-400 max-w-2xl mx-auto space-y-4 text-left whitespace-pre-wrap">
 <!-- Dynamic apology text -->
       </div>
       <div class="pt-6 border-t border-slate-900 text-sm text-slate-600 font-sans">
@@ -151,14 +151,14 @@
     </div>
 
     <!-- Customizer -->
-    <div class="mt-6 bg-slate-800/80 rounded-xl p-5 border border-slate-700 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm font-sans">
+    <div class="mt-6 bg-white dark:bg-slate-800/80 rounded-xl p-5 border border-slate-200 dark:border-slate-700 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm font-sans">
       <div>
-        <label class="block text-slate-300 mb-1">채널명 / 크리에이터 닉네임</label>
-        <input type="text" id="creatorName" value="유튜버 아무개" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200">
+        <label class="block text-slate-700 dark:text-slate-300 mb-1">채널명 / 크리에이터 닉네임</label>
+        <input type="text" id="creatorName" value="유튜버 아무개" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-800 dark:text-slate-200">
       </div>
       <div>
-        <label class="block text-slate-300 mb-1">논란 발생 사안</label>
-        <input type="text" id="incidentType" value="뒷광고 및 허위 과장 광고 표기 누락" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200">
+        <label class="block text-slate-700 dark:text-slate-300 mb-1">논란 발생 사안</label>
+        <input type="text" id="incidentType" value="뒷광고 및 허위 과장 광고 표기 누락" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-800 dark:text-slate-200">
       </div>
     </div>
   </main>

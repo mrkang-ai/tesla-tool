@@ -90,12 +90,15 @@
         <i class="fa-solid fa-satellite-dish"></i>
         <span>SETI PROJECT // RADIO TELESCOPE ARRAY</span>
       </div>
-      <h1 class="text-3xl sm:text-4xl font-black mb-2 text-white">외계 심우주 교신 신호 발생기</h1>
+      <h1 class="text-3xl sm:text-4xl font-black mb-2 text-slate-900 dark:text-white">외계 심우주 교신 신호 발생기</h1>
       <p class="text-emerald-500/80 text-sm font-sans">외계 지성체가 사용하는 1420.405MHz 중성 수소선 대역 '와우! 신호(6EQUJ5)' 파형 합성기</p>
     </div>
 
     <!-- Visualizer & Transmitter -->
-    <div class="bg-slate-950 border border-emerald-500/40 rounded-3xl p-6 shadow-[0_0_40px_rgba(16,185,129,0.15)] mb-8 flex flex-col items-center">
+    <div class="bg-slate-100 dark:bg-slate-950 border border-emerald-500/40 rounded-3xl p-6 shadow-[0_0_40px_rgba(16,185,129,0.15)] mb-8 flex flex-col items-center">
+      <div class="flex justify-center mb-4">
+        <img src="/images/tools/alien-signal.jpg" alt="외계 교신 안테나 일러스트" class="w-36 h-36 rounded-2xl bg-white border border-emerald-100 dark:border-slate-700 object-contain shadow-sm" />
+      </div>
       <canvas id="setiCanvas" class="w-full h-48 bg-black rounded-xl border border-emerald-900 mb-6"></canvas>
 
       <div class="w-full grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
@@ -109,7 +112,7 @@
         </div>
         <div>
           <label class="block text-sm font-bold text-emerald-500 mb-1">송출 안테나 이득 (Power)</label>
-          <input type="range" id="txPower" min="10" max="100" value="80" class="w-full h-2 bg-slate-800 rounded accent-emerald-500 cursor-pointer mt-3">
+          <input type="range" id="txPower" min="10" max="100" value="80" class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded accent-emerald-500 cursor-pointer mt-3">
         </div>
       </div>
 

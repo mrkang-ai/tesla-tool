@@ -124,8 +124,9 @@
 
     <!-- Coin Arena -->
     <div class="w-full bg-white dark:bg-slate-800 rounded-3xl shadow-xl border border-slate-200 dark:border-slate-700 p-8 flex flex-col items-center justify-center min-h-[360px] relative">
-      <div id="coinContainer" class="w-36 h-36 rounded-full bg-gradient-to-tr from-amber-400 via-yellow-300 to-amber-500 border-4 border-amber-600 shadow-xl flex items-center justify-center cursor-pointer transition-transform select-none">
-        <span id="coinFace" class="text-2xl font-black text-amber-900 filter drop-shadow">앞면 A</span>
+      <div id="coinContainer" class="w-44 h-44 rounded-full bg-white shadow-lg border border-amber-200 dark:border-slate-700 flex flex-col items-center justify-center cursor-pointer transition-transform duration-500 select-none overflow-hidden relative">
+        <img src="/images/tools/gold-coin.jpg" alt="입체 골드 결정 동전" class="w-full h-full object-cover pointer-events-none" />
+        <span id="coinFace" class="absolute bottom-2 px-3 py-0.5 rounded-full bg-slate-900/80 text-amber-300 text-xs font-black tracking-wide shadow">앞면 A</span>
       </div>
 
       <button id="tossBtn" class="mt-8 px-8 py-3.5 bg-gradient-to-r from-amber-500 to-yellow-600 hover:from-amber-600 hover:to-yellow-700 text-white font-extrabold rounded-xl shadow-lg transition-all text-base flex items-center gap-2">

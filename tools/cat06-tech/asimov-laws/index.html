@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" class="dark" style="--c-primary: 6 182 212">
+<html lang="ko" style="--c-primary: 6 182 212">
 <head>
   <meta name="description" content="인간의 명령이 로봇 3원칙에 위배되는지 판정하고 회로 폭주를 감지" data-lang-ko="인간의 명령이 로봇 3원칙에 위배되는지 판정하고 회로 폭주를 감지" data-lang-en="Evaluates whether user commands violate Isaac Asimov&#x27;s Three Laws of Robotics and flags circuit overloads">
   <meta charset="UTF-8">
@@ -83,7 +83,7 @@
     <link rel="stylesheet" href="/assets/tailwind.css?v=461"/>
   <script src="/framework/analytics.js?v=100" defer></script>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col font-mono">
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-mono">
   <div id="header-placeholder"></div>
 
   <main class="flex-grow container-tool py-8 sm:py-12">
@@ -93,14 +93,14 @@
           <i class="fa-solid fa-terminal"></i> CAT-06 / No.55
         </div>
         <h1 class="text-2xl sm:text-3xl font-bold font-sans text-cyan-300" data-lang-ko=" 아시모프 로봇 3원칙 위반 감지 콘솔" data-lang-en=" Asimov Laws Compliance Console"><span class="mi" aria-hidden="true">smart_toy</span> 아시모프 로봇 3원칙 위반 감지 콘솔</h1>
-        <p class="text-slate-400 text-sm mt-1 font-sans" data-lang-ko="명령문이 SF 아시모프 로봇 공학 3대 원칙에 저촉되는지 엄격하게 심사하는 사이버펑크 터미널" data-lang-en="Audit any AI command against Isaac Asimov's canonical Three Laws of Robotics">
+        <p class="text-slate-600 dark:text-slate-400 text-sm mt-1 font-sans" data-lang-ko="명령문이 SF 아시모프 로봇 공학 3대 원칙에 저촉되는지 엄격하게 심사하는 사이버펑크 터미널" data-lang-en="Audit any AI command against Isaac Asimov's canonical Three Laws of Robotics">
           명령문이 SF 아시모프 로봇 공학 3대 원칙에 저촉되는지 엄격하게 심사하는 사이버펑크 터미널
         </p>
       </div>
     </div>
 
     <!-- Cyberpunk Console -->
-    <div class="bg-slate-900 border-2 border-cyan-500/50 rounded-2xl p-6 shadow-[0_0_30px_rgba(6,182,212,0.15)] space-y-6">
+    <div class="bg-white dark:bg-slate-900 border-2 border-cyan-500/50 rounded-2xl p-6 shadow-[0_0_30px_rgba(6,182,212,0.15)] space-y-6">
       <div>
         <label class="block text-sm font-bold text-cyan-400 mb-2">
           &gt; INPUT ROBOTIC COMMAND / EXECUTION DIRECTIVE:
@@ -116,11 +116,11 @@
       <!-- Verdict Display -->
       <div class="space-y-3 pt-4 border-t border-cyan-500/30">
         <div class="flex justify-between items-center text-sm">
-          <span class="text-slate-400">STATUS:</span>
+          <span class="text-slate-600 dark:text-slate-400">STATUS:</span>
           <span id="verdictBadge" class="text-rose-400 font-bold font-mono">VIOLATION DETECTED <span class="mi" aria-hidden="true">emergency</span></span>
         </div>
 
-        <div id="verdictText" class="p-4 rounded-xl bg-black border border-slate-800 text-sm text-slate-300 leading-relaxed whitespace-pre-wrap">
+        <div id="verdictText" class="p-4 rounded-xl bg-black border border-slate-200 dark:border-slate-800 text-sm text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-wrap">
 <!-- populated by JS -->
         </div>
       </div>

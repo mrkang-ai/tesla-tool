@@ -82,7 +82,7 @@
     <link rel="stylesheet" href="/assets/tailwind.css?v=461"/>
   <script src="/framework/analytics.js?v=100" defer></script>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col font-sans select-none">
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-sans select-none">
   <div id="header-placeholder"></div>
   <main class="flex-grow container-tool py-8 sm:py-12 flex flex-col items-center">
     <div class="text-center mb-6">
@@ -91,16 +91,16 @@
         <span>QUANTUM SUPERPOSITION LAB</span>
       </div>
       <h1 class="text-3xl sm:text-4xl font-black mb-2 text-indigo-300">슈뢰딩거의 고양이 상자</h1>
-      <p class="text-slate-400 text-sm">상자를 여는 순간 당신의 관측으로 인해 양자 파동함수가 단 하나의 현실로 붕괴합니다.</p>
+      <p class="text-slate-600 dark:text-slate-400 text-sm">상자를 여는 순간 당신의 관측으로 인해 양자 파동함수가 단 하나의 현실로 붕괴합니다.</p>
     </div>
 
     <!-- Quantum Box Container -->
-    <div class="w-full bg-slate-900 border-2 border-indigo-500/40 rounded-3xl p-8 flex flex-col items-center justify-center min-h-[380px] shadow-2xl relative">
-      <div id="boxVisual" class="text-8xl cursor-pointer transform active:scale-95 hover:scale-105 transition-transform mb-4">
-        <span class="mi" aria-hidden="true">inventory_2</span>
+    <div class="w-full bg-white dark:bg-slate-900 border-2 border-indigo-500/40 rounded-3xl p-8 flex flex-col items-center justify-center min-h-[380px] shadow-2xl relative">
+      <div id="boxVisual" class="w-56 h-56 sm:w-64 sm:h-64 rounded-2xl overflow-hidden bg-white border border-indigo-200 dark:border-indigo-700 shadow-md cursor-pointer transform active:scale-95 hover:scale-105 transition-all duration-300 mb-5 flex items-center justify-center">
+        <img src="/images/tools/schrodinger-box.jpg" alt="슈뢰딩거의 양자 상자와 고양이" class="w-full h-full object-contain pointer-events-none" />
       </div>
       <h2 id="catState" class="text-2xl font-black text-indigo-300 mb-2">상태: 양자 중첩 (살아있음 + 죽어있음)</h2>
-      <p id="catDesc" class="text-sm text-slate-400 mb-6">상자 안의 방사성 원소가 붕괴했는지 여부는 관측되기 전까지 확정되지 않습니다.</p>
+      <p id="catDesc" class="text-sm text-slate-600 dark:text-slate-400 mb-6">상자 안의 방사성 원소가 붕괴했는지 여부는 관측되기 전까지 확정되지 않습니다.</p>
 
       <button id="openBoxBtn" class="px-8 py-3.5 bg-indigo-600 hover:bg-indigo-500 text-white font-black rounded-xl text-base shadow-lg transition-all">
         상자 열어서 관측하기 (관측자 효과)

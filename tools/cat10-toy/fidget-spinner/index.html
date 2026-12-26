@@ -115,7 +115,7 @@
     <link rel="stylesheet" href="/assets/tailwind.css?v=461"/>
   <script src="/framework/analytics.js?v=100" defer></script>
 </head>
-<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col select-none">
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col select-none">
   <div id="header-placeholder"></div>
   <main class="flex-grow container-tool py-8 sm:py-12 flex flex-col items-center">
     <div class="text-center mb-6">
@@ -124,23 +124,23 @@
         <span>손끝 힐링 토이</span>
       </div>
       <h1 class="text-3xl sm:text-4xl font-black mb-2 text-indigo-400">무한 피젯스피너 & 최고 RPM</h1>
-      <p class="text-slate-400 text-sm">스피너를 잡고 빠르게 드래그하거나 연타하여 최고 회전 속도에 도전하세요!</p>
+      <p class="text-slate-600 dark:text-slate-400 text-sm">스피너를 잡고 빠르게 드래그하거나 연타하여 최고 회전 속도에 도전하세요!</p>
     </div>
 
     <!-- RPM Dashboard -->
-    <div class="grid grid-cols-2 gap-4 w-full  mb-8 text-center">
-      <div class="bg-slate-800 p-4 rounded-2xl border border-slate-700">
-        <div class="text-sm text-slate-400">현재 회전수 (Current)</div>
+    <div class="grid grid-cols-2 gap-4 w-full mb-8 text-center">
+      <div class="bg-slate-100 dark:bg-slate-800 p-4 rounded-2xl border border-slate-200 dark:border-slate-700">
+        <div class="text-sm text-slate-600 dark:text-slate-400">현재 회전수 (Current)</div>
         <div id="currentRpm" class="text-3xl font-mono font-black text-indigo-400 mt-1">0 RPM</div>
       </div>
-      <div class="bg-slate-800 p-4 rounded-2xl border border-slate-700">
-        <div class="text-sm text-slate-400">최고 기록 (Peak)</div>
+      <div class="bg-slate-100 dark:bg-slate-800 p-4 rounded-2xl border border-slate-200 dark:border-slate-700">
+        <div class="text-sm text-slate-600 dark:text-slate-400">최고 기록 (Peak)</div>
         <div id="peakRpm" class="text-3xl font-mono font-black text-amber-400 mt-1">0 RPM</div>
       </div>
     </div>
 
     <!-- Spinner Visual -->
-    <div class="w-full  bg-slate-800/80 rounded-3xl border border-slate-700 p-12 flex items-center justify-center min-h-[380px] shadow-2xl">
+    <div class="w-full bg-white dark:bg-slate-800/80 rounded-3xl border border-slate-200 dark:border-slate-700 p-12 flex items-center justify-center min-h-[380px] shadow-2xl">
       <div id="spinnerBody" class="w-48 h-48 rounded-full flex items-center justify-center cursor-grab active:cursor-grabbing transition-transform">
         <!-- 3-blade SVG Spinner -->
         <svg viewBox="0 0 100 100" class="w-full h-full filter drop-shadow-[0_10px_20px_rgba(99,102,241,0.5)]">

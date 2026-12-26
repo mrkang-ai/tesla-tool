@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" class="dark" style="--c-primary: 225 29 72">
+<html lang="ko" style="--c-primary: 225 29 72">
 <head>
   <meta name="description" content="곤란한 질문에 &#x27;엄중히 생각하며 종합적으로 검토하겠음&#x27; 매직 답변 생성" data-lang-ko="곤란한 질문에 &#x27;엄중히 생각하며 종합적으로 검토하겠음&#x27; 매직 답변 생성" data-lang-en="Generates diplomatic non-answers like &#x27;We take this matter gravely and will comprehensively review it&#x27;">
   <meta charset="UTF-8">
@@ -116,17 +116,17 @@
     <link rel="stylesheet" href="/assets/tailwind.css?v=461"/>
   <script src="/framework/analytics.js?v=100" defer></script>
 </head>
-<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col font-sans">
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-sans">
   <div id="header-placeholder"></div>
 
   <main class="flex-grow container-tool py-8 sm:py-12">
-    <div class="mb-6 border-b border-slate-700 pb-4 flex flex-wrap justify-between items-center gap-4">
+    <div class="mb-6 border-b border-slate-200 dark:border-slate-700 pb-4 flex flex-wrap justify-between items-center gap-4">
       <div>
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/10 text-rose-400 text-sm font-semibold uppercase tracking-wider mb-2 border border-rose-500/20">
           <i class="fa-solid fa-gavel"></i> CAT-02 / No.19
         </div>
         <h1 class="text-2xl sm:text-3xl font-bold" data-lang-ko=" 국정감사·청문회 답변 회피술 생성기" data-lang-en=" Hearing Evasion & Defense Generator"><span class="mi" aria-hidden="true">account_balance</span> 국정감사·청문회 답변 회피술 생성기</h1>
-        <p class="text-slate-400 text-sm mt-1" data-lang-ko="수사 중 회피, 기억 상실, 서면 보고, 종합 검토 등 4대 공직 철벽 방어 매뉴얼 & 의사봉 사운드" data-lang-en="Ironclad defense response generator for congressional hearings with authentic wooden gavel sounds">
+        <p class="text-slate-600 dark:text-slate-400 text-sm mt-1" data-lang-ko="수사 중 회피, 기억 상실, 서면 보고, 종합 검토 등 4대 공직 철벽 방어 매뉴얼 & 의사봉 사운드" data-lang-en="Ironclad defense response generator for congressional hearings with authentic wooden gavel sounds">
           수사 중 회피, 기억 상실, 서면 보고, 종합 검토 등 4대 공직 철벽 방어 매뉴얼 & 의사봉 사운드
         </p>
       </div>
@@ -138,14 +138,14 @@
     </div>
 
     <!-- Main Simulator Box -->
-    <div class="bg-slate-800/80 rounded-2xl p-6 sm:p-8 border border-slate-700 shadow-2xl space-y-6">
+    <div class="bg-white dark:bg-slate-800/80 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-700 shadow-2xl space-y-6">
       <div>
-        <label class="block text-sm font-bold text-slate-300 uppercase tracking-wider mb-2">
+        <label class="block text-sm font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
           <i class="fa-solid fa-triangle-exclamation text-amber-400 mr-1"></i> 국회의원/위원장의 송곳 같은 질의 입력
         </label>
         <div class="flex gap-2">
-          <input type="text" id="questionInput" value="증인, 2024년도 특별활동비 5억 원을 영수증 없이 집행한 의혹에 대해 국민 앞에 소명하십시오!" class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-slate-200 focus:outline-none focus:ring-2 focus:ring-rose-500">
-          <button id="presetQBtn" class="px-3 bg-slate-700 hover:bg-slate-600 text-sm rounded-xl text-slate-300 transition">
+          <input type="text" id="questionInput" value="증인, 2024년도 특별활동비 5억 원을 영수증 없이 집행한 의혹에 대해 국민 앞에 소명하십시오!" class="flex-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-sm text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-rose-500">
+          <button id="presetQBtn" class="px-3 bg-slate-700 hover:bg-slate-600 text-sm rounded-xl text-slate-700 dark:text-slate-300 transition">
             질의 예시
           </button>
         </div>
@@ -153,21 +153,21 @@
 
       <!-- 4 Defensive Styles Selector -->
       <div>
-        <label class="block text-sm font-bold text-slate-300 uppercase tracking-wider mb-2">회피 기제 (Defense Strategy)</label>
+        <label class="block text-sm font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">회피 기제 (Defense Strategy)</label>
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
           <button class="strat-btn p-3 rounded-xl border border-rose-500 bg-rose-500/20 text-rose-300 text-sm font-bold transition flex flex-col items-center gap-1.5" data-strat="investigation">
             <i class="fa-solid fa-scale-balanced text-base"></i>
             <span>수사 중 회피형</span>
           </button>
-          <button class="strat-btn p-3 rounded-xl border border-slate-700 bg-slate-900/60 text-slate-400 hover:text-slate-200 text-sm font-bold transition flex flex-col items-center gap-1.5" data-strat="amnesia">
+          <button class="strat-btn p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-slate-600 dark:text-slate-400 hover:text-slate-200 text-sm font-bold transition flex flex-col items-center gap-1.5" data-strat="amnesia">
             <i class="fa-solid fa-brain text-base"></i>
             <span>기억 부재형</span>
           </button>
-          <button class="strat-btn p-3 rounded-xl border border-slate-700 bg-slate-900/60 text-slate-400 hover:text-slate-200 text-sm font-bold transition flex flex-col items-center gap-1.5" data-strat="written">
+          <button class="strat-btn p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-slate-600 dark:text-slate-400 hover:text-slate-200 text-sm font-bold transition flex flex-col items-center gap-1.5" data-strat="written">
             <i class="fa-solid fa-envelope-open-text text-base"></i>
             <span>서면 보고형</span>
           </button>
-          <button class="strat-btn p-3 rounded-xl border border-slate-700 bg-slate-900/60 text-slate-400 hover:text-slate-200 text-sm font-bold transition flex flex-col items-center gap-1.5" data-strat="review">
+          <button class="strat-btn p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 text-slate-600 dark:text-slate-400 hover:text-slate-200 text-sm font-bold transition flex flex-col items-center gap-1.5" data-strat="review">
             <i class="fa-solid fa-arrows-spin text-base"></i>
             <span>종합 검토형</span>
           </button>
@@ -179,16 +179,16 @@
       </button>
 
       <!-- Answer Output -->
-      <div class="bg-slate-900 rounded-xl p-5 border border-slate-700 relative">
+      <div class="bg-white dark:bg-slate-900 rounded-xl p-5 border border-slate-200 dark:border-slate-700 relative">
         <div class="flex justify-between items-center mb-3">
           <span class="text-sm font-bold text-amber-400 flex items-center gap-1.5">
             <i class="fa-solid fa-microphone-lines"></i> 증인(기관장) 증언대 발언문
           </span>
-          <button id="copyAnswerBtn" class="px-3 py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm rounded border border-slate-700 transition">
+          <button id="copyAnswerBtn" class="px-3 py-1 bg-slate-100 dark:bg-slate-800 hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-sm rounded border border-slate-200 dark:border-slate-700 transition">
             <i class="fa-regular fa-copy mr-1"></i> 답변 복사
           </button>
         </div>
-        <div id="evasionText" class="text-sm sm:text-base leading-relaxed text-slate-100 font-serif whitespace-pre-wrap">
+        <div id="evasionText" class="text-sm sm:text-base leading-relaxed text-slate-900 dark:text-slate-100 font-serif whitespace-pre-wrap">
 존경하는 의원님의 질의에 답변드리겠습니다. 현재 해당 사안은 사법 당국에서 법과 원칙에 따라 엄중한 조사가 진행 중인 것으로 알고 있습니다. 제가 이 자리에서 개별적인 사실관계를 구체적으로 언급하는 것은 향후 수사와 재판에 예단을 줄 우려가 있어 말씀드리기 극히 곤란함을 혜량하여 주시기 바랍니다.
         </div>
       </div>

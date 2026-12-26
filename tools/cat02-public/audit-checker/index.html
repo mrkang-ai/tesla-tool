@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" class="dark" style="--c-primary: 239 68 68">
+<html lang="ko" style="--c-primary: 239 68 68">
 <head>
   <meta name="description" content="클린데스크, USB 반출 등 불시 감사에서 지적받기 쉬운 체크리스트 점검" data-lang-ko="클린데스크, USB 반출 등 불시 감사에서 지적받기 쉬운 체크리스트 점검" data-lang-en="Self-audit checklist covering clean desks, USB permits, and sensitive file handling to survive surprise inspections">
   <meta charset="UTF-8">
@@ -84,22 +84,22 @@
     <link rel="stylesheet" href="/assets/tailwind.css?v=461"/>
   <script src="/framework/analytics.js?v=100" defer></script>
 </head>
-<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col font-sans">
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-sans">
   <div id="header-placeholder"></div>
 
   <main class="flex-grow container-tool py-8 sm:py-12">
-    <div class="mb-6 border-b border-slate-700 pb-4 flex flex-wrap justify-between items-center gap-4">
+    <div class="mb-6 border-b border-slate-200 dark:border-slate-700 pb-4 flex flex-wrap justify-between items-center gap-4">
       <div>
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/10 text-rose-400 text-sm font-semibold uppercase tracking-wider mb-2 border border-rose-500/20">
           <i class="fa-solid fa-shield-halved"></i> CAT-02 / No.16
         </div>
         <h1 class="text-2xl sm:text-3xl font-bold" data-lang-ko=" 자체 감사 사전 점검 & 방어 12계명" data-lang-en=" Pre-Audit 12 Checklist & Defense"><span class="mi" aria-hidden="true">shield</span> 자체 감사 사전 점검 & 방어 12계명</h1>
-        <p class="text-slate-400 text-sm mt-1" data-lang-ko="법카 주말 결제, 출장비 중복 청구, 쪼개기 수의계약 등 공공 감사 빈출 12대 지적 위험도 진단 및 소명서 빌더" data-lang-en="Audit vulnerability score meter & defense explanation statement builder for public institutions">
+        <p class="text-slate-600 dark:text-slate-400 text-sm mt-1" data-lang-ko="법카 주말 결제, 출장비 중복 청구, 쪼개기 수의계약 등 공공 감사 빈출 12대 지적 위험도 진단 및 소명서 빌더" data-lang-en="Audit vulnerability score meter & defense explanation statement builder for public institutions">
           법카 주말 결제, 출장비 중복 청구, 쪼개기 수의계약 등 공공 감사 빈출 12대 지적 위험도 진단 및 소명서 빌더
         </p>
       </div>
       <div class="text-right">
-        <span class="text-sm text-slate-400 block">감사 리스크 진단</span>
+        <span class="text-sm text-slate-600 dark:text-slate-400 block">감사 리스크 진단</span>
         <span id="riskBadge" class="px-3 py-1 bg-green-500/20 text-green-400 border border-green-500/30 rounded-full text-sm font-bold">
           안전 (청렴 지대)
         </span>
@@ -107,23 +107,23 @@
     </div>
 
     <!-- Gauge Score Bar -->
-    <div class="bg-slate-800/80 rounded-xl p-5 border border-slate-700 mb-6">
+    <div class="bg-white dark:bg-slate-800/80 rounded-xl p-5 border border-slate-200 dark:border-slate-700 mb-6">
       <div class="flex justify-between items-center text-sm font-bold mb-2">
-        <span class="text-slate-300">감사 적발 위험 지수</span>
+        <span class="text-slate-700 dark:text-slate-300">감사 적발 위험 지수</span>
         <span id="riskScore" class="text-emerald-400 text-base font-mono">0 / 100 pt</span>
       </div>
-      <div class="w-full bg-slate-900 rounded-full h-3.5 overflow-hidden border border-slate-700">
+      <div class="w-full bg-white dark:bg-slate-900 rounded-full h-3.5 overflow-hidden border border-slate-200 dark:border-slate-700">
         <div id="riskBar" class="bg-emerald-500 h-full w-0 transition-all duration-500"></div>
       </div>
-      <p id="riskDesc" class="text-sm text-slate-400 mt-2">체크리스트를 작성하여 감사원/상급기관 감사 대비 취약점을 사전 보강하세요.</p>
+      <p id="riskDesc" class="text-sm text-slate-600 dark:text-slate-400 mt-2">체크리스트를 작성하여 감사원/상급기관 감사 대비 취약점을 사전 보강하세요.</p>
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
       <!-- 12 Checklist -->
-      <div class="lg:col-span-7 bg-slate-800/80 rounded-xl p-5 border border-slate-700 space-y-3">
-        <h2 class="text-sm font-bold text-slate-200 uppercase tracking-wider mb-2 flex items-center justify-between">
+      <div class="lg:col-span-7 bg-white dark:bg-slate-800/80 rounded-xl p-5 border border-slate-200 dark:border-slate-700 space-y-3">
+        <h2 class="text-sm font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider mb-2 flex items-center justify-between">
           <span><i class="fa-solid fa-list-check text-rose-400 mr-1.5"></i> 공공 감사 12대 핵심 항목</span>
-          <button id="checkAllBtn" class="text-sm font-normal text-slate-400 hover:text-slate-200">모두 체크</button>
+          <button id="checkAllBtn" class="text-sm font-normal text-slate-600 dark:text-slate-400 hover:text-slate-200">모두 체크</button>
         </h2>
 
         <div id="checklistContainer" class="space-y-2 text-sm">
@@ -133,15 +133,15 @@
 
       <!-- Explanation Builder -->
       <div class="lg:col-span-5 space-y-4">
-        <div class="bg-slate-800/80 rounded-xl p-5 border border-slate-700 space-y-3">
+        <div class="bg-white dark:bg-slate-800/80 rounded-xl p-5 border border-slate-200 dark:border-slate-700 space-y-3">
           <h2 class="text-sm font-bold text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
             <i class="fa-solid fa-feather"></i> 지적사항 소명서 자동 작성기
           </h2>
-          <p class="text-sm text-slate-400">지적된 의심 항목에 대해 불가피했던 행정상 사유를 정중한 감사 소명서 어조로 즉시 변환합니다.</p>
+          <p class="text-sm text-slate-600 dark:text-slate-400">지적된 의심 항목에 대해 불가피했던 행정상 사유를 정중한 감사 소명서 어조로 즉시 변환합니다.</p>
 
           <div>
-            <label class="block text-sm font-semibold text-slate-300 mb-1">소명 대상 항목 선택</label>
-            <select id="defenseCategory" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm">
+            <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1">소명 대상 항목 선택</label>
+            <select id="defenseCategory" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-sm">
               <option value="card_weekend">법인카드 주말/공휴일 심야 집행 건</option>
               <option value="travel_overlap">관내 출장비 지급과 식대 중복 처리 건</option>
               <option value="contract_split">물품 구매 쪼개기(분할 수의계약) 의혹 건</option>
@@ -150,8 +150,8 @@
           </div>
 
           <div>
-            <label class="block text-sm font-semibold text-slate-300 mb-1">상세 정황 (선택 사항)</label>
-            <input type="text" id="defenseDetails" placeholder="예: 재난안전대책본부 비상소집으로 야간 현장 지원" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm">
+            <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1">상세 정황 (선택 사항)</label>
+            <input type="text" id="defenseDetails" placeholder="예: 재난안전대책본부 비상소집으로 야간 현장 지원" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-sm">
           </div>
 
           <button id="buildDefenseBtn" class="w-full py-2 bg-rose-600 hover:bg-rose-500 text-white font-semibold rounded-lg text-sm transition">
@@ -159,8 +159,8 @@
           </button>
 
           <div class="relative mt-2">
-            <textarea id="defenseOutput" rows="8" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-3 text-sm leading-relaxed font-mono text-slate-200 focus:outline-none" readonly></textarea>
-            <button id="copyDefenseBtn" class="absolute right-2 top-2 px-2.5 py-1 bg-slate-700 hover:bg-slate-600 text-sm rounded text-slate-200">
+            <textarea id="defenseOutput" rows="8" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg p-3 text-sm leading-relaxed font-mono text-slate-800 dark:text-slate-200 focus:outline-none" readonly></textarea>
+            <button id="copyDefenseBtn" class="absolute right-2 top-2 px-2.5 py-1 bg-slate-700 hover:bg-slate-600 text-sm rounded text-slate-800 dark:text-slate-200">
               복사
             </button>
           </div>

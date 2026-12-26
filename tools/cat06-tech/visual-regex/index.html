@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" class="dark" style="--c-primary: 234 179 8">
+<html lang="ko" style="--c-primary: 234 179 8">
 <head>
   <meta name="description" content="어려운 정규식 문법을 실시간 컬러 매칭과 그룹 캡처로 친절하게 시각화" data-lang-ko="어려운 정규식 문법을 실시간 컬러 매칭과 그룹 캡처로 친절하게 시각화" data-lang-en="Visualizes complex regular expressions with real-time color matching and group capture breakdowns">
   <meta charset="UTF-8">
@@ -117,45 +117,45 @@
     <link rel="stylesheet" href="/assets/tailwind.css?v=461"/>
   <script src="/framework/analytics.js?v=100" defer></script>
 </head>
-<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col font-sans">
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-sans">
   <div id="header-placeholder"></div>
 
   <main class="flex-grow container-tool py-8 sm:py-12">
-    <div class="mb-6 border-b border-slate-700 pb-4 flex flex-wrap justify-between items-center gap-4">
+    <div class="mb-6 border-b border-slate-200 dark:border-slate-700 pb-4 flex flex-wrap justify-between items-center gap-4">
       <div>
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-yellow-500/10 text-yellow-400 text-sm font-semibold uppercase tracking-wider mb-2 border border-yellow-500/20">
           <i class="fa-solid fa-code-fork"></i> CAT-06 / No.59
         </div>
         <h1 class="text-2xl sm:text-3xl font-bold" data-lang-ko=" 비주얼 정규표현식(Regex) 샌드박스" data-lang-en=" Visual Regex Sandbox"><span class="mi" aria-hidden="true">search</span> 비주얼 정규표현식(Regex) 샌드박스</h1>
-        <p class="text-slate-400 text-sm mt-1" data-lang-ko="정규식 입력 시 실시간 매칭 노란색 형광펜 하이라이트 & 한국어 문법 친절 해설" data-lang-en="Live regex testing with instant visual highlight and friendly syntax breakdown">
+        <p class="text-slate-600 dark:text-slate-400 text-sm mt-1" data-lang-ko="정규식 입력 시 실시간 매칭 노란색 형광펜 하이라이트 & 한국어 문법 친절 해설" data-lang-en="Live regex testing with instant visual highlight and friendly syntax breakdown">
           정규식 입력 시 실시간 매칭 노란색 형광펜 하이라이트 & 한국어 문법 친절 해설
         </p>
       </div>
     </div>
 
     <!-- Regex Input -->
-    <div class="bg-slate-800/80 rounded-2xl p-5 border border-slate-700 space-y-4 mb-6">
+    <div class="bg-white dark:bg-slate-800/80 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 space-y-4 mb-6">
       <div class="flex items-center gap-2 font-mono">
         <span class="text-lg text-yellow-400 font-bold">/</span>
-        <input type="text" id="regexPattern" value="[0-9]{3}-[0-9]{4}-[0-9]{4}" class="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-yellow-300 focus:outline-none focus:ring-1 focus:ring-yellow-500">
+        <input type="text" id="regexPattern" value="[0-9]{3}-[0-9]{4}-[0-9]{4}" class="flex-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-sm text-yellow-300 focus:outline-none focus:ring-1 focus:ring-yellow-500">
         <span class="text-lg text-yellow-400 font-bold">/</span>
-        <input type="text" id="regexFlags" value="g" class="w-16 bg-slate-900 border border-slate-700 rounded-lg px-2 py-2 text-sm text-center text-slate-300">
+        <input type="text" id="regexFlags" value="g" class="w-16 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-2 py-2 text-sm text-center text-slate-700 dark:text-slate-300">
       </div>
     </div>
 
     <!-- Test String & Visual Output -->
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-      <div class="bg-slate-800/80 rounded-xl p-5 border border-slate-700 space-y-2 flex flex-col">
-        <label class="text-sm font-bold text-slate-300">테스트할 원본 문자열</label>
-        <textarea id="testString" class="flex-1 min-h-[220px] bg-slate-900 border border-slate-700 rounded-lg p-3 text-sm font-mono text-slate-200 focus:outline-none focus:ring-1 focus:ring-yellow-500">문의 사항은 고객센터 010-1234-5678 또는 02-987-6543, 010-8888-9999로 연락주세요.</textarea>
+      <div class="bg-white dark:bg-slate-800/80 rounded-xl p-5 border border-slate-200 dark:border-slate-700 space-y-2 flex flex-col">
+        <label class="text-sm font-bold text-slate-700 dark:text-slate-300">테스트할 원본 문자열</label>
+        <textarea id="testString" class="flex-1 min-h-[220px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg p-3 text-sm font-mono text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-yellow-500">문의 사항은 고객센터 010-1234-5678 또는 02-987-6543, 010-8888-9999로 연락주세요.</textarea>
       </div>
 
-      <div class="bg-slate-800/80 rounded-xl p-5 border border-slate-700 space-y-2 flex flex-col">
-        <div class="flex justify-between items-center pb-2 border-b border-slate-700">
+      <div class="bg-white dark:bg-slate-800/80 rounded-xl p-5 border border-slate-200 dark:border-slate-700 space-y-2 flex flex-col">
+        <div class="flex justify-between items-center pb-2 border-b border-slate-200 dark:border-slate-700">
           <span class="text-sm font-bold text-yellow-400 font-mono">매칭 하이라이트</span>
-          <span id="matchCount" class="text-sm font-mono text-slate-400">2개 일치</span>
+          <span id="matchCount" class="text-sm font-mono text-slate-600 dark:text-slate-400">2개 일치</span>
         </div>
-        <div id="highlightBox" class="flex-1 min-h-[220px] bg-slate-900 border border-slate-700 rounded-lg p-3 text-sm font-mono text-slate-300 leading-relaxed overflow-y-auto whitespace-pre-wrap"></div>
+        <div id="highlightBox" class="flex-1 min-h-[220px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg p-3 text-sm font-mono text-slate-700 dark:text-slate-300 leading-relaxed overflow-y-auto whitespace-pre-wrap"></div>
       </div>
     </div>
   </main>

@@ -46,6 +46,7 @@ document.addEventListener('DOMContentLoaded', () => {
   resizeCanvas();
 
   function playSmashSound() {
+    if (window.ToolBoxAudio && window.ToolBoxAudio.play('glass_crack')) return;
     try {
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       const osc = audioCtx.createOscillator();

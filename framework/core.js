@@ -191,23 +191,52 @@
 
     const rootPrefix = getRootPrefix();
 
-    // 2. Theme Engine
+    // 1b. Load Platform Shell v2 tokens & Audio v2 once per page
+    (function loadPlatformAssets() {
+        if (!document.querySelector('link[href*="/framework/tokens.css"]')) {
+            const lk = document.createElement('link');
+            lk.rel = 'stylesheet';
+            lk.href = '/framework/tokens.css?v=1';
+            document.head.appendChild(lk);
+        }
+        if (!document.querySelector('script[src*="/framework/audio.js"]')) {
+            const sc = document.createElement('script');
+            sc.src = '/framework/audio.js?v=1';
+            sc.defer = true;
+            document.head.appendChild(sc);
+        }
+    })();
+
+    // 2. Theme Engine (Light-first default, full Dark support)
     const ThemeEngine = {
         init() {
             const savedTheme = localStorage.getItem('theme');
-            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-            if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+            if (savedTheme === 'dark') {
                 document.documentElement.classList.add('dark');
+                document.documentElement.classList.remove('light');
             } else {
                 document.documentElement.classList.remove('dark');
+                document.documentElement.classList.add('light');
             }
+            this.syncShellAttr();
             this.updateIcons();
+        },
+        syncShellAttr() {
+            const isDark = document.documentElement.classList.contains('dark');
+            if (isDark) {
+                document.documentElement.setAttribute('data-shell', 'dark');
+            } else {
+                document.documentElement.removeAttribute('data-shell');
+            }
         },
         toggle() {
             const isDark = document.documentElement.classList.toggle('dark');
+            document.documentElement.classList.toggle('light', !isDark);
             localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            this.syncShellAttr();
             this.updateIcons();
-            if (window.SoundFX) window.SoundFX.play('click');
+            if (window.ToolBoxAudio) window.ToolBoxAudio.play('click');
+            else if (window.SoundFX) window.SoundFX.play('click');
         },
         updateIcons() {
             const isDark = document.documentElement.classList.contains('dark');

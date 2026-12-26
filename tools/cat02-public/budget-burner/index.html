@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" class="dark" style="--c-primary: 245 158 11">
+<html lang="ko" style="--c-primary: 245 158 11">
 <head>
   <meta name="description" content="불용 처리 위험에 처한 남은 예산을 사무용품과 비품으로 칼같이 소진" data-lang-ko="불용 처리 위험에 처한 남은 예산을 사무용품과 비품으로 칼같이 소진" data-lang-en="Knapsack optimizer to burn remaining surplus budget down to zero with legit justification memos">
   <meta charset="UTF-8">
@@ -83,22 +83,22 @@
     <link rel="stylesheet" href="/assets/tailwind.css?v=461"/>
   <script src="/framework/analytics.js?v=100" defer></script>
 </head>
-<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col font-sans">
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-sans">
   <div id="header-placeholder"></div>
 
   <main class="flex-grow container-tool py-8 sm:py-12">
-    <div class="mb-6 border-b border-slate-700 pb-4 flex flex-wrap justify-between items-center gap-4">
+    <div class="mb-6 border-b border-slate-200 dark:border-slate-700 pb-4 flex flex-wrap justify-between items-center gap-4">
       <div>
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 text-amber-400 text-sm font-semibold uppercase tracking-wider mb-2 border border-amber-500/20">
           <i class="fa-solid fa-coins"></i> CAT-02 / No.15
         </div>
         <h1 class="text-2xl sm:text-3xl font-bold" data-lang-ko=" 연말 불용액 털기 장바구니" data-lang-en=" Year-End Budget Burner & Cart"><span class="mi" aria-hidden="true">shopping_cart</span> 연말 불용액 털기 장바구니</h1>
-        <p class="text-slate-400 text-sm mt-1" data-lang-ko="12월 말 남은 예산 깎이지 않게 0원 맞춰 구매 품목 조합 & 품의 사유서 자동 생성" data-lang-en="Knapsack optimizer to burn remaining surplus budget down to 0 KRW with legit justification">
+        <p class="text-slate-600 dark:text-slate-400 text-sm mt-1" data-lang-ko="12월 말 남은 예산 깎이지 않게 0원 맞춰 구매 품목 조합 & 품의 사유서 자동 생성" data-lang-en="Knapsack optimizer to burn remaining surplus budget down to 0 KRW with legit justification">
           12월 말 남은 예산 깎이지 않게 0원 맞춰 구매 품목 조합 & 품의 사유서 자동 생성
         </p>
       </div>
       <div class="text-right">
-        <span class="text-sm text-slate-400 block">목표 잔액</span>
+        <span class="text-sm text-slate-600 dark:text-slate-400 block">목표 잔액</span>
         <span class="text-lg font-black text-emerald-400">0 원</span>
       </div>
     </div>
@@ -106,27 +106,27 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
       <!-- Left Config -->
       <div class="lg:col-span-4 space-y-4">
-        <div class="bg-slate-800/80 rounded-xl p-5 border border-slate-700 space-y-4">
+        <div class="bg-white dark:bg-slate-800/80 rounded-xl p-5 border border-slate-200 dark:border-slate-700 space-y-4">
           <h2 class="text-sm font-bold text-amber-400 uppercase tracking-wider flex items-center gap-2">
             <i class="fa-solid fa-won-sign"></i> 잔여 예산 입력
           </h2>
 
           <div>
-            <label class="block text-sm font-semibold text-slate-300 mb-1">소진해야 할 잔여 예산 (원)</label>
+            <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1">소진해야 할 잔여 예산 (원)</label>
             <div class="relative">
-              <input type="number" id="budgetInput" value="3850000" step="10000" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2.5 text-base font-mono font-bold text-amber-300 focus:outline-none focus:ring-1 focus:ring-amber-500">
-              <span class="absolute right-3 top-2.5 text-sm text-slate-400 font-bold">KRW</span>
+              <input type="number" id="budgetInput" value="3850000" step="10000" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2.5 text-base font-mono font-bold text-amber-300 focus:outline-none focus:ring-1 focus:ring-amber-500">
+              <span class="absolute right-3 top-2.5 text-sm text-slate-600 dark:text-slate-400 font-bold">KRW</span>
             </div>
             <div class="flex gap-2 mt-2">
-              <button class="quick-b px-2 py-1 bg-slate-700 hover:bg-slate-600 text-sm rounded text-slate-300" data-val="1250000">125만</button>
-              <button class="quick-b px-2 py-1 bg-slate-700 hover:bg-slate-600 text-sm rounded text-slate-300" data-val="3850000">385만</button>
-              <button class="quick-b px-2 py-1 bg-slate-700 hover:bg-slate-600 text-sm rounded text-slate-300" data-val="8500000">850만</button>
+              <button class="quick-b px-2 py-1 bg-slate-700 hover:bg-slate-600 text-sm rounded text-slate-700 dark:text-slate-300" data-val="1250000">125만</button>
+              <button class="quick-b px-2 py-1 bg-slate-700 hover:bg-slate-600 text-sm rounded text-slate-700 dark:text-slate-300" data-val="3850000">385만</button>
+              <button class="quick-b px-2 py-1 bg-slate-700 hover:bg-slate-600 text-sm rounded text-slate-700 dark:text-slate-300" data-val="8500000">850만</button>
             </div>
           </div>
 
           <div>
-            <label class="block text-sm font-semibold text-slate-300 mb-1">추천 품목 성향</label>
-            <select id="itemCategory" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm">
+            <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1">추천 품목 성향</label>
+            <select id="itemCategory" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-sm">
               <option value="all">전체 (오피스+IT+소모품 골고루)</option>
               <option value="hardware">IT/전자기기 중심 (모니터, 나스, 외장SSD)</option>
               <option value="office">사무 가구/비품 중심 (에르고 의자, 데스크)</option>
@@ -139,8 +139,8 @@
           </button>
         </div>
 
-        <div class="bg-slate-800/60 rounded-xl p-4 border border-slate-700 text-sm text-slate-400 space-y-2">
-          <p class="font-bold text-slate-300 flex items-center gap-1.5">
+        <div class="bg-slate-50 dark:bg-slate-800/60 rounded-xl p-4 border border-slate-200 dark:border-slate-700 text-sm text-slate-600 dark:text-slate-400 space-y-2">
+          <p class="font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
             <i class="fa-solid fa-lightbulb text-amber-400"></i> 예산 털기 꿀팁
           </p>
           <p>• 남은 예산이 불용 처리되면 차년도 예산 심사 때 삭감 1순위가 됩니다.</p>
@@ -151,9 +151,9 @@
       <!-- Right Result -->
       <div class="lg:col-span-8 space-y-4">
         <!-- Results Card -->
-        <div class="bg-slate-800/80 rounded-xl p-5 border border-slate-700">
-          <div class="flex flex-wrap justify-between items-center mb-4 pb-3 border-b border-slate-700">
-            <h2 class="text-sm font-bold text-slate-200 flex items-center gap-2">
+        <div class="bg-white dark:bg-slate-800/80 rounded-xl p-5 border border-slate-200 dark:border-slate-700">
+          <div class="flex flex-wrap justify-between items-center mb-4 pb-3 border-b border-slate-200 dark:border-slate-700">
+            <h2 class="text-sm font-bold text-slate-800 dark:text-slate-200 flex items-center gap-2">
               <i class="fa-solid fa-cart-shopping text-emerald-400"></i> 추천 구매 목록 (Knapsack 최적해)
             </h2>
             <div class="text-sm font-mono">
@@ -165,7 +165,7 @@
 
           <div class="overflow-x-auto">
             <table class="w-full text-left text-sm">
-              <thead class="bg-slate-900/50 text-slate-400 border-b border-slate-700">
+              <thead class="bg-slate-50 dark:bg-slate-900/50 text-slate-600 dark:text-slate-400 border-b border-slate-200 dark:border-slate-700">
                 <tr>
                   <th class="py-2.5 px-3">품목명</th>
                   <th class="py-2.5 px-3">단가</th>
@@ -181,16 +181,16 @@
         </div>
 
         <!-- Justification Document -->
-        <div class="bg-slate-800/80 rounded-xl p-5 border border-slate-700">
+        <div class="bg-white dark:bg-slate-800/80 rounded-xl p-5 border border-slate-200 dark:border-slate-700">
           <div class="flex justify-between items-center mb-3">
-            <h3 class="text-sm font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
+            <h3 class="text-sm font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
               <i class="fa-solid fa-file-contract text-blue-400"></i> 품의서 사유 자동 생성문
             </h3>
-            <button id="copyMemoBtn" class="px-3 py-1 bg-slate-700 hover:bg-slate-600 text-sm rounded text-slate-200 transition">
+            <button id="copyMemoBtn" class="px-3 py-1 bg-slate-700 hover:bg-slate-600 text-sm rounded text-slate-800 dark:text-slate-200 transition">
               <i class="fa-regular fa-copy mr-1"></i> 사유서 복사
             </button>
           </div>
-          <div id="memoContent" class="bg-slate-900 rounded-lg p-3 text-sm leading-relaxed text-slate-300 font-mono whitespace-pre-wrap border border-slate-700/70">
+          <div id="memoContent" class="bg-white dark:bg-slate-900 rounded-lg p-3 text-sm leading-relaxed text-slate-700 dark:text-slate-300 font-mono whitespace-pre-wrap border border-slate-700/70">
             <!-- Dynamic Reason -->
           </div>
         </div>

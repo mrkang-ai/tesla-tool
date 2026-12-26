@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" class="dark" style="--c-primary: 234 88 12">
+<html lang="ko" style="--c-primary: 234 88 12">
 <head>
   <meta name="description" content="15분 발열팩 조리 대기 시간 동안 실제 보글보글 끓는 ASMR 사운드 재생" data-lang-ko="15분 발열팩 조리 대기 시간 동안 실제 보글보글 끓는 ASMR 사운드 재생" data-lang-en="Simulates bubbling hydrothermal pouch ASMR during the 15-minute wait for ready-to-eat ration meals">
   <meta charset="UTF-8">
@@ -92,24 +92,24 @@
     <link rel="stylesheet" href="/assets/tailwind.css?v=461"/>
   <script src="/framework/analytics.js?v=100" defer></script>
 </head>
-<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col font-sans">
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-sans">
   <div id="header-placeholder"></div>
 
   <main class="flex-grow container-tool py-8 sm:py-12">
-    <div class="mb-6 border-b border-slate-700 pb-4 flex flex-wrap justify-between items-center gap-4">
+    <div class="mb-6 border-b border-slate-200 dark:border-slate-700 pb-4 flex flex-wrap justify-between items-center gap-4">
       <div>
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-600/10 text-orange-400 text-sm font-semibold uppercase tracking-wider mb-2 border border-orange-600/20">
           <i class="fa-solid fa-fire-burner"></i> CAT-04 / No.39
         </div>
         <h1 class="text-2xl sm:text-3xl font-bold" data-lang-ko=" 전투식량 발열팩 보글보글 대기 타이머" data-lang-en=" MRE Heat Pack Cooking Timer"><span class="mi" aria-hidden="true">soup_kitchen</span> 전투식량 발열팩 보글보글 대기 타이머</h1>
-        <p class="text-slate-400 text-sm mt-1" data-lang-ko="발열끈을 당기는 순간 터져 나오는 수증기와 보글보글 끓는 소리! 10분 골든타임 완성 시뮬레이터" data-lang-en="Pull the cord and listen to authentic boiling steam sound while waiting 10 minutes for piping hot rations">
+        <p class="text-slate-600 dark:text-slate-400 text-sm mt-1" data-lang-ko="발열끈을 당기는 순간 터져 나오는 수증기와 보글보글 끓는 소리! 10분 골든타임 완성 시뮬레이터" data-lang-en="Pull the cord and listen to authentic boiling steam sound while waiting 10 minutes for piping hot rations">
           발열끈을 당기는 순간 터져 나오는 수증기와 보글보글 끓는 소리! 10분 골든타임 완성 시뮬레이터
         </p>
       </div>
     </div>
 
     <!-- MRE Pack Card -->
-    <div class="bg-slate-800/80 rounded-2xl p-6 sm:p-8 border border-slate-700 text-center space-y-6 shadow-2xl relative overflow-hidden">
+    <div class="bg-white dark:bg-slate-800/80 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-700 text-center space-y-6 shadow-2xl relative overflow-hidden">
       <!-- Steam visuals -->
       <div id="steamContainer" class="hidden absolute top-8 left-1/2 -translate-x-1/2 flex gap-4 pointer-events-none">
         <span class="steam-bubble text-3xl"><span class="mi" aria-hidden="true">air</span></span>
@@ -133,7 +133,7 @@
         </button>
       </div>
 
-      <p id="mreStatus" class="text-sm text-slate-400">
+      <p id="mreStatus" class="text-sm text-slate-600 dark:text-slate-400">
         발열끈을 당기면 화학 반응으로 발열팩이 90도까지 가열되며 끓는 소리가 납니다.
       </p>
     </div>
