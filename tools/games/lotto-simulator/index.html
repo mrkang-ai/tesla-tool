@@ -111,7 +111,7 @@
 
             <!-- 1. INTRO VIEW -->
             <div id="game-intro-view" class="text-center py-6 md:py-10 max-w-xl mx-auto">
-                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 text-sm md:text-sm font-bold mb-5 border border-amber-300 dark:border-amber-700">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 text-sm md:text-sm font-bold mb-5 border border-amber-300 dark:border-amber-700">
                     <span><span class="mi" aria-hidden="true">casino</span> 초현실 생존 시뮬레이션</span>
                     <span>•</span>
                     <span>인터넷 레전드 밈 기반</span>
@@ -130,7 +130,7 @@
                 <div class="p-5 rounded-2xl bg-gradient-to-br from-amber-50 to-orange-50 dark:from-slate-800 dark:to-slate-800/80 border-2 border-dashed border-amber-300 dark:border-amber-600 mb-8 max-w-md mx-auto gold-glow">
                     <div class="text-sm text-amber-700 dark:text-amber-400 font-bold mb-2 flex items-center justify-between">
                         <span>제 1234회 로또 6/45 1등 당첨권</span>
-                        <span class="bg-amber-500 text-white text-sm px-2 py-0.5 rounded-full">자동 1등</span>
+                        <span class="bg-amber-500 text-white text-sm px-2 py-1 rounded-full">자동 1등</span>
                     </div>
                     <div class="flex justify-center gap-2 py-3">
                         <span class="w-10 h-10 rounded-full bg-amber-400 text-slate-900 font-black flex items-center justify-center shadow-md text-base">07</span>
@@ -187,7 +187,7 @@
 
             <!-- 3. RESULT & ENDING VIEW -->
             <div id="game-result-view" class="hidden text-center py-6 md:py-8 max-w-xl mx-auto">
-                <div id="ending-rank-badge" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-black mb-4">
+                <div id="ending-rank-badge" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-black mb-4">
                     <span class="mi" aria-hidden="true">workspace_premium</span> S랭크: 완벽한 갓물주
                 </div>
                 <h2 id="ending-title" class="text-2xl md:text-3xl lg:text-4xl font-black text-slate-900 dark:text-white mb-3 leading-tight">
@@ -215,11 +215,11 @@
 
                 <!-- Share & Action Buttons -->
                 <div class="flex flex-col sm:flex-row gap-3 justify-center mb-4">
-                    <button id="download-cert-btn" class="flex items-center justify-center gap-2 p-3.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-sm shadow-md transition-all cursor-pointer">
+                    <button id="download-cert-btn" class="flex items-center justify-center gap-2 p-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-sm shadow-md transition-all cursor-pointer">
                         <span class="material-symbols-outlined text-lg">download</span>
                         <span>로또 1등 생존 인증서 (인스타 카드 저장)</span>
                     </button>
-                    <button id="share-link-btn" class="flex items-center justify-center gap-2 p-3.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-bold text-sm shadow-md transition-all cursor-pointer">
+                    <button id="share-link-btn" class="flex items-center justify-center gap-2 p-4 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-bold text-sm shadow-md transition-all cursor-pointer">
                         <span class="material-symbols-outlined text-lg">share</span>
                         <span>카톡 / SNS 공유</span>
                     </button>
@@ -689,7 +689,7 @@
                 const btn = document.createElement('button');
                 btn.className = 'w-full text-left p-4 md:p-5 rounded-2xl bg-white dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 hover:border-amber-400 dark:hover:border-amber-500 hover:bg-amber-50/50 dark:hover:bg-slate-700/60 transition-all font-semibold text-sm md:text-base text-slate-800 dark:text-slate-100 flex items-start gap-3 shadow-sm hover:shadow-md cursor-pointer group active:scale-[0.99]';
                 btn.innerHTML = `
-                    <span class="w-7 h-7 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-black text-sm flex items-center justify-center group-hover:bg-amber-500 group-hover:text-slate-950 transition-colors shrink-0 mt-0.5">${String.fromCharCode(65 + cIdx)}</span>
+                    <span class="w-7 h-7 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-black text-sm flex items-center justify-center group-hover:bg-amber-500 group-hover:text-slate-950 transition-colors shrink-0 mt-1">${String.fromCharCode(65 + cIdx)}</span>
                     <span class="leading-snug">${choice.text}</span>
                 `;
                 btn.addEventListener('click', () => handleChoice(choice));
@@ -759,7 +759,7 @@
 
             const rankBadge = document.getElementById('ending-rank-badge');
             rankBadge.textContent = ending.badge;
-            rankBadge.className = `inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-black mb-4 ${ending.badgeClass}`;
+            rankBadge.className = `inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-black mb-4 ${ending.badgeClass}`;
 
             document.getElementById('ending-title').textContent = ending.title;
             document.getElementById('ending-desc').textContent = ending.desc;

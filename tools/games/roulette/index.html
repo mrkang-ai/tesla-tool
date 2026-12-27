@@ -70,14 +70,14 @@
                             <canvas id="wheelCanvas" class="w-full h-full block rounded-full shadow-lg border-8 border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900"></canvas>
                             
                             <!-- Center SPIN Button (Overlay) -->
-                            <button id="spin-btn" style="width: 72px; height: 72px;" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-sm shadow-xl border-4 border-white dark:border-slate-800 hover:scale-105 active:scale-95 transition-all cursor-pointer z-10 select-none flex flex-col items-center justify-center gap-0.5">
+                            <button id="spin-btn" style="width: 72px; height: 72px;" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-sm shadow-xl border-4 border-white dark:border-slate-800 hover:scale-105 active:scale-95 transition-all cursor-pointer z-10 select-none flex flex-col items-center justify-center gap-1">
                                 <span class="material-symbols-outlined text-base leading-none">refresh</span>
                                 <span class="text-sm tracking-wider font-extrabold uppercase" data-lang-ko="돌리기" data-lang-en="SPIN">Spin</span>
                             </button>
                         </div>
 
                         <!-- Result Highlight banner -->
-                        <div id="winner-banner" class="mt-8 px-6 py-3.5 bg-gradient-to-r from-purple-500 to-indigo-500 text-white font-black text-lg rounded-2xl shadow-md border-2 border-white/20 hidden animate-bounce flex items-center gap-2">
+                        <div id="winner-banner" class="mt-8 px-6 py-4 bg-gradient-to-r from-purple-500 to-indigo-500 text-white font-black text-lg rounded-2xl shadow-md border-2 border-white/20 hidden animate-bounce flex items-center gap-2">
                             <span class="material-symbols-outlined">celebration</span>
                             <span id="winner-text">짜장면!</span>
                         </div>
@@ -89,7 +89,7 @@
                     
                     <!-- Presets Selector Card -->
                     <div class="bg-card-bg-light dark:bg-card-bg-dark p-6 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm">
-                        <h3 class="text-sm font-extrabold text-text-main dark:text-white mb-4 flex items-center gap-1.5">
+                        <h3 class="text-sm font-extrabold text-text-main dark:text-white mb-4 flex items-center gap-2">
                             <span class="material-symbols-outlined text-primary text-lg">quick_reference_all</span>
                             <span data-lang-ko="추천 퀵 프리셋" data-lang-en="Decision Presets">추천 퀵 프리셋</span>
                         </h3>
@@ -112,7 +112,7 @@
                     <!-- Options Editor Card -->
                     <div class="bg-card-bg-light dark:bg-card-bg-dark p-6 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm flex flex-col">
                         <div class="flex items-center justify-between mb-4">
-                            <h3 class="text-sm font-extrabold text-text-main dark:text-white flex items-center gap-1.5">
+                            <h3 class="text-sm font-extrabold text-text-main dark:text-white flex items-center gap-2">
                                 <span class="material-symbols-outlined text-primary text-lg">edit_note</span>
                                 <span data-lang-ko="원판 항목 편집" data-lang-en="Edit Wedges">원판 항목 편집</span>
                             </h3>
@@ -130,13 +130,13 @@
 
                     <!-- Spin Settings Card -->
                     <div class="bg-card-bg-light dark:bg-card-bg-dark p-6 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm space-y-4">
-                        <h3 class="text-sm font-extrabold text-text-main dark:text-white flex items-center gap-1.5">
+                        <h3 class="text-sm font-extrabold text-text-main dark:text-white flex items-center gap-2">
                             <span class="material-symbols-outlined text-primary text-lg">settings</span>
                             <span data-lang-ko="회전 및 소리 옵션" data-lang-en="Spin Settings">회전 및 소리 옵션</span>
                         </h3>
                         
                         <!-- Spin Duration -->
-                        <div class="space-y-1.5">
+                        <div class="space-y-2">
                             <div class="flex items-center justify-between text-sm font-bold">
                                 <span class="text-text-muted dark:text-slate-400" data-lang-ko="회전 시간 설정" data-lang-en="Rotation Duration">회전 시간 설정</span>
                                 <span id="duration-display" class="text-primary">4s</span>
@@ -165,7 +165,7 @@
                     <h3 class="text-lg md:text-xl font-extrabold text-text-main dark:text-white" data-lang-ko="결정 피로(Decision Fatigue)를 줄이는 랜덤 의사결정 도구의 심리학" data-lang-en="Psychology of Random Decision Tools & Decision Fatigue">결정 피로(Decision Fatigue)를 줄이는 랜덤 의사결정 도구의 심리학</h3>
                     <p class="text-sm md:text-sm text-text-muted dark:text-slate-300" data-lang-ko="하루 35,000번의 선택에 지친 뇌를 구원하는 무작위 룰렛과 동전 던지기 뒤에 숨겨진 무의식 심리학을 확인하세요." data-lang-en="Explore how random wheels bypass analysis paralysis and help uncover your true subconscious preferences.">하루 35,000번의 선택에 지친 뇌를 구원하는 무작위 룰렛과 동전 던지기 뒤에 숨겨진 무의식 심리학을 확인하세요.</p>
                 </div>
-                <a href="/guides/decision-making-tools.html" class="flex-shrink-0 px-6 py-3 rounded-xl bg-primary hover:bg-primary-hover text-white font-bold text-sm shadow-md transition-all flex items-center gap-1.5 whitespace-nowrap">
+                <a href="/guides/decision-making-tools.html" class="flex-shrink-0 px-6 py-3 rounded-xl bg-primary hover:bg-primary-hover text-white font-bold text-sm shadow-md transition-all flex items-center gap-2 whitespace-nowrap">
                     <span data-lang-ko="심층 가이드 읽기" data-lang-en="Read Full Guide">심층 가이드 읽기</span>
                     <span class="material-symbols-outlined text-base">arrow_forward</span>
                 </a>
@@ -236,11 +236,11 @@
                         <span class="material-symbols-outlined text-primary text-xl">help</span> 자주 묻는 질문 (FAQ)
                     </h3>
                     <div class="space-y-3 text-sm">
-                        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800">
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800">
                             <h4 class="font-bold text-text-main dark:text-white mb-1">Q. 원판의 각 항목이 당첨될 확률은 완벽하게 공평한가요?</h4>
                             <p class="text-text-muted dark:text-slate-400">네, 원판은 등록된 항목의 개수(N)에 따라 360도를 정확히 N등분하여 각 섹터의 면적을 균등하게 배정하며, 난수 각도를 회전시켜 100% 공평한 기댓값을 보장합니다.</p>
                         </div>
-                        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800">
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800">
                             <h4 class="font-bold text-text-main dark:text-white mb-1">Q. 내가 입력한 룰렛 항목들이 브라우저를 닫아도 유지되나요?</h4>
                             <p class="text-text-muted dark:text-slate-400">네, 사용자가 추가하거나 수정한 룰렛 옵션들은 브라우저 로컬 저장소(LocalStorage)에 안전하게 자동 저장되어 재방문 시에도 그대로 유지됩니다.</p>
                         </div>

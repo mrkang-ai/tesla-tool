@@ -94,18 +94,18 @@
                 <div>
                     <h1 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white flex items-center gap-2">
                         <span>가짜 엑셀 몰컴 뷰어</span>
-                        <span class="text-sm font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800">CAT-01 No.01</span>
+                        <span class="text-sm font-semibold px-2 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800">CAT-01 No.01</span>
                     </h1>
-                    <p class="text-sm text-slate-500 dark:text-slate-400">상사가 다가오면 <kbd class="px-1.5 py-0.5 bg-slate-200 dark:bg-slate-800 rounded font-mono text-slate-800 dark:text-slate-200 font-bold border border-slate-300 dark:border-slate-700">Spacebar</kbd> 또는 <kbd class="px-1.5 py-0.5 bg-slate-200 dark:bg-slate-800 rounded font-mono text-slate-800 dark:text-slate-200 font-bold border border-slate-300 dark:border-slate-700">Esc</kbd>를 누르세요!</p>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">상사가 다가오면 <kbd class="px-2 py-1 bg-slate-200 dark:bg-slate-800 rounded font-mono text-slate-800 dark:text-slate-200 font-bold border border-slate-300 dark:border-slate-700">Spacebar</kbd> 또는 <kbd class="px-2 py-1 bg-slate-200 dark:bg-slate-800 rounded font-mono text-slate-800 dark:text-slate-200 font-bold border border-slate-300 dark:border-slate-700">Esc</kbd>를 누르세요!</p>
                 </div>
             </div>
 
             <div class="flex items-center gap-2 flex-wrap">
-                <button id="panic-toggle-btn" class="px-4 py-2 bg-rose-600 hover:bg-rose-700 active:scale-95 text-white font-bold rounded-xl text-sm sm:text-sm shadow-md shadow-rose-500/20 flex items-center gap-1.5 transition-all cursor-pointer">
+                <button id="panic-toggle-btn" class="px-4 py-2 bg-rose-600 hover:bg-rose-700 active:scale-95 text-white font-bold rounded-xl text-sm sm:text-sm shadow-md shadow-rose-500/20 flex items-center gap-2 transition-all cursor-pointer">
                     <span class="material-symbols-outlined text-lg animate-pulse">warning</span>
                     <span id="panic-btn-text"><span class="mi" aria-hidden="true">emergency</span> 패닉 모드 (위장)</span>
                 </button>
-                <button id="mode-switch-btn" class="px-3.5 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold rounded-xl text-sm sm:text-sm border border-slate-300 dark:border-slate-700 flex items-center gap-1 transition-all cursor-pointer">
+                <button id="mode-switch-btn" class="px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold rounded-xl text-sm sm:text-sm border border-slate-300 dark:border-slate-700 flex items-center gap-1 transition-all cursor-pointer">
                     <span class="material-symbols-outlined text-base">edit_note</span>
                     <span>딴짓 글 읽기 모드</span>
                 </button>
@@ -126,14 +126,14 @@
             </div>
             <textarea id="custom-stealth-text" rows="3" class="w-full p-3 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-1 focus:ring-emerald-500 focus:outline-none" placeholder="여기에 읽고 싶은 글이나 메모를 붙여넣으세요...">[오늘의 웹소설 1화] 퇴근 10분 전, 기획팀 김대리는 마우스 휠을 굴리며 시계를 보았다. "오늘 저녁은 치킨에 맥주다." 바로 그 순간, 등 뒤에서 등골이 서늘해지는 발소리가 들려왔다. 팀장님의 나지막한 목소리... "김대리, 내년도 사업계획서 어떻게 돼가?" 김대리는 침착하게 스페이스바를 눌렀다.</textarea>
             <div class="flex justify-end gap-2 mt-2">
-                <button id="apply-text-btn" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold rounded-lg transition-all cursor-pointer">시트에 반영하기</button>
+                <button id="apply-text-btn" class="px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold rounded-lg transition-all cursor-pointer">시트에 반영하기</button>
             </div>
         </div>
 
         <!-- Excel Main Mock Container -->
         <div id="excel-frame" class="bg-white text-slate-800 border border-slate-300 shadow-xl rounded-xl overflow-hidden select-none transition-all">
             <!-- Excel Title Bar -->
-            <div class="bg-emerald-700 text-white px-3 py-1.5 flex items-center justify-between text-sm font-medium">
+            <div class="bg-emerald-700 text-white px-3 py-2 flex items-center justify-between text-sm font-medium">
                 <div class="flex items-center gap-2">
                     <span class="material-symbols-outlined text-base">grid_on</span>
                     <span id="excel-filename" class="font-bold font-mono">2026_Q3_경영실적_및_원가분석_최종보고서_v4.2.xlsx - Excel</span>
@@ -156,10 +156,10 @@
             </div>
 
             <!-- Excel Quick Toolstrip -->
-            <div class="bg-slate-50 border-b border-slate-300 px-3 py-1.5 flex items-center gap-4 text-sm overflow-x-auto">
+            <div class="bg-slate-50 border-b border-slate-300 px-3 py-2 flex items-center gap-4 text-sm overflow-x-auto">
                 <div class="flex items-center gap-1 border-r border-slate-300 pr-3">
-                    <span class="font-mono font-bold bg-white px-2 py-0.5 border border-slate-300 rounded text-sm">맑은 고딕</span>
-                    <span class="font-mono font-bold bg-white px-1.5 py-0.5 border border-slate-300 rounded text-sm">11</span>
+                    <span class="font-mono font-bold bg-white px-2 py-1 border border-slate-300 rounded text-sm">맑은 고딕</span>
+                    <span class="font-mono font-bold bg-white px-2 py-1 border border-slate-300 rounded text-sm">11</span>
                 </div>
                 <div class="flex items-center gap-1 border-r border-slate-300 pr-3">
                     <button class="p-1 font-bold hover:bg-slate-200 rounded">B</button>
@@ -189,12 +189,12 @@
             </div>
 
             <!-- Sheet Tab & Status Footer -->
-            <div class="bg-slate-100 px-3 py-1.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-sm text-slate-600">
+            <div class="bg-slate-100 px-3 py-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-sm text-slate-600">
                             <div class="flex min-w-0 items-center gap-1 overflow-x-auto whitespace-nowrap">
                                 <span class="material-symbols-outlined text-sm text-slate-400 shrink-0">add</span>
-                                <button class="px-3 py-0.5 bg-white border-t-2 border-emerald-600 font-bold text-emerald-800 text-sm shadow-sm shrink-0 whitespace-nowrap">분기별원가집계</button>
-                                <button class="px-3 py-0.5 hover:bg-slate-200 text-slate-600 text-sm shrink-0 whitespace-nowrap">부서별경비상세</button>
-                                <button class="px-3 py-0.5 hover:bg-slate-200 text-slate-600 text-sm shrink-0 whitespace-nowrap">투자수익률(ROI)</button>
+                                <button class="px-3 py-1 bg-white border-t-2 border-emerald-600 font-bold text-emerald-800 text-sm shadow-sm shrink-0 whitespace-nowrap">분기별원가집계</button>
+                                <button class="px-3 py-1 hover:bg-slate-200 text-slate-600 text-sm shrink-0 whitespace-nowrap">부서별경비상세</button>
+                                <button class="px-3 py-1 hover:bg-slate-200 text-slate-600 text-sm shrink-0 whitespace-nowrap">투자수익률(ROI)</button>
                             </div>
                             <div class="flex min-w-0 items-center gap-4 text-sm text-slate-500 overflow-x-auto whitespace-nowrap">
                                 <span class="shrink-0">준비 | 셀: 1,420개</span>

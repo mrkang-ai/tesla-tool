@@ -1,9 +1,14 @@
-/* ToolBox Platform Shell v2 — Semantic Design Tokens (Light-First, Dark-Ready)
- * All new and migrated tool pages consume these tokens so a single `html.dark`
- * toggle switches every surface, border, input, and text color cleanly.
+/* ToolBox Unified Design System Tokens v3.0
+ * Anchor: Apple HIG (Clarity, Deference, Depth, Usability & Accessibility)
+ * Synthesized with: Material Design 3, Fluent 2, IBM Carbon, Atlassian, Ant Design 5
+ * Spec: docs/DESIGN_SYSTEM.md
+ *
+ * Light-First, Dark-Ready — a single `html.dark` toggle switches every token.
  */
 :root {
   color-scheme: light;
+
+  /* 1. Semantic Color Tokens (WCAG 2.2 AA: text >= 4.5:1, UI >= 3:1) */
   --tb-bg: #f8fafc;
   --tb-surface: #ffffff;
   --tb-subtle: #f1f5f9;
@@ -17,6 +22,60 @@
   --tb-accent-soft: #e0f2fe;
   --tb-accent-text: #0369a1;
   --tb-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03);
+  --tb-shadow-elevated: 0 12px 28px -8px rgba(15, 23, 42, 0.12), 0 4px 12px -4px rgba(15, 23, 42, 0.06);
+
+  /* 2. Strict Single Spacing Scale (4px base / 8px primary rhythm — NO 2/6/10/14px!) */
+  --tb-space-0: 0rem;      /* 0px */
+  --tb-space-1: 0.25rem;   /* 4px */
+  --tb-space-2: 0.5rem;    /* 8px  (primary mini unit) */
+  --tb-space-3: 0.75rem;   /* 12px */
+  --tb-space-4: 1rem;      /* 16px (mobile margin & default card gap) */
+  --tb-space-6: 1.5rem;    /* 24px (tablet margin & desktop gutter) */
+  --tb-space-8: 2rem;      /* 32px (desktop margin & block spacing) */
+  --tb-space-10: 2.5rem;   /* 40px */
+  --tb-space-12: 3rem;     /* 48px */
+  --tb-space-16: 4rem;     /* 64px */
+  --tb-space-24: 6rem;     /* 96px */
+
+  /* 3. Typography Scale (Apple HIG 17pt anchor + Korean density + 4px lh grid) */
+  --tb-fs-display: clamp(2rem, 4vw, 2.5rem); /* 32px–40px */
+  --tb-fs-title-1: 1.75rem;    /* 28px */
+  --tb-fs-title-2: 1.5rem;     /* 24px */
+  --tb-fs-title-3: 1.25rem;    /* 20px */
+  --tb-fs-body: 1.0625rem;     /* 17px */
+  --tb-fs-sub: 1rem;           /* 16px (buttons, labels, inputs >= 16px) */
+  --tb-fs-cap: 0.9375rem;      /* 15px (captions, badges, chips) */
+  --tb-fs-legal: 0.875rem;     /* 14px (strict floor) */
+
+  --tb-lh-display: 1.2;
+  --tb-lh-title-1: 2.25rem;    /* 36px */
+  --tb-lh-title-2: 2rem;       /* 32px */
+  --tb-lh-title-3: 1.75rem;    /* 28px */
+  --tb-lh-body: 1.75rem;       /* 28px (~1.65) */
+  --tb-lh-sub: 1.5rem;         /* 24px (1.50) */
+  --tb-lh-cap: 1.375rem;       /* 22px (~1.47) */
+  --tb-lh-legal: 1.25rem;      /* 20px (~1.43) */
+
+  /* 4. 3-Tier Container Widths (all multiples of 8px) */
+  --tb-container-portal: 1200px;
+  --tb-container-tool: 880px;
+  --tb-container-guide: 720px;
+
+  /* 5. Border Radius Scale (4 semantic roles + pill) */
+  --tb-radius-sm: 0.5rem;      /* 8px  (kbd, tags, compact items) */
+  --tb-radius-md: 0.75rem;     /* 12px (buttons, inputs, thumbnails) */
+  --tb-radius-lg: 1rem;        /* 16px (cards, panels, modals, menus) */
+  --tb-radius-xl: 1.5rem;      /* 24px (hero showcase banners) */
+  --tb-radius-pill: 9999px;    /* pill (chips, badges, dock, icon circles) */
+
+  /* 6. Interactive Touch Targets (Apple HIG 44pt / desktop pointer 36px+) */
+  --tb-touch-min: 44px;
+  --tb-touch-desktop: 36px;
+
+  /* 7. Motion */
+  --tb-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --tb-duration-fast: 150ms;
+  --tb-duration-base: 200ms;
 }
 
 html.dark {
@@ -34,6 +93,23 @@ html.dark {
   --tb-accent-soft: rgba(14, 165, 233, 0.16);
   --tb-accent-text: #7dd3fc;
   --tb-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 16px rgba(0, 0, 0, 0.25);
+  --tb-shadow-elevated: 0 16px 32px -8px rgba(0, 0, 0, 0.55);
+}
+
+/* Global Keyboard Accessibility (Apple HIG + WCAG 2.2 AA) */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--tb-accent);
+  outline-offset: 2px;
+}
+
+/* Global Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* Platform Shell utility classes */
@@ -46,22 +122,34 @@ html.dark {
   background-color: var(--tb-surface);
   color: var(--tb-text);
   border: 1px solid var(--tb-border);
-  border-radius: 1rem;
+  border-radius: var(--tb-radius-lg);
   box-shadow: var(--tb-shadow);
+  padding: var(--tb-space-4);
+}
+
+@media (min-width: 640px) {
+  .tb-card {
+    padding: var(--tb-space-6);
+  }
 }
 
 .tb-subtle {
   background-color: var(--tb-subtle);
   color: var(--tb-text-secondary);
   border: 1px solid var(--tb-border);
+  border-radius: var(--tb-radius-md);
 }
 
 .tb-input {
   background-color: var(--tb-surface);
   color: var(--tb-text);
   border: 1px solid var(--tb-border-strong);
-  border-radius: 0.75rem;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  border-radius: var(--tb-radius-md);
+  min-height: var(--tb-touch-min);
+  font-size: var(--tb-fs-sub);
+  line-height: var(--tb-lh-sub);
+  padding: var(--tb-space-2) var(--tb-space-3);
+  transition: border-color var(--tb-duration-fast) ease, box-shadow var(--tb-duration-fast) ease;
 }
 
 .tb-input:focus {
@@ -71,11 +159,18 @@ html.dark {
 }
 
 .tb-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--tb-space-2);
+  min-height: var(--tb-touch-min);
+  padding: var(--tb-space-2) var(--tb-space-4);
   background-color: var(--tb-accent);
   color: #ffffff;
-  border-radius: 0.75rem;
+  border-radius: var(--tb-radius-md);
+  font-size: var(--tb-fs-sub);
   font-weight: 700;
-  transition: background-color 0.15s ease, transform 0.1s ease;
+  transition: background-color var(--tb-duration-fast) ease, transform 0.1s ease;
 }
 
 .tb-btn-primary:hover {
@@ -87,12 +182,19 @@ html.dark .tb-btn-primary {
 }
 
 .tb-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--tb-space-2);
+  min-height: var(--tb-touch-min);
+  padding: var(--tb-space-2) var(--tb-space-4);
   background-color: var(--tb-subtle);
   color: var(--tb-text-secondary);
   border: 1px solid var(--tb-border);
-  border-radius: 0.75rem;
+  border-radius: var(--tb-radius-md);
+  font-size: var(--tb-fs-sub);
   font-weight: 600;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  transition: background-color var(--tb-duration-fast) ease, border-color var(--tb-duration-fast) ease;
 }
 
 .tb-btn-ghost:hover {

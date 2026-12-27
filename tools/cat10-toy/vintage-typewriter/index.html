@@ -165,7 +165,7 @@
       <!-- Volume & Bell Controls -->
       <div class="flex items-center gap-3">
         <!-- Sound Toggle & Slider -->
-        <div class="flex items-center gap-1.5">
+        <div class="flex items-center gap-2">
           <button type="button" id="soundToggleBtn" class="w-8 h-8 rounded-lg bg-stone-100 dark:bg-stone-700 hover:bg-amber-100 dark:hover:bg-stone-600 text-stone-700 dark:text-stone-200 transition-colors flex items-center justify-center cursor-pointer" title="사운드 음소거">
             <span id="soundIcon" class="material-symbols-outlined text-lg leading-none">volume_up</span>
           </button>
@@ -173,7 +173,7 @@
         </div>
 
         <!-- Margin Bell Toggle -->
-        <button type="button" id="bellToggleBtn" class="active px-2.5 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer hover:bg-amber-100">
+        <button type="button" id="bellToggleBtn" class="active px-3 py-2 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-bold transition-all flex items-center gap-2 cursor-pointer hover:bg-amber-100">
           <span id="bellIcon" class="material-symbols-outlined text-base leading-none transition-transform">notifications_active</span>
           <span id="bellLabel" class="hidden sm:inline">줄 바꿈 벨 켜짐</span>
         </button>
@@ -181,15 +181,15 @@
 
       <!-- Action Buttons -->
       <div class="flex items-center gap-2">
-        <button type="button" id="autoTypeBtn" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-sm transition-all flex items-center gap-1 cursor-pointer">
+        <button type="button" id="autoTypeBtn" class="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-sm transition-all flex items-center gap-1 cursor-pointer">
           <span class="material-symbols-outlined text-sm leading-none">play_arrow</span>
           <span>ASMR 자동 타이핑</span>
         </button>
-        <button type="button" id="copyBtn" class="px-2.5 py-1.5 rounded-xl bg-stone-100 dark:bg-stone-700 hover:bg-stone-200 dark:hover:bg-stone-600 text-stone-700 dark:text-stone-200 text-xs font-bold border border-stone-200 dark:border-stone-600 transition-colors flex items-center gap-1 cursor-pointer">
+        <button type="button" id="copyBtn" class="px-3 py-2 rounded-xl bg-stone-100 dark:bg-stone-700 hover:bg-stone-200 dark:hover:bg-stone-600 text-stone-700 dark:text-stone-200 text-xs font-bold border border-stone-200 dark:border-stone-600 transition-colors flex items-center gap-1 cursor-pointer">
           <span class="material-symbols-outlined text-sm leading-none">content_copy</span>
           <span class="hidden sm:inline">복사</span>
         </button>
-        <button type="button" id="clearBtn" class="px-2.5 py-1.5 rounded-xl bg-stone-100 dark:bg-stone-700 hover:bg-rose-100 dark:hover:bg-rose-950/40 text-stone-700 dark:text-stone-200 hover:text-rose-600 text-xs font-bold border border-stone-200 dark:border-stone-600 transition-colors flex items-center gap-1 cursor-pointer" title="새 종이 끼우기">
+        <button type="button" id="clearBtn" class="px-3 py-2 rounded-xl bg-stone-100 dark:bg-stone-700 hover:bg-rose-100 dark:hover:bg-rose-950/40 text-stone-700 dark:text-stone-200 hover:text-rose-600 text-xs font-bold border border-stone-200 dark:border-stone-600 transition-colors flex items-center gap-1 cursor-pointer" title="새 종이 끼우기">
           <span class="material-symbols-outlined text-sm leading-none">restart_alt</span>
           <span class="hidden sm:inline">새 종이</span>
         </button>
@@ -200,7 +200,7 @@
     <div id="typewriterPaper" class="w-full max-w-3xl bg-[#fdfbf7] dark:bg-stone-800/95 border-4 border-[#e2d5bd] dark:border-stone-700 rounded-3xl shadow-2xl p-5 sm:p-8 min-h-[360px] sm:min-h-[420px] flex flex-col transition-transform duration-75 relative overflow-hidden">
       <!-- Metallic Roller Bar & Carriage Ruler -->
       <div class="relative w-full pb-3 mb-4 border-b-2 border-stone-300 dark:border-stone-700 flex flex-col gap-1 select-none">
-        <div class="flex items-center justify-between text-[11px] font-mono text-stone-400 dark:text-stone-500 font-bold">
+        <div class="flex items-center justify-between text-xs font-mono text-stone-400 dark:text-stone-500 font-bold">
           <span>0</span>
           <span>....10....</span>
           <span>....20....</span>
@@ -225,7 +225,7 @@
           <span>글자 수: <strong id="charCount" class="text-stone-800 dark:text-stone-200">0</strong></span>
           <span>줄 수: <strong id="lineCount" class="text-stone-800 dark:text-stone-200">1</strong></span>
         </div>
-        <div class="text-[11px] font-bold px-2 py-0.5 rounded border border-stone-300 dark:border-stone-600 text-stone-400 uppercase tracking-widest">
+        <div class="text-xs font-bold px-2 py-1 rounded border border-stone-300 dark:border-stone-600 text-stone-400 uppercase tracking-widest">
           1920s Antique Typewriter
         </div>
       </div>
@@ -234,16 +234,16 @@
     <!-- Virtual Mechanical Typewriter Keyboard (Responsive for Mobile & Desktop) -->
     <div class="w-full max-w-3xl mt-6 p-4 sm:p-5 bg-gradient-to-b from-stone-900 to-stone-950 rounded-3xl border-4 border-stone-800 shadow-2xl select-none">
       <div class="flex items-center justify-between mb-3 px-1">
-        <span class="text-xs font-bold text-stone-400 font-mono flex items-center gap-1.5">
+        <span class="text-xs font-bold text-stone-400 font-mono flex items-center gap-2">
           <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
           기계식 타자기 키보드 터치
         </span>
-        <span class="text-[11px] text-stone-500 font-mono hidden sm:inline">PC 키보드 타이핑 시에도 실시간 연동됩니다</span>
+        <span class="text-xs text-stone-500 font-mono hidden sm:inline">PC 키보드 타이핑 시에도 실시간 연동됩니다</span>
       </div>
 
-      <div class="flex flex-col gap-1.5 sm:gap-2 items-center">
+      <div class="flex flex-col gap-2 sm:gap-2 items-center">
         <!-- Row 1: Q W E R T Y U I O P Backspace -->
-        <div class="flex gap-1 sm:gap-1.5 w-full justify-center">
+        <div class="flex gap-1 sm:gap-2 w-full justify-center">
           <button type="button" class="vk-key w-8 sm:w-12 h-9 sm:h-12 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="q">Q</button>
           <button type="button" class="vk-key w-8 sm:w-12 h-9 sm:h-12 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="w">W</button>
           <button type="button" class="vk-key w-8 sm:w-12 h-9 sm:h-12 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="e">E</button>
@@ -254,11 +254,11 @@
           <button type="button" class="vk-key w-8 sm:w-12 h-9 sm:h-12 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="i">I</button>
           <button type="button" class="vk-key w-8 sm:w-12 h-9 sm:h-12 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="o">O</button>
           <button type="button" class="vk-key w-8 sm:w-12 h-9 sm:h-12 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="p">P</button>
-          <button type="button" class="vk-key px-2.5 sm:px-3 h-9 sm:h-12 rounded-xl bg-stone-700 text-stone-200 border-2 border-stone-500 font-mono font-bold text-xs sm:text-sm shadow-md" data-action="backspace" data-key="backspace">⌫</button>
+          <button type="button" class="vk-key px-3 sm:px-3 h-9 sm:h-12 rounded-xl bg-stone-700 text-stone-200 border-2 border-stone-500 font-mono font-bold text-xs sm:text-sm shadow-md" data-action="backspace" data-key="backspace">⌫</button>
         </div>
 
         <!-- Row 2: A S D F G H J K L Enter -->
-        <div class="flex gap-1 sm:gap-1.5 w-full justify-center">
+        <div class="flex gap-1 sm:gap-2 w-full justify-center">
           <button type="button" class="vk-key w-8 sm:w-12 h-9 sm:h-12 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="a">A</button>
           <button type="button" class="vk-key w-8 sm:w-12 h-9 sm:h-12 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="s">S</button>
           <button type="button" class="vk-key w-8 sm:w-12 h-9 sm:h-12 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="d">D</button>
@@ -270,12 +270,12 @@
           <button type="button" class="vk-key w-8 sm:w-12 h-9 sm:h-12 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="l">L</button>
           <button type="button" class="vk-key px-3 sm:px-4 h-9 sm:h-12 rounded-xl bg-amber-600 hover:bg-amber-500 text-white border-2 border-amber-400 font-mono font-bold text-xs sm:text-sm shadow-md flex items-center gap-1" data-action="enter" data-key="enter">
             <span>⏎</span>
-            <span class="text-[10px] hidden sm:inline">줄바꿈</span>
+            <span class="text-xs hidden sm:inline">줄바꿈</span>
           </button>
         </div>
 
         <!-- Row 3: Z X C V B N M , . ? -->
-        <div class="flex gap-1 sm:gap-1.5 w-full justify-center">
+        <div class="flex gap-1 sm:gap-2 w-full justify-center">
           <button type="button" class="vk-key w-8 sm:w-12 h-9 sm:h-12 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="z">Z</button>
           <button type="button" class="vk-key w-8 sm:w-12 h-9 sm:h-12 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="x">X</button>
           <button type="button" class="vk-key w-8 sm:w-12 h-9 sm:h-12 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="c">C</button>

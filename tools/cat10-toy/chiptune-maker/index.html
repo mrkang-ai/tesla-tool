@@ -86,7 +86,7 @@
   <div id="header-placeholder"></div>
   <main class="flex-grow container-tool py-8 sm:py-12 flex flex-col items-center">
     <div class="text-center mb-6 max-w-2xl">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-950/80 text-emerald-300 border border-emerald-800 text-xs sm:text-sm font-semibold mb-3 shadow-sm font-mono">
+      <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-emerald-950/80 text-emerald-300 border border-emerald-800 text-xs sm:text-sm font-semibold mb-3 shadow-sm font-mono">
         <i class="fa-solid fa-gamepad text-emerald-400"></i>
         <span>NES 8-BIT RICOH 2A03 SYNTH STUDIO</span>
       </div>
@@ -101,8 +101,8 @@
 
     <!-- Retro CRT Oscilloscope Screen -->
     <div class="w-full max-w-3xl mb-6 bg-slate-900/90 rounded-2xl border-2 border-emerald-500/50 shadow-[0_0_25px_rgba(16,185,129,0.15)] p-3 relative overflow-hidden">
-      <div class="flex items-center justify-between text-[11px] text-emerald-400/80 font-mono mb-1.5 px-1">
-        <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>CH1: PULSE / LFSR CRUNCH NOISE</span>
+      <div class="flex items-center justify-between text-xs text-emerald-400/80 font-mono mb-2 px-1">
+        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>CH1: PULSE / LFSR CRUNCH NOISE</span>
         <span>44.1kHz • 16-BIT PCM</span>
       </div>
       <canvas id="oscilloscopeCanvas" class="w-full h-24 sm:h-28 bg-[#0a0f1d] rounded-xl border border-emerald-900/60 block"></canvas>
@@ -111,81 +111,81 @@
     <!-- Sound Board Buttons (8 Presets) -->
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 w-full max-w-3xl mb-6">
       <!-- 1. Coin -->
-      <button class="synth-btn p-4 bg-slate-900/90 border-2 border-emerald-500/40 hover:border-emerald-400 rounded-2xl flex flex-col items-center gap-1.5 active:scale-95 transition-all relative group shadow-lg" data-type="coin">
-        <span class="absolute top-2 right-2 text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-emerald-400 border border-slate-200 dark:border-slate-700">1</span>
+      <button class="synth-btn p-4 bg-slate-900/90 border-2 border-emerald-500/40 hover:border-emerald-400 rounded-2xl flex flex-col items-center gap-2 active:scale-95 transition-all relative group shadow-lg" data-type="coin">
+        <span class="absolute top-2 right-2 text-xs font-mono font-bold px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 text-emerald-400 border border-slate-200 dark:border-slate-700">1</span>
         <span class="text-3xl group-hover:scale-110 transition-transform"><span class="mi" aria-hidden="true">savings</span></span>
         <span class="text-xs sm:text-sm font-bold text-emerald-300">코인 획득</span>
-        <span class="text-[10px] text-slate-500 font-sans">B5→E6 아르페지오</span>
+        <span class="text-xs text-slate-500 font-sans">B5→E6 아르페지오</span>
       </button>
 
       <!-- 2. Jump -->
-      <button class="synth-btn p-4 bg-slate-900/90 border-2 border-cyan-500/40 hover:border-cyan-400 rounded-2xl flex flex-col items-center gap-1.5 active:scale-95 transition-all relative group shadow-lg" data-type="jump">
-        <span class="absolute top-2 right-2 text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-cyan-400 border border-slate-200 dark:border-slate-700">2</span>
+      <button class="synth-btn p-4 bg-slate-900/90 border-2 border-cyan-500/40 hover:border-cyan-400 rounded-2xl flex flex-col items-center gap-2 active:scale-95 transition-all relative group shadow-lg" data-type="jump">
+        <span class="absolute top-2 right-2 text-xs font-mono font-bold px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 text-cyan-400 border border-slate-200 dark:border-slate-700">2</span>
         <span class="text-3xl group-hover:scale-110 transition-transform"><span class="mi" aria-hidden="true">spa</span></span>
         <span class="text-xs sm:text-sm font-bold text-cyan-300">점프 사운드</span>
-        <span class="text-[10px] text-slate-500 font-sans">상승 사각파 첩</span>
+        <span class="text-xs text-slate-500 font-sans">상승 사각파 첩</span>
       </button>
 
       <!-- 3. Laser (Upgraded) -->
-      <button class="synth-btn p-4 bg-slate-900/90 border-2 border-purple-500/60 hover:border-purple-400 rounded-2xl flex flex-col items-center gap-1.5 active:scale-95 transition-all relative group shadow-lg bg-gradient-to-b from-purple-950/20 to-transparent ring-1 ring-purple-500/30" data-type="laser">
-        <span class="absolute top-2 right-2 text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-purple-400 border border-slate-200 dark:border-slate-700">3</span>
+      <button class="synth-btn p-4 bg-slate-900/90 border-2 border-purple-500/60 hover:border-purple-400 rounded-2xl flex flex-col items-center gap-2 active:scale-95 transition-all relative group shadow-lg bg-gradient-to-b from-purple-950/20 to-transparent ring-1 ring-purple-500/30" data-type="laser">
+        <span class="absolute top-2 right-2 text-xs font-mono font-bold px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 text-purple-400 border border-slate-200 dark:border-slate-700">3</span>
         <span class="text-3xl group-hover:scale-110 transition-transform"><span class="mi" aria-hidden="true">my_location</span></span>
         <span class="text-xs sm:text-sm font-bold text-purple-300 flex items-center gap-1">레이저 발사 <span class="w-1.5 h-1.5 rounded-full bg-purple-400 animate-ping"></span></span>
-        <span class="text-[10px] text-purple-400/80 font-sans">공진 필터 퓨-퓨</span>
+        <span class="text-xs text-purple-400/80 font-sans">공진 필터 퓨-퓨</span>
       </button>
 
       <!-- 4. Boom (Upgraded) -->
-      <button class="synth-btn p-4 bg-slate-900/90 border-2 border-rose-500/60 hover:border-rose-400 rounded-2xl flex flex-col items-center gap-1.5 active:scale-95 transition-all relative group shadow-lg bg-gradient-to-b from-rose-950/20 to-transparent ring-1 ring-rose-500/30" data-type="boom">
-        <span class="absolute top-2 right-2 text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-rose-400 border border-slate-200 dark:border-slate-700">4</span>
+      <button class="synth-btn p-4 bg-slate-900/90 border-2 border-rose-500/60 hover:border-rose-400 rounded-2xl flex flex-col items-center gap-2 active:scale-95 transition-all relative group shadow-lg bg-gradient-to-b from-rose-950/20 to-transparent ring-1 ring-rose-500/30" data-type="boom">
+        <span class="absolute top-2 right-2 text-xs font-mono font-bold px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 text-rose-400 border border-slate-200 dark:border-slate-700">4</span>
         <span class="text-3xl group-hover:scale-110 transition-transform"><span class="mi" aria-hidden="true">flare</span></span>
         <span class="text-xs sm:text-sm font-bold text-rose-300 flex items-center gap-1">폭발 사운드 <span class="w-1.5 h-1.5 rounded-full bg-rose-400 animate-ping"></span></span>
-        <span class="text-[10px] text-rose-400/80 font-sans">LFSR+서브베이스 쿵</span>
+        <span class="text-xs text-rose-400/80 font-sans">LFSR+서브베이스 쿵</span>
       </button>
 
       <!-- 5. Power-Up -->
-      <button class="synth-btn p-4 bg-slate-900/90 border-2 border-amber-500/40 hover:border-amber-400 rounded-2xl flex flex-col items-center gap-1.5 active:scale-95 transition-all relative group shadow-lg" data-type="powerup">
-        <span class="absolute top-2 right-2 text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-amber-400 border border-slate-200 dark:border-slate-700">5</span>
+      <button class="synth-btn p-4 bg-slate-900/90 border-2 border-amber-500/40 hover:border-amber-400 rounded-2xl flex flex-col items-center gap-2 active:scale-95 transition-all relative group shadow-lg" data-type="powerup">
+        <span class="absolute top-2 right-2 text-xs font-mono font-bold px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 text-amber-400 border border-slate-200 dark:border-slate-700">5</span>
         <span class="text-3xl group-hover:scale-110 transition-transform"><span class="mi" aria-hidden="true">bolt</span></span>
         <span class="text-xs sm:text-sm font-bold text-amber-300">파워업</span>
-        <span class="text-[10px] text-slate-500 font-sans">상승 4음 메이저</span>
+        <span class="text-xs text-slate-500 font-sans">상승 4음 메이저</span>
       </button>
 
       <!-- 6. Game Over -->
-      <button class="synth-btn p-4 bg-slate-900/90 border-2 border-indigo-500/40 hover:border-indigo-400 rounded-2xl flex flex-col items-center gap-1.5 active:scale-95 transition-all relative group shadow-lg" data-type="gameover">
-        <span class="absolute top-2 right-2 text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-indigo-400 border border-slate-200 dark:border-slate-700">6</span>
+      <button class="synth-btn p-4 bg-slate-900/90 border-2 border-indigo-500/40 hover:border-indigo-400 rounded-2xl flex flex-col items-center gap-2 active:scale-95 transition-all relative group shadow-lg" data-type="gameover">
+        <span class="absolute top-2 right-2 text-xs font-mono font-bold px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 text-indigo-400 border border-slate-200 dark:border-slate-700">6</span>
         <span class="text-3xl group-hover:scale-110 transition-transform"><span class="mi" aria-hidden="true">skull</span></span>
         <span class="text-xs sm:text-sm font-bold text-indigo-300">게임오버</span>
-        <span class="text-[10px] text-slate-500 font-sans">하강 마이너 징글</span>
+        <span class="text-xs text-slate-500 font-sans">하강 마이너 징글</span>
       </button>
 
       <!-- 7. Hit / Hurt -->
-      <button class="synth-btn p-4 bg-slate-900/90 border-2 border-orange-500/40 hover:border-orange-400 rounded-2xl flex flex-col items-center gap-1.5 active:scale-95 transition-all relative group shadow-lg" data-type="hit">
-        <span class="absolute top-2 right-2 text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-orange-400 border border-slate-200 dark:border-slate-700">7</span>
+      <button class="synth-btn p-4 bg-slate-900/90 border-2 border-orange-500/40 hover:border-orange-400 rounded-2xl flex flex-col items-center gap-2 active:scale-95 transition-all relative group shadow-lg" data-type="hit">
+        <span class="absolute top-2 right-2 text-xs font-mono font-bold px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 text-orange-400 border border-slate-200 dark:border-slate-700">7</span>
         <span class="text-3xl group-hover:scale-110 transition-transform"><span class="mi" aria-hidden="true">track_changes</span></span>
         <span class="text-xs sm:text-sm font-bold text-orange-300">피격 / 타격</span>
-        <span class="text-[10px] text-slate-500 font-sans">노이즈 바이트 크런치</span>
+        <span class="text-xs text-slate-500 font-sans">노이즈 바이트 크런치</span>
       </button>
 
       <!-- 8. 1-UP / Victory -->
-      <button class="synth-btn p-4 bg-slate-900/90 border-2 border-teal-500/40 hover:border-teal-400 rounded-2xl flex flex-col items-center gap-1.5 active:scale-95 transition-all relative group shadow-lg" data-type="oneup">
-        <span class="absolute top-2 right-2 text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-teal-400 border border-slate-200 dark:border-slate-700">8</span>
+      <button class="synth-btn p-4 bg-slate-900/90 border-2 border-teal-500/40 hover:border-teal-400 rounded-2xl flex flex-col items-center gap-2 active:scale-95 transition-all relative group shadow-lg" data-type="oneup">
+        <span class="absolute top-2 right-2 text-xs font-mono font-bold px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 text-teal-400 border border-slate-200 dark:border-slate-700">8</span>
         <span class="text-3xl group-hover:scale-110 transition-transform"><span class="mi" aria-hidden="true">emoji_events</span></span>
         <span class="text-xs sm:text-sm font-bold text-teal-300">1-UP 클리어</span>
-        <span class="text-[10px] text-slate-500 font-sans">승리의 팡파르</span>
+        <span class="text-xs text-slate-500 font-sans">승리의 팡파르</span>
       </button>
     </div>
 
     <!-- Sound Variation Selectors (For Laser & Explosion) -->
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full max-w-3xl mb-6 text-xs font-sans">
       <!-- Laser Variations -->
-      <div class="p-3.5 rounded-2xl bg-white/90 dark:bg-slate-900/80 border border-purple-900/50 shadow-md">
+      <div class="p-4 rounded-2xl bg-white/90 dark:bg-slate-900/80 border border-purple-900/50 shadow-md">
         <div class="flex items-center justify-between mb-2">
-          <span class="font-bold text-purple-300 flex items-center gap-1.5">
+          <span class="font-bold text-purple-300 flex items-center gap-2">
             <span><span class="mi" aria-hidden="true">my_location</span></span> <span>레이저 스타일 세부 선택</span>
           </span>
-          <span class="text-[10px] text-slate-500">클릭 시 즉시 청음</span>
+          <span class="text-xs text-slate-500">클릭 시 즉시 청음</span>
         </div>
-        <div class="grid grid-cols-3 gap-1.5">
+        <div class="grid grid-cols-3 gap-2">
           <button data-laser-variant="arcade" class="py-2 px-2 rounded-xl border border-purple-400 bg-purple-600 text-white font-bold text-center text-xs transition-all active:scale-95 shadow-sm">
             아케이드 퓨-퓨
           </button>
@@ -199,14 +199,14 @@
       </div>
 
       <!-- Explosion Variations -->
-      <div class="p-3.5 rounded-2xl bg-white/90 dark:bg-slate-900/80 border border-rose-900/50 shadow-md">
+      <div class="p-4 rounded-2xl bg-white/90 dark:bg-slate-900/80 border border-rose-900/50 shadow-md">
         <div class="flex items-center justify-between mb-2">
-          <span class="font-bold text-rose-300 flex items-center gap-1.5">
+          <span class="font-bold text-rose-300 flex items-center gap-2">
             <span><span class="mi" aria-hidden="true">flare</span></span> <span>폭발 스타일 세부 선택</span>
           </span>
-          <span class="text-[10px] text-slate-500">클릭 시 즉시 청음</span>
+          <span class="text-xs text-slate-500">클릭 시 즉시 청음</span>
         </div>
-        <div class="grid grid-cols-3 gap-1.5">
+        <div class="grid grid-cols-3 gap-2">
           <button data-boom-variant="kaboom" class="py-2 px-2 rounded-xl border border-rose-400 bg-rose-600 text-white font-bold text-center text-xs transition-all active:scale-95 shadow-sm">
             클래식 카붐
           </button>
@@ -229,7 +229,7 @@
         </div>
         <div class="flex items-center gap-2">
           <label for="customSoundSelect" class="text-xs text-slate-600 dark:text-slate-400">대상:</label>
-          <select id="customSoundSelect" class="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1 text-xs focus:ring-1 focus:ring-emerald-500 focus:outline-none">
+          <select id="customSoundSelect" class="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-1 text-xs focus:ring-1 focus:ring-emerald-500 focus:outline-none">
             <option value="laser" selected><span class="mi" aria-hidden="true">my_location</span> 레이저 발사</option>
             <option value="boom"><span class="mi" aria-hidden="true">flare</span> 폭발 사운드</option>
             <option value="coin"><span class="mi" aria-hidden="true">toll</span> 코인 획득</option>
@@ -246,7 +246,7 @@
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5 text-xs text-slate-700 dark:text-slate-300">
         <!-- Pitch Slider -->
         <div class="p-3 bg-slate-950/60 rounded-xl border border-slate-800/80">
-          <div class="flex justify-between items-center mb-1.5">
+          <div class="flex justify-between items-center mb-2">
             <span class="font-medium text-slate-600 dark:text-slate-400">기본 주파수(피치)</span>
             <span id="pitchVal" class="font-mono text-emerald-400 font-bold">1200Hz</span>
           </div>
@@ -255,7 +255,7 @@
 
         <!-- Duration Slider -->
         <div class="p-3 bg-slate-950/60 rounded-xl border border-slate-800/80">
-          <div class="flex justify-between items-center mb-1.5">
+          <div class="flex justify-between items-center mb-2">
             <span class="font-medium text-slate-600 dark:text-slate-400">지속 시간(길이)</span>
             <span id="durVal" class="font-mono text-sky-400 font-bold">1.0x</span>
           </div>
@@ -264,7 +264,7 @@
 
         <!-- Crunch / Bitcrush Slider -->
         <div class="p-3 bg-slate-950/60 rounded-xl border border-slate-800/80">
-          <div class="flex justify-between items-center mb-1.5">
+          <div class="flex justify-between items-center mb-2">
             <span class="font-medium text-slate-600 dark:text-slate-400">8비트 왜곡(크런치)</span>
             <span id="crunchVal" class="font-mono text-rose-400 font-bold">80%</span>
           </div>
@@ -275,24 +275,24 @@
       <!-- Action Buttons -->
       <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
         <div class="flex items-center gap-2">
-          <button id="testCustomBtn" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-bold rounded-xl text-xs sm:text-sm shadow-md flex items-center gap-1.5 active:scale-95 transition-all">
+          <button id="testCustomBtn" class="px-5 py-3 bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-bold rounded-xl text-xs sm:text-sm shadow-md flex items-center gap-2 active:scale-95 transition-all">
             <i class="fa-solid fa-play"></i>
             <span>사운드 테스트 재생</span>
           </button>
-          <button id="randomSfxBtn" class="px-4 py-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-200 dark:border-slate-700 font-bold rounded-xl text-xs sm:text-sm shadow-sm flex items-center gap-1.5 active:scale-95 transition-all">
+          <button id="randomSfxBtn" class="px-4 py-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-200 dark:border-slate-700 font-bold rounded-xl text-xs sm:text-sm shadow-sm flex items-center gap-2 active:scale-95 transition-all">
             <i class="fa-solid fa-dice"></i>
             <span><span class="mi" aria-hidden="true">casino</span> SFXR 랜덤 생성</span>
           </button>
         </div>
 
-        <button id="exportWavBtn" class="px-5 py-2.5 bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-500 hover:to-indigo-500 text-slate-900 dark:text-white font-bold rounded-xl text-xs sm:text-sm shadow-lg flex items-center gap-1.5 active:scale-95 transition-all ml-auto">
+        <button id="exportWavBtn" class="px-5 py-3 bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-500 hover:to-indigo-500 text-slate-900 dark:text-white font-bold rounded-xl text-xs sm:text-sm shadow-lg flex items-center gap-2 active:scale-95 transition-all ml-auto">
           <i class="fa-solid fa-download"></i>
           <span>WAV 파일 다운로드 (.wav)</span>
         </button>
       </div>
 
       <!-- Shortcut Tip -->
-      <div class="mt-4 pt-3 border-t border-slate-800/80 text-[11px] text-slate-500 text-center">
+      <div class="mt-4 pt-3 border-t border-slate-800/80 text-xs text-slate-500 text-center">
         ⌨ 키보드 숫자키 <span class="text-emerald-400 font-mono font-bold">1 ~ 8</span>을 누르면 마우스 클릭 없이 실시간으로 8비트 사운드를 연주할 수 있습니다.
       </div>
     </div>

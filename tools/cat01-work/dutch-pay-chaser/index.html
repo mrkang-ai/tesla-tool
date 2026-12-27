@@ -108,19 +108,19 @@
                     <span>정산 기본 정보 입력</span>
                 </h3>
 
-                <div class="flex flex-col gap-1.5">
+                <div class="flex flex-col gap-2">
                     <label class="text-sm font-bold text-slate-600 dark:text-slate-400">총 결제 금액 (원)</label>
                     <input type="number" id="total-amount" value="84000" step="1000" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-lg font-black font-mono focus:ring-2 focus:ring-primary">
                 </div>
 
                 <div class="grid grid-cols-2 gap-4">
-                    <div class="flex flex-col gap-1.5">
+                    <div class="flex flex-col gap-2">
                         <label class="text-sm font-bold text-slate-600 dark:text-slate-400">총 참석 인원 (명)</label>
-                        <input type="number" id="people-count" value="4" min="1" max="50" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold font-mono">
+                        <input type="number" id="people-count" value="4" min="1" max="50" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold font-mono">
                     </div>
-                    <div class="flex flex-col gap-1.5">
+                    <div class="flex flex-col gap-2">
                         <label class="text-sm font-bold text-slate-600 dark:text-slate-400">단위 절사 옵션</label>
-                        <select id="round-option" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold">
+                        <select id="round-option" class="w-full px-3 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold">
                             <option value="1">1원 단위 그대로 (원 단위 정확)</option>
                             <option value="100" selected>100원 단위 올림</option>
                             <option value="1000">1,000원 단위 올림</option>
@@ -136,7 +136,7 @@
                     </div>
                     <div class="flex items-center justify-between text-sm">
                         <span>총무 계좌번호 (입금처)</span>
-                        <input type="text" id="account-info" value="카카오뱅크 3333-XX-XXXXXX (홍길동)" class="w-56 px-2.5 py-1 rounded bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-sm">
+                        <input type="text" id="account-info" value="카카오뱅크 3333-XX-XXXXXX (홍길동)" class="w-56 px-3 py-1 rounded bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-sm">
                     </div>
                 </div>
             </div>
@@ -147,7 +147,7 @@
                 <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl flex flex-col gap-4 font-mono">
                     <div class="text-center pb-3 border-b border-dashed border-slate-300 dark:border-slate-700">
                         <div class="text-sm font-black tracking-wider text-slate-900 dark:text-white">=== 깔끔 정산 영수증 ===</div>
-                        <div class="text-sm text-slate-400 mt-0.5">정산 일시: 2026-09-12</div>
+                        <div class="text-sm text-slate-400 mt-1">정산 일시: 2026-09-12</div>
                     </div>
 
                     <div class="flex flex-col gap-2 text-sm">
@@ -181,9 +181,9 @@
                     </div>
 
                     <div class="flex gap-2 text-sm font-bold" id="tone-btns">
-                        <button class="tone-btn active px-3 py-1.5 rounded-xl bg-primary text-white cursor-pointer" data-tone="polite">천사표 정중형</button>
-                        <button class="tone-btn px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 cursor-pointer" data-tone="firm">칼같은 팩트형</button>
-                        <button class="tone-btn px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 cursor-pointer" data-tone="funny">유쾌 애교형</button>
+                        <button class="tone-btn active px-3 py-2 rounded-xl bg-primary text-white cursor-pointer" data-tone="polite">천사표 정중형</button>
+                        <button class="tone-btn px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 cursor-pointer" data-tone="firm">칼같은 팩트형</button>
+                        <button class="tone-btn px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 cursor-pointer" data-tone="funny">유쾌 애교형</button>
                     </div>
 
                     <textarea id="chaser-output" rows="5" class="w-full p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-sans leading-relaxed focus:outline-none" readonly></textarea>
@@ -194,13 +194,13 @@
 
     <section class="container-guide mx-auto mt-10 mb-12 px-4 sm:px-6 py-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
       <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
-        <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-sky-100 dark:bg-sky-950/70 text-primary mb-2">정산·N빵 실무 가이드</span>
+        <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/70 text-primary mb-2">정산·N빵 실무 가이드</span>
         <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">모임 회비 N빵 계산과 끝전(원 단위) 처리 기준</h2>
       </div>
       <div class="space-y-5 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
         
         <p>여러 명이 식사나 여행 비용을 나눌 때 가장 자주 생기는 마찰은 <strong>총액과 각자 입금액의 불일치(끝전 오차)</strong>와 <strong>누가 먼저 결제했는가</strong>에 대한 기록 누락입니다. 예컨대 47,000원을 3명이 나누면 1인당 15,666.6원꼴이므로 10원·100원 단위 반올림 규칙을 미리 정해 두어야 깔끔합니다.</p>
-        <ul class="list-disc pl-5 space-y-1.5">
+        <ul class="list-disc pl-5 space-y-2">
           <li><strong>올림(결제자 보호) 방식:</strong> 100원 단위로 올림해 15,700원씩 걷으면 총 47,100원이 모입니다. 결제자가 소액의 수수료·자투리를 떠안지 않아 장기 모임에서 가장 흔히 쓰입니다.</li>
           <li><strong>내림 + 결제자 부담 방식:</strong> 15,600원씩 걷고 남은 200원을 총무나 포인트 적립자가 부담합니다. 소액일 때만 무리가 없습니다.</li>
           <li><strong>음주·비음주 분리 정산:</strong> 술이나 고가 메뉴 비중이 큰 자리는 전체 N빵 대신 <strong>공통 음식 / 주류</strong> 두 줄로만 나누어도 불만이 크게 줄어듭니다.</li>

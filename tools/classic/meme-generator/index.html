@@ -84,11 +84,11 @@
                     <div class="w-full flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-text-muted dark:text-slate-400 px-2">
                         <span data-lang-ko=" 요소(텍스트/이미지)를 드래그하여 이동하고, 모서리를 잡아 크기를 조절하세요." data-lang-en=" Drag elements to move, and pull corners to resize them."><span class="mi" aria-hidden="true">lightbulb</span> 요소(텍스트/이미지)를 드래그하여 이동하고, 모서리를 잡아 크기를 조절하세요.</span>
                         <div class="flex gap-2">
-                            <button id="add-text-btn" class="flex items-center gap-1 px-3 py-1.5 bg-primary text-white font-bold rounded-lg hover:bg-primary-hover transition-colors text-sm">
+                            <button id="add-text-btn" class="flex items-center gap-1 px-3 py-2 bg-primary text-white font-bold rounded-lg hover:bg-primary-hover transition-colors text-sm">
                                 <span class="material-symbols-outlined text-sm">title</span>
                                 <span data-lang-ko="텍스트 추가" data-lang-en="Add Text">텍스트 추가</span>
                             </button>
-                            <button id="add-overlay-btn" class="flex items-center gap-1 px-3 py-1.5 bg-indigo-600 text-white font-bold rounded-lg hover:bg-indigo-700 transition-colors text-sm relative">
+                            <button id="add-overlay-btn" class="flex items-center gap-1 px-3 py-2 bg-indigo-600 text-white font-bold rounded-lg hover:bg-indigo-700 transition-colors text-sm relative">
                                 <span class="material-symbols-outlined text-sm">image</span>
                                 <span data-lang-ko="이미지 추가" data-lang-en="Add Image">이미지 추가</span>
                                 <input type="file" id="overlay-image-input" accept="image/*" class="absolute inset-0 opacity-0 cursor-pointer">
@@ -124,7 +124,7 @@
                         <!-- Upload Background -->
                         <div class="flex items-center justify-between border-t border-slate-100 dark:border-slate-800 pt-3">
                             <span class="text-sm text-text-muted dark:text-slate-400" data-lang-ko="또는 직접 배경 업로드:" data-lang-en="Or upload custom background:">또는 직접 배경 업로드:</span>
-                            <label class="cursor-pointer px-3 py-1.5 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 text-text-main dark:text-white transition-colors">
+                            <label class="cursor-pointer px-3 py-2 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 text-text-main dark:text-white transition-colors">
                                 <span data-lang-ko="파일 선택..." data-lang-en="Select File...">파일 선택...</span>
                                 <input type="file" id="bg-upload-input" accept="image/*" class="hidden">
                             </label>
@@ -207,26 +207,26 @@
                         <p class="text-sm text-text-muted dark:text-slate-400 mb-3" data-lang-ko="클릭하면 선택된 글자에 즉시 입력되고 클립보드에도 복사됩니다." data-lang-en="Click an emoji to insert it into the selected textbox & copy to clipboard.">클릭하면 선택된 글자에 즉시 입력되고 클립보드에도 복사됩니다.</p>
                         
                         <div class="flex flex-wrap gap-2 p-3 bg-slate-50 dark:bg-slate-800/40 rounded-xl">
-                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-0.5 focus:outline-none select-none"><span class="mi" aria-hidden="true">sentiment_very_satisfied</span></button>
-                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-0.5 focus:outline-none select-none"><span class="mi" aria-hidden="true">sentiment_dissatisfied</span></button>
-                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-0.5 focus:outline-none select-none"><span class="mi" aria-hidden="true">sentiment_dissatisfied</span></button>
-                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-0.5 focus:outline-none select-none"><span class="mi" aria-hidden="true">sentiment_satisfied</span></button>
-                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-0.5 focus:outline-none select-none"><span class="mi" aria-hidden="true">sentiment_very_satisfied</span></button>
-                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-0.5 focus:outline-none select-none"><span class="mi" aria-hidden="true">favorite</span></button>
-                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-0.5 focus:outline-none select-none"><span class="mi" aria-hidden="true">mood_bad</span></button>
-                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-0.5 focus:outline-none select-none"><span class="mi" aria-hidden="true">psychology</span></button>
-                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-0.5 focus:outline-none select-none"><span class="mi" aria-hidden="true">sentiment_neutral</span></button>
-                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-0.5 focus:outline-none select-none"><span class="mi" aria-hidden="true">sentiment_very_dissatisfied</span></button>
-                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-0.5 focus:outline-none select-none"><span class="mi" aria-hidden="true">skull</span></button>
-                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-0.5 focus:outline-none select-none"><span class="mi" aria-hidden="true">local_fire_department</span></button>
-                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-0.5 focus:outline-none select-none"><span class="mi" aria-hidden="true">percent</span></button>
-                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-0.5 focus:outline-none select-none"><span class="mi" aria-hidden="true">auto_awesome</span></button>
-                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-0.5 focus:outline-none select-none"><span class="mi" aria-hidden="true">thumb_up</span></button>
-                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-0.5 focus:outline-none select-none"><span class="mi" aria-hidden="true">thumb_down</span></button>
-                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-0.5 focus:outline-none select-none"><span class="mi" aria-hidden="true">sentiment_dissatisfied</span></button>
-                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-0.5 focus:outline-none select-none"><span class="mi" aria-hidden="true">emergency</span></button>
-                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-0.5 focus:outline-none select-none"><span class="mi" aria-hidden="true">trending_up</span></button>
-                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-0.5 focus:outline-none select-none"><span class="mi" aria-hidden="true">trending_down</span></button>
+                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-1 focus:outline-none select-none"><span class="mi" aria-hidden="true">sentiment_very_satisfied</span></button>
+                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-1 focus:outline-none select-none"><span class="mi" aria-hidden="true">sentiment_dissatisfied</span></button>
+                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-1 focus:outline-none select-none"><span class="mi" aria-hidden="true">sentiment_dissatisfied</span></button>
+                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-1 focus:outline-none select-none"><span class="mi" aria-hidden="true">sentiment_satisfied</span></button>
+                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-1 focus:outline-none select-none"><span class="mi" aria-hidden="true">sentiment_very_satisfied</span></button>
+                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-1 focus:outline-none select-none"><span class="mi" aria-hidden="true">favorite</span></button>
+                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-1 focus:outline-none select-none"><span class="mi" aria-hidden="true">mood_bad</span></button>
+                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-1 focus:outline-none select-none"><span class="mi" aria-hidden="true">psychology</span></button>
+                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-1 focus:outline-none select-none"><span class="mi" aria-hidden="true">sentiment_neutral</span></button>
+                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-1 focus:outline-none select-none"><span class="mi" aria-hidden="true">sentiment_very_dissatisfied</span></button>
+                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-1 focus:outline-none select-none"><span class="mi" aria-hidden="true">skull</span></button>
+                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-1 focus:outline-none select-none"><span class="mi" aria-hidden="true">local_fire_department</span></button>
+                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-1 focus:outline-none select-none"><span class="mi" aria-hidden="true">percent</span></button>
+                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-1 focus:outline-none select-none"><span class="mi" aria-hidden="true">auto_awesome</span></button>
+                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-1 focus:outline-none select-none"><span class="mi" aria-hidden="true">thumb_up</span></button>
+                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-1 focus:outline-none select-none"><span class="mi" aria-hidden="true">thumb_down</span></button>
+                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-1 focus:outline-none select-none"><span class="mi" aria-hidden="true">sentiment_dissatisfied</span></button>
+                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-1 focus:outline-none select-none"><span class="mi" aria-hidden="true">emergency</span></button>
+                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-1 focus:outline-none select-none"><span class="mi" aria-hidden="true">trending_up</span></button>
+                            <button class="emoji-btn text-lg hover:scale-125 transition-transform p-1 focus:outline-none select-none"><span class="mi" aria-hidden="true">trending_down</span></button>
                         </div>
                     </div>
 
@@ -247,7 +247,7 @@
 
 
         <!-- Blog Post Section about Memes -->
-        <div class="mt-16 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-3xl p-6 md:p-10 shadow-sm max-w-[860px] mx-auto transition-all duration-300">
+        <div class="mt-16 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-3xl p-6 md:p-10 shadow-sm max-w-[880px] mx-auto transition-all duration-300">
             <!-- Korean Version -->
             <div class="lang-only-ko">
                 <h2 class="text-2xl font-extrabold text-text-main dark:text-white mb-6 flex items-center gap-2">
@@ -263,7 +263,7 @@
                     <section class="border-t border-slate-100 dark:border-slate-800/80 pt-5">
                         <h3 class="text-lg font-bold text-text-main dark:text-white mb-2">2. 시대를 풍미한 대표적인 밈</h3>
                         <p>인터넷의 발전과 함께 밈은 시각적이고 유머러스한 놀이 문화로 자리 잡았습니다. 대표적인 글로벌 밈들은 다음과 같습니다.</p>
-                        <ul class="list-disc list-inside space-y-1.5 mt-2 pl-2">
+                        <ul class="list-disc list-inside space-y-2 mt-2 pl-2">
                             <li><strong>드레이크(Drake) 리액션:</strong> 캐나다 래퍼 드레이크의 뮤직비디오 장면을 활용하여, 위쪽은 거절하고 아래쪽은 선호하는 대조 상황을 재치 있게 나타냅니다.</li>
                             <li><strong>두 개의 버튼(Two Buttons):</strong> 두 개의 붉은 버튼을 앞두고 땀 흘리며 고뇌하는 캐릭터로, 선택하기 힘든 모순적인 딜레마를 표현합니다.</li>
                             <li><strong>생각을 바꿔봐(Change My Mind):</strong> 자신의 주장이 적힌 현수막 뒤에 앉아 상대방에게 토론을 제안하며 확고한 주장을 펼칠 때 사용됩니다.</li>
@@ -273,7 +273,7 @@
                     <section class="border-t border-slate-100 dark:border-slate-800/80 pt-5">
                         <h3 class="text-lg font-bold text-text-main dark:text-white mb-2">3. 성공하는 밈의 조건: 왜 어떤 밈은 살아남는가?</h3>
                         <p>매일 수많은 글과 사진이 생성되지만, 대중적으로 바이럴되는 성공한 밈에는 뚜렷한 특징이 있습니다.</p>
-                        <ul class="list-disc list-inside space-y-1.5 mt-2 pl-2">
+                        <ul class="list-disc list-inside space-y-2 mt-2 pl-2">
                             <li><strong>높은 공감대:</strong> 일상적인 직장 생활의 애환이나 감정 등 보편적인 심리 상태를 위트 있게 묘사합니다.</li>
                             <li><strong>변형의 용이성:</strong> 글자 한두 줄이나 이미지만 슬쩍 바꿔 나만의 맞춤 상황으로 재가공하기 쉬워야 합니다.</li>
                             <li><strong>모방의 자발성:</strong> 원작의 맥락을 살리면서도 지속적으로 2차 창작(Remix)이 일어나도록 자극합니다.</li>
@@ -292,11 +292,11 @@
                             <span class="material-symbols-outlined text-primary text-xl">help</span> 5. 자주 묻는 질문 (FAQ)
                         </h3>
                         <div class="space-y-3 text-sm">
-                            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
+                            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
                                 <h4 class="font-bold text-text-main dark:text-white mb-1">Q. 내가 업로드한 사진이나 제작한 밈이 서버에 저장되나요?</h4>
                                 <p class="text-text-muted dark:text-slate-400">아닙니다. 본 밈 생성기는 100% 클라이언트 HTML5 캔버스 기술로 동작하므로, 사용자의 사진은 서버로 전송되지 않고 브라우저 내부에서만 안전하게 렌더링됩니다.</p>
                             </div>
-                            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
+                            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
                                 <h4 class="font-bold text-text-main dark:text-white mb-1">Q. 다운로드한 밈을 상업적이나 SNS에 자유롭게 사용할 수 있나요?</h4>
                                 <p class="text-text-muted dark:text-slate-400">개인 SNS, 커뮤니티 공유 등 비상업적 용도로는 완전히 자유롭게 사용 가능합니다. 단, 유명 인물의 초상권이나 원작 저작권이 있는 템플릿의 경우 영리 목적의 상업적 광고 사용 시 주의가 필요합니다.</p>
                             </div>
@@ -319,7 +319,7 @@
                     <section class="border-t border-slate-100 dark:border-slate-800/80 pt-5">
                         <h3 class="text-lg font-bold text-text-main dark:text-white mb-2">2. 대표적인 인터넷 밈</h3>
                         <p>인터넷이 커지면서 밈은 시각적이고 유머러스한 놀이 문화로 발전했습니다. 세계적으로 가장 상징적인 밈은 다음과 같습니다:</p>
-                        <ul class="list-disc list-inside space-y-1.5 mt-2 pl-2">
+                        <ul class="list-disc list-inside space-y-2 mt-2 pl-2">
                             <li><strong>드레이크 반응:</strong> 드레이크의 뮤직비디오 장면에서 위쪽은 무언가를 거부하고 아래쪽은 받아들이는 구도로, 취향 대비를 표현할 때 널리 쓰입니다.</li>
                             <li><strong>두 개의 버튼:</strong> 두 개의 빨간 버튼 앞에서 식은땀을 흘리는 캐릭터로, 모순된 선택이나 어려운 딜레마를 강조합니다.</li>
                             <li><strong>체인지 마이 마인드:</strong> 논쟁적인 문구가 적힌 팻말 뒤에 앉은 진행자의 사진으로, '내 생각을 바꿔봐'라며 논쟁을 유도합니다.</li>
@@ -329,7 +329,7 @@
                     <section class="border-t border-slate-100 dark:border-slate-800/80 pt-5">
                         <h3 class="text-lg font-bold text-text-main dark:text-white mb-2">3. 성공하는 밈의 해부</h3>
                         <p>매일 수천 개의 웃긴 콘텐츠가 올라오지만 살아남는 것은 몇 개뿐입니다. 성공한 밈은 공통된 특징을 가집니다:</p>
-                        <ul class="list-disc list-inside space-y-1.5 mt-2 pl-2">
+                        <ul class="list-disc list-inside space-y-2 mt-2 pl-2">
                             <li><strong>공감성:</strong> 일상의 피로, 어색함, 설렘처럼 누구나 겪는 경험을 담습니다.</li>
                             <li><strong>단순성:</strong> 몇 줄의 텍스트만 넣으면 되는 명확한 템플릿을 갖습니다.</li>
                             <li><strong>재조합성:</strong> 원본의 알아볼 수 있는 핵심은 유지하면서 변형할 여지를 남깁니다.</li>
@@ -347,7 +347,7 @@
                         <h3 class="text-lg font-bold text-text-main dark:text-white mb-3 flex items-center gap-2">
                             <span class="material-symbols-outlined text-primary text-xl">help</span> 5. 자주 묻는 질문 (FAQ)</h3>
                         <div class="space-y-3 text-sm">
-                            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
+                            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
                                 <h4 class="font-bold text-text-main dark:text-white mb-1">Q. 업로드한 사진이나 생성한 밈이 서버에 저장되나요?</h4>
                                 <p class="text-text-muted dark:text-slate-400">아니요. 밈 생성기는 HTML5 Canvas로 100% 브라우저 안에서 동작하며, 이미지는 외부 서버로 전송되지 않습니다.</p>
                             </div>

@@ -2758,7 +2758,7 @@
                     </div>
                     <div class="overflow-hidden">
                         <div class="font-extrabold text-xs truncate">ToolBox 앱 홈 화면 추가</div>
-                        <div class="text-[11px] text-slate-300 dark:text-slate-600 truncate">설치 용량 0MB • 1초 만에 실행</div>
+                        <div class="text-xs text-slate-300 dark:text-slate-600 truncate">설치 용량 0MB • 1초 만에 실행</div>
                     </div>
                 </div>
                 <div class="flex items-center gap-1 shrink-0">

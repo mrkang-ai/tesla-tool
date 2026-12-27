@@ -78,12 +78,12 @@
                     <!-- Image Container (Col 6) - Giant photo for strong visual impact -->
                     <div class="md:col-span-6 relative h-80 md:h-[480px]">
                         <img id="result-image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="추천 메뉴" class="w-full h-full object-cover">
-                        <span id="result-category" class="absolute top-5 left-5 bg-primary text-white text-sm font-bold px-3 py-1.5 rounded-full shadow-md">한식</span>
+                        <span id="result-category" class="absolute top-5 left-5 bg-primary text-white text-sm font-bold px-3 py-2 rounded-full shadow-md">한식</span>
                     </div>
                     <!-- Info Container (Col 6) - Premium spacing -->
                     <div class="md:col-span-6 p-6 md:p-10 flex flex-col justify-between">
                         <div>
-                            <span class="text-sm font-extrabold text-primary tracking-widest uppercase bg-sky-50 dark:bg-sky-950/40 px-2.5 py-1.5 rounded-md" data-lang-ko="오늘의 추천 메뉴" data-lang-en="TODAY'S CHOICE">오늘의 추천 메뉴</span>
+                            <span class="text-sm font-extrabold text-primary tracking-widest uppercase bg-sky-50 dark:bg-sky-950/40 px-3 py-2 rounded-md" data-lang-ko="오늘의 추천 메뉴" data-lang-en="TODAY'S CHOICE">오늘의 추천 메뉴</span>
                             <h3 id="result-name" class="mt-4 text-4xl font-black text-text-main dark:text-white leading-tight"></h3>
                             <p id="result-description" class="mt-4 text-[15px] text-text-muted dark:text-slate-400 leading-relaxed font-medium italic"></p>
                         </div>
@@ -134,19 +134,19 @@
                     <p class="text-sm text-text-muted dark:text-slate-400 text-center mb-6" data-lang-ko="오늘 추천받은 메뉴로 식단표를 구성해 보세요. 카드를 드래그하거나 탭하여 식단 순서를 변경할 수 있습니다." data-lang-en="Build your weekly menu with recommended dishes. Drag or click cards to swap their positions.">오늘 추천받은 메뉴로 식단표를 구성해 보세요. 카드를 드래그하거나 탭하여 식단 순서를 변경할 수 있습니다.</p>
 
                     <div class="flex flex-wrap justify-center gap-4 mb-8">
-                        <button id="auto-fill-btn" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-sm font-bold rounded-xl shadow-md hover:shadow-indigo-100 dark:hover:shadow-none transition-all flex items-center gap-1.5">
+                        <button id="auto-fill-btn" class="px-5 py-3 bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-sm font-bold rounded-xl shadow-md hover:shadow-indigo-100 dark:hover:shadow-none transition-all flex items-center gap-2">
                             <span class="material-symbols-outlined text-lg">auto_awesome</span>
                             <span data-lang-ko="식단 전체 자동 구성" data-lang-en="Auto-Generate Week">식단 전체 자동 구성</span>
                         </button>
-                        <button id="download-txt-btn" class="px-5 py-2.5 bg-sky-600 hover:bg-sky-700 active:scale-95 text-white text-sm font-bold rounded-xl shadow-md hover:shadow-sky-100 dark:hover:shadow-none transition-all flex items-center gap-1.5">
+                        <button id="download-txt-btn" class="px-5 py-3 bg-sky-600 hover:bg-sky-700 active:scale-95 text-white text-sm font-bold rounded-xl shadow-md hover:shadow-sky-100 dark:hover:shadow-none transition-all flex items-center gap-2">
                             <span class="material-symbols-outlined text-lg">download</span>
                             <span data-lang-ko="텍스트 다운로드" data-lang-en="Download TXT">텍스트 다운로드</span>
                         </button>
-                        <button id="download-png-btn" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-sm font-bold rounded-xl shadow-md hover:shadow-emerald-100 dark:hover:shadow-none transition-all flex items-center gap-1.5">
+                        <button id="download-png-btn" class="px-5 py-3 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-sm font-bold rounded-xl shadow-md hover:shadow-emerald-100 dark:hover:shadow-none transition-all flex items-center gap-2">
                             <span class="material-symbols-outlined text-lg">image</span>
                             <span data-lang-ko="이미지 다운로드" data-lang-en="Download PNG">이미지 다운로드</span>
                         </button>
-                        <button id="clear-planner-btn" class="px-5 py-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-950/30 dark:hover:text-red-400 text-text-main dark:text-white text-sm font-semibold rounded-xl border border-slate-200/60 dark:border-slate-800 active:scale-95 transition-all flex items-center gap-1.5">
+                        <button id="clear-planner-btn" class="px-5 py-3 bg-slate-100 dark:bg-slate-800 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-950/30 dark:hover:text-red-400 text-text-main dark:text-white text-sm font-semibold rounded-xl border border-slate-200/60 dark:border-slate-800 active:scale-95 transition-all flex items-center gap-2">
                             <span class="material-symbols-outlined text-lg">delete_sweep</span>
                             <span data-lang-ko="식단표 전체 초기화" data-lang-en="Reset Planner">식단표 전체 초기화</span>
                         </button>
@@ -166,7 +166,7 @@
                     <h3 class="text-lg md:text-xl font-extrabold text-text-main dark:text-white" data-lang-ko="하루 35,000번의 선택: 결정 피로와 인지 부하 극복법" data-lang-en="Overcoming Decision Fatigue: Cognitive Science of Daily Choices">하루 35,000번의 선택: 결정 피로와 인지 부하 극복법</h3>
                     <p class="text-sm md:text-sm text-text-muted dark:text-slate-300" data-lang-ko="메뉴 하나 고르는 데 왜 이렇게 머리가 아플까요? 로이 바우마이스터 교수의 결정 피로 이론과 인지적 외주화의 심리학을 만나보세요." data-lang-en="Learn the cognitive science behind why choosing lunch drains your willpower and how cognitive offloading can help.">메뉴 하나 고르는 데 왜 이렇게 머리가 아플까요? 로이 바우마이스터 교수의 결정 피로 이론과 인지적 외주화의 심리학을 만나보세요.</p>
                 </div>
-                <a href="/guides/decision-making-tools.html" class="flex-shrink-0 px-6 py-3 rounded-xl bg-primary hover:bg-primary-hover text-white font-bold text-sm shadow-md transition-all flex items-center gap-1.5 whitespace-nowrap">
+                <a href="/guides/decision-making-tools.html" class="flex-shrink-0 px-6 py-3 rounded-xl bg-primary hover:bg-primary-hover text-white font-bold text-sm shadow-md transition-all flex items-center gap-2 whitespace-nowrap">
                     <span data-lang-ko="심층 가이드 읽기" data-lang-en="Read Full Guide">심층 가이드 읽기</span>
                     <span class="material-symbols-outlined text-base">arrow_forward</span>
                 </a>
@@ -196,11 +196,11 @@
                         
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4 text-sm">
                             <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
-                                <h4 class="font-bold text-text-main dark:text-white mb-1.5"><span class="mi" aria-hidden="true">rice_bowl</span> 복합 탄수화물과 혈당 스파이크 예방</h4>
+                                <h4 class="font-bold text-text-main dark:text-white mb-2"><span class="mi" aria-hidden="true">rice_bowl</span> 복합 탄수화물과 혈당 스파이크 예방</h4>
                                 <p>정제 탄수화물(흰 쌀밥, 밀가루 면, 빵) 위주의 단일 메뉴는 급격한 인슐린 분비를 촉진하여 식후 1~2시간 뒤 극심한 식곤증(Postprandial Somnolence)을 유발합니다. 잡곡밥, 메밀면, 채소가 곁들여진 복합 탄수화물 위주의 메뉴를 선택하면 안정적인 집중력을 유지할 수 있습니다.</p>
                             </div>
                             <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
-                                <h4 class="font-bold text-text-main dark:text-white mb-1.5"><span class="mi" aria-hidden="true">restaurant</span> 양질의 단백질 확보</h4>
+                                <h4 class="font-bold text-text-main dark:text-white mb-2"><span class="mi" aria-hidden="true">restaurant</span> 양질의 단백질 확보</h4>
                                 <p>단백질은 포만감 호르몬인 펩타이드 YY를 분비시켜 오후 간식의 유혹을 차단합니다. 찌개나 덮밥을 고르더라도 두부, 닭가슴살, 달걀, 생선구이 등 1끼당 최소 20~30g의 단백질 공급원이 포함된 메뉴를 선택하는 것이 좋습니다.</p>
                             </div>
                         </div>

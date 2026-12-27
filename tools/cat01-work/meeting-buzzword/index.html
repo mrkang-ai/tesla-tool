@@ -103,7 +103,7 @@
             <!-- Left: Text Input & Sample Presets -->
             <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl flex flex-col gap-4">
                 <div class="flex items-center justify-between">
-                    <label class="text-sm font-black text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
+                    <label class="text-sm font-black text-slate-700 dark:text-slate-300 flex items-center gap-2">
                         <span class="material-symbols-outlined text-primary text-base">notes</span>
                         <span>회의 메모 / 녹취록 텍스트</span>
                     </label>
@@ -112,7 +112,7 @@
 
                 <textarea id="meeting-text" rows="10" class="w-full p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm leading-relaxed focus:ring-2 focus:ring-primary focus:outline-none" placeholder="회의 내용이나 메모를 여기에 붙여넣으세요...">오늘 미팅에서는 이번 Q3 아젠다를 중심으로 각 팀 R&R을 싱크 맞추는 작업을 진행했습니다. 김대리님이 가져오신 인사이트를 바탕으로 마케팅 퍼널을 딥다이브 해보니 고객 여정의 바운더리가 모호하다는 블락커가 발견되었습니다. 다음 주 킥오프 전까지 프로덕트팀과 캐치업하여 얼라인을 다시 맞추고, 비즈니스 밸류를 레버리지할 수 있는 피벗 플랜을 팔로업해 주시기 바랍니다.</textarea>
 
-                <button id="analyze-btn" class="w-full py-3.5 rounded-2xl bg-primary hover:bg-primary-hover active:scale-95 text-white font-black text-sm sm:text-sm shadow-md shadow-sky-500/20 cursor-pointer flex items-center justify-center gap-2 transition-all">
+                <button id="analyze-btn" class="w-full py-4 rounded-2xl bg-primary hover:bg-primary-hover active:scale-95 text-white font-black text-sm sm:text-sm shadow-md shadow-sky-500/20 cursor-pointer flex items-center justify-center gap-2 transition-all">
                     <span class="material-symbols-outlined text-base">insights</span>
                     <span>회의 영혼 탈곡 분석 시작</span>
                 </button>
@@ -145,7 +145,7 @@
                         <span class="material-symbols-outlined text-sm">check_circle</span>
                         <span>실제 해야 할 일 3줄 요약 (Action Items)</span>
                     </span>
-                    <ul id="action-items" class="text-sm text-slate-700 dark:text-slate-300 space-y-1.5 list-disc pl-4 leading-relaxed">
+                    <ul id="action-items" class="text-sm text-slate-700 dark:text-slate-300 space-y-2 list-disc pl-4 leading-relaxed">
                         <!-- Populated by JS -->
                     </ul>
                 </div>

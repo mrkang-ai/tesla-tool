@@ -301,7 +301,7 @@
   <main class="flex-grow container-tool py-8 sm:py-12 flex flex-col items-center">
     <!-- Title Header -->
     <div class="text-center mb-6 max-w-xl">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-cyan-900/40 text-cyan-300 text-sm font-semibold mb-3 border border-cyan-800 shadow-sm">
+      <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-cyan-900/40 text-cyan-300 text-sm font-semibold mb-3 border border-cyan-800 shadow-sm">
         <i class="fa-solid fa-circle-dot animate-pulse text-cyan-400"></i>
         <span>ASMR 스트레스 해소 토이</span>
       </div>
@@ -314,15 +314,15 @@
     </div>
 
     <!-- Status & Stats Bar -->
-    <div class="w-full max-w-3xl flex flex-wrap justify-between items-center gap-3 mb-4 px-3 py-2.5 bg-white dark:bg-slate-800/80 backdrop-blur-md rounded-2xl border border-slate-200 dark:border-slate-700/80 shadow-md">
+    <div class="w-full max-w-3xl flex flex-wrap justify-between items-center gap-3 mb-4 px-3 py-3 bg-white dark:bg-slate-800/80 backdrop-blur-md rounded-2xl border border-slate-200 dark:border-slate-700/80 shadow-md">
       <div class="flex items-center gap-4 text-xs sm:text-sm font-bold">
-        <div class="text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
+        <div class="text-slate-700 dark:text-slate-300 flex items-center gap-2">
           <i class="fa-solid fa-soap text-cyan-400"></i>
           <span>터뜨린 뽁뽁이:</span>
           <span id="popCounter" class="text-lg sm:text-xl font-mono font-black text-cyan-300">0</span>
           <span>개</span>
         </div>
-        <div class="text-emerald-400 flex items-center gap-1.5">
+        <div class="text-emerald-400 flex items-center gap-2">
           <i class="fa-solid fa-heart-pulse text-emerald-400"></i>
           <span>스트레스:</span>
           <span id="stressDisplay" class="font-mono font-bold">-0%</span>
@@ -331,47 +331,47 @@
 
       <div class="flex items-center gap-2">
         <!-- Combo badge -->
-        <div id="comboDisplay" class="transition-all duration-200 text-xs sm:text-sm font-black text-amber-300 bg-amber-950/60 border border-amber-500/40 px-2.5 py-0.5 rounded-full opacity-0 scale-90">
+        <div id="comboDisplay" class="transition-all duration-200 text-xs sm:text-sm font-black text-amber-300 bg-amber-950/60 border border-amber-500/40 px-3 py-1 rounded-full opacity-0 scale-90">
           <span class="mi" aria-hidden="true">local_fire_department</span> 0 COMBO!
         </div>
         <!-- Reset button -->
-        <button id="resetBubblesBtn" class="px-3 py-1.5 bg-cyan-700 hover:bg-cyan-600 text-white rounded-xl text-xs sm:text-sm font-bold transition-all shadow-sm flex items-center gap-1 active:scale-95">
+        <button id="resetBubblesBtn" class="px-3 py-2 bg-cyan-700 hover:bg-cyan-600 text-white rounded-xl text-xs sm:text-sm font-bold transition-all shadow-sm flex items-center gap-1 active:scale-95">
           <i class="fa-solid fa-rotate-right"></i> 새 시트 채우기
         </button>
       </div>
     </div>
 
     <!-- Controls Panel -->
-    <div class="w-full max-w-3xl mb-5 p-3.5 bg-slate-50 dark:bg-slate-800/60 backdrop-blur-md rounded-2xl border border-slate-700/60 shadow-sm flex flex-col gap-3">
+    <div class="w-full max-w-3xl mb-5 p-4 bg-slate-50 dark:bg-slate-800/60 backdrop-blur-md rounded-2xl border border-slate-700/60 shadow-sm flex flex-col gap-3">
       <!-- Row 1: Themes & Sizes -->
       <div class="flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
         <!-- Themes -->
-        <div class="flex items-center gap-1.5 flex-wrap">
+        <div class="flex items-center gap-2 flex-wrap">
           <span class="text-slate-600 dark:text-slate-400 font-bold text-xs"><i class="fa-solid fa-palette mr-1 text-cyan-400"></i>테마:</span>
-          <button data-bubble-theme="classic" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-700 text-cyan-300 ring-2 ring-cyan-400 transition-all flex items-center gap-1">
+          <button data-bubble-theme="classic" class="px-3 py-1 rounded-lg text-xs font-semibold bg-slate-700 text-cyan-300 ring-2 ring-cyan-400 transition-all flex items-center gap-1">
             <i class="fa-solid fa-box-open text-amber-300"></i> <span>클래식 비닐</span>
           </button>
-          <button data-bubble-theme="candy" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-700 transition-all flex items-center gap-1">
+          <button data-bubble-theme="candy" class="px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-700 transition-all flex items-center gap-1">
             <i class="fa-solid fa-cookie-bite text-pink-300"></i> <span>캔디 파스텔</span>
           </button>
-          <button data-bubble-theme="neon" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-700 transition-all flex items-center gap-1">
+          <button data-bubble-theme="neon" class="px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-700 transition-all flex items-center gap-1">
             <i class="fa-solid fa-bolt text-cyan-300"></i> <span>사이버 네온</span>
           </button>
-          <button data-bubble-theme="pink" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-700 transition-all flex items-center gap-1">
+          <button data-bubble-theme="pink" class="px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-700 transition-all flex items-center gap-1">
             <i class="fa-solid fa-heart text-rose-400"></i> <span>스위트 핑크</span>
           </button>
         </div>
 
         <!-- Size -->
-        <div class="flex items-center gap-1.5">
+        <div class="flex items-center gap-2">
           <span class="text-slate-600 dark:text-slate-400 font-bold text-xs"><i class="fa-solid fa-up-right-and-down-left-from-center mr-1 text-sky-400"></i>크기:</span>
-          <button data-bubble-size="mini" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-700 transition-all">
+          <button data-bubble-size="mini" class="px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-700 transition-all">
             소형(84)
           </button>
-          <button data-bubble-size="standard" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-cyan-600 text-white transition-all">
+          <button data-bubble-size="standard" class="px-3 py-1 rounded-lg text-xs font-semibold bg-cyan-600 text-white transition-all">
             표준(54)
           </button>
-          <button data-bubble-size="jumbo" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-700 transition-all">
+          <button data-bubble-size="jumbo" class="px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-700 transition-all">
             대왕(24)
           </button>
         </div>
@@ -380,33 +380,33 @@
       <!-- Row 2: Sounds, Drag Mode, Volume -->
       <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-700/50 text-xs sm:text-sm">
         <!-- Sound Modes -->
-        <div class="flex items-center gap-1.5 flex-wrap">
+        <div class="flex items-center gap-2 flex-wrap">
           <span class="text-slate-600 dark:text-slate-400 font-bold text-xs"><i class="fa-solid fa-volume-high mr-1 text-emerald-400"></i>사운드:</span>
-          <button data-sound-mode="real" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-cyan-600 text-white transition-all">
+          <button data-sound-mode="real" class="px-3 py-1 rounded-lg text-xs font-semibold bg-cyan-600 text-white transition-all">
             리얼 에어캡
           </button>
-          <button data-sound-mode="crystal" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-700 transition-all">
+          <button data-sound-mode="crystal" class="px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-700 transition-all">
             크리스탈 팝
           </button>
-          <button data-sound-mode="squeak" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-700 transition-all">
+          <button data-sound-mode="squeak" class="px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-700 transition-all">
             고무 뾱뾱이
           </button>
         </div>
 
         <!-- Right actions -->
-        <div class="flex items-center gap-2.5 flex-wrap">
+        <div class="flex items-center gap-3 flex-wrap">
           <!-- Drag / Swipe toggle -->
-          <button id="dragToggle" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-cyan-600 text-white transition-all flex items-center gap-1" title="손가락이나 마우스로 문지르면 연속으로 터집니다">
+          <button id="dragToggle" class="px-3 py-1 rounded-lg text-xs font-bold bg-cyan-600 text-white transition-all flex items-center gap-1" title="손가락이나 마우스로 문지르면 연속으로 터집니다">
             <i class="fa-solid fa-hand-pointer"></i> <span>연속 스와이프</span>
           </button>
 
           <!-- Pop All -->
-          <button id="popAllBtn" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-900/60 hover:bg-rose-800 text-rose-300 border border-rose-700/60 transition-all flex items-center gap-1">
+          <button id="popAllBtn" class="px-3 py-1 rounded-lg text-xs font-bold bg-rose-900/60 hover:bg-rose-800 text-rose-300 border border-rose-700/60 transition-all flex items-center gap-1">
             <i class="fa-solid fa-burst"></i> <span>전체 팡!</span>
           </button>
 
           <!-- Volume & Mute -->
-          <div class="flex items-center gap-1.5 bg-slate-50 dark:bg-slate-900/60 px-2 py-0.5 rounded-lg border border-slate-200 dark:border-slate-700">
+          <div class="flex items-center gap-2 bg-slate-50 dark:bg-slate-900/60 px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700">
             <button id="muteBtn" class="text-slate-700 dark:text-slate-300 hover:text-white transition-colors" title="음소거 토글">
               <i class="fa-solid fa-volume-high text-cyan-300"></i>
             </button>
@@ -419,9 +419,9 @@
     <!-- Bubble Board Container -->
     <div class="w-full max-w-3xl">
       <div id="bubbleBoard" class="bubble-board w-full rounded-3xl p-5 sm:p-7 shadow-2xl theme-classic">
-        <div id="bubbleGrid" class="grid grid-cols-6 sm:grid-cols-9 gap-2.5 sm:gap-3.5 justify-items-center items-center py-2"></div>
+        <div id="bubbleGrid" class="grid grid-cols-6 sm:grid-cols-9 gap-3 sm:gap-4 justify-items-center items-center py-2"></div>
       </div>
-      <div class="text-center text-xs text-slate-500 mt-2.5">
+      <div class="text-center text-xs text-slate-500 mt-3">
         <span class="mi" aria-hidden="true">lightbulb</span> 팁: 마우스를 누른 채로 슥 긁거나 모바일에서 손가락으로 스와이프하면 시원하게 연속으로 터집니다!
       </div>
     </div>

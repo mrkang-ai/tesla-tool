@@ -65,7 +65,7 @@
                 <!-- Preset Row -->
                 <div class="mb-8">
                     <h2 class="text-sm font-extrabold text-text-muted dark:text-slate-400 uppercase tracking-widest mb-3" data-lang-ko=" 빠른 내기 프리셋" data-lang-en=" QUICK BET PRESETS"><span class="mi" aria-hidden="true">bolt</span> 빠른 내기 프리셋</h2>
-                    <div class="flex flex-wrap gap-2.5">
+                    <div class="flex flex-wrap gap-3">
                         <button type="button" id="preset-coffee" class="px-4 py-2 bg-slate-50 hover:bg-sky-50 dark:bg-slate-900/40 dark:hover:bg-slate-800 border border-slate-200/60 dark:border-slate-800 text-sm font-bold rounded-xl transition-all flex items-center gap-1 cursor-pointer">
                             <span><span class="mi" aria-hidden="true">local_cafe</span></span>
                             <span data-lang-ko="커피 내기" data-lang-en="Coffee Bet">커피 내기</span>
@@ -83,7 +83,7 @@
 
                 <!-- Number of Participants Adjuster -->
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center border-t border-slate-100 dark:border-slate-800/80 pt-6 mb-6">
-                    <div class="flex flex-col gap-1.5 col-span-1">
+                    <div class="flex flex-col gap-2 col-span-1">
                         <label class="text-sm font-extrabold text-text-main dark:text-white" data-lang-ko="참가 인원 설정" data-lang-en="Number of Participants">참가 인원 설정</label>
                         <p class="text-sm text-text-muted" data-lang-ko="2명에서 최대 12명까지 가능합니다." data-lang-en="Supports 2 to 12 participants.">2명에서 최대 12명까지 가능합니다.</p>
                     </div>
@@ -98,7 +98,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8 border-t border-slate-100 dark:border-slate-800/80 pt-6">
                     <!-- Participant Names -->
                     <div>
-                        <h3 class="text-md font-extrabold text-text-main dark:text-white mb-4 flex items-center gap-1.5">
+                        <h3 class="text-md font-extrabold text-text-main dark:text-white mb-4 flex items-center gap-2">
                             <span class="material-symbols-outlined text-primary text-xl">groups</span>
                             <span data-lang-ko="참가자 이름 입력" data-lang-en="Participant Names">참가자 이름 입력</span>
                         </h3>
@@ -109,7 +109,7 @@
 
                     <!-- Match Results -->
                     <div>
-                        <h3 class="text-md font-extrabold text-text-main dark:text-white mb-4 flex items-center gap-1.5">
+                        <h3 class="text-md font-extrabold text-text-main dark:text-white mb-4 flex items-center gap-2">
                             <span class="material-symbols-outlined text-emerald-500 text-xl">emoji_events</span>
                             <span data-lang-ko="대결 결과 (벌칙) 입력" data-lang-en="Match Outcomes (Penalties)">대결 결과 (벌칙) 입력</span>
                         </h3>
@@ -129,7 +129,7 @@
             <!-- SECTION 2: Active Game Area -->
             <section id="game-container" style="display: none;" class="w-full flex flex-col items-center">
                 <!-- Hint Banner -->
-                <div class="w-full max-w-[1200px] bg-sky-50/50 dark:bg-slate-900/30 border border-sky-100/50 dark:border-slate-800/60 p-4 rounded-2xl mb-6 text-center text-sm font-semibold flex flex-col gap-1.5 items-center justify-center">
+                <div class="w-full max-w-[1200px] bg-sky-50/50 dark:bg-slate-900/30 border border-sky-100/50 dark:border-slate-800/60 p-4 rounded-2xl mb-6 text-center text-sm font-semibold flex flex-col gap-2 items-center justify-center">
                     <div class="flex items-center gap-2">
                         <span class="material-symbols-outlined text-primary text-lg">info</span>
                         <span data-lang-ko="사다리 상단의 동그란 참가자 버튼을 직접 클릭하면 개별 경로만 탐색합니다." data-lang-en="Click the circular player button at the top of the canvas to run their path individually.">사다리 상단의 동그란 참가자 버튼을 직접 클릭하면 개별 경로만 탐색합니다.</span>
@@ -147,7 +147,7 @@
 
                 <!-- Results Display Panel -->
                 <div id="result-panel" class="w-full max-w-[1200px] bg-card-bg-light dark:bg-card-bg-dark border border-slate-100 dark:border-slate-800/80 rounded-3xl p-6 shadow-xl mt-6 hidden">
-                    <h3 class="text-lg font-extrabold text-text-main dark:text-white mb-4 flex items-center gap-1.5">
+                    <h3 class="text-lg font-extrabold text-text-main dark:text-white mb-4 flex items-center gap-2">
                         <span class="material-symbols-outlined text-primary text-xl">fact_check</span>
                         <span data-lang-ko=" 대결 매칭 결과 요약" data-lang-en=" Match Results Summary"><span class="mi" aria-hidden="true">track_changes</span> 대결 매칭 결과 요약</span>
                     </h3>
@@ -158,15 +158,15 @@
 
                 <!-- Game Action Buttons -->
                 <div class="mt-8 flex flex-wrap justify-center gap-4">
-                    <button id="run-all-btn" class="flex items-center justify-center gap-1.5 rounded-2xl h-12 px-6 bg-emerald-500 text-white font-extrabold hover:bg-emerald-600 active:scale-95 shadow-md transition-all cursor-pointer">
+                    <button id="run-all-btn" class="flex items-center justify-center gap-2 rounded-2xl h-12 px-6 bg-emerald-500 text-white font-extrabold hover:bg-emerald-600 active:scale-95 shadow-md transition-all cursor-pointer">
                         <span class="material-symbols-outlined">double_arrow</span>
                         <span data-lang-ko="전체 사다리 타기 " data-lang-en="Run All Paths ">전체 사다리 타기 <span class="mi" aria-hidden="true">rocket_launch</span></span>
                     </button>
-                    <button id="toggle-rungs" class="flex items-center justify-center gap-1.5 rounded-2xl h-12 px-6 bg-slate-100 dark:bg-slate-850 hover:bg-slate-200 dark:hover:bg-slate-800 text-text-main dark:text-white font-extrabold active:scale-95 transition-all cursor-pointer border border-slate-200/40 dark:border-slate-800">
+                    <button id="toggle-rungs" class="flex items-center justify-center gap-2 rounded-2xl h-12 px-6 bg-slate-100 dark:bg-slate-850 hover:bg-slate-200 dark:hover:bg-slate-800 text-text-main dark:text-white font-extrabold active:scale-95 transition-all cursor-pointer border border-slate-200/40 dark:border-slate-800">
                         <span class="material-symbols-outlined text-base">visibility</span>
                         <span>사다리 보이기</span>
                     </button>
-                    <button id="reset-game" class="flex items-center justify-center gap-1.5 rounded-2xl h-12 px-6 bg-slate-500 hover:bg-slate-600 text-white font-extrabold active:scale-95 transition-all cursor-pointer">
+                    <button id="reset-game" class="flex items-center justify-center gap-2 rounded-2xl h-12 px-6 bg-slate-500 hover:bg-slate-600 text-white font-extrabold active:scale-95 transition-all cursor-pointer">
                         <span class="material-symbols-outlined text-base">settings_backup_restore</span>
                         <span data-lang-ko="사다리 재설정" data-lang-en="Reset Ladder">사다리 재설정</span>
                     </button>
@@ -180,7 +180,7 @@
                     <h3 class="text-lg md:text-xl font-extrabold text-text-main dark:text-white" data-lang-ko="사다리타기의 수학: 대칭군(Symmetric Group)과 치환 함수 증명" data-lang-en="Mathematics of Amidakuji: Symmetric Groups & Permutations">사다리타기의 수학: 대칭군(Symmetric Group)과 치환 함수 증명</h3>
                     <p class="text-sm md:text-sm text-text-muted dark:text-slate-300" data-lang-ko="사다리 게임이 언제나 1대1 전단사 함수를 만족하는 수학적 증명과 무작위 보폭(Random Walk)의 확률 편향을 상세히 확인하세요." data-lang-en="Explore the algebraic proof of bijective permutation mappings and how horizontal rungs create binomial probability distributions.">사다리 게임이 언제나 1대1 전단사 함수를 만족하는 수학적 증명과 무작위 보폭(Random Walk)의 확률 편향을 상세히 확인하세요.</p>
                 </div>
-                <a href="/guides/game-theory-and-psychology.html" class="flex-shrink-0 px-6 py-3 rounded-xl bg-primary hover:bg-primary-hover text-white font-bold text-sm shadow-md transition-all flex items-center gap-1.5 whitespace-nowrap">
+                <a href="/guides/game-theory-and-psychology.html" class="flex-shrink-0 px-6 py-3 rounded-xl bg-primary hover:bg-primary-hover text-white font-bold text-sm shadow-md transition-all flex items-center gap-2 whitespace-nowrap">
                     <span data-lang-ko="심층 가이드 읽기" data-lang-en="Read Full Guide">심층 가이드 읽기</span>
                     <span class="material-symbols-outlined text-base">arrow_forward</span>
                 </a>
@@ -222,11 +222,11 @@
                                 <span class="material-symbols-outlined text-primary text-xl">help</span> 4. 자주 묻는 질문 (FAQ)
                             </h3>
                             <div class="space-y-3 text-sm">
-                                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
+                                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
                                     <h4 class="font-bold text-text-main dark:text-white mb-1">Q. 두 사람이 같은 결과 슬롯에 도착하는 일이 발생할 수 있나요?</h4>
                                     <p class="text-text-muted dark:text-slate-400">수학적으로 절대 불가능합니다. 각 가로선은 인접한 두 수직선의 위치를 교환하는 대칭군 호환(Transposition)으로 작용하므로, 아무리 복잡한 사다리라도 출발지와 도착지는 항상 1대1 전단사 함수(Bijective Mapping)를 이룹니다.</p>
                                 </div>
-                                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
+                                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
                                     <h4 class="font-bold text-text-main dark:text-white mb-1">Q. 사다리를 가장 공평하게 만들려면 가로줄을 몇 개나 두어야 하나요?</h4>
                                     <p class="text-text-muted dark:text-slate-400">참가자가 N명일 때 수직 강하 편향을 최소화하고 모든 참가자가 모든 결과 칸에 균등한 확률로 도달하려면, 가로선의 개수가 최소 O(N²) 이상 충분히 촘촘하게 배치되어야 합니다.</p>
                                 </div>
@@ -267,7 +267,7 @@
                             <h3 class="text-lg font-bold text-text-main dark:text-white mb-3 flex items-center gap-2">
                                 <span class="material-symbols-outlined text-primary text-xl">help</span> 4. 자주 묻는 질문 (FAQ)</h3>
                             <div class="space-y-3 text-sm">
-                                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
+                                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
                                     <h4 class="font-bold text-text-main dark:text-white mb-1">Q. 두 사람이 같은 결과에 걸릴 수 있나요?</h4>
                                     <p class="text-text-muted dark:text-slate-400">아니요. 수학적으로 발판은 대칭군의 인접 교환이므로 어떤 배치도 엄격한 전단사(1:1) 대응이 됩니다.</p>
                                 </div>

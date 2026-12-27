@@ -106,9 +106,9 @@
                 <span class="text-sm font-bold tracking-widest text-sky-400 uppercase bg-sky-950/60 px-3 py-1 rounded-full border border-sky-500/30">
                     ⏱ 자유를 향한 칼퇴 카운트다운
                 </span>
-                <div class="flex items-center gap-1.5 text-sm text-slate-400">
+                <div class="flex items-center gap-2 text-sm text-slate-400">
                     <span>목표 시각:</span>
-                    <input type="time" id="target-time" value="18:00" class="bg-slate-800 text-white px-2 py-0.5 rounded border border-slate-600 font-mono font-bold text-sm focus:outline-none">
+                    <input type="time" id="target-time" value="18:00" class="bg-slate-800 text-white px-2 py-1 rounded border border-slate-600 font-mono font-bold text-sm focus:outline-none">
                 </div>
             </div>
 
@@ -136,7 +136,7 @@
             </div>
 
             <!-- Progress Bar -->
-            <div class="w-full  flex flex-col gap-1.5 mt-2">
+            <div class="w-full  flex flex-col gap-2 mt-2">
                 <div class="flex justify-between text-sm text-slate-400">
                     <span>오늘 근무 진행률</span>
                     <span id="work-pct" class="font-bold text-sky-400">0%</span>
@@ -156,7 +156,7 @@
                         <span class="material-symbols-outlined text-rose-500">directions_run</span>
                         <span>칼퇴 비상 핑계 생성기</span>
                     </h3>
-                    <button id="gen-excuse-btn" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 active:scale-95 text-white text-sm font-bold transition-all flex items-center gap-1 cursor-pointer">
+                    <button id="gen-excuse-btn" class="px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 active:scale-95 text-white text-sm font-bold transition-all flex items-center gap-1 cursor-pointer">
                         <span class="material-symbols-outlined text-sm">casino</span>
                         <span>새 핑계 뽑기</span>
                     </button>
@@ -174,12 +174,12 @@
 
                     <div class="flex items-center justify-between text-sm text-slate-500">
                         <span id="excuse-title" class="font-bold text-rose-600 dark:text-rose-400"><span class="mi" aria-hidden="true">emergency</span> 정형외과 도수치료 예약</span>
-                        <div class="flex items-center gap-2.5">
-                            <button type="button" id="share-excuse-btn" class="text-sm font-bold text-sky-600 dark:text-sky-400 hover:underline flex items-center gap-0.5 cursor-pointer" title="비상 탈출 알리바이 카드 공유">
+                        <div class="flex items-center gap-3">
+                            <button type="button" id="share-excuse-btn" class="text-sm font-bold text-sky-600 dark:text-sky-400 hover:underline flex items-center gap-1 cursor-pointer" title="비상 탈출 알리바이 카드 공유">
                                 <span><span class="mi" aria-hidden="true">photo_camera</span></span>
                                 <span>카드 공유</span>
                             </button>
-                            <button type="button" id="copy-excuse-btn" class="text-sm font-bold text-primary hover:underline flex items-center gap-0.5 cursor-pointer">
+                            <button type="button" id="copy-excuse-btn" class="text-sm font-bold text-primary hover:underline flex items-center gap-1 cursor-pointer">
                                 <span class="material-symbols-outlined text-sm">content_copy</span>
                                 <span>멘트 복사</span>
                             </button>
@@ -206,11 +206,11 @@
                 <div class="flex flex-col gap-3">
                     <div class="flex items-center gap-3">
                         <label class="text-sm font-bold text-slate-500 whitespace-nowrap">가짜 발신자명:</label>
-                        <input type="text" id="fake-caller-name" value="어머니 (긴급)" class="w-full px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold">
+                        <input type="text" id="fake-caller-name" value="어머니 (긴급)" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold">
                     </div>
                     <div class="flex items-center gap-3">
                         <label class="text-sm font-bold text-slate-500 whitespace-nowrap">지연 대기 시간:</label>
-                        <select id="call-delay" class="w-full px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold">
+                        <select id="call-delay" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold">
                             <option value="3">3초 뒤 전화 걸려오기</option>
                             <option value="5">5초 뒤 전화 걸려오기</option>
                             <option value="10">10초 뒤 전화 걸려오기</option>
