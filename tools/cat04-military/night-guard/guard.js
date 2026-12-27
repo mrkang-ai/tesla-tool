@@ -6,12 +6,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const shiftTbody = document.getElementById('shiftTbody');
 
   const slots = [
-    { num: "1초번", time: "22:00 ~ 23:30", tier: "꿀", color: "text-emerald-400" },
+    { num: "1초번", time: "22:00 ~ 23:30", tier: "꿀", color: "text-emerald-700 dark:text-emerald-400" },
     { num: "2초번", time: "23:30 ~ 01:00", tier: "보통", color: "text-blue-400" },
     { num: "3초번 (헬)", time: "01:00 ~ 02:30", tier: "극악", color: "text-rose-400" },
     { num: "4초번 (헬)", time: "02:30 ~ 04:00", tier: "지옥", color: "text-rose-500" },
     { num: "5초번", time: "04:00 ~ 05:30", tier: "피곤", color: "text-amber-400" },
-    { num: "말번", time: "05:30 ~ 06:30", tier: "꿀", color: "text-emerald-400" }
+    { num: "말번", time: "05:30 ~ 06:30", tier: "꿀", color: "text-emerald-700 dark:text-emerald-400" }
   ];
 
   function shuffle(arr) {
@@ -36,9 +36,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const person = shuffled[idx % shuffled.length];
       return `
         <tr class="hover:bg-slate-700/30">
-          <td class="py-2.5 px-3 font-bold text-slate-300">${s.num}</td>
-          <td class="py-2.5 px-3 text-slate-400">${s.time}</td>
-          <td class="py-2.5 px-3 font-bold text-indigo-300">${person}</td>
+          <td class="py-2.5 px-3 font-bold text-slate-700 dark:text-slate-300">${s.num}</td>
+          <td class="py-2.5 px-3 text-slate-600 dark:text-slate-400">${s.time}</td>
+          <td class="py-2.5 px-3 font-bold text-indigo-700 dark:text-indigo-300">${person}</td>
           <td class="py-2.5 px-3 text-right font-bold ${s.color}">${s.tier}</td>
         </tr>
       `;

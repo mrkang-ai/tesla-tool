@@ -48,12 +48,14 @@
     s.textContent = [
       '#tbs-root{position:fixed;left:16px;bottom:16px;z-index:45;font-family:inherit;transition:bottom .2s ease}',
       '@media print{#tbs-root{display:none}}',
-      '.tbs-fab{width:54px;height:54px;border-radius:999px;border:none;cursor:pointer;',
-      'display:flex;align-items:center;justify-content:center;color:#fff;',
-      'box-shadow:0 8px 24px rgba(0,0,0,.28);transition:transform .16s ease,box-shadow .16s ease}',
-      '.tbs-fab:hover{transform:translateY(-2px) scale(1.04)}',
+      '.tbs-fab{width:44px;height:44px;border-radius:999px;border:1px solid var(--tb-border,#e2e8f0);cursor:pointer;',
+      'display:flex;align-items:center;justify-content:center;color:var(--tb-text-secondary,#334155);',
+      'background:rgba(255,255,255,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);',
+      'box-shadow:0 4px 12px rgba(15,23,42,.08);transition:transform .16s ease,border-color .16s ease,color .16s ease}',
+      'html.dark .tbs-fab{background:rgba(15,23,42,.92);color:#e2e8f0;border-color:#334155;box-shadow:0 4px 16px rgba(0,0,0,.4)}',
+      '.tbs-fab:hover{transform:translateY(-2px);border-color:var(--tb-accent,#0284c7);color:var(--tb-accent,#0284c7)}',
       '.tbs-fab:active{transform:scale(.96)}',
-      '.tbs-fab svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2}',
+      '.tbs-fab svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}',
       '.tbs-menu{position:absolute;left:0;bottom:66px;display:flex;flex-direction:column;gap:8px;',
       'opacity:0;visibility:hidden;transform:translateY(8px);transition:.16s ease}',
       '.tbs-menu[data-open="1"]{opacity:1;visibility:visible;transform:none}',
@@ -139,7 +141,6 @@
 
     var fab = root.querySelector('#tbs-fab');
     var menu = root.querySelector('#tbs-menu');
-    fab.style.background = accent();
 
     // 하단 플로팅 독(z-45)·PWA 설치 배너(z-9990)와 겹치지 않게 위로 비켜준다.
     // bottom 대신 transform 을 쓴다: bottom 은 transition/에뮬레이션 환경에서 계산이 굳는 사례가 있었다.

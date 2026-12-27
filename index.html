@@ -143,8 +143,12 @@
 </button>
 <div id="portal-search-dropdown" class="hidden absolute left-0 right-0 top-[calc(100%+6px)] z-50 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl overflow-hidden max-h-80 overflow-y-auto" role="listbox" aria-label="검색 결과"></div>
 </div>
-<!-- Category Filter Buttons: All 10 Groups + Games + Tests + Guides -->
-<div class="flex items-center gap-2 overflow-x-auto w-full pb-1" id="category-filter-bar">
+<!-- Category Filter Buttons: All 10 Groups + Games + Tests + Guides (with Desktop Scroll Arrows) -->
+<div class="relative flex items-center gap-2 min-w-0 flex-1">
+<button type="button" id="cat-scroll-left" class="hidden md:inline-flex items-center justify-center w-9 h-9 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-sky-400 hover:text-sky-600 shadow-sm shrink-0 cursor-pointer transition-colors" aria-label="이전 카테고리 보기">
+<span class="material-symbols-outlined text-lg leading-none" aria-hidden="true">chevron_left</span>
+</button>
+<div class="flex items-center gap-2 overflow-x-auto flex-1 min-w-0 pb-1 scroll-smooth" id="category-filter-bar">
 <button class="category-btn active px-4 py-2 rounded-lg text-sm font-bold transition-colors bg-sky-600 text-white cursor-pointer whitespace-nowrap" data-filter="all">
 <span data-lang-en="All" data-lang-ko="전체">전체</span>
 </button>
@@ -192,6 +196,30 @@
                             <span class="mi" aria-hidden="true">menu_book</span> <span data-lang-en="Knowledge Guides" data-lang-ko="지식 가이드">지식 가이드</span>
 </button>
 </div>
+<button type="button" id="cat-scroll-right" class="hidden md:inline-flex items-center justify-center w-9 h-9 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-sky-400 hover:text-sky-600 shadow-sm shrink-0 cursor-pointer transition-colors" aria-label="다음 카테고리 보기">
+<span class="material-symbols-outlined text-lg leading-none" aria-hidden="true">chevron_right</span>
+</button>
+</div>
+<script>
+(function(){
+  var bar = document.getElementById('category-filter-bar');
+  var prev = document.getElementById('cat-scroll-left');
+  var next = document.getElementById('cat-scroll-right');
+  if (!bar || !prev || !next) return;
+  function sync() {
+    var max = Math.max(0, bar.scrollWidth - bar.clientWidth);
+    prev.style.opacity = bar.scrollLeft > 4 ? '1' : '0.35';
+    prev.disabled = bar.scrollLeft <= 4;
+    next.style.opacity = bar.scrollLeft < max - 4 ? '1' : '0.35';
+    next.disabled = bar.scrollLeft >= max - 4;
+  }
+  prev.addEventListener('click', function(){ bar.scrollBy({ left: -320, behavior: 'smooth' }); });
+  next.addEventListener('click', function(){ bar.scrollBy({ left: 320, behavior: 'smooth' }); });
+  bar.addEventListener('scroll', sync, { passive: true });
+  window.addEventListener('resize', sync);
+  setTimeout(sync, 100);
+})();
+</script>
 </div>
 <!-- Empty Search Result Alert -->
 <!-- Favorites Empty State -->

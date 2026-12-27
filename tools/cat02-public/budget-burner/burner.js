@@ -73,13 +73,13 @@ document.addEventListener('DOMContentLoaded', () => {
     // Render table
     cartTable.innerHTML = selected.map(s => `
       <tr class="hover:bg-slate-700/30">
-        <td class="py-2 px-3 font-medium text-slate-200">
+        <td class="py-2 px-3 font-medium text-slate-800 dark:text-slate-200">
           ${s.name}
-          <span class="block text-sm text-slate-400 font-normal">${s.reason.slice(0, 30)}...</span>
+          <span class="block text-sm text-slate-600 dark:text-slate-400 font-normal">${s.reason.slice(0, 30)}...</span>
         </td>
-        <td class="py-2 px-3 text-slate-400 font-mono">${s.price.toLocaleString()}원</td>
+        <td class="py-2 px-3 text-slate-600 dark:text-slate-400 font-mono">${s.price.toLocaleString()}원</td>
         <td class="py-2 px-3 font-bold text-amber-400">${s.qty}개</td>
-        <td class="py-2 px-3 text-right font-mono font-bold text-slate-200">${s.subtotal.toLocaleString()}원</td>
+        <td class="py-2 px-3 text-right font-mono font-bold text-slate-800 dark:text-slate-200">${s.subtotal.toLocaleString()}원</td>
       </tr>
     `).join('');
 

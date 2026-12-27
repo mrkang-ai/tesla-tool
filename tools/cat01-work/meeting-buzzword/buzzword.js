@@ -37,19 +37,27 @@ document.addEventListener('DOMContentLoaded', () => {
         if (totalHits === 0) prob = 25;
 
         emailProb.textContent = `${prob}%`;
+        const gaugeBar = document.getElementById('email-gauge-bar');
+        if (gaugeBar) gaugeBar.style.width = `${prob}%`;
 
         if (prob >= 80) {
-            emailVerdict.textContent = ' "굳이 모여서 소중한 시간을 낭비한 전형적인 영혼 탈곡 회의"';
-            emailVerdict.className = 'text-sm font-bold text-rose-600 dark:text-rose-400 px-3 py-1 rounded-full bg-rose-50 dark:bg-rose-950/40 border border-rose-200';
+            emailProb.className = 'text-5xl sm:text-6xl font-black font-mono text-rose-600 dark:text-rose-400 tracking-tight';
+            if (gaugeBar) gaugeBar.className = 'h-full rounded-full bg-rose-500 transition-all duration-500';
+            emailVerdict.textContent = '"굳이 모여서 소중한 시간을 낭비한 전형적인 영혼 탈곡 회의"';
+            emailVerdict.className = 'text-sm font-bold text-rose-700 dark:text-rose-300 px-3 py-1 rounded-full bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800';
         } else if (prob >= 50) {
-            emailVerdict.textContent = ' "슬랙 스레드 몇 개로 충분히 합의 가능했던 미팅"';
-            emailVerdict.className = 'text-sm font-bold text-amber-600 dark:text-amber-400 px-3 py-1 rounded-full bg-amber-50 dark:bg-amber-950/40 border border-amber-200';
+            emailProb.className = 'text-5xl sm:text-6xl font-black font-mono text-amber-600 dark:text-amber-400 tracking-tight';
+            if (gaugeBar) gaugeBar.className = 'h-full rounded-full bg-amber-500 transition-all duration-500';
+            emailVerdict.textContent = '"슬랙 스레드 몇 개로 충분히 합의 가능했던 미팅"';
+            emailVerdict.className = 'text-sm font-bold text-amber-700 dark:text-amber-300 px-3 py-1 rounded-full bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800';
         } else {
-            emailVerdict.textContent = ' "실질적인 논의가 오간 나름 유익한 회의"';
-            emailVerdict.className = 'text-sm font-bold text-emerald-600 dark:text-emerald-400 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200';
+            emailProb.className = 'text-5xl sm:text-6xl font-black font-mono text-emerald-600 dark:text-emerald-400 tracking-tight';
+            if (gaugeBar) gaugeBar.className = 'h-full rounded-full bg-emerald-500 transition-all duration-500';
+            emailVerdict.textContent = '"실질적인 논의가 오간 나름 유익한 회의"';
+            emailVerdict.className = 'text-sm font-bold text-emerald-700 dark:text-emerald-300 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800';
         }
 
-        // Render buzzword chips
+        // Render buzzword chips (brand/neutral palette — no competing purple)
         buzzwordChips.innerHTML = '';
         const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
         if (sorted.length === 0) {
@@ -57,8 +65,8 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
             sorted.forEach(([w, count]) => {
                 const chip = document.createElement('span');
-                chip.className = 'px-2.5 py-1 rounded-lg bg-purple-50 dark:bg-purple-950/60 border border-purple-200 dark:border-purple-800 text-purple-800 dark:text-purple-300 text-sm font-bold flex items-center gap-1';
-                chip.innerHTML = `<span>#${w}</span> <span class="text-sm bg-purple-200 dark:bg-purple-800 px-1 rounded font-mono">${count}회</span>`;
+                chip.className = 'px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-sm font-semibold flex items-center gap-2';
+                chip.innerHTML = `<span>#${w}</span> <span class="text-sm text-sky-700 dark:text-sky-300 font-mono font-bold">${count}회</span>`;
                 buzzwordChips.appendChild(chip);
             });
         }
@@ -78,7 +86,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    analyzeBtn.addEventListener('click', analyze);
+    analyzeBtn.addEventListener('click', () => {
+        analyze();
+        if (window.ToolBoxAudio) window.ToolBoxAudio.play('success');
+    });
     sampleBtn.addEventListener('click', () => {
         meetingText.value = '오늘 마케팅 킥오프에서는 각 파트별 아젠다와 R&R 싱크를 맞췄습니다. 유저 인사이트를 바탕으로 온보딩 퍼널을 딥다이브 해보니 페인포인트가 심각합니다. 다음 주까지 프로덕트팀과 캐치업해서 얼라인을 완료하고 피벗 전략을 팔로업해 주세요.';
         analyze();

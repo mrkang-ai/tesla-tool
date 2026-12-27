@@ -201,12 +201,12 @@ button {
   }
 }
 
-/* Standardized Card Styles */
+/* Standardized Card Styles (Apple/Linear/Stripe hairline border + quiet depth) */
 .fw-card {
   background-color: var(--color-card-light);
   border: 1px solid var(--color-border-light);
   border-radius: var(--tb-radius-lg, 1rem);
-  box-shadow: var(--tb-shadow, 0 10px 25px -5px rgba(15, 23, 42, 0.05));
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
   padding: var(--tb-space-4, 1rem);
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
@@ -221,16 +221,17 @@ button {
 html.dark .fw-card {
   background-color: var(--color-card-dark);
   border-color: var(--color-border-dark);
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
 }
 
 .fw-card-hover:hover {
   transform: translateY(-2px);
-  box-shadow: var(--tb-shadow-elevated, 0 20px 25px -5px rgba(15, 23, 42, 0.1));
+  border-color: var(--tb-border-strong, #cbd5e1);
+  box-shadow: 0 8px 20px -8px rgba(15, 23, 42, 0.12);
 }
 
 html.dark .fw-card-hover:hover {
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.45);
 }
 
 /* Standard Buttons (4px/8px spacing + Apple HIG 44px touch height) */
@@ -428,6 +429,13 @@ html.dark .fw-floating-dock {
   opacity: 1;
   pointer-events: auto;
   transform: translate(-50%, 0);
+}
+
+/* 데스크톱에서는 상단 헤더가 모든 이동 기능을 제공하므로 하단 플로팅 독을 숨겨 본문 가림 방지 */
+@media (min-width: 1024px) {
+  .fw-floating-dock {
+    display: none !important;
+  }
 }
 
 .fw-dock-btn {
@@ -694,11 +702,11 @@ html.dark .fw-tool-chip {
   box-shadow: 0 2px 8px rgba(14, 165, 233, 0.35);
 }
 
-/* 3. Floating Sidebar Trigger & Slide Drawer */
+/* 3. Floating Sidebar Trigger & Slide Drawer (Quiet secondary surface so primary CTA stands out) */
 .fw-floating-trigger {
   position: fixed;
   right: 24px;
-  bottom: 88px;
+  bottom: 24px;
   z-index: 40;
   display: inline-flex;
   align-items: center;
@@ -706,20 +714,35 @@ html.dark .fw-tool-chip {
   min-height: 44px;
   padding: 8px 16px;
   border-radius: 9999px;
-  background: #0ea5e9;
-  color: #ffffff;
-  border: none;
+  background: rgba(255, 255, 255, 0.94);
+  color: #334155;
+  border: 1px solid #e2e8f0;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   font-size: var(--fs-cap, 0.9375rem);
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.4);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+html.dark .fw-floating-trigger {
+  background: rgba(15, 23, 42, 0.92);
+  color: #e2e8f0;
+  border-color: #334155;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
 .fw-floating-trigger:hover {
-  background: #0284c7;
-  transform: translateY(-2px) scale(1.02);
-  box-shadow: 0 6px 20px rgba(14, 165, 233, 0.5);
+  border-color: #0ea5e9;
+  color: #0284c7;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
+}
+
+html.dark .fw-floating-trigger:hover {
+  border-color: #38bdf8;
+  color: #38bdf8;
 }
 
 @media (max-width: 768px) {
