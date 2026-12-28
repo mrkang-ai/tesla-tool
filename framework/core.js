@@ -196,12 +196,12 @@
         if (!document.querySelector('link[href*="/framework/tokens.css"]')) {
             const lk = document.createElement('link');
             lk.rel = 'stylesheet';
-            lk.href = '/framework/tokens.css?v=1';
+            lk.href = '/framework/tokens.css?v=3';
             document.head.appendChild(lk);
         }
         if (!document.querySelector('script[src*="/framework/audio.js"]')) {
             const sc = document.createElement('script');
-            sc.src = '/framework/audio.js?v=1';
+            sc.src = '/framework/audio.js?v=4';
             sc.defer = true;
             document.head.appendChild(sc);
         }
@@ -596,7 +596,11 @@
         headerEl.querySelectorAll('.sound-toggle-btn').forEach(btn => {
             btn.addEventListener('click', (e) => {
                 e.stopPropagation();
-                if (window.SoundFX) window.SoundFX.toggle();
+                if (window.ToolBoxAudio && typeof window.ToolBoxAudio.toggleMixer === 'function') {
+                    window.ToolBoxAudio.toggleMixer(btn);
+                } else if (window.SoundFX) {
+                    window.SoundFX.toggle();
+                }
             });
         });
 
@@ -2741,16 +2745,8 @@
 
             const banner = document.createElement('div');
             banner.id = 'toolbox-pwa-banner';
-            banner.className = 'fixed left-4 right-4 sm:left-auto sm:right-6 sm:max-w-sm z-[9990] bg-slate-900/95 dark:bg-white/95 text-white dark:text-slate-900 border border-slate-700/80 dark:border-slate-200 px-3.5 py-2.5 rounded-2xl shadow-2xl backdrop-blur-md flex items-center justify-between gap-2.5 animate-fade-in-up';
-            // 하단 플로팅 독(모바일) 및 관련 도구 FAB(데스크톱)과 겹치지 않도록 상단 오프셋을 항상 확보한다.
-            banner.style.bottom = '84px';
-            try {
-                if (window.matchMedia('(max-width: 640px)').matches) {
-                    const dock = document.getElementById('fw-floating-dock');
-                    const dh = dock ? Math.min(96, Math.max(56, dock.getBoundingClientRect().height)) : 56;
-                    banner.style.bottom = Math.round(dh + 24) + 'px';
-                }
-            } catch (e) {}
+            // 본문/체크박스/버튼을 가리지 않도록 fixed 오버레이 대신 푸터 직전 일반 흐름(inline) 배너로 배치한다.
+            banner.className = 'mx-4 sm:mx-auto max-w-md my-6 bg-slate-900/95 dark:bg-white/95 text-white dark:text-slate-900 border border-slate-700/80 dark:border-slate-200 px-3.5 py-2.5 rounded-2xl shadow-lg flex items-center justify-between gap-2.5 animate-fade-in-up';
             banner.innerHTML = `
                 <div class="flex items-center gap-2.5 overflow-hidden">
                     <div class="w-9 h-9 rounded-xl bg-primary flex items-center justify-center text-white shrink-0 shadow-md">
@@ -2770,7 +2766,12 @@
                     </button>
                 </div>
             `;
-            document.body.appendChild(banner);
+            const footerAnchor = document.getElementById('footer-placeholder') || document.querySelector('footer');
+            if (footerAnchor && footerAnchor.parentNode) {
+                footerAnchor.parentNode.insertBefore(banner, footerAnchor);
+            } else {
+                document.body.appendChild(banner);
+            }
 
             banner.querySelector('#pwa-install-action-btn').onclick = async () => {
                 if (deferredInstallPrompt) {

@@ -3196,7 +3196,7 @@
             catListEl.appendChild(btn);
         });
 
-        function selectCategory(catIdx, toolIdx = null) {
+        function selectCategory(catIdx, toolIdx = null, options = {}) {
             activeCatIndex = catIdx;
             if (typeof toolIdx === 'number') {
                 activeToolIndex = toolIdx;
@@ -3219,7 +3219,21 @@
                         </div>
                         <span class="text-sm font-mono font-bold text-white bg-white/20 border border-white/30 px-2 py-1 rounded-full hidden sm:inline-block">10</span>
                     `;
-                    b.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                    // Scroll only inside the category list container so initial load/autoplay never scrolls the window
+                    const scrollBox = catListEl.parentElement;
+                    if (scrollBox) {
+                        const scrollBehavior = options && options.instant ? 'auto' : 'smooth';
+                        const boxRect = scrollBox.getBoundingClientRect();
+                        const btnRect = b.getBoundingClientRect();
+                        if (window.innerWidth < 1024) {
+                            const targetLeft = scrollBox.scrollLeft + (btnRect.left - boxRect.left) - (boxRect.width - btnRect.width) / 2;
+                            scrollBox.scrollTo({ left: Math.max(0, targetLeft), behavior: scrollBehavior });
+                        } else if (btnRect.top < boxRect.top) {
+                            scrollBox.scrollTo({ top: Math.max(0, scrollBox.scrollTop - (boxRect.top - btnRect.top) - 8), behavior: scrollBehavior });
+                        } else if (btnRect.bottom > boxRect.bottom) {
+                            scrollBox.scrollTo({ top: scrollBox.scrollTop + (btnRect.bottom - boxRect.bottom) + 8, behavior: scrollBehavior });
+                        }
+                    }
                 } else {
                     b.className = 'cat-item-card flex items-center gap-3 p-3 sm:p-3 rounded-2xl transition-all cursor-pointer text-left border bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-sky-50 dark:hover:bg-slate-700 hover:border-sky-300 hover:text-sky-700 whitespace-nowrap min-w-[160px] lg:min-w-0 w-full shadow-sm';
                     b.innerHTML = `
@@ -3442,7 +3456,7 @@
 
         // Initialize with random stage & tool
         loadArcadeLocales(getActiveLang()).then(() => {
-            selectCategory(randInitCat, randInitTool);
+            selectCategory(randInitCat, randInitTool, { instant: true });
         });
     });
     </script>

@@ -481,7 +481,7 @@ html.dark .fw-dock-btn {
 
 @media (max-width: 640px) {
   .fw-floating-dock {
-    bottom: 16px;
+    bottom: 12px;
     padding: 4px 8px;
     gap: 4px;
     max-width: 96vw;

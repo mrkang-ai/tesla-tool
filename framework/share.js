@@ -156,7 +156,7 @@
         }
       }
       var banner = document.getElementById('toolbox-pwa-banner');
-      if (banner) {
+      if (banner && getComputedStyle(banner).position === 'fixed') {
         var br = banner.getBoundingClientRect();
         if (br.height > 0) need = Math.max(need, Math.round(window.innerHeight - br.top + 10));
       }
