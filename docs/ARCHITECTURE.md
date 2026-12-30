@@ -37,7 +37,7 @@ Cloudflare Workers (Static Assets, wrangler.jsonc assets.directory=".")
 
 | 파일 | 크기 | 로드 페이지 | 역할 |
 |---|---|---|---|
-| `framework/core.js` | 128KB | 144 | 헤더/푸터 마운트, 드롭다운, 테마·사운드 동기화, 플로팅 퀵내비, 관련 도구 전환, `tesla-tool.pages.dev → tossgpt.online` 리다이렉트 |
+| `framework/core.js` | 128KB | 144 | 헤더/푸터 마운트, 드롭다운, 테마·사운드 동기화, 플로팅 퀵내비, 관련 도구 전환, `tesla-tool.pages.dev → toolbox100.com` 리다이렉트 |
 | `framework/core.css` | 17KB | 144 | 위 컴포넌트 전용 스타일 |
 | `style.css` | 8.9KB | 다수 | 홈·공통 유틸 클래스 |
 | `language.js` | 8.1KB | 143 | `data-lang-ko/en` 속성 교체 방식의 2개 국어 토글 |
@@ -56,7 +56,7 @@ Cloudflare Workers (Static Assets, wrangler.jsonc assets.directory=".")
 ## 3. core.js의 핵심 동작 5가지
 
 1. **헤더 마운트**: `#header-placeholder` 를 찾아 `header.html` 을 fetch 후 innerHTML 주입. 경로 깊이에 따라 상대경로 보정.
-2. **정규 도메인 강제**: `tesla-tool.pages.dev` 로 들어오면 `tossgpt.online` 으로 replace.
+2. **정규 도메인 강제**: `tesla-tool.pages.dev` 로 들어오면 `toolbox100.com` 으로 replace.
 3. **테마/사운드 동기화**: localStorage 값 → `<html class="dark">` 및 사운드 on/off 반영.
 4. **퀵내비**: 우하단 홈/메뉴/TOP 버튼.
 5. **관련 도구 전환**: 같은 카테고리 내 이동 UI.

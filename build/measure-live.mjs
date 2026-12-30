@@ -1,6 +1,6 @@
 import puppeteer from "puppeteer-core";
 const CHROME = "C:/Program Files/Google/Chrome/Application/chrome.exe";
-const BASE = "https://tossgpt.online";
+const BASE = "https://toolbox100.com";
 const TARGETS = [["home","/"],["tool","/tools/cat06-tech/json-beautifier/"],["cat01","/category/cat01-work/"]];
 const RUNS = 3;
 const b = await puppeteer.launch({ executablePath: CHROME, headless: "new", defaultViewport: { width: 1440, height: 900 } });

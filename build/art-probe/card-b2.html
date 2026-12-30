@@ -77,8 +77,8 @@ const DATA = {
   numbers:['03','11','17','24','32','41'],
   metrics:[['합계','128',false],['홀짝','3 : 3',false],['구간','1·2·3',true]],
   cta:'내 번호 그대로 다시 뽑기', ctaSub:'QR 을 찍으면 같은 번호가 그대로 열립니다',
-  host:'tossgpt.online', path:'tools/classic/lotto', foot:'무료 · 회원가입 없음 · 설치 없음',
-  shareUrl:'https://tossgpt.online/tools/classic/lotto/?r=031117243241'
+  host:'toolbox100.com', path:'tools/classic/lotto', foot:'무료 · 회원가입 없음 · 설치 없음',
+  shareUrl:'https://toolbox100.com/tools/classic/lotto/?r=031117243241'
 };
 const W=1080,H=1080;
 const FONT='"Plus Jakarta Sans","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif';
@@ -320,7 +320,7 @@ function drawC(ctx){
     const x=44+(i%3)*104, y=(i<3?268:322);
     ctx.fillText(v,x,y);
   });
-  ctx.fillStyle='#0284c7'; ctx.font=`700 15px ${FONT}`; ctx.fillText('tossgpt.online',44,362);
+  ctx.fillStyle='#0284c7'; ctx.font=`700 15px ${FONT}`; ctx.fillText('toolbox100.com',44,362);
   ctx.fillStyle='#94a3b8'; ctx.font=`600 13px ${FONT}`; ctx.textAlign='right';
   ctx.fillText('LOTTO 6/45',356,362); ctx.textAlign='left';
 }

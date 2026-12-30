@@ -12,7 +12,7 @@ import puppeteer from "puppeteer-core";
 const ROOT = path.resolve(".");
 const OUT_DIR = path.join(ROOT, "images", "og");
 const CHROME = "C:/Program Files/Google/Chrome/Application/chrome.exe";
-const SITE = "https://tossgpt.online";
+const SITE = "https://toolbox100.com";
 const DRY = process.argv.includes("--dry");
 // 설명이 제목과 겹쳐 다시 만든 페이지 — 캐시(1년 immutable) 때문에 파일명을 바꿔야 한다
 const ONLY_ARG = (process.argv.find((a) => a.startsWith("--only=")) || "").slice(7);
@@ -123,7 +123,7 @@ function template({ title, desc, cat, rgb, kicker }) {
         <div class="pill"><span class="dot"></span>${esc(cat || kicker || "ToolBox")}</div>
       </div>
       <div class="mid"><h1>${esc(title)}</h1><p>${esc(desc)}</p></div>
-      <div class="foot"><div class="url">tossgpt.online</div><div class="tag">무료 · 회원가입 없음</div></div>
+      <div class="foot"><div class="url">toolbox100.com</div><div class="tag">무료 · 회원가입 없음</div></div>
     </div>
   </div></body></html>`;
 }
@@ -146,7 +146,7 @@ function cleanTitle(t) {
   let s = (t || "").trim();
   for (let i = 0; i < 3; i++) {
     const next = s
-      .replace(/\s*[|\-–]\s*(온라인 도구모음|ToolBox|10대 테마별 도구 허브|tossgpt\.online).*$/i, "")
+      .replace(/\s*[|\-–]\s*(온라인 도구모음|ToolBox|10대 테마별 도구 허브|toolbox100\.com).*$/i, "")
       .trim();
     if (next === s) break;
     s = next;

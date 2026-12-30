@@ -3,7 +3,7 @@
 import puppeteer from "puppeteer-core";
 
 const CHROME = "C:/Program Files/Google/Chrome/Application/chrome.exe";
-const BASE = (process.argv[2] || "https://tossgpt.online").replace(/\/$/, "");
+const BASE = (process.argv[2] || "https://toolbox100.com").replace(/\/$/, "");
 const PATHS = (process.argv[3] || "/tools/cat10-toy/fidget-spinner/,/tools/cat10-toy/invisible-cow/").split(",");
 const WIDTHS = (process.argv[4] || "1920,1600,1440,1366,1280,1100,1024,900,768,390").split(",").map(Number);
 

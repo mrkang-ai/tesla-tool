@@ -1,11 +1,11 @@
 # ToolBox — 100+ 온라인 스마트 도구모음
 
-> **tossgpt.online** · 한국어 사용자를 겨냥한 "심심풀이 + 실무" 웹 도구 111종 + 심리테스트 10종 + 지식 가이드 5종.
+> **toolbox100.com** · 한국어 사용자를 겨냥한 "심심풀이 + 실무" 웹 도구 111종 + 심리테스트 10종 + 지식 가이드 5종.
 > 설치·로그인·회원가입 없이 브라우저에서 바로 실행되는 정적 사이트입니다.
 
 | 항목 | 값 |
 |---|---|
-| 서비스 주소 | https://tossgpt.online |
+| 서비스 주소 | https://toolbox100.com |
 | 저장소 | https://github.com/mrkang-ai/tesla-tool |
 | 호스팅 | Cloudflare Workers (Static Assets) — `wrangler.jsonc` |
 | 기술 스택 | 정적 HTML + Tailwind CSS(CDN) + Vanilla JS |

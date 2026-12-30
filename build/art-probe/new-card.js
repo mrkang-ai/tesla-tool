@@ -289,7 +289,7 @@
             ctx.textAlign = 'left';
             ctx.fillStyle = ACC;
             ctx.font = `700 26px ${FONT}`;
-            ctx.fillText('tossgpt.online', PAD_L, footY);
+            ctx.fillText('toolbox100.com', PAD_L, footY);
             const now = new Date();
             ctx.textAlign = 'right';
             ctx.fillStyle = MUTE;
@@ -410,6 +410,6 @@
 
             ctx.fillStyle = '#0284c7';
             ctx.font = `700 15px ${FONT}`;
-            ctx.fillText('tossgpt.online', 44, 362);
+            ctx.fillText('toolbox100.com', 44, 362);
             return canvas;
         },

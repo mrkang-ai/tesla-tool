@@ -429,7 +429,7 @@ function downloadPng() {
 
     ctx.fillStyle = '#64748b';
     ctx.font = '16px sans-serif';
-    const subtitle = lang === 'en' ? 'Online Toolkit - tossgpt.online' : '온라인 도구모음 - tossgpt.online';
+    const subtitle = lang === 'en' ? 'Online Toolkit - toolbox100.com' : '온라인 도구모음 - toolbox100.com';
     ctx.fillText(subtitle, 500, 140);
 
     // 4. 테이블 헤더 렌더링

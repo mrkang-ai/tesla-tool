@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function makeQr() {
     qrcodeContainer.innerHTML = "";
     qr = new QRCode(qrcodeContainer, {
-      text: qrText.value.trim() || "https://tossgpt.online",
+      text: qrText.value.trim() || "https://toolbox100.com",
       width: 200,
       height: 200,
       colorDark: qrColor.value,

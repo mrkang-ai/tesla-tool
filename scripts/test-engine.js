@@ -1,6 +1,6 @@
 /**
  * Viral & Psychological Test Engine
- * tossgpt.online / ToolBox Portal
+ * toolbox100.com / ToolBox Portal
  * Features:
  * - Data-driven question progression
  * - Smooth fade transitions & Web Audio / Particle effects
@@ -500,7 +500,7 @@
             ctx.fillStyle = '#38bdf8'; // sky-400
             ctx.font = 'bold 36px sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText('tossgpt.online · ToolBox Test', 540, 160);
+            ctx.fillText('toolbox100.com · ToolBox Test', 540, 160);
 
             ctx.fillStyle = '#94a3b8'; // slate-400
             ctx.font = '28px sans-serif';
@@ -560,7 +560,7 @@
             // 10. Footer CTA
             ctx.fillStyle = '#94a3b8';
             ctx.font = '26px sans-serif';
-            ctx.fillText('나의 진짜 성향이 궁금하다면?  tossgpt.online/tests/', 540, 1180);
+            ctx.fillText('나의 진짜 성향이 궁금하다면?  toolbox100.com/tests/', 540, 1180);
 
             // Download trigger
             const link = document.createElement('a');

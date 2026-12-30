@@ -27,7 +27,7 @@ const DATA = {
   badge: 'LUCKY 6',
   numbers: ['03','11','17','24','32','41'],
   metrics: [['합계','128'],['홀짝','3 : 3'],['구간','1·2·3']],
-  url: 'https://tossgpt.online/tools/classic/lotto/'
+  url: 'https://toolbox100.com/tools/classic/lotto/'
 };
 
 function rr(ctx, x, y, w, h, r, fill, stroke, lw) {
@@ -127,7 +127,7 @@ function compose(ctx, T) {
   if (cv) ctx.drawImage(cv, qx + 14, qy + 14, qs - 28, qs - 28);
   const tx = qx + qs + 32;
   ctx.fillStyle = T.text; ctx.font = '800 42px "Noto Sans KR",sans-serif';
-  ctx.fillText('tossgpt.online', tx, qy + 62);
+  ctx.fillText('toolbox100.com', tx, qy + 62);
   ctx.fillStyle = T.muted; ctx.font = '500 24px "Noto Sans KR",sans-serif';
   ctx.fillText('스캔하면 같은 결과 화면이 열립니다', tx, qy + 100);
   ctx.fillStyle = T.faint; ctx.font = '700 20px "Noto Sans KR",sans-serif';

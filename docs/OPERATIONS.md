@@ -20,7 +20,7 @@
 GitHub: mrkang-ai/tesla-tool
    │ (연결 방식 확인 필요 — 아래 참고)
    ▼
-Cloudflare Worker "toolset"  →  서비스 도메인 tossgpt.online
+Cloudflare Worker "toolset"  →  서비스 도메인 toolbox100.com
 ```
 
 설정 파일 `wrangler.jsonc`:
@@ -51,7 +51,7 @@ Cloudflare Worker "toolset"  →  서비스 도메인 tossgpt.online
 `/docs/*` `/build/*` `/package.json` `/wrangler.jsonc` `/README.md` 는 홈으로 302 된다.
 
 - `.assetsignore` 파일은 남겨두되 **효과 없음**을 알고 있을 것(Workers 로 이전하면 그때 살아난다).
-- 배포 확인: `curl -s -o /dev/null -w "%{http_code}" https://tossgpt.online/docs/OPERATIONS.md` → **302** 여야 정상.
+- 배포 확인: `curl -s -o /dev/null -w "%{http_code}" https://toolbox100.com/docs/OPERATIONS.md` → **302** 여야 정상.
 - `_redirects` 는 정적 규칙이라 런타임 비용이 없다. 파일 맨 위쪽 규칙이 우선순위가 높다.
 
 ## 2. URL 규칙 (중요)
@@ -88,7 +88,7 @@ npm run sitemap     # sitemap.xml 재생성
 
 | 엔진 | 상태 | 할 일 |
 |---|---|---|
-| Google | GA4 설치됨. Search Console 소유확인 흔적 없음 | GSC에서 `tossgpt.online` 속성 확인 → sitemap 제출 |
+| Google | GA4 설치됨. Search Console 소유확인 흔적 없음 | GSC에서 `toolbox100.com` 속성 확인 → sitemap 제출 |
 | 네이버 | 소유확인 파일 존재 | 서치어드바이저에서 사이트맵 재제출 |
 | Bing | 미확인 | Webmaster Tools 등록 권장 |
 | AI 검색(ChatGPT·Perplexity) | robots.txt가 AI 학습 크롤러를 차단 | `llms.txt` 로 참조용 요약 제공 (추가됨) |
@@ -105,19 +105,19 @@ npm run sitemap     # sitemap.xml 재생성
 ```bash
 # 1) 홈·대표 페이지 200 확인
 for u in / /about /tools/cat01-work/stealth-excel/ /tests/office-survival /category/cat01-work/; do
-  curl -s -o /dev/null -w "%{http_code} $u\n" "https://tossgpt.online$u"; done
+  curl -s -o /dev/null -w "%{http_code} $u\n" "https://toolbox100.com$u"; done
 
 # 2) 308/404 없어야 할 곳에 없는지
-curl -s -o /dev/null -w "%{http_code} about.html\n" https://tossgpt.online/about.html
+curl -s -o /dev/null -w "%{http_code} about.html\n" https://toolbox100.com/about.html
 
 # 3) 사이트맵 URL 수
-curl -s https://tossgpt.online/sitemap.xml | grep -c "<loc>"
+curl -s https://toolbox100.com/sitemap.xml | grep -c "<loc>"
 
 # 4) 이미지 교체 확인 (Content-Type 이 image/webp 인지)
-curl -sI https://tossgpt.online/images/hero_game_main.webp | grep -i content-type
+curl -sI https://toolbox100.com/images/hero_game_main.webp | grep -i content-type
 
 # 5) 홈 로드 속도
-curl -s -o /dev/null -w "ttfb=%{time_starttransfer}s total=%{time_total}s\n" https://tossgpt.online/
+curl -s -o /dev/null -w "ttfb=%{time_starttransfer}s total=%{time_total}s\n" https://toolbox100.com/
 ```
 
 브라우저 확인: 홈 → 카테고리 → 도구 3단계 이동, 다크모드 토글, 언어 토글, 모바일 폭 390px 에서 가로 스크롤 없음.
@@ -152,8 +152,8 @@ npm run sitemap # 사이트맵 재생성
 
 | 항목 | 확인 명령 | 정상 값 |
 |---|---|---|
-| OG 이미지 | `curl -sI https://tossgpt.online/images/og/home-v3.jpg` | `200`, `Cache-Control: public, max-age=31536000, immutable` |
-| `_headers` 비노출 | `curl -s -o /dev/null -w "%{http_code}" https://tossgpt.online/_headers` | `404` (Pages 가 파일 자체는 서빙하지 않음) |
+| OG 이미지 | `curl -sI https://toolbox100.com/images/og/home-v3.jpg` | `200`, `Cache-Control: public, max-age=31536000, immutable` |
+| `_headers` 비노출 | `curl -s -o /dev/null -w "%{http_code}" https://toolbox100.com/_headers` | `404` (Pages 가 파일 자체는 서빙하지 않음) |
 | 공유 바 | `curl -s <도구URL> | grep -o 'framework/share.js?v=[0-9]*'` | 1건 |
 | 분석 로더 | `curl -s <도구URL> | grep -c 'analytics.js'` | 1 (홈·밈 생성기는 자체 gtag 스니펫이라 0 이 정상) |
 | 로컬 자동 검증 | `node build/test-share.mjs` · `node build/test-share-live.mjs` · `node build/test-analytics.mjs` | 모두 ✅ |
@@ -211,10 +211,10 @@ npm run sitemap # 사이트맵 재생성
 
 | 항목 | 내용 |
 |---|---|
-| 사이트 / 계정 | tossgpt.online / `ca-pub-4357372719394664` |
+| 사이트 / 계정 | toolbox100.com / `ca-pub-7404223198169687` |
 | 제출 전 상태 | **주의 필요** — 사유 "가치가 별로 없는 콘텐츠" (최종 업데이트 2026-09-20 19:54 KST) |
 | 제출 시각 | 2026-12-12 **18:48 KST** |
-| 제출 경로 | AdSense → 사이트 → tossgpt.online 상세 → "문제를 수정했음을 확인합니다" 체크 → **검토 요청** |
+| 제출 경로 | AdSense → 사이트 → toolbox100.com 상세 → "문제를 수정했음을 확인합니다" 체크 → **검토 요청** |
 | 제출 후 상태 | **준비 중** / "사이트의 광고 게재 가능 여부 검토 중" / "리뷰가 요청됨" (새로고침 후 유지 확인) |
 | 증빙 | `C:\Users\aaaaa\Pictures\leadmeta-cards\adsense-review-submitted-20261212.png` |
 

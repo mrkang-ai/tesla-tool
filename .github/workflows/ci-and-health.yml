@@ -39,7 +39,7 @@ jobs:
           "
 
   live-health-check:
-    name: Live Site Health Check (tossgpt.online)
+    name: Live Site Health Check (toolbox100.com)
     runs-on: ubuntu-latest
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     steps:
@@ -47,18 +47,18 @@ jobs:
         run: |
           node -e "
             const urls = [
-              'https://tossgpt.online/',
-              'https://tossgpt.online/about',
-              'https://tossgpt.online/contact',
-              'https://tossgpt.online/privacy',
-              'https://tossgpt.online/terms',
-              'https://tossgpt.online/guide',
-              'https://tossgpt.online/faq',
-              'https://tossgpt.online/guides/korean-byte-character-guide',
-              'https://tossgpt.online/tools/cat01-work/corporate-cushion/',
-              'https://tossgpt.online/tools/classic/TextCount/',
-              'https://tossgpt.online/tools/games/eat/',
-              'https://tossgpt.online/sitemap.xml',
+              'https://toolbox100.com/',
+              'https://toolbox100.com/about',
+              'https://toolbox100.com/contact',
+              'https://toolbox100.com/privacy',
+              'https://toolbox100.com/terms',
+              'https://toolbox100.com/guide',
+              'https://toolbox100.com/faq',
+              'https://toolbox100.com/guides/korean-byte-character-guide',
+              'https://toolbox100.com/tools/cat01-work/corporate-cushion/',
+              'https://toolbox100.com/tools/classic/TextCount/',
+              'https://toolbox100.com/tools/games/eat/',
+              'https://toolbox100.com/sitemap.xml',
             ];
             (async () => {
               let failed = 0;
@@ -67,16 +67,16 @@ jobs:
                 console.log(res.status, u);
                 if (res.status !== 200) failed++;
               }
-              const sm = await (await fetch('https://tossgpt.online/sitemap.xml')).text();
+              const sm = await (await fetch('https://toolbox100.com/sitemap.xml')).text();
               const cnt = (sm.match(/<loc>/g) || []).length;
               console.log('Live sitemap URLs:', cnt);
               if (cnt < 20 || cnt > 80) { console.error('Unexpected sitemap count:', cnt); failed++; }
 
-              const about = await (await fetch('https://tossgpt.online/about')).text();
+              const about = await (await fetch('https://toolbox100.com/about')).text();
               if (about.includes('수익형 블로그')) { console.error('/about contains MFA phrasing!'); failed++; }
               if (!about.includes('support@leadmeta.xyz')) { console.error('/about missing support@leadmeta.xyz!'); failed++; }
 
-              const q = await (await fetch('https://tossgpt.online/tools/cat08-sf/galactic-tax/')).text();
+              const q = await (await fetch('https://toolbox100.com/tools/cat08-sf/galactic-tax/')).text();
               if (!/noindex/i.test(q)) { console.error('galactic-tax missing noindex!'); failed++; }
               if (/adsbygoogle/i.test(q)) { console.error('galactic-tax still loads adsbygoogle!'); failed++; }
 

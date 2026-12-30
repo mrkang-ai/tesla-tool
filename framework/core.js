@@ -13,7 +13,7 @@
 
     // Canonical Host Redirect: Ensures users landing on *.pages.dev are seamlessly redirected to official domain
     if (typeof window !== 'undefined' && window.location && window.location.hostname === 'tesla-tool.pages.dev') {
-        window.location.replace('https://tossgpt.online' + window.location.pathname + window.location.search + window.location.hash);
+        window.location.replace('https://toolbox100.com' + window.location.pathname + window.location.search + window.location.hash);
         return;
     }
 
@@ -1742,7 +1742,7 @@
             ctx.textAlign = 'left';
             ctx.fillStyle = ACC;
             ctx.font = `700 26px ${FONT}`;
-            ctx.fillText('tossgpt.online', PAD_L, footY);
+            ctx.fillText('toolbox100.com', PAD_L, footY);
             const now = new Date();
             ctx.textAlign = 'right';
             ctx.fillStyle = MUTE;
@@ -1863,7 +1863,7 @@
 
             ctx.fillStyle = '#0284c7';
             ctx.font = `700 15px ${FONT}`;
-            ctx.fillText('tossgpt.online', 44, 362);
+            ctx.fillText('toolbox100.com', 44, 362);
             return canvas;
         },
 

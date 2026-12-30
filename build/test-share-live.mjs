@@ -2,14 +2,14 @@
 import puppeteer from "puppeteer-core";
 const b = await puppeteer.launch({ executablePath: "C:/Program Files/Google/Chrome/Application/chrome.exe", headless: "new", defaultViewport: { width: 1280, height: 860 } });
 const ctx = b.defaultBrowserContext();
-await ctx.overridePermissions("https://tossgpt.online", ["clipboard-read", "clipboard-write"]);
+await ctx.overridePermissions("https://toolbox100.com", ["clipboard-read", "clipboard-write"]);
 async function t(path) {
   const p = await b.newPage();
   const errs = [];
   p.on("pageerror", e => errs.push(String(e).slice(0,90)));
   p.on("console", m => { if (m.type()==="error") errs.push("C:"+m.text().slice(0,90)); });
   await p.bringToFront();
-  await p.goto("https://tossgpt.online" + path, { waitUntil: "load", timeout: 45000 });
+  await p.goto("https://toolbox100.com" + path, { waitUntil: "load", timeout: 45000 });
   await new Promise(r => setTimeout(r, 3600));
   const st = await p.evaluate(() => {
     const f = document.querySelector("#tbs-fab");

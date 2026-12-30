@@ -15,7 +15,7 @@ import { join, relative, sep, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(fileURLToPath(new URL('.', import.meta.url)), '..');
-const ORIGIN = 'https://tossgpt.online';
+const ORIGIN = 'https://toolbox100.com';
 
 // 색인 대상에서 제외할 경로 (정확/접두사)
 const EXCLUDE_EXACT = new Set([

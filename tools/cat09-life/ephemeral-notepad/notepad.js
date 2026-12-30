@@ -6,7 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const downloadBtn = document.getElementById('downloadBtn');
   const clearBtn = document.getElementById('clearBtn');
 
-  const STORAGE_KEY = "tossgpt_ephemeral_note";
+  const STORAGE_KEY = "toolbox100_ephemeral_note";
 
   // Load saved
   const saved = localStorage.getItem(STORAGE_KEY);
