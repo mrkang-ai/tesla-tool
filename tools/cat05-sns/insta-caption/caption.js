@@ -22,7 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
   genCaptionBtn.addEventListener('click', generate);
 
   copyCaptionBtn.addEventListener('click', () => {
-    navigator.clipboard.writeText(captionOutput.textContent);
+    navigator.clipboard.writeText(captionOutput.textContent).catch(() => {});
     copyCaptionBtn.textContent = "복사됨!";
     setTimeout(() => copyCaptionBtn.textContent = "복사", 2000);
   });

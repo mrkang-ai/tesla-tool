@@ -39,7 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   copyBtn.addEventListener('click', () => {
-    navigator.clipboard.writeText(qrContent.innerText);
+    navigator.clipboard.writeText(qrContent.innerText).catch(() => {});
     copyBtn.innerText = "복사 완료!";
     setTimeout(() => { copyBtn.innerText = "내용 복사"; }, 1200);
   });

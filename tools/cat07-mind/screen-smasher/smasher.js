@@ -10,6 +10,12 @@ document.addEventListener('DOMContentLoaded', () => {
   let hits = 0;
   let hp = 100;
 
+  const monitorImg = new Image();
+  monitorImg.src = '/images/tools/monitor-mockup.jpg';
+  monitorImg.onload = () => {
+    if (hits === 0) drawBackground();
+  };
+
   function resizeCanvas() {
     canvas.width = canvas.parentElement.clientWidth - 24;
     canvas.height = Math.min(520, window.innerHeight * 0.6);
@@ -19,6 +25,15 @@ document.addEventListener('DOMContentLoaded', () => {
   function drawBackground() {
     ctx.fillStyle = "#0f172a";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    if (monitorImg.complete && monitorImg.naturalWidth > 0) {
+      const scale = Math.max(canvas.width / monitorImg.naturalWidth, canvas.height / monitorImg.naturalHeight);
+      const dw = monitorImg.naturalWidth * scale;
+      const dh = monitorImg.naturalHeight * scale;
+      ctx.drawImage(monitorImg, (canvas.width - dw) / 2, (canvas.height - dh) / 2, dw, dh);
+      ctx.fillStyle = "rgba(15, 23, 42, 0.35)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    }
 
     // Fake error message / office desktop window inside canvas
     ctx.fillStyle = "#1e293b";

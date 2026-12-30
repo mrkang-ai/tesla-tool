@@ -255,6 +255,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function triggerGameOver() {
         gameState = 'gameOver';
         if (animationFrameId) cancelAnimationFrame(animationFrameId);
+        if (window.ToolBoxAudio) window.ToolBoxAudio.play('game_over');
         
         // Trigger visual shake effect
         canvas.parentElement.classList.add('shake-animation');

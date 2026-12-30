@@ -83,7 +83,7 @@ document.addEventListener('DOMContentLoaded', () => {
   playMorseBtn.addEventListener('click', playSound);
 
   copyMorseBtn.addEventListener('click', () => {
-    navigator.clipboard.writeText(morseOutput.textContent);
+    navigator.clipboard.writeText(morseOutput.textContent).catch(() => {});
     copyMorseBtn.textContent = "복사됨!";
     setTimeout(() => copyMorseBtn.innerHTML = '<i class="fa-regular fa-copy mr-1"></i>복사', 2000);
   });

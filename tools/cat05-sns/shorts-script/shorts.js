@@ -27,7 +27,7 @@ ${bullets.map((b, i) => ` 포인트 ${i+1}: ${b}`).join('\n')}
   buildShortBtn.addEventListener('click', generate);
 
   copyScriptBtn.addEventListener('click', () => {
-    navigator.clipboard.writeText(scriptContent.textContent);
+    navigator.clipboard.writeText(scriptContent.textContent).catch(() => {});
     copyScriptBtn.textContent = "복사됨!";
     setTimeout(() => copyScriptBtn.textContent = "대본 복사", 2000);
   });

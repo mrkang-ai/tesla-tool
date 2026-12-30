@@ -183,6 +183,7 @@ function handleAction(action) {
     }
 
     if (success) {
+        if (window.ToolBoxAudio) window.ToolBoxAudio.play('score_tick');
         // Step Up
         player.stepIndex++;
         player.x = nextStep.x;
@@ -227,6 +228,7 @@ function handleAction(action) {
 
 function triggerFever() {
     feverActive = true;
+    if (window.ToolBoxAudio) window.ToolBoxAudio.play('level_up');
     feverEndTime = Date.now() + 4500; // 4.5 seconds
     document.getElementById('fever-glow').classList.add('active');
     document.getElementById('fever-bar').style.backgroundColor = '#8b5cf6';
@@ -250,6 +252,7 @@ function triggerGameOver() {
     player.state = 'falling';
     isPlaying = false;
     screenShake = 15;
+    if (window.ToolBoxAudio) window.ToolBoxAudio.play('game_over');
 
     // Fall animation particles
     createStepParticles(player.drawX, player.drawY, '#f43f5e');

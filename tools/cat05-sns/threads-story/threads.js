@@ -20,7 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
   convertThreadBtn.addEventListener('click', convert);
 
   copyThreadBtn.addEventListener('click', () => {
-    navigator.clipboard.writeText(threadOut.textContent);
+    navigator.clipboard.writeText(threadOut.textContent).catch(() => {});
     copyThreadBtn.textContent = "복사됨!";
     setTimeout(() => copyThreadBtn.textContent = "복사", 2000);
   });

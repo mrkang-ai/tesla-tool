@@ -119,17 +119,14 @@ function makeChoice(userChoice) {
         if (window.triggerConfetti) {
             window.triggerConfetti({ count: 65 });
         }
-        if (window.SoundFX) {
-            window.SoundFX.playWin();
-        }
+        if (window.ToolBoxAudio) window.ToolBoxAudio.play('fanfare');
+        else if (window.SoundFX) window.SoundFX.playWin();
     } else if (result === 'draw') {
-        if (window.SoundFX) {
-            window.SoundFX.playPop();
-        }
+        if (window.ToolBoxAudio) window.ToolBoxAudio.play('pop');
+        else if (window.SoundFX) window.SoundFX.playPop();
     } else {
-        if (window.SoundFX) {
-            window.SoundFX.playClick();
-        }
+        if (window.ToolBoxAudio) window.ToolBoxAudio.play('error');
+        else if (window.SoundFX) window.SoundFX.playClick();
     }
 
     localStorage.setItem('rps_total_rounds', totalRounds);

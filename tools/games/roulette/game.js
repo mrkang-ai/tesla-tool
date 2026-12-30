@@ -59,6 +59,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Sound generation helper using Web Audio API
     function playTickSound() {
         if (!soundToggle.checked) return;
+        if (window.ToolBoxAudio && window.ToolBoxAudio.play('score_tick')) return;
         try {
             const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
             const osc = audioCtx.createOscillator();
@@ -82,6 +83,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function playWinSound() {
         if (!soundToggle.checked) return;
+        if (window.ToolBoxAudio && window.ToolBoxAudio.play('fanfare')) return;
         try {
             const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
             const playBeep = (freq, delay, duration) => {

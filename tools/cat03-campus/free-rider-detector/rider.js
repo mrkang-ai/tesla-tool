@@ -95,13 +95,13 @@ document.addEventListener('DOMContentLoaded', () => {
   diagnoseBtn.addEventListener('click', diagnose);
 
   copyProfBtn.addEventListener('click', () => {
-    navigator.clipboard.writeText(profReport.value);
+    navigator.clipboard.writeText(profReport.value).catch(() => {});
     copyProfBtn.textContent = "복사됨!";
     setTimeout(() => copyProfBtn.textContent = "복사", 2000);
   });
 
   copyChatBtn.addEventListener('click', () => {
-    navigator.clipboard.writeText(chatNotice.textContent);
+    navigator.clipboard.writeText(chatNotice.textContent).catch(() => {});
     copyChatBtn.textContent = "복사됨!";
     setTimeout(() => copyChatBtn.textContent = "복사", 2000);
   });

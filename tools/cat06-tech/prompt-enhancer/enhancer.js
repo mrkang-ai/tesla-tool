@@ -34,7 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
   enhanceBtn.addEventListener('click', enhance);
 
   copyPromptBtn.addEventListener('click', () => {
-    navigator.clipboard.writeText(enhancedOut.textContent);
+    navigator.clipboard.writeText(enhancedOut.textContent).catch(() => {});
     copyPromptBtn.textContent = "복사됨!";
     setTimeout(() => copyPromptBtn.textContent = "복사", 2000);
   });

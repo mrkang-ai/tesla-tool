@@ -35,7 +35,7 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', () => {
       const targetId = btn.dataset.target;
       const text = document.getElementById(targetId).innerText;
-      navigator.clipboard.writeText(text);
+      navigator.clipboard.writeText(text).catch(() => {});
       btn.innerText = "완료!";
       setTimeout(() => btn.innerText = "복사", 1200);
     });

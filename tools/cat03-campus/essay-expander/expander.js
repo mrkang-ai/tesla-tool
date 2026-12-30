@@ -49,7 +49,7 @@ document.addEventListener('DOMContentLoaded', () => {
   expandEssayBtn.addEventListener('click', expand);
 
   copyExpandedBtn.addEventListener('click', () => {
-    navigator.clipboard.writeText(outEssay.textContent);
+    navigator.clipboard.writeText(outEssay.textContent).catch(() => {});
     copyExpandedBtn.innerHTML = '<i class="fa-solid fa-check text-green-400 mr-1"></i>복사됨!';
     setTimeout(() => copyExpandedBtn.innerHTML = '<i class="fa-regular fa-copy mr-1"></i>복사하기', 2000);
   });

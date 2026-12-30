@@ -107,7 +107,7 @@ document.addEventListener('DOMContentLoaded', () => {
   dialogueCards.forEach(card => {
     card.addEventListener('click', () => {
       const text = card.getAttribute('data-text');
-      navigator.clipboard.writeText(text);
+      navigator.clipboard.writeText(text).catch(() => {});
 
       // TTS if supported
       if ('speechSynthesis' in window) {

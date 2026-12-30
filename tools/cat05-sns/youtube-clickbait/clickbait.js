@@ -35,7 +35,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.querySelectorAll('.copy-t-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        navigator.clipboard.writeText(btn.getAttribute('data-text'));
+        navigator.clipboard.writeText(btn.getAttribute('data-text')).catch(() => {});
         btn.textContent = "복사됨!";
         setTimeout(() => btn.textContent = "복사", 2000);
       });
