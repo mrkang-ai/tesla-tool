@@ -149,6 +149,43 @@
         <p>가장 널리 알려진 조난 신호 <code>SOS</code>는 세 글자를 띄워 치는 것이 아니라 끊지 않고 하나의 신호(<code>··· ——— ···</code>)로 연속 송출합니다. 영어 빈도가 가장 높은 <code>E(·)</code>와 <code>T(—)</code>에 가장 짧은 부호를 배정한 것도 통신 효율을 높이기 위한 설계입니다.</p>
         
       </div>
+    
+      <div class="mt-6 space-y-4 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">모스 부호 타이밍 규격(ITU-R M.1677)과 학습 팁</h3>
+        <p>국제 모스 부호는 단순한 점(.)과 선(-)의 나열이 아니라 <strong>시간 비율</strong>이 핵심입니다. 점(Dit) 하나의 길이를 1단위(Unit)라고 할 때, 선(Dah)은 3단위, 같은 문자 안의 신호 간격은 1단위, 문자와 문자 사이 간격은 3단위, 단어와 단어 사이 간격은 7단위로 정의됩니다.</p>
+        <ul class="list-disc pl-5 space-y-2">
+          <li><strong>소리로 외우기:</strong> 점과 선의 모양을 눈으로 외우면 실제 통신 속도에서 해독이 느려집니다. ‘디트(dit)-다(dah)’ 리듬 패턴으로 기억하면 훨씬 빠르게 익힐 수 있습니다.</li>
+          <li><strong>대표 비상 신호 SOS:</strong> <code>··· ——— ···</code>는 띄어쓰기 없이 한 글자처럼 연속으로 송신하는 국제 조난 신호입니다.</li>
+          <li><strong>파리스(PARIS) 표준:</strong> 분당 단어 수(WPM)는 ‘PARIS’ 한 단어를 50단위 시간으로 계산해 산출합니다. 예를 들어 20WPM일 때 점 1개의 길이는 약 60ms입니다.</li>
+        </ul>
+      </div>
+      
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">자주 묻는 질문 (FAQ)</h3>
+        <div class="space-y-3">
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>한글도 모스 부호로 변환할 수 있나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">국제 표준(ITU) 모스 부호는 영문 알파벳과 숫자, 기본 문장부호 중심입니다. 한글을 전달할 때는 영문 로마자 표기로 바꾸어 입력하거나 별도의 국내 전신 부호(한글 모스) 체계를 사용해야 합니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>브라우저에서 소리가 나지 않을 때는 어떻게 하나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">모바일과 데스크톱 브라우저는 자동 재생을 차단하므로, 화면의 재생 버튼을 한 번 직접 눌러 오디오 컨텍스트를 활성화해야 합니다. 또한 기기 무음 모드와 ToolBox 상단 스피커 볼륨을 확인하세요.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>입력한 문장이 외부 서버로 전송되나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">아니요. 변환과 비프음 합성은 모두 사용자 브라우저 내부의 Web Audio API로 처리되며, 입력한 텍스트는 서버에 저장되지 않습니다.</p>
+          </details>
+        </div>
+      </div>
     </section>
 
 

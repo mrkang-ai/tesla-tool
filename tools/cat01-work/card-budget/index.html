@@ -197,6 +197,42 @@
         </ul>
         
       </div>
+    
+      <div class="mt-6 space-y-4 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">배낭 알고리즘(Knapsack) 기반 메뉴 조합 활용 예시</h3>
+        <p>예를 들어 1인 식대 한도가 <strong>12,000원</strong>일 때 단품 9,500원 메뉴 하나만 시키면 2,500원이 그냥 소멸합니다. 후보 메뉴에 사이드(2,000원), 음료(1,500원), 곱빼기 추가(1,000원)를 함께 넣어 계산하면 예산 상한을 넘지 않는 선에서 잔액을 <strong>0원~500원 이내</strong>로 최소화하는 조합을 즉시 찾을 수 있습니다.</p>
+        <ul class="list-disc pl-5 space-y-2">
+          <li><strong>팀 회식·야근 식대 응용:</strong> 1인 한도가 아니라 <code>인원수 × 1인 한도</code>를 총 예산에 넣고 공유 메뉴(탕수육·피자 등) 가격을 추가하면 팀 주문 조합기로 바로 활용할 수 있습니다.</li>
+          <li><strong>청탁금지법(김영란법) 유의:</strong> 공직자·언론인·교직원 등 적용 대상자와의 식사 시에는 최신 법정 가액 한도와 직무 관련성 기준을 별도로 확인하세요.</li>
+        </ul>
+      </div>
+      
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">자주 묻는 질문 (FAQ)</h3>
+        <div class="space-y-3">
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>‘내 식당 메뉴 추가’로 등록한 메뉴는 저장되나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">입력한 커스텀 메뉴는 현재 브라우저 세션에서 즉시 계산에 반영되며 외부 서버로 전송되지 않습니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>배달 주문 시 배달팁은 어떻게 반영하나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">배달비를 ‘메뉴명: 배달비 / 가격: 3000’처럼 직접 항목으로 추가하거나, 예산 한도에서 배달비를 미리 차감한 금액을 입력하면 실제 결제액 기준으로 정확히 맞출 수 있습니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>한도 초과 없이 가장 높은 금액 조합만 보여주나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">네. 입력하신 예산 한도 이하에서 합계가 예산에 가장 가까운 상위 메뉴 조합을 우선 정렬해 보여줍니다.</p>
+          </details>
+        </div>
+      </div>
     </section>
 
 

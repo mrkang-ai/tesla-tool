@@ -181,6 +181,43 @@
         <p>특히 미국과 유럽은 <strong>서머타임 시작·종료 날짜가 약 1~3주 어긋나는 구간</strong>(3월 중순, 10월 말~11월 초)이 있어 캘린더 초대에 IANA 시간대(예: <code>America/New_York</code>)로 등록해야 자동 보정됩니다.</p>
         
       </div>
+    
+      <div class="mt-6 space-y-4 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">해외 미팅·원격 근무 시 시차 착오를 줄이는 체크리스트</h3>
+        <p>해외 파트너와 일정을 잡을 때 가장 잦은 실수는 <strong>서머타임(DST) 전환 주간</strong>과 <strong>날짜 변경선(±1일)</strong>을 놓치는 것입니다. 같은 도시라도 여름과 겨울의 시차가 1시간 달라지므로 매번 UTC/IANA 시간대 기준으로 확인하는 습관이 안전합니다.</p>
+        <ul class="list-disc pl-5 space-y-2">
+          <li><strong>미국·유럽 서머타임 주의:</strong> 미국(대부분 3월 둘째 일요일~11월 첫째 일요일)과 유럽(3월 마지막 일요일~10월 마지막 일요일)은 전환일이 1~3주 다르므로 봄·가을에는 특히 주의하세요.</li>
+          <li><strong>한국 표준시(KST) 기준:</strong> 한국은 서머타임을 시행하지 않으며 연중 <code>UTC+9</code>로 고정됩니다.</li>
+          <li><strong>이메일 표기 팁:</strong> ‘화요일 오전 10시’만 적지 말고 <code>Tue 10:00 KST (UTC+9) / Mon 20:00 EST (UTC-5)</code>처럼 양쪽 시간대와 요일을 함께 병기하세요.</li>
+        </ul>
+      </div>
+      
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">자주 묻는 질문 (FAQ)</h3>
+        <div class="space-y-3">
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>UTC와 GMT는 같은 시간인가요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">일상적인 시간대 계산에서는 거의 같은 기준으로 쓰지만, UTC는 원자시계 기반의 국제 표준시이고 GMT는 영국의 표준 시간대 이름입니다. 영국이 서머타임(BST)을 쓰는 여름에는 UK 시간이 UTC+1이 됩니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>미국 서부(PST/PDT)와 한국 시차는 몇 시간인가요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">겨울(PST, UTC-8)에는 한국이 17시간 빠르고, 여름(PDT, UTC-7)에는 한국이 16시간 빠릅니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>해외 캘린더 초대장을 보낼 때 안전한 방법은?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">본문에 텍스트로만 시간을 적기보다 구글 캘린더·아웃룩의 시간대 지정 기능으로 초대장을 발송하면 수신자의 로컬 시간대에 맞게 자동 변환됩니다.</p>
+          </details>
+        </div>
+      </div>
     </section>
 
 
