@@ -58,11 +58,11 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
+  "@type": "SoftwareApplication",
   "name": "반응형 뷰포트 프리뷰어",
-  "description": "iPhone, Galaxy, iPad 태블릿 크기로 반응형 웹사이트를 실시간 테스트하고 화면 비율을 확인합니다.",
+  "description": "iPhone 15(390px), Galaxy S24(412px), iPad Mini(768px) 등 대표 모바일·태블릿 CSS 뷰포트 폭을 원클릭으로 전환해 반응형 그리드와 카드 비율을 직관적으로 비교·검증하는 웹 UI 테스터입니다.",
   "url": "https://toolbox100.com/tools/cat09-life/responsive-preview/",
-  "applicationCategory": "UtilitiesApplication",
+  "applicationCategory": "DeveloperApplication",
   "operatingSystem": "All",
   "browserRequirements": "Requires JavaScript. Requires HTML5.",
   "offers": {
@@ -70,7 +70,47 @@
     "price": "0",
     "priceCurrency": "KRW"
   },
-  "featureList": "100% 무설치 웹 구동, 실시간 연산, 반응형 모바일 지원, 개인정보 서버 비저장"
+  "featureList": "3종 대표 디바이스 뷰포트 전환(390px·412px·768px), 실시간 현재 너비 표시, CSS 미디어 쿼리 브레이크포인트 해설"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "iPhone 15의 실제 화면 해상도는 1179px인데 왜 뷰포트 너비가 390px인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "모바일 기기는 고밀도(Retina/HiDPI) 디스플레이를 쓰기 때문에 물리 픽셀을 디바이스 픽셀 비율(DPR, iPhone 15은 3x)로 나눈 논리 CSS 픽셀(390×844px)을 기준으로 웹 레이아웃을 계산합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "반응형 웹 디자인에서 가장 표준적인 CSS 브레이크포인트는 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tailwind CSS와 Bootstrap 등 현대 프레임워크에서는 보통 640px(sm, 큰 스마트폰 가로), 768px(md, 태블릿 세로), 1024px(lg, 노트북·태블릿 가로), 1280px(xl, 데스크톱)을 핵심 분기점으로 사용합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "모바일 화면(390px)에서 가로 스크롤(overflow)이 자주 생기는 원인은 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "고정 너비(width: 500px 등) 요소, 긴 영문 URL·코드의 줄 바꿈 미처리(break-all 미적용), 또는 flex 컨테이너 안에서 flex-wrap을 누락한 버튼 행 때문에 뷰포트 폭을 초과하는 경우가 가장 흔합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "모바일 터치 UI에서 버튼과 링크의 최소 권장 크기는 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Google Web.dev와 Apple HIG 가이드라인에서는 손가락 오터치를 줄이기 위해 버튼·탭 영역을 최소 44×44px(또는 48×48px) 이상으로 확보하고 인접 버튼 간 충분한 여백을 두도록 권장합니다."
+      }
+    }
+  ]
 }
   </script>
   <!-- Favicon & Mobile PWA -->
@@ -96,17 +136,17 @@
 
     <!-- Controls -->
     <div class="w-full bg-white dark:bg-slate-800 rounded-2xl shadow-md border border-slate-200 dark:border-slate-700 p-4 mb-6 flex flex-wrap items-center justify-between gap-4">
-      <div class="flex items-center gap-2">
+      <div class="flex flex-wrap items-center gap-2">
         <button class="device-btn active px-3 py-2 rounded-lg bg-blue-600 text-white font-bold text-sm" data-w="390" data-h="650">iPhone 15 (390px)</button>
         <button class="device-btn px-3 py-2 rounded-lg bg-slate-200 dark:bg-slate-700 font-bold text-sm" data-w="412" data-h="650">Galaxy S24 (412px)</button>
         <button class="device-btn px-3 py-2 rounded-lg bg-slate-200 dark:bg-slate-700 font-bold text-sm" data-w="768" data-h="650">iPad Mini (768px)</button>
       </div>
-      <span class="text-sm font-mono text-slate-400">현재 너비: <strong id="currWidth" class="text-blue-500">390px</strong></span>
+      <span class="text-sm font-mono text-slate-500 dark:text-slate-400">현재 너비: <strong id="currWidth" class="text-blue-600 dark:text-blue-400">390px</strong></span>
     </div>
 
     <!-- Preview Frame Container -->
-    <div class="w-full flex justify-center overflow-x-auto pb-6">
-      <div id="previewFrame" class="bg-white dark:bg-slate-950 border-4 border-slate-800 rounded-3xl shadow-2xl overflow-hidden transition-all duration-300 flex flex-col" style="width: 390px; height: 580px;">
+    <div class="w-full flex justify-start sm:justify-center overflow-x-auto pb-6">
+      <div id="previewFrame" class="shrink-0 max-w-full bg-white dark:bg-slate-950 border-4 border-slate-800 rounded-3xl shadow-2xl overflow-hidden transition-all duration-300 flex flex-col" style="width: 390px; height: 580px;">
         <!-- Mock Status Bar -->
         <div class="h-6 bg-slate-900 text-white flex justify-between items-center px-4 text-sm font-mono select-none">
           <span>09:41</span>
@@ -130,6 +170,101 @@
       </div>
     </div>
   </main>
+
+  <section class="container-guide mx-auto mt-10 mb-12 px-4 sm:px-6 py-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm font-sans text-slate-800 dark:text-slate-100">
+    <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
+      <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/70 text-primary mb-2">CSS 뷰포트 &amp; 반응형 브레이크포인트 실무 가이드</span>
+      <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">주요 기기별 논리 뷰포트(CSS px) 기준과 반응형 QA 체크리스트</h2>
+    </div>
+
+    <div class="space-y-6 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+      <div>
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2">1. 프리뷰어 사용법</h3>
+        <ol class="list-decimal pl-5 space-y-2">
+          <li><strong>디바이스 프리셋 전환:</strong> 상단의 <code>iPhone 15 (390px)</code>, <code>Galaxy S24 (412px)</code>, <code>iPad Mini (768px)</code> 버튼을 눌러 프레임 너비 변화를 즉시 비교합니다.</li>
+          <li><strong>비율과 정보 밀도 확인:</strong> 2열 카드 그리드와 배너 영역이 스마트폰 폭과 태블릿 폭에서 어떻게 여백과 줄 바꿈을 형성하는지 시각적으로 점검할 수 있습니다.</li>
+        </ol>
+      </div>
+
+      <div>
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2">2. 실무 필수 디바이스 뷰포트 &amp; 브레이크포인트 기준표</h3>
+        <p>프론트엔드 개발과 UI 디자인에서는 물리 해상도가 아니라 <strong>CSS 논리 픽셀(Viewport Width)</strong>을 기준으로 미디어 쿼리를 작성해야 합니다.</p>
+        <div class="overflow-x-auto mt-3">
+          <table class="w-full text-left text-sm border-collapse border border-slate-200 dark:border-slate-700">
+            <thead class="bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white">
+              <tr>
+                <th class="p-3 border border-slate-200 dark:border-slate-700">기기 / 구간</th>
+                <th class="p-3 border border-slate-200 dark:border-slate-700">CSS 뷰포트 너비</th>
+                <th class="p-3 border border-slate-200 dark:border-slate-700">권장 레이아웃 설계</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+              <tr><td class="p-3 font-semibold">소형 스마트폰 (iPhone SE 등)</td><td class="p-3 font-mono">360 ~ 375px</td><td class="p-3">1열 스택, 좌우 패딩 16px, 버튼 줄 바꿈 허용</td></tr>
+              <tr><td class="p-3 font-semibold">표준 스마트폰 (iPhone 15 / Galaxy S24)</td><td class="p-3 font-mono">390 ~ 412px</td><td class="p-3">모바일 기본 타깃, 본문 15~16px 이상 가독성 확보</td></tr>
+              <tr><td class="p-3 font-semibold">태블릿 세로 (iPad Mini / Air)</td><td class="p-3 font-mono">768 ~ 834px</td><td class="p-3">2열 카드 그리드, 상단 내비게이션 확장</td></tr>
+              <tr><td class="p-3 font-semibold">데스크톱 와이드</td><td class="p-3 font-mono">1280 ~ 1440px+</td><td class="p-3">컨테이너 max-width 제한으로 한 줄 글자 수 과다 방지</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">자주 묻는 질문 (FAQ)</h3>
+        <div class="space-y-3">
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>iPhone 15의 실제 화면 해상도는 1179px인데 왜 뷰포트 너비가 390px인가요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">모바일 기기는 고밀도(Retina/HiDPI) 디스플레이를 쓰기 때문에 물리 픽셀을 디바이스 픽셀 비율(DPR, iPhone 15은 3x)로 나눈 논리 CSS 픽셀(390×844px)을 기준으로 웹 레이아웃을 계산합니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>반응형 웹 디자인에서 가장 표준적인 CSS 브레이크포인트는 무엇인가요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">Tailwind CSS와 Bootstrap 등 현대 프레임워크에서는 보통 640px(sm, 큰 스마트폰 가로), 768px(md, 태블릿 세로), 1024px(lg, 노트북·태블릿 가로), 1280px(xl, 데스크톱)을 핵심 분기점으로 사용합니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>모바일 화면(390px)에서 가로 스크롤(overflow)이 자주 생기는 원인은 무엇인가요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">고정 너비(width: 500px 등) 요소, 긴 영문 URL·코드의 줄 바꿈 미처리(break-all 미적용), 또는 flex 컨테이너 안에서 flex-wrap을 누락한 버튼 행 때문에 뷰포트 폭을 초과하는 경우가 가장 흔합니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>모바일 터치 UI에서 버튼과 링크의 최소 권장 크기는 얼마인가요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">Google Web.dev와 Apple HIG 가이드라인에서는 손가락 오터치를 줄이기 위해 버튼·탭 영역을 최소 44×44px(또는 48×48px) 이상으로 확보하고 인접 버튼 간 충분한 여백을 두도록 권장합니다.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">함께 쓰면 좋은 관련 도구</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+          <a href="/tools/cat09-life/color-contrast/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">웹접근성 색상 명도 대비 판정기</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">WCAG 2.1 AA/AAA 텍스트 가독성 대비율 실시간 측정</div>
+          </a>
+          <a href="/tools/cat09-life/case-slug-converter/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">텍스트 케이스 &amp; URL 슬러그 변환기</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">CSS 클래스(kebab-case)·변수명 일괄 변환 유틸리티</div>
+          </a>
+          <a href="/tools/cat06-tech/json-beautifier/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">JSON 뷰어 &amp; 포맷터</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">프론트엔드 API 응답 JSON 구문 검증 및 자동 정렬</div>
+          </a>
+          <a href="/tools/cat06-tech/visual-regex/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">비주얼 정규식 테스터</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">폼 검증용 정규표현식 패턴을 실시간 매칭 하이라이트</div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 
 <div id="footer-placeholder"></div>
   <script src="/language.js?v=320"></script>

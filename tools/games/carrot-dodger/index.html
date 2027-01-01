@@ -16,7 +16,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:alt" content="당근 피하기">
-    <meta property="og:url" content="https://toolbox100.com/tools/games/carrot-dodger/index.html">
+    <meta property="og:url" content="https://toolbox100.com/tools/games/carrot-dodger/">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="당근 피하기 | ToolBox" data-lang-ko="당근 피하기" data-lang-en="Carrot Dodger">
     <meta name="twitter:description" content="귀여운 토끼 캐릭터를 조작하여 떨어지는 당근과 바위를 피하는 흥미진진한 아케이드 게임입니다." data-lang-ko="귀여운 토끼 캐릭터를 조작하여 떨어지는 당근과 바위를 피하는 흥미진진한 아케이드 게임입니다." data-lang-en="Avoid falling carrots and rocks with a cute rabbit character in this arcade game.">
@@ -236,8 +236,35 @@
 
             </div>
 
-            <!-- Bottom Section: Carrot Ingredients & Health Tip Card Grid -->
+            <!-- Bottom Section: Gameplay Mechanics & Carrot Health Guide -->
             <section class="w-full mt-16 border-t border-slate-200/60 dark:border-slate-800/80 pt-12">
+                <!-- Gameplay Mechanics & Score Strategy -->
+                <div class="mb-12 p-6 md:p-8 rounded-3xl bg-card-bg-light dark:bg-card-bg-dark border border-slate-100 dark:border-slate-800 shadow-sm">
+                    <h2 class="text-2xl font-extrabold text-text-main dark:text-white mb-4 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-primary">sports_esports</span>
+                        당근 피하기 플레이 가이드 &amp; 고득점 메커니즘
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-text-muted dark:text-slate-300 leading-relaxed">
+                        <div class="space-y-2">
+                            <h3 class="font-bold text-text-main dark:text-white text-base">낙하 아이템 스폰 확률 &amp; 위험 패턴</h3>
+                            <ul class="list-disc pl-5 space-y-1.5">
+                                <li><strong>먹거리 획득 (45%):</strong> 바나나(+1점), 빵(+2점), 신선한 고기(+5점), 달콤한 케이크(+10점)를 먹을 때마다 연속 콤보가 쌓입니다.</li>
+                                <li><strong>일반 당근 폭탄 (42%):</strong> 수직으로 빠르게 낙하하는 기본 장애물입니다. 시간이 지날수록 스폰 주기가 짧아지고 낙하 속도가 빨라집니다.</li>
+                                <li><strong>특수 당근 (지그재그 8% · 거대 당근 3%):</strong> 좌우로 사인(Sine) 파형을 그리며 흔들리는 지그재그 당근과 히트박스가 큰 거대 당근이 구간 후반을 위협합니다.</li>
+                                <li><strong>무적 스타 (2%):</strong> 획득 시 <strong>5초간 무적 피버 모드</strong>가 발동하며, 이 동안 당근 폭탄에 부딪히면 오히려 당근을 파괴하고 <strong>+10점 보너스</strong>를 얻습니다.</li>
+                            </ul>
+                        </div>
+                        <div class="space-y-2">
+                            <h3 class="font-bold text-text-main dark:text-white text-base">콤보 배율 &amp; 명예의 전당 공략 팁</h3>
+                            <ul class="list-disc pl-5 space-y-1.5">
+                                <li><strong>5콤보 배율 상승:</strong> 먹거리를 연속으로 획득해 5콤보를 쌓을 때마다 점수 배율이 <strong>+0.5배씩 증가</strong>하므로, 단순 회피보다 안전한 먹거리를 꾸준히 챙기는 편이 점수가 훨씬 높습니다.</li>
+                                <li><strong>중앙 시야 확보:</strong> 양쪽 벽 끝에 몰리면 거대 당근과 지그재그 당근을 동시에 피할 퇴로가 막힙니다. 캔버스 중앙 40~60% 구역을 기준으로 짧게 좌우 이동하세요.</li>
+                                <li><strong>생존 인증서 &amp; Top 10 랭킹:</strong> 게임 종료 후 상위 10위 안에 들면 닉네임을 저장할 수 있고, <strong>생존 인증서 공유</strong> 버튼으로 내 점수가 담긴 카드를 바로 발급받을 수 있습니다.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
                 <header class="text-center mb-10">
                     <span class="px-3 py-1 rounded-full bg-orange-100 dark:bg-orange-950/30 text-primary text-sm font-bold tracking-wide uppercase" data-lang-ko="건강 및 영양 가이드" data-lang-en="Health & Nutrition Guide">건강 및 영양 가이드</span>
                     <h2 class="text-3xl font-extrabold text-text-main dark:text-white mt-2" data-lang-ko=" 매일 먹는 당근의 놀라운 기적" data-lang-en=" The Surprising Benefits of Daily Carrots"><span class="mi" aria-hidden="true">nutrition</span> 매일 먹는 당근의 놀라운 기적</h2>
@@ -323,13 +350,48 @@
                     </h3>
                     <div class="space-y-3 text-sm">
                         <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800">
-                            <h4 class="font-bold text-text-main dark:text-white mb-1">Q. 모바일 스마트폰에서 터치로 캐릭터를 어떻게 조작하나요?</h4>
-                            <p class="text-text-muted dark:text-slate-400">모바일 환경에서는 게임 화면 하단에 표시되는 '왼쪽 이동'과 '오른쪽 이동' 온스크린 터치 버튼을 가볍게 터치하거나, 캔버스 좌우 영역을 직접 터치하여 직관적으로 이동할 수 있습니다.</p>
+                            <h4 class="font-bold text-text-main dark:text-white mb-1">Q. 모바일 스마트폰에서 캐릭터를 어떻게 조작하나요?</h4>
+                            <p class="text-text-muted dark:text-slate-400">모바일에서는 게임 화면 아래에 나타나는 '왼쪽 이동'·'오른쪽 이동' 터치 버튼을 누르거나, 캔버스 위를 손가락으로 좌우 드래그하여 토끼 캐릭터를 즉각 이동할 수 있습니다. PC에서는 방향키(←/→), A/D 키, 마우스 커서 이동을 모두 지원합니다.</p>
                         </div>
                         <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800">
-                            <h4 class="font-bold text-text-main dark:text-white mb-1">Q. 고득점을 기록하기 위한 공략 팁은 무엇인가요?</h4>
-                            <p class="text-text-muted dark:text-slate-400">화면 중앙 부근에 머물면서 좌우로 떨어지는 당근의 궤적을 넓게 관찰하세요. 보너스 과일 아이템을 놓치지 않고 획득하면 점수가 급격하게 올라가 명예의 전당에 이름을 올릴 수 있습니다.</p>
+                            <h4 class="font-bold text-text-main dark:text-white mb-1">Q. 콤보와 무적 스타는 점수 계산에 어떻게 적용되나요?</h4>
+                            <p class="text-text-muted dark:text-slate-400">먹거리를 연속으로 획득하면 5콤보마다 점수 배율이 +0.5배씩 올라갑니다. 약 2% 확률로 떨어지는 무적 스타를 먹으면 5초 동안 무적 상태가 되며, 이때 당근 폭탄에 부딪혀 파괴할 때마다 +10점 보너스를 추가로 얻습니다.</p>
                         </div>
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800">
+                            <h4 class="font-bold text-text-main dark:text-white mb-1">Q. 지그재그 당근과 거대 당근은 어떻게 피하는 것이 유리한가요?</h4>
+                            <p class="text-text-muted dark:text-slate-400">지그재그 당근은 좌우로 흔들리며 떨어지므로 화면 양 끝 구석에 몰리면 피할 공간이 사라집니다. 가급적 화면 중앙 영역을 유지하며 먹거리 동선과 거대 당근의 낙하 폭을 미리 확인하는 것이 고득점의 핵심입니다.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800">
+                            <h4 class="font-bold text-text-main dark:text-white mb-1">Q. 명예의 전당(Top 10) 기록은 서버에 저장되나요?</h4>
+                            <p class="text-text-muted dark:text-slate-400">아니요. 닉네임과 최고 점수 Top 10 목록은 현재 사용 중인 브라우저의 로컬 저장소(LocalStorage)에만 안전하게 보관되며 외부 서버로 전송되지 않습니다.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800">
+                            <h4 class="font-bold text-text-main dark:text-white mb-1">Q. 생존 인증서 공유 기능은 어떻게 사용하나요?</h4>
+                            <p class="text-text-muted dark:text-slate-400">게임 오버 화면에서 '생존 인증서 공유' 버튼을 누르면 생존 시간, 최종 점수, 최고 콤보가 정리된 결과 이미지를 즉시 저장하거나 공유할 수 있습니다.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Related Tools -->
+                <div class="mt-8 pt-8 border-t border-slate-100 dark:border-slate-800">
+                    <h3 class="text-lg font-bold text-text-main dark:text-white mb-4">함께 쓰면 좋은 관련 도구</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                        <a href="/tools/games/stairs/" class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-sky-500 transition-colors block">
+                            <div class="font-bold text-text-main dark:text-white text-sm">무한의 계단</div>
+                            <div class="text-xs text-text-muted dark:text-slate-400 mt-1">Z·X 순발력 입력으로 제한시간 내 고층 돌파</div>
+                        </a>
+                        <a href="/tools/cat10-toy/cursor-dodger/" class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-sky-500 transition-colors block">
+                            <div class="font-bold text-text-main dark:text-white text-sm">커서 피하기</div>
+                            <div class="text-xs text-text-muted dark:text-slate-400 mt-1">마우스 커서를 피해 달아나는 반사신경 장난감</div>
+                        </a>
+                        <a href="/tools/cat04-military/military-reaction/" class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-sky-500 transition-colors block">
+                            <div class="font-bold text-text-main dark:text-white text-sm">전투 반응속도 테스트</div>
+                            <div class="text-xs text-text-muted dark:text-slate-400 mt-1">밀리초(ms) 단위로 내 시각 반응속도 측정</div>
+                        </a>
+                        <a href="/tools/games/Rock-paper-scissors/" class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-sky-500 transition-colors block">
+                            <div class="font-bold text-text-main dark:text-white text-sm">가위바위보 대결</div>
+                            <div class="text-xs text-text-muted dark:text-slate-400 mt-1">60ms 고속 셔플 심리전과 승률 통계</div>
+                        </a>
                     </div>
                 </div>
             </section>
@@ -346,37 +408,71 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "WebPage",
-      "@id": "https://toolbox100.com/tools/games/carrot-dodger/index.html",
-      "name": "당근 피하기 아케이드 게임 - 온라인 도구모음",
-      "description": "귀여운 토끼 캐릭터를 조작하여 낙하하는 당근을 피하는 흥미진진한 아케이드 게임과 당근의 영양학적 건강 가이드입니다.",
-      "url": "https://toolbox100.com/tools/games/carrot-dodger/index.html"
+      "@type": "VideoGame",
+      "@id": "https://toolbox100.com/tools/games/carrot-dodger/#game",
+      "name": "당근 피하기 아케이드 게임",
+      "description": "하늘에서 떨어지는 일반·지그재그·거대 당근 폭탄을 피하고 바나나·빵·고기·케이크와 5초 무적 스타를 모아 Top 10 기록에 도전하는 무료 HTML5 캔버스 아케이드 게임.",
+      "url": "https://toolbox100.com/tools/games/carrot-dodger/",
+      "genre": ["Arcade", "Action"],
+      "playMode": "SinglePlayer",
+      "applicationCategory": "Game",
+      "operatingSystem": "Web Browser",
+      "inLanguage": "ko",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://toolbox100.com/" },
+        { "@type": "ListItem", "position": 2, "name": "미니 게임", "item": "https://toolbox100.com/#games" },
+        { "@type": "ListItem", "position": 3, "name": "당근 피하기", "item": "https://toolbox100.com/tools/games/carrot-dodger/" }
+      ]
     },
     {
       "@type": "FAQPage",
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Q1. '당근 피하기'는 어떤 게임인가요?",
+          "name": "모바일 스마트폰에서 캐릭터를 어떻게 조작하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A1. '당근 피하기' 화면은 바나나와 고기를 먹어 점수를 올리면서 떨어지는 당근 폭탄을 피하는 아케이드입니다."
+            "text": "모바일에서는 게임 화면 아래에 나타나는 왼쪽 이동·오른쪽 이동 터치 버튼을 누르거나, 캔버스 위를 손가락으로 좌우 드래그하여 토끼 캐릭터를 즉각 이동할 수 있습니다. PC에서는 방향키, A/D 키, 마우스 커서 이동을 모두 지원합니다."
           }
         },
         {
           "@type": "Question",
-          "name": "Q2. '당근 피하기' 화면에서 점수는 어떻게 확인하나요?",
+          "name": "콤보와 무적 스타는 점수 계산에 어떻게 적용되나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A2. 생존 시간·현재 점수·연속 콤보가 '당근 피하기' 화면 상단에 숫자로 표시됩니다."
+            "text": "먹거리를 연속으로 획득하면 5콤보마다 점수 배율이 +0.5배씩 올라갑니다. 약 2% 확률로 떨어지는 무적 스타를 먹으면 5초 동안 무적 상태가 되며, 이때 당근 폭탄에 부딪혀 파괴할 때마다 +10점 보너스를 추가로 얻습니다."
           }
         },
         {
           "@type": "Question",
-          "name": "Q3. 판이 끝난 뒤 기록은 어떻게 남기나요?",
+          "name": "지그재그 당근과 거대 당근은 어떻게 피하는 것이 유리한가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A3. '당근 피하기' 화면의 점수 저장 버튼을 누르면 그 판의 기록을 남길 수 있습니다."
+            "text": "지그재그 당근은 좌우로 흔들리며 떨어지므로 화면 양 끝 구석에 몰리면 피할 공간이 사라집니다. 가급적 화면 중앙 영역을 유지하며 먹거리 동선과 거대 당근의 낙하 폭을 미리 확인하는 것이 고득점의 핵심입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "명예의 전당(Top 10) 기록은 서버에 저장되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 닉네임과 최고 점수 Top 10 목록은 현재 사용 중인 브라우저의 로컬 저장소(LocalStorage)에만 안전하게 보관되며 외부 서버로 전송되지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "생존 인증서 공유 기능은 어떻게 사용하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "게임 오버 화면에서 생존 인증서 공유 버튼을 누르면 생존 시간, 최종 점수, 최고 콤보가 정리된 결과 이미지를 즉시 저장하거나 공유할 수 있습니다."
           }
         }
       ]

@@ -59,9 +59,9 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
+  "@type": "SoftwareApplication",
   "name": "교수님 심기 경호 이메일 빌더 - ToolBox",
-  "description": "성적 정정, 공결 신청, 면담 요청 등 답장률 100%를 보장하는 극존칭 맞춤 메일 양식기",
+  "description": "성적 확인·피드백, 질병·경조사 공결 제출, 연구실 면담 요청, 과제 지연 제출 4대 대학생 필수 용건에 맞춰 제목([과목명] 학과 학번 이름)과 정중한 본문을 자동 작성하는 메일 빌더.",
   "url": "https://toolbox100.com/tools/cat03-campus/dear-professor/",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "All",
@@ -71,7 +71,7 @@
     "price": "0",
     "priceCurrency": "KRW"
   },
-  "featureList": "100% 무설치 웹 구동, 실시간 연산, 반응형 모바일 지원, 개인정보 서버 비저장"
+  "featureList": "100% 무설치 웹 구동, 4대 학사 용건별 정식 메일 템플릿, 표준 제목 형식 자동 조립, 원클릭 제목+본문 전체 복사"
 }
   </script>
   <script type="application/ld+json">
@@ -81,26 +81,34 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Q1. '교수님 심기 경호 이메일 빌더' 결과를 다른 사람에게 보내도 되나요?",
+      "name": "교수님께 메일을 보낼 때 제목 형식이 왜 그렇게 중요한가요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A1. 결과를 공유하는 것은 자유이고 'F학점 위기 학생을 위한 공손하고 설득력 있는 교수님 면담 요청 메일'처럼 기준이 있는 계산이라면 조건을 함께 적어 두는 편이 좋습니다."
+        "text": "교수님은 한 학기에 수백 명의 학생과 여러 과목·분반을 동시에 담당하므로, 제목에 '[과목명(분반)] 학과 학번 이름 용건'을 명시해야 스팸·미확인 메일에 묻히지 않고 빠르게 소속과 수강 분반을 식별해 회신할 수 있습니다."
       }
     },
     {
       "@type": "Question",
-      "name": "Q2. 모바일에서 '교수님 심기 경호 이메일 빌더' 기능이 모두 동작하나요?",
+      "name": "성적 정정 문의 메일에서 절대 피해야 할 표현은 무엇인가요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A2. '교수님 심기 경호 이메일 빌더' 페이지는 좁은 화면 폭에 맞춰 카드가 세로로 쌓이고 휴대폰에서도 같은 계산이 돌기 때문에 결과는 동일합니다."
+        "text": "'장학금이 걸려 있으니 B+에서 A0로 올려 주세요' 같은 결과 요구형 표현은 학사 공정성 원칙에 어긋나 역효과를 냅니다. 이 빌더처럼 '어느 문항과 개념이 미흡했는지 채점 피드백을 여쭙고자 합니다'처럼 학습 피드백 중심으로 정중히 문의하는 것이 원칙입니다."
       }
     },
     {
       "@type": "Question",
-      "name": "Q3. '교수님 심기 경호 이메일 빌더' 화면에서 어떤 결과를 얻나요?",
+      "name": "질병·경조사 공결 메일에는 어떤 서류를 함께 첨부해야 하나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A3. 프리셋을 하나 고른 뒤 필요한 값만 고치면 '교수님 심기 경호 이메일 빌더' 화면에서 결과가 즉시 갱신됩니다."
+        "text": "학교 학칙에 따라 보통 진료확인서·진단서(결석 일자 명시), 입원확인서, 예비군 훈련필증, 또는 경조사 증빙서류를 PDF나 선명한 스캔 이미지로 첨부하고, 학교 포털의 온라인 공결 신청 절차도 기한 내에 병행해야 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "이곳에 입력한 내 학번·이름·교수님 존함이 서버에 저장되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "저장되지 않습니다. 입력한 정보는 브라우저 안에서 메일 문장을 조합하는 용도로만 쓰이며 외부 서버로 전송되거나 보관되지 않습니다."
       }
     }
   ]
@@ -209,6 +217,83 @@
       </div>
     </div>
   </main>
+
+  <section class="container-guide mx-auto mt-10 mb-12 px-4 sm:px-6 py-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
+      <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/70 text-primary mb-2">대학생 학사 이메일 작성 가이드</span>
+      <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">교수님께 답장받는 이메일 기본 예절과 4대 용건별 작성 공식</h2>
+    </div>
+    <div class="space-y-5 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+      <p>대학 입학 후 처음 교수님께 이메일을 보낼 때 제목을 “교수님 질문 있습니다”로만 적거나, 소속·분반·학번을 빠뜨려 회신이 늦어지는 일이 자주 생깁니다. 이 빌더는 <strong>과목명·교수님 존함·학과/학번·이름·상세 사유</strong>만 입력하면 대학 메일 표준 제목 규칙과 4대 핵심 용건별 예의 바른 본문을 한 번에 완성해 줍니다.</p>
+
+      <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">4대 학사 용건별 핵심 포인트</h3>
+      <ul class="list-disc pl-5 space-y-2">
+        <li><strong>성적 확인 및 피드백 요청:</strong> 무리한 성적 상향 부탁 대신, 구체적 시험 문항이나 과제 항목의 부족했던 점을 여쭙는 구조로 작성해 합리적인 채점 재검토 기회를 얻습니다.</li>
+        <li><strong>질병·경조사 공결 제출:</strong> 결석 일시, 사유, 첨부 증빙 서류(진단서·진료확인서 등) 목록과 수업 진도 보충 계획을 한눈에 정리합니다.</li>
+        <li><strong>연구실 면담·진로 상담:</strong> 희망 면담 주제와 예상 소요 시간(15~20분)을 먼저 제시하고 교수님의 가능한 시간대를 여쭙는 방식으로 배려를 드러냅니다.</li>
+        <li><strong>과제 지연 제출 양해:</strong> 핑계를 길게 늘어놓기보다 지연 사유를 간결히 밝히고, 완성본 첨부 사실과 감점 수용 의사를 분명히 밝혀 신뢰를 지킵니다.</li>
+      </ul>
+
+      <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">발송 전 최종 3초 체크리스트</h3>
+      <p>‘전체 복사’로 메일함에 붙여넣은 뒤 발송 전 반드시 <strong>① 본문 속 날짜(<code>00월 00일</code>)와 첨부파일 실제 첨부 여부</strong>, <strong>② 가급적 학교 공식 웹메일(<code>@univ.ac.kr</code>) 사용 여부</strong>, <strong>③ 평일 일과 시간(09:00~18:00) 발송 또는 예약 발송 설정</strong> 세 가지를 확인하세요.</p>
+    </div>
+
+    <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+      <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">자주 묻는 질문 (FAQ)</h3>
+      <div class="space-y-3">
+        <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+          <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+            <span>교수님께 메일을 보낼 때 제목 형식이 왜 그렇게 중요한가요?</span>
+            <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+          </summary>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">교수님은 한 학기에 수백 명의 학생과 여러 과목·분반을 동시에 담당하므로, 제목에 <code>[과목명(분반)] 학과 학번 이름 용건</code>을 명시해야 스팸·미확인 메일에 묻히지 않고 빠르게 소속과 수강 분반을 식별해 회신할 수 있습니다.</p>
+        </details>
+        <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+          <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+            <span>성적 정정 문의 메일에서 절대 피해야 할 표현은 무엇인가요?</span>
+            <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+          </summary>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">‘장학금이 걸려 있으니 B+에서 A0로 올려 주세요’ 같은 결과 요구형 표현은 학사 공정성 원칙에 어긋나 역효과를 냅니다. 이 빌더처럼 ‘어느 문항과 개념이 미흡했는지 채점 피드백을 여쭙고자 합니다’처럼 학습 피드백 중심으로 정중히 문의하는 것이 원칙입니다.</p>
+        </details>
+        <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+          <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+            <span>질병·경조사 공결 메일에는 어떤 서류를 함께 첨부해야 하나요?</span>
+            <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+          </summary>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">학교 학칙에 따라 보통 진료확인서·진단서(결석 일자 명시), 입원확인서, 예비군 훈련필증, 또는 경조사 증빙서류를 PDF나 선명한 스캔 이미지로 첨부하고, 학교 포털의 온라인 공결 신청 절차도 기한 내에 병행해야 합니다.</p>
+        </details>
+        <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+          <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+            <span>이곳에 입력한 내 학번·이름·교수님 존함이 서버에 저장되나요?</span>
+            <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+          </summary>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">저장되지 않습니다. 입력한 정보는 브라우저 안에서 메일 문장을 조합하는 용도로만 쓰이며 외부 서버로 전송되거나 보관되지 않습니다.</p>
+        </details>
+      </div>
+    </div>
+
+    <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+      <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-3">함께 쓰면 좋은 관련 도구</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+        <a href="/tools/cat03-campus/gpa-recovery/" class="block p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-primary transition-colors">
+          <div class="font-bold text-slate-900 dark:text-white">학점 복구 시뮬레이터</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">현재 평점에서 목표 학점까지 남은 학기 필요 평점 계산</div>
+        </a>
+        <a href="/tools/cat03-campus/free-rider-detector/" class="block p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-primary transition-colors">
+          <div class="font-bold text-slate-900 dark:text-white">팀플 무임승차 빌런 판독기</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">교수님 제출용 조원별 기여도 산출 소명서 초안 작성</div>
+        </a>
+        <a href="/tools/cat01-work/corporate-cushion/" class="block p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-primary transition-colors">
+          <div class="font-bold text-slate-900 dark:text-white">직장인 쿠션어 변환기</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">조심스러운 부탁이나 거절 문장을 공손한 어조로 다듬기</div>
+        </a>
+        <a href="/tools/cat01-work/cold-email-diplomat/" class="block p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-primary transition-colors">
+          <div class="font-bold text-slate-900 dark:text-white">비즈니스 콜드메일 외교관</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">인턴십·대외활동·멘토링 첫 연락 이메일 템플릿 생성</div>
+        </a>
+      </div>
+    </div>
+  </section>
 
   
 <div id="footer-placeholder"></div>

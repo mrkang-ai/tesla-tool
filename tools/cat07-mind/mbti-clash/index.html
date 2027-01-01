@@ -49,6 +49,12 @@
     {
       "@type": "ListItem",
       "position": 2,
+      "name": "심리 & 멘탈 & 운명",
+      "item": "https://toolbox100.com/category/cat07-mind/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
       "name": "MBTI 극단 궁합 & 파국 시뮬레이터",
       "item": "https://toolbox100.com/tools/cat07-mind/mbti-clash/"
     }
@@ -58,19 +64,59 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "MBTI 극단 궁합 & 파국 시뮬레이터",
-  "description": "두 MBTI가 함께 여행을 가거나 프로젝트를 할 때 30분 만에 싸우는 이유와 생존 팁을 시뮬레이션합니다.",
+  "@type": "SoftwareApplication",
+  "name": "MBTI 극단 궁합 & 파국 시뮬레이터 - ToolBox",
+  "description": "16가지 MBTI 조합(총 256쌍)이 3박4일 해외여행, 대학 조별과제, 룸메이트 동거 3가지 상황에서 겪는 갈등 원인과 파국 확률(25%~98%), 양측 속마음, 화해 치트키를 시뮬레이션하는 성격 궁합 도구",
   "url": "https://toolbox100.com/tools/cat07-mind/mbti-clash/",
-  "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "All",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Web Browser",
   "browserRequirements": "Requires JavaScript. Requires HTML5.",
   "offers": {
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "KRW"
   },
-  "featureList": "100% 무설치 웹 구동, 실시간 연산, 반응형 모바일 지원, 개인정보 서버 비저장"
+  "featureList": "16x16 MBTI 256개 조합 분석, 해외여행·조별과제·동거 3대 시나리오, T/F·J/P 가중 파국 지수 계산, 양측 속마음 및 화해 가이드"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "MBTI 파국 확률(25%~98%)은 어떤 규칙으로 계산되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "기본 50%에서 두 유형의 4가지 지표(E/I, S/N, T/F, J/P) 중 서로 다른 글자마다 +12%가 더해집니다. 특히 일상 갈등 빈도가 높은 T vs F 불일치 시 +8%, J vs P 불일치 시 +10%의 충돌 가중치가 추가되어 최종 25%~98% 범위로 산출됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "여행·조별과제·동거에서 왜 J형과 P형이 가장 자주 부딪히나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "판단형(J)은 사전 일정과 마감 준수를 통해 심리적 안정감을 얻고, 인식형(P)은 현장 상황에 따른 유연한 선택과 즉흥적 여유에서 에너지를 얻기 때문입니다. '틀림'이 아니라 스트레스 해소 방식의 차이를 인정하고 자유시간 블록을 따로 합의하면 갈등이 크게 줄어듭니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "똑같은 MBTI 두 명(예: INFP vs INFP)을 고르면 파국 확률은 몇 %인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "4개 지표가 모두 같으면 차이 가산점이 0이므로 기본 50%로 계산되어 '상호 보완 꿀케미(생존 가능)' 등급이 나옵니다. 다만 실제 여행이나 동거에서는 같은 유형끼리도 결단력 부족(P+P)이나 주도권 다툼(J+J) 같은 동질 충돌이 생길 수 있어 역할 분담이 중요합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "MBTI 성격 유형 결과는 과학적으로 절대적인 관계 예측 기준인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. MBTI는 개인의 인지·생활 선호 경향을 가볍게 파악하는 대화 도구일 뿐이며, 실제 인간관계의 성패는 성숙도, 의사소통 습관, 상호 배려에 훨씬 크게 좌우됩니다. 이 시뮬레이터 역시 서로의 다른 성향을 유쾌하게 이해하고 사전 규칙을 정하는 참고용으로 즐겨 주세요."
+      }
+    }
+  ]
 }
   </script>
   <!-- Favicon & Mobile PWA -->
@@ -150,7 +196,7 @@
       <!-- Situation Choice -->
       <div class="mt-5">
         <label class="block text-sm font-semibold mb-2" data-lang-ko="시뮬레이션 상황 선택" data-lang-en="Simulation Scenario">시뮬레이션 상황 선택</label>
-        <div class="grid grid-cols-3 gap-2">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
           <button class="scene-btn active py-3 px-3 rounded-lg border border-pink-500 bg-pink-50 dark:bg-pink-900/30 text-pink-700 dark:text-pink-300 font-bold text-sm" data-scene="trip">
             <i class="fa-solid fa-plane-departure mr-1"></i> <span data-lang-ko="3박4일 해외여행" data-lang-en="Overseas Trip">3박4일 해외여행</span>
           </button>
@@ -220,6 +266,94 @@
       </div>
     </div>
   </main>
+
+    <section class="container-guide mx-auto mt-10 mb-12 px-4 sm:px-6 py-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+      <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
+        <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/70 text-primary mb-2">MBTI 갈등 역학 &amp; 관계 생존 가이드</span>
+        <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">MBTI 궁합 파국 지수 계산 원리와 3대 갈등 상황 화해 전략</h2>
+      </div>
+      <div class="space-y-5 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+        <p><strong>MBTI 극단 궁합 &amp; 파국 시뮬레이터</strong>는 인물 A와 인물 B의 16가지 MBTI 유형을 고르고, 가장 자주 갈등이 터지는 3가지 현실 시나리오(<strong>3박4일 해외여행 · 대학 조별과제/업무 · 룸메이트/동거</strong>) 중 하나를 선택하면 예상 파국 확률과 30분 컷 충돌 장면, 양쪽의 솔직한 속마음, 화해 치트키를 한눈에 보여주는 도구입니다.</p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm border-collapse border border-slate-200 dark:border-slate-700">
+            <thead class="bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white">
+              <tr><th class="p-3 border border-slate-200 dark:border-slate-700">충돌 축</th><th class="p-3 border border-slate-200 dark:border-slate-700">가중치</th><th class="p-3 border border-slate-200 dark:border-slate-700">주요 갈등 패턴</th><th class="p-3 border border-slate-200 dark:border-slate-700">사전 합의 치트키</th></tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+              <tr><td class="p-3 font-bold">J vs P (생활·계획)</td><td class="p-3 font-mono">+22%</td><td class="p-3">분 단위 엑셀 동선 vs 현장 즉흥 산책</td><td class="p-3">오전은 J 일정표, 오후 2시간은 P 자유시간으로 구역 분리</td></tr>
+              <tr><td class="p-3 font-bold">T vs F (대화·피드백)</td><td class="p-3 font-mono">+20%</td><td class="p-3">해결책·팩트 직진 vs 감정 공감 우선</td><td class="p-3">대화 시작 전 "지금은 공감 필요 / 해결책 필요" 미리 알리기</td></tr>
+              <tr><td class="p-3 font-bold">E vs I (에너지 충전)</td><td class="p-3 font-mono">+12%</td><td class="p-3">일정 끝 야식·수다 vs 숙소 단독 침묵 충전</td><td class="p-3">여행·동거 중 하루 1시간 '각자 이어폰 타임' 보장</td></tr>
+              <tr><td class="p-3 font-bold">S vs N (정보 처리)</td><td class="p-3 font-mono">+12%</td><td class="p-3">체크리스트·실무 디테일 vs 큰 그림·콘셉트</td><td class="p-3">N이 아이디어를 던지고 S가 실행 체크리스트로 정리 분업</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="mt-6 space-y-4 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">상극 MBTI 조합이 오히려 최고의 파트너가 되는 조건</h3>
+        <p>시뮬레이션에서 <strong>80% 이상(대폭발 위험)</strong>이 떴다고 해서 함께 여행이나 프로젝트를 망치는 것은 아닙니다. 서로 다른 지표가 겹치지 않는다는 뜻은 곧 <strong>상대가 나의 사각지대를 완벽히 보완해 줄 수 있다</strong>는 의미이기도 합니다.</p>
+        <ul class="list-disc pl-5 space-y-2">
+          <li><strong>출발 전 '불편 금지 규칙' 2개만 정하기:</strong> 여행 전 "식당 웨이팅 30분 이상이면 즉시 대안 이동", 동거 전 "설거지는 당일 밤 11시 마감"처럼 모호한 기대를 수치 규칙으로 바꾸면 80%의 다툼이 사라집니다.</li>
+          <li><strong>성격 라벨링 주의:</strong> "넌 원래 T라서 차가워" 같은 단정은 대화를 닫아 버립니다. 대신 "나는 이 상황에서 먼저 괜찮냐는 말이 듣고 싶었어"처럼 구체적 요청으로 말하세요.</li>
+        </ul>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">자주 묻는 질문 (FAQ)</h3>
+        <div class="space-y-3">
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>MBTI 파국 확률(25%~98%)은 어떤 규칙으로 계산되나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">기본 50%에서 두 유형의 4가지 지표(E/I, S/N, T/F, J/P) 중 서로 다른 글자마다 +12%가 더해집니다. 특히 일상 갈등 빈도가 높은 T vs F 불일치 시 +8%, J vs P 불일치 시 +10%의 충돌 가중치가 추가되어 최종 25%~98% 범위로 산출됩니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>여행·조별과제·동거에서 왜 J형과 P형이 가장 자주 부딪히나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">판단형(J)은 사전 일정과 마감 준수를 통해 심리적 안정감을 얻고, 인식형(P)은 현장 상황에 따른 유연한 선택과 즉흥적 여유에서 에너지를 얻기 때문입니다. '틀림'이 아니라 스트레스 해소 방식의 차이를 인정하고 자유시간 블록을 따로 합의하면 갈등이 크게 줄어듭니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>똑같은 MBTI 두 명(예: INFP vs INFP)을 고르면 파국 확률은 몇 %인가요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">4개 지표가 모두 같으면 차이 가산점이 0이므로 기본 50%로 계산되어 '상호 보완 꿀케미(생존 가능)' 등급이 나옵니다. 다만 실제 여행이나 동거에서는 같은 유형끼리도 결단력 부족(P+P)이나 주도권 다툼(J+J) 같은 동질 충돌이 생길 수 있어 역할 분담이 중요합니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>MBTI 성격 유형 결과는 과학적으로 절대적인 관계 예측 기준인가요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">아니요. MBTI는 개인의 인지·생활 선호 경향을 가볍게 파악하는 대화 도구일 뿐이며, 실제 인간관계의 성패는 성숙도, 의사소통 습관, 상호 배려에 훨씬 크게 좌우됩니다. 이 시뮬레이터 역시 서로의 다른 성향을 유쾌하게 이해하고 사전 규칙을 정하는 참고용으로 즐겨 주세요.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">함께 쓰면 좋은 관련 도구</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <a href="/tools/cat07-mind/t-vs-f-switcher/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">팩트폭력 T vs 무한공감 F 대사 변환기</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">같은 고민에 대한 T 해결책 말투와 F 공감 말투를 나란히 비교</p>
+          </a>
+          <a href="/tools/cat07-mind/indecision-terminator/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">결정장애 종결자: 3초 동전 던지기</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">여행 코스·메뉴 의견이 갈릴 때 3초 만에 평화롭게 합의</p>
+          </a>
+          <a href="/guides/game-theory-and-psychology" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">게임이론과 인간 심리 가이드</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">협력과 갈등이 발생하는 심리적 구조와 소통 원칙 정리</p>
+          </a>
+          <a href="/tools/cat07-mind/compliment-gun/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">세상 모든 칭찬 머신건</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">다툼 뒤 화해 분위기를 띄우는 폭풍 칭찬·꽃가루 충전기</p>
+          </a>
+        </div>
+      </div>
+    </section>
 
 <div id="footer-placeholder"></div>
   <script src="/language.js?v=320"></script>

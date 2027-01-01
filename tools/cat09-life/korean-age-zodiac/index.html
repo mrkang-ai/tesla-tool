@@ -74,6 +74,46 @@
   "featureList": "100% 무설치 웹 구동, 실시간 연산, 반응형 모바일 지원, 개인정보 서버 비저장"
 }
   </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "생일 전후로 띠도 바뀌나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "일반 호칭에서는 출생 연도를 기준으로 띠를 말하지만, 1월~2월 초 출생자는 설날 또는 입춘 이전인지에 따라 전통 기준 띠가 달라질 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "술·담배 구매 가능 나이는 만 나이인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "청소년보호법상 주류·담배 구매는 연 나이 기준을 따릅니다. 만 19세가 되는 해의 1월 1일부터 생일과 관계없이 구매가 가능합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "연말정산 인적공제 나이 기준은 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "세법상 나이는 만 나이를 기준으로 하며, 과세기간 종료일(12월 31일) 기준 만 20세 이하 또는 만 60세 이상 등 요건을 충족하면 공제 대상이 됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "입력한 생년월일 정보가 외부 서버에 저장되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 생년월일 기반 만 나이·12간지 띠·별자리·살아온 날수 계산은 모두 사용자 브라우저 내부 자바스크립트로만 즉시 처리되며 외부 서버로 전송·저장되지 않습니다."
+      }
+    }
+  ]
+}
+  </script>
   <!-- Favicon & Mobile PWA -->
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -175,6 +215,35 @@
             </summary>
             <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">세법상 나이는 만 나이를 기준으로 하며, 과세기간 종료일(12월 31일) 기준 만 20세 이하 또는 만 60세 이상 등 요건을 충족하면 공제 대상이 됩니다.</p>
           </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>입력한 생년월일 정보가 외부 서버에 저장되나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">아니요. 생년월일 기반 만 나이·12간지 띠·별자리·살아온 날수 계산은 모두 사용자 브라우저 내부 자바스크립트로만 즉시 처리되며 외부 서버로 전송·저장되지 않습니다.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">함께 쓰면 좋은 관련 도구</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+          <a href="/tools/cat07-mind/memento-mori/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">메멘토 모리 인생 주간 달력</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">살아온 날수와 남은 인생의 주(Week)를 격자로 시각화</div>
+          </a>
+          <a href="/tools/cat09-life/unit-converter/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">만능 단위 &amp; 체감 환산기</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">평·㎡ 면적과 축구장 배수 등 생활 단위 원클릭 환산</div>
+          </a>
+          <a href="/tools/cat04-military/discharge-ticker/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">전역일 실시간 D-Day 카운터</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">입대일 기준 실시간 복무 진행률과 남은 일수 계산</div>
+          </a>
+          <a href="/tools/cat08-sf/time-machine-ticket/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">타임머신 탑승권 발권기</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">원하는 과거·미래 연도로 향하는 가상 보딩패스 발권</div>
+          </a>
         </div>
       </div>
     </section>

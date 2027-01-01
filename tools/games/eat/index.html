@@ -17,7 +17,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:alt" content="오늘 뭐 먹지?">
-    <meta property="og:url" content="https://toolbox100.com/tools/games/eat/index.html">
+    <meta property="og:url" content="https://toolbox100.com/tools/games/eat/">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="오늘 뭐 먹지? | ToolBox" data-lang-ko="오늘 뭐 먹지?" data-lang-en="What to Eat Today?">
     <meta name="twitter:description" content="버튼 하나로 오늘 먹을 메뉴를 추천받으세요." data-lang-ko="버튼 하나로 오늘 먹을 메뉴를 추천받으세요." data-lang-en="Get a recommendation for today's menu with the click of a button.">
@@ -177,8 +177,18 @@
                 <!-- Korean Content -->
                 <div class="lang-only-ko space-y-8 text-base text-text-muted dark:text-slate-300 leading-relaxed">
                     <h2 class="text-2xl font-extrabold text-text-main dark:text-white mb-6 flex items-center gap-2 border-b border-slate-100 dark:border-slate-800/80 pb-4">
-                        <span class="text-3xl"><span class="mi" aria-hidden="true">eco</span></span> 영양학적으로 균형 잡힌 메뉴 선택의 과학과 식단 설계 원칙
+                        <span class="text-3xl"><span class="mi" aria-hidden="true">eco</span></span> 메뉴 추천기 사용법과 영양학적으로 균형 잡힌 식단 설계 원칙
                     </h2>
+
+                    <section class="p-5 rounded-2xl bg-sky-50/60 dark:bg-sky-950/20 border border-sky-100 dark:border-sky-900/40 text-sm">
+                        <h3 class="text-base font-bold text-text-main dark:text-white mb-2">오늘 뭐 먹지? 4단계 활용법</h3>
+                        <ol class="list-decimal pl-5 space-y-1.5">
+                            <li><strong>3초 랜덤 메뉴 추천:</strong> 상단의 <strong>메뉴 추천받기</strong> 버튼을 누르면 약 1.5초간 룰렛 탐색 애니메이션 후 한식·일식·중식·양식·분식 등 다양한 메뉴 사진과 설명을 추천합니다.</li>
+                            <li><strong>주간 식단표에 바로 담기:</strong> 마음에 든 메뉴는 결과 카드 하단에서 요일(월~일)과 식사 시간(점심·저녁)을 고른 뒤 <strong>식단에 추가</strong>를 눌러 일주일 표에 배치하세요.</li>
+                            <li><strong>자동 구성 &amp; 순서 맞바꾸기:</strong> 아코디언 형태의 <strong>나의 일주일 식단표</strong>를 열면 버튼 한 번으로 14끼 전체를 자동 구성하거나, 카드를 드래그·탭해 두 칸의 순서를 손쉽게 바꿀 수 있습니다.</li>
+                            <li><strong>TXT·PNG 저장 공유:</strong> 완성된 일주일 식단표는 텍스트(.txt) 목록이나 깔끔한 표 이미지(.png)로 내려받아 냉장고 메모나 팀 단톡방에 공유할 수 있습니다.</li>
+                        </ol>
+                    </section>
 
                     <section>
                         <h3 class="text-lg font-bold text-text-main dark:text-white mb-3 flex items-center gap-2">
@@ -258,16 +268,46 @@
                         <div class="space-y-4">
                             <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
                                 <h4 class="font-bold text-text-main dark:text-white text-sm mb-1">Q. 추천된 메뉴가 마음에 들지 않으면 어떻게 하나요?</h4>
-                                <p class="text-sm">상단의 '메뉴 다시 추천받기' 버튼을 누르면 즉시 새로운 메뉴를 제안받을 수 있습니다. 또는 원치 않는 특정 카테고리를 필터링하여 선호하는 음식군 내에서만 추천을 받을 수도 있습니다.</p>
+                                <p class="text-sm">상단의 '메뉴 추천받기' 버튼을 다시 누르면 약 1.5초의 룰렛 애니메이션을 거쳐 즉시 새로운 메뉴가 제안됩니다. 마음에 드는 후보가 나올 때까지 횟수 제한 없이 다시 뽑을 수 있습니다.</p>
                             </div>
                             <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
-                                <h4 class="font-bold text-text-main dark:text-white text-sm mb-1">Q. 일주일 식단표는 로컬에 안전하게 저장되나요?</h4>
-                                <p class="text-sm">네, 본 서비스는 사용자의 브라우저 로컬 저장소(LocalStorage)만을 사용하여 데이터를 저장하므로 서버로 개인정보나 식단 데이터가 전송되지 않아 100% 안전합니다.</p>
+                                <h4 class="font-bold text-text-main dark:text-white text-sm mb-1">Q. 일주일 식단표는 브라우저를 닫아도 안전하게 유지되나요?</h4>
+                                <p class="text-sm">네, 구성한 주간 식단표는 사용자의 브라우저 로컬 저장소(LocalStorage)에만 저장됩니다. 외부 서버로 개인정보나 식단 데이터가 전송되지 않으면서도 재방문 시 그대로 불러올 수 있습니다.</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
+                                <h4 class="font-bold text-text-main dark:text-white text-sm mb-1">Q. 식단표 안의 메뉴 순서를 바꾸거나 한 번에 채울 수 있나요?</h4>
+                                <p class="text-sm">일주일 식단표를 펼친 뒤 '식단 전체 자동 구성'을 누르면 월~일 점심·저녁 14끼가 자동으로 채워집니다. 각 메뉴 카드는 PC에서 드래그하거나 모바일에서 두 칸을 차례로 탭해 서로 위치를 맞바꿀 수 있습니다.</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
+                                <h4 class="font-bold text-text-main dark:text-white text-sm mb-1">Q. 만든 주간 식단표를 동료나 가족과 어떻게 공유하나요?</h4>
+                                <p class="text-sm">식단표 상단의 '텍스트 다운로드' 버튼으로 TXT 파일을 저장하거나 '이미지 다운로드' 버튼으로 주간 식단표 PNG 카드를 내려받아 메신저나 사내 채널에 간편하게 공유할 수 있습니다.</p>
                             </div>
                             <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
                                 <h4 class="font-bold text-text-main dark:text-white text-sm mb-1">Q. 다이어트나 건강 관리에 식단표를 어떻게 활용하면 좋은가요?</h4>
-                                <p class="text-sm">월요일부터 일요일까지 단백질과 채소 중심의 메뉴를 미리 배치해 두면, 즉흥적인 고칼로리 배달음식 주문을 최대 60% 이상 줄일 수 있어 자연스럽게 건강한 식습관이 형성됩니다.</p>
+                                <p class="text-sm">월요일부터 일요일까지 한식·일식·샐러드 등 단백질과 채소 비중이 높은 메뉴를 미리 배치해 두면, 배고플 때 즉흥적으로 고칼로리 배달 음식을 주문하는 빈도를 크게 줄일 수 있습니다.</p>
                             </div>
+                        </div>
+                    </section>
+
+                    <section class="border-t border-slate-100 dark:border-slate-800/80 pt-6">
+                        <h3 class="text-lg font-bold text-text-main dark:text-white mb-4">함께 쓰면 좋은 관련 도구</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
+                            <a href="/tools/games/roulette/" class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-sky-500 transition-colors block">
+                                <div class="font-bold text-text-main dark:text-white">원판 돌리기 룰렛</div>
+                                <div class="text-xs text-text-muted dark:text-slate-400 mt-1">우리 팀 점심 후보만 직접 넣어 돌리기</div>
+                            </a>
+                            <a href="/tools/cat03-campus/campus-lunch/" class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-sky-500 transition-colors block">
+                                <div class="font-bold text-text-main dark:text-white">캠퍼스 점심 가성비 뽑기</div>
+                                <div class="text-xs text-text-muted dark:text-slate-400 mt-1">예산과 기분에 맞춘 빠른 식사 결정</div>
+                            </a>
+                            <a href="/tools/games/ladder/" class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-sky-500 transition-colors block">
+                                <div class="font-bold text-text-main dark:text-white">실시간 사다리 타기</div>
+                                <div class="text-xs text-text-muted dark:text-slate-400 mt-1">점심값·식후 커피 내기를 공정하게</div>
+                            </a>
+                            <a href="/tools/cat07-mind/indecision-terminator/" class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-sky-500 transition-colors block">
+                                <div class="font-bold text-text-main dark:text-white">결정장애 종결기</div>
+                                <div class="text-xs text-text-muted dark:text-slate-400 mt-1">두 가지 메뉴 사이 고민을 1초 만에 종결</div>
+                            </a>
                         </div>
                     </section>
                 </div>
@@ -317,53 +357,71 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "WebPage",
-      "@id": "https://toolbox100.com/tools/games/eat/index.html",
-      "name": "오늘 뭐 먹지? - 온라인 메뉴 추천 및 주간 식단표",
-      "description": "오늘 점심, 저녁 메뉴가 고민될 때 버튼 하나로 메뉴를 추천받고 나만의 일주일 식단표를 구성해 보세요.",
-      "url": "https://toolbox100.com/tools/games/eat/index.html"
+      "@type": "VideoGame",
+      "@id": "https://toolbox100.com/tools/games/eat/#game",
+      "name": "오늘 뭐 먹지? 메뉴 추천기 & 주간 식단표",
+      "description": "점심·저녁 메뉴 고민을 3초 만에 해결하고 월~일 14끼 주간 식단표를 자동 구성·드래그 편집 및 TXT·PNG 다운로드할 수 있는 무료 웹 미니게임 및 플래너.",
+      "url": "https://toolbox100.com/tools/games/eat/",
+      "genre": ["Casual", "Simulation"],
+      "playMode": "SinglePlayer",
+      "applicationCategory": "Game",
+      "operatingSystem": "Web Browser",
+      "inLanguage": "ko",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://toolbox100.com/" },
+        { "@type": "ListItem", "position": 2, "name": "미니 게임", "item": "https://toolbox100.com/#games" },
+        { "@type": "ListItem", "position": 3, "name": "오늘 뭐 먹지?", "item": "https://toolbox100.com/tools/games/eat/" }
+      ]
     },
     {
       "@type": "FAQPage",
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Q. 추천된 메뉴가 마음에 들지 않으면 어떻게 하나요?",
+          "name": "추천된 메뉴가 마음에 들지 않으면 어떻게 하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "상단의 '메뉴 다시 추천받기' 버튼을 누르면 즉시 새로운 메뉴를 제안받을 수 있습니다. 또는 원치 않는 특정 카테고리를 필터링하여 선호하는 음식군 내에서만 추천을 받을 수도 있습니다."
+            "text": "상단의 메뉴 추천받기 버튼을 다시 누르면 약 1.5초의 룰렛 애니메이션을 거쳐 즉시 새로운 메뉴가 제안됩니다. 마음에 드는 후보가 나올 때까지 횟수 제한 없이 다시 뽑을 수 있습니다."
           }
         },
         {
           "@type": "Question",
-          "name": "Q. 일주일 식단표는 로컬에 안전하게 저장되나요?",
+          "name": "일주일 식단표는 브라우저를 닫아도 안전하게 유지되나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "네, 본 서비스는 사용자의 브라우저 로컬 저장소(LocalStorage)만을 사용하여 데이터를 저장하므로 서버로 개인정보나 식단 데이터가 전송되지 않아 100% 안전합니다."
+            "text": "네, 구성한 주간 식단표는 사용자의 브라우저 로컬 저장소(LocalStorage)에만 저장됩니다. 외부 서버로 개인정보나 식단 데이터가 전송되지 않으면서도 재방문 시 그대로 불러올 수 있습니다."
           }
         },
         {
           "@type": "Question",
-          "name": "Q. 다이어트나 건강 관리에 식단표를 어떻게 활용하면 좋은가요?",
+          "name": "식단표 안의 메뉴 순서를 바꾸거나 한 번에 채울 수 있나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "월요일부터 일요일까지 단백질과 채소 중심의 메뉴를 미리 배치해 두면, 즉흥적인 고칼로리 배달음식 주문을 최대 60% 이상 줄일 수 있어 자연스럽게 건강한 식습관이 형성됩니다."
+            "text": "일주일 식단표를 펼친 뒤 식단 전체 자동 구성을 누르면 월~일 점심·저녁 14끼가 자동으로 채워집니다. 각 메뉴 카드는 PC에서 드래그하거나 모바일에서 두 칸을 차례로 탭해 서로 위치를 맞바꿀 수 있습니다."
           }
         },
         {
           "@type": "Question",
-          "name": "Q. 추천 요리가 입맛에 맞지 않으면 어떻게 하나요?",
+          "name": "만든 주간 식단표를 동료나 가족과 어떻게 공유하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "'다시 추천' 버튼을 누르면 새 항목이 나오고, 원하는 요리 종류로 필터를 바꿀 수도 있습니다."
+            "text": "식단표 상단의 텍스트 다운로드 버튼으로 TXT 파일을 저장하거나 이미지 다운로드 버튼으로 주간 식단표 PNG 카드를 내려받아 메신저나 사내 채널에 간편하게 공유할 수 있습니다."
           }
         },
         {
           "@type": "Question",
-          "name": "Q. 식사 계획이 비공개로 저장되나요?",
+          "name": "다이어트나 건강 관리에 식단표를 어떻게 활용하면 좋은가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "예. 모든 계획 데이터는 브라우저의 로컬 스토리지(LocalStorage)에만 저장되며 외부 서버로 전송되지 않습니다."
+            "text": "월요일부터 일요일까지 한식·일식·샐러드 등 단백질과 채소 비중이 높은 메뉴를 미리 배치해 두면, 배고플 때 즉흥적으로 고칼로리 배달 음식을 주문하는 빈도를 크게 줄일 수 있습니다."
           }
         }
       ]

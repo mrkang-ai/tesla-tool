@@ -58,6 +58,12 @@
     {
       "@type": "ListItem",
       "position": 2,
+      "name": "심리 & 멘탈 & 운명",
+      "item": "https://toolbox100.com/category/cat07-mind/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
       "name": "마인드풀니스 432Hz 싱잉볼 & 빗소리 백색소음 믹서",
       "item": "https://toolbox100.com/tools/cat07-mind/zen-singing-bowl/"
     }
@@ -67,19 +73,59 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "마인드풀니스 432Hz 싱잉볼 & 빗소리 백색소음 믹서",
-  "description": "명상과 이완을 위한 432Hz 티베트 싱잉볼 공명음과 빗소리, 장작불 백색소음 믹서입니다.",
+  "@type": "SoftwareApplication",
+  "name": "마인드풀니스 432Hz 싱잉볼 & 빗소리 백색소음 믹서 - ToolBox",
+  "description": "Web Audio API로 432Hz 기음과 배음(2.76배·5.4배·8.9배)이 8.5초간 잔잔히 울리는 싱잉볼 공명음, 800Hz 로우패스 핑크노이즈 빗소리, 타닥타닥 장작불 소리를 실시간 믹싱하는 명상 사운드 플레이어",
   "url": "https://toolbox100.com/tools/cat07-mind/zen-singing-bowl/",
-  "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "All",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Web Browser",
   "browserRequirements": "Requires JavaScript. Requires HTML5.",
   "offers": {
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "KRW"
   },
-  "featureList": "100% 무설치 웹 구동, 실시간 연산, 반응형 모바일 지원, 개인정보 서버 비저장"
+  "featureList": "432Hz 4중 배음 싱잉볼 실시간 합성(8.5초 잔향), 로우패스 핑크노이즈 빗소리, 밴드패스 장작불 크래클 믹서, 독립 볼륨 슬라이더"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "싱잉볼 사운드와 빗소리·장작불 소리는 MP3 스트리밍인가요, 실시간 합성인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "100% 브라우저 Web Audio API 실시간 음향 합성(Procedural Audio) 방식입니다. 별도 대용량 오디오 파일을 다운로드하지 않으므로 데이터 소모가 거의 없고, 빗소리와 장작불이 끊김이나 반복 이음새 없이 무한히 자연스럽게 이어집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "432Hz 싱잉볼 타종음이 실제 놋쇠 종처럼 깊게 울리는 음향 원리는 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "단일 사인파만 울리면 단조로운 삐 소리가 나지만, 본 도구는 432Hz 기음과 금속 타악기 특유의 비정수 배음(2.76배, 5.4배, 8.9배) 4개 오실레이터에 4.5Hz 미세 비브라토(LFO)와 지수 감쇠(최대 8.5초)를 결합해 실제 티베트 싱잉볼의 웅장한 잔향을 재현합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "빗소리와 장작불 소리를 동시에 켜고 볼륨 비율을 조절할 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. '차분한 빗소리'와 '타닥타닥 장작불'의 OFF 버튼을 각각 눌러 ON으로 켜고 하단 슬라이더(0~100%)로 원하는 비율을 맞출 수 있습니다. 빗소리 60% + 장작불 35% 조합에 1분마다 싱잉볼을 한 번씩 치면 깊은 독서·수면 환경이 완성됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "소리가 나오지 않을 때는 무엇을 확인해야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "스마트폰 측면 무음(진동) 스위치가 켜져 있거나 브라우저 탭 음소거가 설정되어 있으면 Web Audio가 들리지 않을 수 있습니다. 기기 미디어 볼륨을 높인 뒤 싱잉볼이나 ON/OFF 토글 버튼을 다시 한 번 탭해 주세요."
+      }
+    }
+  ]
 }
   </script>
   <!-- Favicon & Mobile PWA -->
@@ -95,7 +141,7 @@
   <div id="header-placeholder"></div>
   <main class="flex-grow container-tool py-8 sm:py-12 flex flex-col items-center">
     <div class="text-center mb-8">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-900/30 text-amber-300 text-sm font-medium mb-3">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 text-sm font-medium mb-3">
         <i class="fa-solid fa-bell"></i>
         <span data-lang-ko="마인드풀니스 & 힐링 사운드" data-lang-en="Mindfulness & Healing Sound">마인드풀니스 & 힐링 사운드</span>
       </div>
@@ -110,7 +156,7 @@
 
       <div id="bowlBtn" class="singing-bowl w-48 h-48 sm:w-56 sm:h-56 rounded-full bg-gradient-to-br from-amber-300 via-amber-600 to-amber-900 border-4 border-amber-300/60 flex items-center justify-center cursor-pointer transform active:scale-95 transition-all select-none shadow-2xl group">
         <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-amber-950/70 border-2 border-amber-400/40 flex flex-col items-center justify-center text-center p-3">
-          <i class="fa-solid fa-om text-3xl text-amber-700 dark:text-amber-300 group-hover:scale-110 transition-transform"></i>
+          <i class="fa-solid fa-om text-3xl text-amber-300 group-hover:scale-110 transition-transform"></i>
           <span class="text-sm font-bold text-amber-200 mt-2" data-lang-ko="싱잉볼 치기 (클릭)" data-lang-en="Strike Bowl (Tap)">싱잉볼 치기 (클릭)</span>
         </div>
       </div>
@@ -127,29 +173,117 @@
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
         <!-- Rain sound -->
-        <div class="bg-slate-50 dark:bg-slate-800/60 p-4 rounded-xl border border-slate-700/60">
+        <div class="bg-white dark:bg-slate-800/60 p-4 rounded-xl border border-slate-200 dark:border-slate-700/60">
           <div class="flex items-center justify-between mb-2">
-            <span class="text-sm font-bold flex items-center gap-2 text-cyan-300">
+            <span class="text-sm font-bold flex items-center gap-2 text-cyan-700 dark:text-cyan-300">
               <i class="fa-solid fa-cloud-showers-heavy"></i> <span data-lang-ko="차분한 빗소리" data-lang-en="Gentle Rain">차분한 빗소리</span>
             </span>
-            <button id="rainToggle" class="px-3 py-1 text-sm rounded-full bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold hover:bg-cyan-600 transition-colors">OFF</button>
+            <button id="rainToggle" class="px-3 py-1 text-sm rounded-full bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold hover:bg-cyan-600 hover:text-white transition-colors">OFF</button>
           </div>
-          <input type="range" id="rainVol" min="0" max="1" step="0.05" value="0.5" class="w-full h-1.5 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-cyan-500">
+          <input type="range" id="rainVol" min="0" max="1" step="0.05" value="0.5" class="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-cyan-500">
         </div>
 
         <!-- Fireplace sound -->
-        <div class="bg-slate-50 dark:bg-slate-800/60 p-4 rounded-xl border border-slate-700/60">
+        <div class="bg-white dark:bg-slate-800/60 p-4 rounded-xl border border-slate-200 dark:border-slate-700/60">
           <div class="flex items-center justify-between mb-2">
-            <span class="text-sm font-bold flex items-center gap-2 text-orange-400">
+            <span class="text-sm font-bold flex items-center gap-2 text-orange-700 dark:text-orange-400">
               <i class="fa-solid fa-fire-burner"></i> <span data-lang-ko="타닥타닥 장작불" data-lang-en="Campfire Crackle">타닥타닥 장작불</span>
             </span>
-            <button id="fireToggle" class="px-3 py-1 text-sm rounded-full bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold hover:bg-orange-600 transition-colors">OFF</button>
+            <button id="fireToggle" class="px-3 py-1 text-sm rounded-full bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold hover:bg-orange-600 hover:text-white transition-colors">OFF</button>
           </div>
-          <input type="range" id="fireVol" min="0" max="1" step="0.05" value="0.5" class="w-full h-1.5 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-orange-500">
+          <input type="range" id="fireVol" min="0" max="1" step="0.05" value="0.5" class="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-orange-500">
         </div>
       </div>
     </div>
   </main>
+
+    <section class="container-guide mx-auto mt-10 mb-12 px-4 sm:px-6 py-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+      <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
+        <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/70 text-primary mb-2">Web Audio 음향 합성 &amp; 마인드풀니스 가이드</span>
+        <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">432Hz 싱잉볼 배음 공명 원리와 집중·수면 앰비언트 믹싱법</h2>
+      </div>
+      <div class="space-y-5 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+        <p><strong>432Hz 싱잉볼 &amp; 앰비언트 믹서</strong>는 녹음 파일을 반복 재생하는 대신 브라우저의 <strong>Web Audio API 신시사이저</strong>로 티베트 싱잉볼 공명음, 핑크 노이즈 기반 빗소리, 타닥거리는 장작불 소리를 실시간 합성해 주는 무설치 힐링 사운드 믹서입니다. 중앙의 황금 싱잉볼을 누르면 8.5초 이상 잔잔히 퍼지는 배음 울림을 체험할 수 있습니다.</p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm border-collapse border border-slate-200 dark:border-slate-700">
+            <thead class="bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white">
+              <tr><th class="p-3 border border-slate-200 dark:border-slate-700">사운드 채널</th><th class="p-3 border border-slate-200 dark:border-slate-700">실시간 합성 파라미터</th><th class="p-3 border border-slate-200 dark:border-slate-700">추천 활용 상황</th></tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+              <tr><td class="p-3 font-bold">432Hz 싱잉볼</td><td class="p-3 font-mono">432Hz × [1, 2.76, 5.4, 8.9] + 4.5Hz LFO (8.5s 감쇠)</td><td class="p-3">호흡 명상 시작·종료 알람, 업무 전환 리셋</td></tr>
+              <tr><td class="p-3 font-bold">차분한 빗소리</td><td class="p-3 font-mono">핑크 노이즈 + 800Hz 로우패스 필터 루프</td><td class="p-3">오픈 오피스 소음 차폐(마스킹), 깊은 독서·코딩</td></tr>
+              <tr><td class="p-3 font-bold">타닥타닥 장작불</td><td class="p-3 font-mono">2.5~4.5kHz 밴드패스 노이즈 불규칙 펄스</td><td class="p-3">취침 전 긴장 완화, 따뜻한 캠프파이어 분위기 연출</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="mt-6 space-y-4 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">싱잉볼 8초 잔향에 맞춘 1분 박스 호흡(4-4-4-4) 루틴</h3>
+        <p>불안하거나 집중력이 흩어졌을 때 소리만 틀어 두는 것보다 <strong>싱잉볼 잔향 길이에 호흡을 동기화</strong>하면 부교감신경 활성화가 훨씬 빨라집니다.</p>
+        <ul class="list-disc pl-5 space-y-2">
+          <li><strong>1단계 (타종 &amp; 들숨 4초):</strong> 싱잉볼을 한 번 클릭하고 맑은 첫 울림이 퍼지는 동안 코로 천천히 4초간 숨을 들이마십니다.</li>
+          <li><strong>2단계 (잔향 감상 &amp; 날숨 4~6초):</strong> 배음이 서서히 사라지는 후반 4~6초 동안 어깨 힘을 풀며 입으로 길게 내쉽니다.</li>
+          <li><strong>3단계 (배경음 블렌딩):</strong> 빗소리 55% + 장작불 30% 정도로 부드럽게 깔아 두고 4~5회만 반복해도 머리가 한결 맑아집니다.</li>
+        </ul>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">자주 묻는 질문 (FAQ)</h3>
+        <div class="space-y-3">
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>싱잉볼 사운드와 빗소리·장작불 소리는 MP3 스트리밍인가요, 실시간 합성인가요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">100% 브라우저 Web Audio API 실시간 음향 합성(Procedural Audio) 방식입니다. 별도 대용량 오디오 파일을 다운로드하지 않으므로 데이터 소모가 거의 없고, 빗소리와 장작불이 끊김이나 반복 이음새 없이 무한히 자연스럽게 이어집니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>432Hz 싱잉볼 타종음이 실제 놋쇠 종처럼 깊게 울리는 음향 원리는 무엇인가요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">단일 사인파만 울리면 단조로운 삐 소리가 나지만, 본 도구는 432Hz 기음과 금속 타악기 특유의 비정수 배음(2.76배, 5.4배, 8.9배) 4개 오실레이터에 4.5Hz 미세 비브라토(LFO)와 지수 감쇠(최대 8.5초)를 결합해 실제 티베트 싱잉볼의 웅장한 잔향을 재현합니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>빗소리와 장작불 소리를 동시에 켜고 볼륨 비율을 조절할 수 있나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">네. '차분한 빗소리'와 '타닥타닥 장작불'의 OFF 버튼을 각각 눌러 ON으로 켜고 하단 슬라이더(0~100%)로 원하는 비율을 맞출 수 있습니다. 빗소리 60% + 장작불 35% 조합에 1분마다 싱잉볼을 한 번씩 치면 깊은 독서·수면 환경이 완성됩니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>소리가 나오지 않을 때는 무엇을 확인해야 하나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">스마트폰 측면 무음(진동) 스위치가 켜져 있거나 브라우저 탭 음소거가 설정되어 있으면 Web Audio가 들리지 않을 수 있습니다. 기기 미디어 볼륨을 높인 뒤 싱잉볼이나 ON/OFF 토글 버튼을 다시 한 번 탭해 주세요.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">함께 쓰면 좋은 관련 도구</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <a href="/tools/cat06-tech/dopamine-blackhole/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">디지털 도파민 디톡스 블랙홀</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">눈과 마우스를 멈추고 5분간 뇌를 쉬게 하는 무자극 침묵 타이머</p>
+          </a>
+          <a href="/tools/cat07-mind/memento-mori/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">인생 잔여 시간 메멘토 모리 시계</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">유한한 시간을 시각화하며 오늘 하루에 온전히 집중하기</p>
+          </a>
+          <a href="/tools/cat07-mind/screen-smasher/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">분노의 모니터 부수기 펀치</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">명상 전 쌓인 울화를 시원하게 털어내는 스트레스 해소 캔버스</p>
+          </a>
+          <a href="/tools/cat09-life/ephemeral-notepad/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">휘발성 미니멀 메모장</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">빗소리를 들으며 머릿속 잡념을 자유롭게 적고 비우기</p>
+          </a>
+        </div>
+      </div>
+    </section>
 
 <div id="footer-placeholder"></div>
   <script src="/language.js?v=320"></script>

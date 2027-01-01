@@ -59,9 +59,9 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
+  "@type": "SoftwareApplication",
   "name": "보고서 쪽수 마술사 (분량 증폭·압축기) - ToolBox",
-  "description": "HWP/워드 보고서의 '마지막 장 달랑 세 줄' 없애기! 만연체 수식어 증폭 vs 개조식 불릿 압축",
+  "description": "한글(HWP)·워드 보고서의 애매한 쪽수 넘침이나 분량 부족을 개조식 압축·만연체 증폭 변환과 HWP 자간·장평·줄간격 단축키 안내로 해결하는 웹 도구.",
   "url": "https://toolbox100.com/tools/cat02-public/doc-page-adjuster/",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "All",
@@ -71,7 +71,47 @@
     "price": "0",
     "priceCurrency": "KRW"
   },
-  "featureList": "100% 무설치 웹 구동, 실시간 연산, 반응형 모바일 지원, 개인정보 서버 비저장"
+  "featureList": "100% 무설치 웹 구동, 개조식(ㅇ) 분량 압축, 행정 만연체 분량 증폭, 증감률(%) 실시간 계산, 한글(HWP) 자간·장평 단축키 안내"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "‘분량 줄이기(압축)’ 모드와 ‘분량 늘리기(증폭)’ 모드는 각각 어떻게 문장을 바꾸나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "압축 모드는 '수행하고자 하는 바입니다 → 추진함', '지속적으로 모니터링을 실시함 → 상시 점검'처럼 장황한 서술어를 간결한 행정 개조식(ㅇ 불릿)으로 줄여 줍니다. 반대로 증폭 모드는 '추진함', '검토 중', '개선함' 같은 단문을 격식 있는 행정 수식어와 문맥 접속구로 확장해 분량을 늘립니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "한글(HWP)에서 마지막 페이지에 2~3줄만 넘친 문서를 1페이지 안에 깔끔히 넣는 가장 좋은 순서는 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "먼저 이 도구로 장황한 어미를 개조식으로 압축해 본문 글자 수를 줄인 뒤, 그래도 1~2줄이 남으면 한글(HWP)에서 해당 문단을 선택해 Alt+Shift+N(자간 -1%씩 축소, -5% 이내 권장)과 Alt+Shift+J(장평 축소)를 미세 조정하면 가독성을 해치지 않고 1장에 맞출 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "한글(HWP) 자간·줄간격 단축키가 기억나지 않을 때 이 도구에서 바로 확인할 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 압축 모드를 선택하면 자간 줄이기(Alt+Shift+N)와 장평 줄이기(Alt+Shift+J)를, 증폭 모드를 선택하면 자간 늘리기(Alt+Shift+W)와 줄간격 늘리기(Alt+Shift+T) 단축키가 결과창 하단에 자동 표시됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "내부 기안문이나 보고서 초안을 붙여넣어도 보안상 안전한가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "모든 치환과 글자 수 계산은 외부 API 호출 없이 사용자 브라우저의 자바스크립트에서만 처리됩니다. 다만 기관 보안 정책상 대외비 문서의 고유 명사나 수치는 일반화해 입력하는 것을 권장합니다."
+      }
+    }
+  ]
 }
   </script>
   <!-- Favicon & Mobile PWA -->
@@ -160,6 +200,83 @@
       </div>
     </div>
   </main>
+
+  <section class="container-guide mx-auto mt-10 mb-12 px-4 sm:px-6 py-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
+      <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/70 text-primary mb-2">HWP·보고서 편집 실무 가이드</span>
+      <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">보고서 ‘마지막 장 3줄 넘침’ 해결법과 한글(HWP) 편집 단축키 총정리</h2>
+    </div>
+    <div class="space-y-5 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+      <p>관공서 1쪽 보고서(One-Page Report)나 기획서를 작성하다 보면 단 두세 줄 때문에 2페이지로 넘어가 결재선과 여백이 어색해지거나, 반대로 지정된 쪽수를 채우기 위해 문장을 보강해야 하는 경우가 잦습니다. 이 도구는 <strong>개조식 압축 엔진</strong>과 <strong>행정 만연체 증폭 엔진</strong>을 전환해 글자 수 증감률(%)을 실시간으로 보여주고, 한글(HWP) 실무 단축키까지 함께 안내합니다.</p>
+
+      <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">작동 원리와 실무 편집 공식</h3>
+      <ul class="list-disc pl-5 space-y-2">
+        <li><strong>분량 줄이기 (개조식 압축):</strong> “수행하고자 하는 바입니다 → 추진함”, “원활한 업무 수행을 도모하기 위하여 → 업무 효율화를 위해”, “지속적으로 모니터링을 실시함 → 상시 점검” 등 중복 수식어를 덜어내고 행정 보고서 표준 기호(<code>ㅇ</code>)로 줄을 정리합니다.</li>
+        <li><strong>분량 늘리기 (만연체 증폭):</strong> “추진함”, “검토 중”, “개선함”, “도입” 등 짧은 단문을 정책 배경·기대효과 문구와 결합해 자연스럽게 문단 볼륨을 확장합니다.</li>
+        <li><strong>한글(HWP) 미세 편집 단축키 4선:</strong>
+          <code>Alt + Shift + N</code>(자간 줄이기) · <code>Alt + Shift + W</code>(자간 늘리기) · <code>Alt + Shift + J</code>(장평 줄이기) · <code>Alt + Shift + T</code>(줄간격 늘리기). 자간은 <strong>-5% ~ +5%</strong>, 장평은 <strong>95% ~ 100%</strong> 범위 안에서 조절해야 인쇄했을 때 글자가 찌그러져 보이지 않습니다.</li>
+      </ul>
+
+      <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">실전 활용 예시</h3>
+      <p>임원·기관장 보고용 1장 요약 보고서에서 마지막 항목 2줄이 다음 페이지로 넘어갔다면, 우선 문단 전체에 자간을 무리하게 줄이기보다 <strong>가장 길이가 긴 2~3개 문장만 압축 모드로 개조식 변환</strong>해 보세요. 문장 자체가 더 명쾌해지면서 별도 서식 왜곡 없이 정확히 1쪽에 떨어집니다.</p>
+    </div>
+
+    <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+      <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">자주 묻는 질문 (FAQ)</h3>
+      <div class="space-y-3">
+        <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+          <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+            <span>‘분량 줄이기(압축)’ 모드와 ‘분량 늘리기(증폭)’ 모드는 각각 어떻게 문장을 바꾸나요?</span>
+            <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+          </summary>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">압축 모드는 장황한 서술어를 간결한 행정 개조식(ㅇ 불릿)으로 줄여 줍니다. 반대로 증폭 모드는 ‘추진함’, ‘검토 중’, ‘개선함’ 같은 단문을 격식 있는 행정 수식어와 문맥 접속구로 확장해 분량을 늘립니다.</p>
+        </details>
+        <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+          <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+            <span>한글(HWP)에서 마지막 페이지에 2~3줄만 넘친 문서를 1페이지 안에 깔끔히 넣는 가장 좋은 순서는 무엇인가요?</span>
+            <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+          </summary>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">먼저 이 도구로 장황한 어미를 개조식으로 압축해 본문 글자 수를 줄인 뒤, 그래도 1~2줄이 남으면 한글(HWP)에서 해당 문단을 선택해 <code>Alt+Shift+N</code>(자간 -5% 이내 권장)과 <code>Alt+Shift+J</code>(장평 축소)를 미세 조정하면 가독성을 해치지 않고 1장에 맞출 수 있습니다.</p>
+        </details>
+        <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+          <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+            <span>한글(HWP) 자간·줄간격 단축키가 기억나지 않을 때 이 도구에서 바로 확인할 수 있나요?</span>
+            <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+          </summary>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">네. 압축 모드를 선택하면 자간 줄이기(<code>Alt+Shift+N</code>)와 장평 줄이기(<code>Alt+Shift+J</code>)를, 증폭 모드를 선택하면 자간 늘리기(<code>Alt+Shift+W</code>)와 줄간격 늘리기(<code>Alt+Shift+T</code>) 단축키가 결과창 하단에 자동 표시됩니다.</p>
+        </details>
+        <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+          <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+            <span>내부 기안문이나 보고서 초안을 붙여넣어도 보안상 안전한가요?</span>
+            <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+          </summary>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">모든 치환과 글자 수 계산은 외부 API 호출 없이 사용자 브라우저의 자바스크립트에서만 처리됩니다. 다만 기관 보안 정책상 대외비 문서의 고유 명사나 수치는 일반화해 입력하는 것을 권장합니다.</p>
+        </details>
+      </div>
+    </div>
+
+    <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+      <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-3">함께 쓰면 좋은 관련 도구</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+        <a href="/tools/cat02-public/official-converter/" class="block p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-primary transition-colors">
+          <div class="font-bold text-slate-900 dark:text-white">기안문·공문서체 변환기</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">일반 보고 문장을 공문 표준 개조식·기호 체계로 정리</div>
+        </a>
+        <a href="/tools/cat02-public/press-release-gen/" class="block p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-primary transition-colors">
+          <div class="font-bold text-slate-900 dark:text-white">공공 보도자료 초안 생성기</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">정책·행사 핵심 육하원칙으로 보도자료 틀 빠르게 구성</div>
+        </a>
+        <a href="/tools/cat03-campus/essay-expander/" class="block p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-primary transition-colors">
+          <div class="font-bold text-slate-900 dark:text-white">대학 레포트 만연체 분량 뻥튀기기</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">짧은 학술 단문을 논리적 접속구와 학술 문체로 확장</div>
+        </a>
+        <a href="/tools/classic/TextCount/" class="block p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-primary transition-colors">
+          <div class="font-bold text-slate-900 dark:text-white">글자수 &amp; 바이트 계산기</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">공백 포함·제외 글자 수와 UTF-8/EUC-KR 바이트 정밀 측정</div>
+        </a>
+      </div>
+    </div>
+  </section>
 
   
 <div id="footer-placeholder"></div>

@@ -58,19 +58,59 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
+  "@type": "SoftwareApplication",
   "name": "동물 울음소리 오케스트라 피아노",
-  "description": "고양이, 강아지, 오리, 개구리의 깜찍한 소리로 도레미파솔라시도를 연주하는 미니 피아노입니다.",
+  "description": "고양이·강아지·오리·개구리·젖소·아기양·꿀꿀이·꼬꼬댁 8종 리얼 동물 사운드 샘플을 Web Audio 피치 시프팅으로 13건반(반음 포함)과 3옥타브로 연주하고 동요 자동 연주까지 즐기는 오케스트라 피아노입니다.",
   "url": "https://toolbox100.com/tools/cat10-toy/animal-piano/",
-  "applicationCategory": "UtilitiesApplication",
+  "applicationCategory": "EntertainmentApplication",
   "operatingSystem": "All",
-  "browserRequirements": "Requires JavaScript. Requires HTML5.",
+  "browserRequirements": "Requires JavaScript. Requires HTML5 Web Audio API.",
   "offers": {
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "KRW"
   },
-  "featureList": "100% 무설치 웹 구동, 실시간 연산, 반응형 모바일 지원, 개인정보 서버 비저장"
+  "featureList": "8종 리얼 동물 울음소리 음원, 13건반(흰건반 8 + 검은건반 5) 및 -1/기본/+1 옥타브 전환, PC 키보드 단축키 연주, 동요 3곡(비행기·작은 별·곰 세마리) 자동 연주"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "동물 울음소리가 어떻게 정확한 도레미파솔라시도 음정으로 연주되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "각 동물의 실제 울음소리 음원 샘플을 Web Audio API로 디코딩한 뒤, C4(261.63Hz)를 기준음으로 삼아 각 건반 주파수 비율만큼 재생 속도(playbackRate)를 실시간 변조하는 피치 시프팅 방식으로 13개 반음계와 3개 옥타브를 정확히 조율합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "PC 키보드로 동물 피아노를 연주할 때 어떤 키를 누르면 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "흰건반(도~높은도)은 알파벳 A·S·D·F·G·H·J·K 또는 숫자키 1~8로 연주할 수 있고, 반음 검은건반(도#·레#·파#·솔#·라#)은 W·E·T·Y·U 키에 배치되어 있어 마우스 없이 양손 화음 연주도 가능합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "동요 자동 연주 도중에 다른 동물로 바꿀 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 비행기·작은 별·곰 세마리 데모곡이 재생되는 도중에 상단 동물 버튼을 누르면 다음 음표부터 즉시 선택한 동물의 울음소리로 바뀌어 합주하듯 즐길 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "스마트폰에서 소리가 나지 않을 때는 어떻게 해야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아이폰의 경우 측면 무음 스위치가 해제되어 있는지 확인하고, 모바일 브라우저 정책상 첫 건반이나 동물 버튼을 한 번 터치해야 Web Audio 오디오 컨텍스트가 활성화됩니다."
+      }
+    }
+  ]
 }
   </script>
   <!-- Favicon & Mobile PWA -->
@@ -286,6 +326,100 @@
       </button>
     </div>
   </main>
+
+  <section class="container-guide mx-auto mt-10 mb-12 px-4 sm:px-6 py-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm font-sans text-slate-800 dark:text-slate-100 select-text">
+    <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
+      <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/70 text-primary mb-2">Web Audio 피치 시프팅 &amp; 연주 가이드</span>
+      <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">동물 울음소리 피아노 8종 음색·단축키·동요 악보 가이드</h2>
+    </div>
+
+    <div class="space-y-6 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+      <div>
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2">1. 연주 방법: 8마리 동물 &amp; 3옥타브 전환</h3>
+        <ol class="list-decimal pl-5 space-y-2">
+          <li><strong>동물 음색 고르기:</strong> 야옹이·댕댕이·오리·개구리·젖소·아기양·꿀꿀이·꼬꼬댁 8종 중 원하는 동물을 선택하면 실제 샘플 음원이 즉시 로드됩니다.</li>
+          <li><strong>옥타브 조절:</strong> 중앙 상태바 우측의 <code>-1 / 기본 / +1</code> 버튼으로 굵고 낮은 저음 울음소리부터 앙증맞은 고음 울음소리까지 음역대를 바꿀 수 있습니다.</li>
+          <li><strong>인기 동요 자동 연주:</strong> 하단의 <code>비행기</code>, <code>작은 별</code>, <code>곰 세마리</code> 버튼을 누르면 건반 하이라이트와 함께 선택한 동물 목소리로 동요가 자동 연주됩니다.</li>
+        </ol>
+      </div>
+
+      <div>
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2">2. PC 키보드 단축키 매핑 &amp; 바로 따라 치는 미니 악보</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm border-collapse border border-slate-200 dark:border-slate-700">
+            <thead class="bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white">
+              <tr>
+                <th class="p-3 border border-slate-200 dark:border-slate-700">건반 구분</th>
+                <th class="p-3 border border-slate-200 dark:border-slate-700">PC 키보드 키</th>
+                <th class="p-3 border border-slate-200 dark:border-slate-700">계이름 (기준 옥타브)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+              <tr><td class="p-3 font-semibold">흰건반 8개</td><td class="p-3 font-mono">A S D F G H J K (또는 1~8)</td><td class="p-3">도(C4)·레·미·파·솔·라·시·높은도(C5)</td></tr>
+              <tr><td class="p-3 font-semibold">검은건반 5개</td><td class="p-3 font-mono">W E / T Y U</td><td class="p-3">도#·레# / 파#·솔#·라#</td></tr>
+              <tr><td class="p-3 font-semibold">작은 별 치기</td><td class="p-3 font-mono">A-A-G-G-H-H-G / F-F-D-D-S-S-A</td><td class="p-3">도도솔솔라라솔 / 파파미미레레도</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">자주 묻는 질문 (FAQ)</h3>
+        <div class="space-y-3">
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>동물 울음소리가 어떻게 정확한 도레미파솔라시도 음정으로 연주되나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">각 동물의 실제 울음소리 음원 샘플을 Web Audio API로 디코딩한 뒤, C4(261.63Hz)를 기준음으로 삼아 각 건반 주파수 비율만큼 재생 속도(playbackRate)를 실시간 변조하는 피치 시프팅 방식으로 13개 반음계와 3개 옥타브를 정확히 조율합니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>PC 키보드로 동물 피아노를 연주할 때 어떤 키를 누르면 되나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">흰건반(도~높은도)은 알파벳 A·S·D·F·G·H·J·K 또는 숫자키 1~8로 연주할 수 있고, 반음 검은건반(도#·레#·파#·솔#·라#)은 W·E·T·Y·U 키에 배치되어 있어 마우스 없이 양손 화음 연주도 가능합니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>동요 자동 연주 도중에 다른 동물로 바꿀 수 있나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">네. 비행기·작은 별·곰 세마리 데모곡이 재생되는 도중에 상단 동물 버튼을 누르면 다음 음표부터 즉시 선택한 동물의 울음소리로 바뀌어 합주하듯 즐길 수 있습니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>스마트폰에서 소리가 나지 않을 때는 어떻게 해야 하나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">아이폰의 경우 측면 무음 스위치가 해제되어 있는지 확인하고, 모바일 브라우저 정책상 첫 건반이나 동물 버튼을 한 번 터치해야 Web Audio 오디오 컨텍스트가 활성화됩니다.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">함께 쓰면 좋은 관련 도구</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+          <a href="/tools/cat10-toy/chiptune-maker/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">8비트 레트로 칩튠 메이커</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">고전 게임 효과음 8종 연주와 WAV 파일 추출</div>
+          </a>
+          <a href="/tools/cat10-toy/invisible-cow/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">보이지 않는 숨은 소 찾기</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">리얼 암소 '음메~' 소리 강약으로 숨은 소를 찾는 게임</div>
+          </a>
+          <a href="/tools/games/keycap/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">키캡 누르기 게임 (청축·갈축·적축)</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">기계식 키보드 스위치별 ASMR 타건음과 타자 연습</div>
+          </a>
+          <a href="/tools/cat10-toy/vintage-typewriter/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">빈티지 기계식 타자기 ASMR</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">1920년대 금속 활자 타건음과 줄 바꿈 종소리 체험</div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 
 <div id="footer-placeholder"></div>
   <script src="/language.js?v=320"></script>

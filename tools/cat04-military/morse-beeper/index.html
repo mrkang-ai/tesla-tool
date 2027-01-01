@@ -75,6 +75,38 @@
   "featureList": "100% 무설치 웹 구동, 실시간 연산, 반응형 모바일 지원, 개인정보 서버 비저장"
 }
   </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "한글도 모스 부호로 변환할 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "국제 표준(ITU) 모스 부호는 영문 알파벳과 숫자, 기본 문장부호 중심입니다. 한글을 전달할 때는 영문 로마자 표기로 바꾸어 입력하거나 별도의 국내 전신 부호(한글 모스) 체계를 사용해야 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "브라우저에서 소리가 나지 않을 때는 어떻게 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "모바일과 데스크톱 브라우저는 자동 재생을 차단하므로, 화면의 재생 버튼을 한 번 직접 눌러 오디오 컨텍스트를 활성화해야 합니다. 또한 기기 무음 모드와 ToolBox 상단 스피커 볼륨을 확인하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "입력한 문장이 외부 서버로 전송되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 변환과 비프음 합성은 모두 사용자 브라우저 내부의 Web Audio API로 처리되며, 입력한 텍스트는 서버에 저장되지 않습니다."
+      }
+    }
+  ]
+}
+  </script>
   <!-- Favicon & Mobile PWA -->
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">

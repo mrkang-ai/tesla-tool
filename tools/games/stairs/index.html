@@ -16,7 +16,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:alt" content="무한의 계단">
-    <meta property="og:url" content="https://toolbox100.com/tools/games/stairs/index.html">
+    <meta property="og:url" content="https://toolbox100.com/tools/games/stairs/">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="무한의 계단 | ToolBox" data-lang-ko="무한의 계단" data-lang-en="Infinite Stairs">
     <meta name="twitter:description" content="방향 전환과 오르기 타이밍에 맞춰 끝없이 계단을 오르며 친구와 경쟁하세요." data-lang-ko="방향 전환과 오르기 타이밍에 맞춰 끝없이 계단을 오르며 친구와 경쟁하세요." data-lang-en="Turn and climb quickly to scale infinite steps under a timer limit.">
@@ -141,9 +141,19 @@
                 <!-- Korean Version -->
                 <div class="lang-only-ko">
                     <h2 class="text-2xl font-extrabold text-text-main dark:text-white mb-6 flex items-center gap-2 border-b border-slate-100 dark:border-slate-800/80 pb-4">
-                        <span class="text-3xl"><span class="mi" aria-hidden="true">hiking</span></span> 계단 오르기 운동의 과학과 칼로리 소모 극대화
+                        <span class="text-3xl"><span class="mi" aria-hidden="true">hiking</span></span> 무한의 계단 공략 가이드 &amp; 계단 오르기 운동의 과학
                     </h2>
                     <div class="space-y-6 text-base text-text-muted dark:text-slate-300 leading-relaxed">
+                        <section class="p-5 rounded-2xl bg-sky-50/60 dark:bg-sky-950/20 border border-sky-100 dark:border-sky-900/40 text-sm">
+                            <h3 class="text-base font-bold text-text-main dark:text-white mb-2">무한의 계단 조작법 &amp; 피버·에너지 메커니즘</h3>
+                            <ul class="list-disc pl-5 space-y-1.5">
+                                <li><strong>직관적 2키 조작:</strong> 다음 계단이 왼쪽 위에 있으면 <strong>Z 키(또는 왼쪽 버튼)</strong>, 오른쪽 위에 있으면 <strong>X 키(또는 오른쪽 버튼)</strong>를 누르세요. 방향을 한 번이라도 잘못 누르면 즉시 추락합니다.</li>
+                                <li><strong>45% 방향 전환 패턴:</strong> 새 계단은 약 45% 확률로 방향이 꺾이도록 생성되므로, 발밑 계단만 보지 않고 2~3칸 위 꺾임 구간을 미리 읽어 두는 것이 핵심입니다.</li>
+                                <li><strong>에너지 가속 감소 &amp; 회복:</strong> 상단 에너지 바는 점수가 높아질수록 감소 속도가 점점 빨라지며, 정확한 계단을 밟을 때마다 에너지가 일정량 회복됩니다.</li>
+                                <li><strong>4.5초 2배 피버 모드:</strong> 한 계단을 오를 때마다 보라색 피버 게이지가 <strong>+3.5%</strong>씩 차오르며 100%에 도달하면 <strong>4.5초간 피버 모드</strong>가 발동해 계단당 <strong>2배 점수(+2점)</strong>를 획득합니다.</li>
+                            </ul>
+                        </section>
+
                         <section>
                             <h3 class="text-lg font-bold text-text-main dark:text-white mb-2">1. 계단 오르기(Stair Climbing)의 놀라운 칼로리 연소</h3>
                             <p>계단 오르기는 체중을 중력의 반대 방향으로 들어 올리는 대표적인 <strong>'고강도 유산소 및 근력 결합 운동'</strong>입니다. 평지를 걸을 때보다 약 <strong>3배 이상의 칼로리</strong>를 소모하며, 30분간 계단을 오를 경우 몸무게 70kg 성인 기준으로 약 250~300kcal를 연소할 수 있습니다. 이는 조깅이나 수영과 동등하거나 이를 넘어서는 운동 효율입니다.</p>
@@ -167,12 +177,46 @@
                             <div class="space-y-3 text-sm">
                                 <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
                                     <h4 class="font-bold text-text-main dark:text-white mb-1">Q. 모바일과 데스크톱 모두에서 60FPS로 부드럽게 작동하나요?</h4>
-                                    <p class="text-text-muted dark:text-slate-400">네, 본 게임은 HTML5 Canvas와 requestAnimationFrame 엔진을 채택하여 저사양 스마트폰에서도 지연 없이 60프레임의 부드러운 화면과 터치 반응을 지원합니다.</p>
+                                    <p class="text-text-muted dark:text-slate-400">네, 본 게임은 HTML5 Canvas와 requestAnimationFrame 루프로 구현되어 스마트폰과 PC 모두에서 부드러운 프레임과 즉각적인 입력 반응을 제공합니다.</p>
                                 </div>
                                 <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
-                                    <h4 class="font-bold text-text-main dark:text-white mb-1">Q. 고득점을 기록하기 위한 공략법은 무엇인가요?</h4>
-                                    <p class="text-text-muted dark:text-slate-400">계단을 1칸씩 보지 말고 2~3칸 앞의 지그재그 패턴을 미리 인지하는 '시야 확장'이 중요합니다. 또한 콤보를 유지하면 발동하는 '피버 모드'에서 게이지 감소 속도가 일시 정지되므로 이때 빠르게 계단을 공략하세요.</p>
+                                    <h4 class="font-bold text-text-main dark:text-white mb-1">Q. 피버 모드는 어떻게 발동하며 어떤 효과가 있나요?</h4>
+                                    <p class="text-text-muted dark:text-slate-400">계단을 한 칸 오를 때마다 피버 게이지가 3.5%씩 충전되어 약 29칸 연속 성공 시 100%에 도달합니다. 피버 모드가 켜지면 4.5초 동안 계단당 획득 점수가 2배(+2점)가 되므로 이때 리듬을 놓치지 않고 빠르게 오르면 점수가 크게 상승합니다. (피버 중에도 에너지는 계속 소모되므로 멈추지 않는 것이 중요합니다.)</p>
                                 </div>
+                                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
+                                    <h4 class="font-bold text-text-main dark:text-white mb-1">Q. PC 키보드와 모바일 조작 방식은 어떻게 다른가요?</h4>
+                                    <p class="text-text-muted dark:text-slate-400">PC에서는 키보드 Z 키(왼쪽 계단)·X 키(오른쪽 계단)로 양손 교대 타건이 가능하며, 모바일에서는 게임 캔버스 바로 아래의 대형 왼쪽·오른쪽 터치 버튼을 엄지로 빠르게 탭해 플레이할 수 있습니다.</p>
+                                </div>
+                                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
+                                    <h4 class="font-bold text-text-main dark:text-white mb-1">Q. 점수가 올라갈수록 왜 갑자기 에너지가 빨리 줄어드나요?</h4>
+                                    <p class="text-text-muted dark:text-slate-400">난이도 곡선에 따라 현재 점수가 높아질수록 초당 에너지 감소율이 점진적으로 가속되도록 설계되어 있습니다. 고층 구간에서는 2~3칸 앞의 방향 전환을 미리 파악해 연속 입력 속도를 유지해야 합니다.</p>
+                                </div>
+                                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
+                                    <h4 class="font-bold text-text-main dark:text-white mb-1">Q. 최고 기록은 페이지를 닫아도 저장되나요?</h4>
+                                    <p class="text-text-muted dark:text-slate-400">네, 달성한 최고 점수(High Score)는 브라우저 로컬 저장소(LocalStorage)에 자동 저장되어 다음에 다시 방문해도 기록 경신에 도전할 수 있습니다.</p>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="border-t border-slate-100 dark:border-slate-800/80 pt-5">
+                            <h3 class="text-lg font-bold text-text-main dark:text-white mb-3">함께 쓰면 좋은 관련 도구</h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
+                                <a href="/tools/games/carrot-dodger/" class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-sky-500 transition-colors block">
+                                    <div class="font-bold text-text-main dark:text-white">당근 피하기</div>
+                                    <div class="text-xs text-text-muted dark:text-slate-400 mt-1">지그재그 당근 회피와 콤보·무적 피버 게임</div>
+                                </a>
+                                <a href="/tools/cat10-toy/cursor-dodger/" class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-sky-500 transition-colors block">
+                                    <div class="font-bold text-text-main dark:text-white">커서 피하기</div>
+                                    <div class="text-xs text-text-muted dark:text-slate-400 mt-1">도망치는 표적을 쫓는 순발력 미니 토이</div>
+                                </a>
+                                <a href="/tools/cat04-military/military-reaction/" class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-sky-500 transition-colors block">
+                                    <div class="font-bold text-text-main dark:text-white">전투 반응속도 테스트</div>
+                                    <div class="text-xs text-text-muted dark:text-slate-400 mt-1">내 시각 반사신경을 밀리초 단위로 측정</div>
+                                </a>
+                                <a href="/tools/games/keycap/" class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-sky-500 transition-colors block">
+                                    <div class="font-bold text-text-main dark:text-white">키캡 누르기 게임</div>
+                                    <div class="text-xs text-text-muted dark:text-slate-400 mt-1">Z·X 리듬 2키 모드 &amp; 기계식 타건 ASMR</div>
+                                </a>
                             </div>
                         </section>
                     </div>
@@ -220,37 +264,71 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "WebPage",
-      "@id": "https://toolbox100.com/tools/games/stairs/index.html",
-      "name": "무한의 계단 게임 - 온라인 도구모음",
-      "description": "온라인 무한의 계단 아케이드 게임입니다. 신속한 방향 전환과 계단 오르기로 최고 기록과 피버 콤보에 도전하세요.",
-      "url": "https://toolbox100.com/tools/games/stairs/index.html"
+      "@type": "VideoGame",
+      "@id": "https://toolbox100.com/tools/games/stairs/#game",
+      "name": "무한의 계단 아케이드 게임",
+      "description": "Z(왼쪽)·X(오른쪽) 키와 터치 버튼으로 45% 방향 전환 계단을 오르고 4.5초 2배 점수 피버 모드로 최고 기록에 도전하는 무료 HTML5 아케이드 게임.",
+      "url": "https://toolbox100.com/tools/games/stairs/",
+      "genre": ["Arcade", "Action"],
+      "playMode": "SinglePlayer",
+      "applicationCategory": "Game",
+      "operatingSystem": "Web Browser",
+      "inLanguage": "ko",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://toolbox100.com/" },
+        { "@type": "ListItem", "position": 2, "name": "미니 게임", "item": "https://toolbox100.com/#games" },
+        { "@type": "ListItem", "position": 3, "name": "무한의 계단", "item": "https://toolbox100.com/tools/games/stairs/" }
+      ]
     },
     {
       "@type": "FAQPage",
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Q. 모바일과 데스크톱 모두에서 60FPS로 부드럽게 작동하나요?",
+          "name": "모바일과 데스크톱 모두에서 60FPS로 부드럽게 작동하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "네, 본 게임은 HTML5 Canvas와 requestAnimationFrame 엔진을 채택하여 저사양 스마트폰에서도 지연 없이 60프레임의 부드러운 화면과 터치 반응을 지원합니다."
+            "text": "네, 본 게임은 HTML5 Canvas와 requestAnimationFrame 루프로 구현되어 스마트폰과 PC 모두에서 부드러운 프레임과 즉각적인 입력 반응을 제공합니다."
           }
         },
         {
           "@type": "Question",
-          "name": "Q. 고득점을 기록하기 위한 공략법은 무엇인가요?",
+          "name": "피버 모드는 어떻게 발동하며 어떤 효과가 있나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "계단을 1칸씩 보지 말고 2~3칸 앞의 지그재그 패턴을 미리 인지하는 '시야 확장'이 중요합니다. 또한 콤보를 유지하면 발동하는 '피버 모드'에서 게이지 감소 속도가 일시 정지되므로 이때 빠르게 계단을 공략하세요."
+            "text": "계단을 한 칸 오를 때마다 피버 게이지가 3.5%씩 충전되어 약 29칸 연속 성공 시 100%에 도달합니다. 피버 모드가 켜지면 4.5초 동안 계단당 획득 점수가 2배(+2점)가 되며, 피버 중에도 에너지는 계속 소모되므로 리듬을 유지하며 빠르게 오르는 것이 핵심입니다."
           }
         },
         {
           "@type": "Question",
-          "name": "Q. 점수를 더 높이려면 어떻게 해야 하나요?",
+          "name": "PC 키보드와 모바일 조작 방식은 어떻게 다른가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "현재 위치만 보지 말고 2~3칸 앞의 패턴을 예측하고, 피버 모드 시간을 최대한 유지하세요."
+            "text": "PC에서는 키보드 Z 키(왼쪽 계단)·X 키(오른쪽 계단)로 양손 교대 타건이 가능하며, 모바일에서는 게임 캔버스 바로 아래의 대형 왼쪽·오른쪽 터치 버튼을 엄지로 빠르게 탭해 플레이할 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "점수가 올라갈수록 왜 갑자기 에너지가 빨리 줄어드나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "난이도 곡선에 따라 현재 점수가 높아질수록 초당 에너지 감소율이 점진적으로 가속되도록 설계되어 있습니다. 고층 구간에서는 2~3칸 앞의 방향 전환을 미리 파악해 연속 입력 속도를 유지해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "최고 기록은 페이지를 닫아도 저장되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네, 달성한 최고 점수(High Score)는 브라우저 로컬 저장소(LocalStorage)에 자동 저장되어 다음에 다시 방문해도 기록 경신에 도전할 수 있습니다."
           }
         }
       ]

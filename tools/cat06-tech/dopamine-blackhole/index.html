@@ -50,7 +50,13 @@
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "디지털 도파민 디톡스 블랙홀 - ToolBox",
+      "name": "AI & 미래 테크 샌드박스",
+      "item": "https://toolbox100.com/category/cat06-tech/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "디지털 도파민 디톡스 블랙홀",
       "item": "https://toolbox100.com/tools/cat06-tech/dopamine-blackhole/"
     }
   ]
@@ -59,19 +65,59 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
+  "@type": "SoftwareApplication",
   "name": "디지털 도파민 디톡스 블랙홀 - ToolBox",
-  "description": "마우스와 화면을 단 1mm도 건드리지 않고 칠흑 같은 어둠 속에서 뇌를 비우는 침묵 타이머",
+  "description": "칠흑 같은 어둠 화면 속에서 마우스 움직임을 감지하고 경과 시간(MM:SS)만 조용히 기록해 과잉 자극된 눈과 뇌를 쉬게 하는 무자극 침묵 타이머",
   "url": "https://toolbox100.com/tools/cat06-tech/dopamine-blackhole/",
   "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "All",
+  "operatingSystem": "Web Browser",
   "browserRequirements": "Requires JavaScript. Requires HTML5.",
   "offers": {
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "KRW"
   },
-  "featureList": "100% 무설치 웹 구동, 실시간 연산, 반응형 모바일 지원, 개인정보 서버 비저장"
+  "featureList": "칠흑 무자극 블랙홀 아레나, 마우스 움직임 감지 안내, 실시간 침묵 경과 타이머, 100% 브라우저 로컬 구동"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "블랙홀 진입 후 마우스를 움직이면 타이머가 초기화되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "타이머는 멈추거나 초기화되지 않고 계속 흐르며, 진입 2초 이후 검은 영역 안에서 마우스 움직임이 감지되면 '움직임 감지! 손을 떼고 온전히 호흡에 집중하세요.' 안내 문구가 2초간 표시되어 무의식적인 클릭 습관을 자각하도록 도와줍니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "5분 동안 아무것도 안 하는 침묵 휴식이 뇌 피로 회복에 실제로 도움이 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "신경과학에서는 외부 자극과 과제 수행을 멈출 때 활성화되는 '디폴트 모드 네트워크(DMN)'가 기억 정리와 창의적 아이디어 연결을 담당한다고 설명합니다. 숏폼·메신저 전환으로 과부하된 주의력을 3~5분만 비워도 인지 피로도가 눈에 띄게 낮아집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "모바일 스마트폰에서도 디지털 도파민 디톡스 블랙홀을 쓸 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 모바일에서 '디톡스 블랙홀 진입' 버튼을 누른 뒤 휴대폰을 책상 위에 내려놓고 화면의 어두운 원과 타이머를 바라보며 4초 들숨·6초 날숨 호흡을 이어 가면 눈의 블루라이트 피로와 손가락 스크롤 충동을 함께 줄일 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "도파민 디톡스 세션을 중간에 끝내거나 다시 시작하려면 어떻게 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "충분히 쉬었다고 느껴지면 브라우저를 새로고침(F5)하거나 다른 페이지로 이동하면 즉시 종료·초기화됩니다. 하루 1~2회, 점심 식후나 퇴근 직후 3~5분 루틴으로 활용해 보세요."
+      }
+    }
+  ]
 }
   </script>
   <!-- Favicon & Mobile PWA -->
@@ -83,7 +129,7 @@
     <link rel="stylesheet" href="/assets/tailwind.css?v=461"/>
   <script src="/framework/analytics.js?v=100" defer></script>
 </head>
-<body class="bg-black text-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-sans">
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-sans">
   <div id="header-placeholder"></div>
 
   <main class="flex-grow container-tool py-8 sm:py-12">
@@ -107,11 +153,92 @@
     </div>
 
     <div class="flex justify-center mt-6">
-      <button id="startHoleBtn" class="px-8 py-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold text-sm rounded-xl border border-slate-200 dark:border-slate-700 transition">
+      <button id="startHoleBtn" class="px-8 py-3 bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-white font-bold text-sm rounded-xl border border-slate-700 transition">
         디톡스 블랙홀 진입 (5분 침묵)
       </button>
     </div>
   </main>
+
+    <section class="container-guide mx-auto mt-10 mb-12 px-4 sm:px-6 py-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+      <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
+        <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/70 text-primary mb-2">디지털 웰빙 &amp; 주의력 회복 루틴</span>
+        <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">디지털 도파민 디톡스 블랙홀 사용법과 5분 뇌 휴식 과학</h2>
+      </div>
+      <div class="space-y-5 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+        <p><strong>디지털 도파민 디톡스 블랙홀</strong>은 끊임없는 숏폼 스크롤, 메신저 알림, 멀티태스킹 탭 전환에 지친 뇌에 의도적인 <strong>'아무것도 하지 않는 5분'</strong>을 선물하는 미니멀 침묵 타이머입니다. 하단의 <strong>디톡스 블랙홀 진입</strong> 버튼을 누르면 버튼이 사라지고 칠흑 같은 아레나 중앙에 은은하게 맥박치는 인디고 구체와 <code>MM:SS</code> 경과 시계만 남습니다.</p>
+        <ol class="list-decimal pl-5 space-y-2">
+          <li><strong>진입 준비:</strong> 스마트폰을 뒤집어 두거나 무음으로 전환하고, 브라우저 다른 탭을 잠시 잊은 채 시작 버튼을 클릭합니다.</li>
+          <li><strong>손 떼기 훈련:</strong> 시작 2초 뒤부터 검은 아레나 위에서 마우스를 움직이면 즉시 경고 문구가 뜹니다. 무의식적으로 커서를 흔들거나 새 탭을 누르려는 습관을 스스로 포착하는 연습입니다.</li>
+          <li><strong>호흡 리듬 맞추기:</strong> 중앙 블랙홀 구체의 느린 맥동(pulse)에 맞춰 코로 4초 들이마시고 입으로 6초 내쉬며 3~5분간 시선을 편안히 둡니다.</li>
+        </ol>
+      </div>
+
+      <div class="mt-6 space-y-4 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">집중력이 산산조각 날 때 효과적인 초단기 디지털 디톡스 팁</h3>
+        <p>흔히 말하는 '도파민 디톡스'는 뇌의 도파민을 물리적으로 없애는 것이 아니라, <strong>초고자극(숏폼·게임·무한 피드)에 무뎌진 보상 기준선을 잠시 낮춰 일상 업무와 독서의 몰입감을 되찾는 휴식 기법</strong>입니다.</p>
+        <ul class="list-disc pl-5 space-y-2">
+          <li><strong>작업 전환 사이 3분 버퍼:</strong> 회의가 끝나자마자 바로 메신저·SNS를 열지 말고, 블랙홀 타이머를 3분만 띄워 앞선 작업의 잔여 주의력(Attention Residue)을 비우세요.</li>
+          <li><strong>20-20-20 눈 휴식 병행:</strong> 모니터를 오래 본 직후라면 타이머를 켜 둔 채 6미터(20피트) 이상 먼 창밖을 20초 이상 바라보며 안구 조절근 긴장을 풀어 주세요.</li>
+          <li><strong>부드러운 소리 결합:</strong> 완전한 무음이 오히려 어색하다면 싱잉볼·빗소리 앰비언트 사운드를 낮은 볼륨으로 곁들이면 몰입 이완에 도움이 됩니다.</li>
+        </ul>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">자주 묻는 질문 (FAQ)</h3>
+        <div class="space-y-3">
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>블랙홀 진입 후 마우스를 움직이면 타이머가 초기화되나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">타이머는 멈추거나 초기화되지 않고 계속 흐르며, 진입 2초 이후 검은 영역 안에서 마우스 움직임이 감지되면 '움직임 감지! 손을 떼고 온전히 호흡에 집중하세요.' 안내 문구가 2초간 표시되어 무의식적인 클릭 습관을 자각하도록 도와줍니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>5분 동안 아무것도 안 하는 침묵 휴식이 뇌 피로 회복에 실제로 도움이 되나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">신경과학에서는 외부 자극과 과제 수행을 멈출 때 활성화되는 '디폴트 모드 네트워크(DMN)'가 기억 정리와 창의적 아이디어 연결을 담당한다고 설명합니다. 숏폼·메신저 전환으로 과부하된 주의력을 3~5분만 비워도 인지 피로도가 눈에 띄게 낮아집니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>모바일 스마트폰에서도 디지털 도파민 디톡스 블랙홀을 쓸 수 있나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">네. 모바일에서 '디톡스 블랙홀 진입' 버튼을 누른 뒤 휴대폰을 책상 위에 내려놓고 화면의 어두운 원과 타이머를 바라보며 4초 들숨·6초 날숨 호흡을 이어 가면 눈의 블루라이트 피로와 손가락 스크롤 충동을 함께 줄일 수 있습니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>도파민 디톡스 세션을 중간에 끝내거나 다시 시작하려면 어떻게 하나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">충분히 쉬었다고 느껴지면 브라우저를 새로고침(F5)하거나 다른 페이지로 이동하면 즉시 종료·초기화됩니다. 하루 1~2회, 점심 식후나 퇴근 직후 3~5분 루틴으로 활용해 보세요.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">함께 쓰면 좋은 관련 도구</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <a href="/tools/cat07-mind/zen-singing-bowl/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">432Hz 싱잉볼 &amp; 빗소리 백색소음 믹서</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">침묵 명상과 함께 잔잔한 432Hz 공명음과 빗소리로 깊은 이완</p>
+          </a>
+          <a href="/tools/cat05-sns/fake-followers/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">팔로워 100만 가상 도파민 시뮬레이터</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">정반대의 초고자극 알림 폭풍을 체험하며 도파민 루프 비교</p>
+          </a>
+          <a href="/tools/cat07-mind/memento-mori/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">인생 잔여 시간 메멘토 모리 시계</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">남은 주말과 식사 횟수를 마주하며 오늘의 시간 감각 회복</p>
+          </a>
+          <a href="/tools/cat09-life/ephemeral-notepad/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">휘발성 미니멀 메모장</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">휴식 중 떠오른 머릿속 잡념을 깔끔히 비워내는 임시 메모 공간</p>
+          </a>
+        </div>
+      </div>
+    </section>
 
   
 <div id="footer-placeholder"></div>

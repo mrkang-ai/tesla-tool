@@ -81,31 +81,39 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Q1. '텍스트 케이스 & URL 슬러그 변환기'에 개인정보를 넣어도 안전한가요?",
+      "name": "URL 슬러그에 대문자를 써도 되나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A1. '텍스트 케이스 & URL 슬러그 변환기' 화면에서 넣은 값은 서버로 전송되지 않고 계산은 브라우저 안에서만 돌다가 창을 닫으면 함께 사라집니다."
+        "text": "리눅스 기반 웹 서버는 URL 대소문자를 구분합니다. /About과 /about이 별개 페이지로 인식되거나 404 오류가 날 수 있으므로 항상 소문자 kebab-case로 통일하는 것이 안전합니다."
       }
     },
     {
       "@type": "Question",
-      "name": "Q2. '텍스트 케이스 & URL 슬러그 변환기' 처음 쓸 때 무엇부터 눌러야 하나요?",
+      "name": "한글 제목을 URL 슬러그로 쓸 때 주의할 점은?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A2. 화면의 입력 항목을 채우면 'camelCase, snake_case, kebab-case 및 영문 URL 슬러그 원클릭 변환' 결과가 바로 아래 카드에 나타납니다."
+        "text": "한글 URL은 복사·공유 시 퍼센트 인코딩(%ED%95%9C...)으로 길어질 수 있습니다. 영문 키워드 슬러그를 직접 지정하면 링크 가독성과 관리 편의성이 좋아집니다."
       }
     },
     {
       "@type": "Question",
-      "name": "Q3. 모바일에서 '텍스트 케이스 & URL 슬러그 변환기' 기능이 모두 동작하나요?",
+      "name": "PascalCase와 camelCase의 차이는 무엇인가요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A3. '텍스트 케이스 & URL 슬러그 변환기' 페이지는 좁은 화면 폭에 맞춰 카드가 세로로 쌓이고 휴대폰에서도 같은 계산이 돌기 때문에 결과는 동일합니다."
+        "text": "둘 다 공백 없이 단어 첫 글자를 대문자로 쓰지만, camelCase는 맨 첫 글자가 소문자(userProfile)이고 PascalCase는 맨 첫 글자도 대문자(UserProfile)입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "검색엔진(SEO) URL에서 밑줄(_)보다 하이픈(-)이 권장되는 이유는 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "구글 등 검색엔진은 하이픈(-)을 단어 구분자로 해석해 개별 키워드로 색인하지만, 밑줄(_)은 앞뒤 단어를 하나의 붙은 토큰으로 인식할 수 있어 URL 슬러그에는 kebab-case를 쓰는 것이 유리합니다."
       }
     }
   ]
 }
-</script>
+  </script>
 
     <!-- Favicon & Mobile PWA -->
     <link rel="icon" href="/favicon.ico" sizes="any">
@@ -222,6 +230,34 @@
             </summary>
             <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">둘 다 공백 없이 단어 첫 글자를 대문자로 쓰지만, camelCase는 맨 첫 글자가 소문자(userProfile)이고 PascalCase는 맨 첫 글자도 대문자(UserProfile)입니다.</p>
           </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>검색엔진(SEO) URL에서 밑줄(_)보다 하이픈(-)이 권장되는 이유는 무엇인가요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">구글 등 검색엔진은 하이픈(-)을 단어 구분자로 해석해 개별 키워드로 색인하지만, 밑줄(_)은 앞뒤 단어를 하나의 붙은 토큰으로 인식할 수 있어 URL 슬러그에는 kebab-case를 쓰는 것이 유리합니다.</p>
+          </details>
+        </div>
+      </div>
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">함께 쓰면 좋은 관련 도구</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+          <a href="/tools/cat09-life/markdown-scratchpad/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">라이브 마크다운 스크래치패드</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">GFM 마크다운 실시간 HTML 렌더링과 글자 수 확인</div>
+          </a>
+          <a href="/tools/cat06-tech/json-beautifier/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">JSON 뷰어 &amp; 포맷터</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">API 응답 JSON 필드 구조 검증과 자동 들여쓰기</div>
+          </a>
+          <a href="/tools/cat06-tech/visual-regex/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">비주얼 정규식 테스터</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">슬러그·식별자 검증 정규표현식 실시간 매칭 테스트</div>
+          </a>
+          <a href="/tools/classic/TextCount/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">글자 수 &amp; 바이트 계산기</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">메타 타이틀·설명 길이와 UTF-8 바이트 실시간 체크</div>
+          </a>
         </div>
       </div>
     </section>

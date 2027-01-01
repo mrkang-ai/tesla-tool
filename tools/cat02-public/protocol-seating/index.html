@@ -59,9 +59,9 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
+  "@type": "SoftwareApplication",
   "name": "공공 의전 서열 좌석 배치도 - ToolBox",
-  "description": "차량 1호차 탑승 위치, 회의실 헤드테이블, 단상 기념촬영 상석 원칙(중앙 우측 우선) 시각화 다이어그램",
+  "description": "운전기사가 있는 관용 세단 1호차, 회의실 헤드테이블, 기념촬영 단상에서 서열 1위~8위 VIP 좌석을 대한민국 정부 의전 원칙에 따라 SVG 다이어그램으로 시각화하고 저장하는 웹 도구.",
   "url": "https://toolbox100.com/tools/cat02-public/protocol-seating/",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "All",
@@ -71,7 +71,47 @@
     "price": "0",
     "priceCurrency": "KRW"
   },
-  "featureList": "100% 무설치 웹 구동, 실시간 연산, 반응형 모바일 지원, 개인정보 서버 비저장"
+  "featureList": "100% 무설치 웹 구동, 관용차·회의실·기념촬영 3대 의전 배치 시뮬레이션, 최대 8명 서열 편집, SVG 배치도 이미지 다운로드"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "운전기사가 운전하는 1호차(세단)와 상사가 직접 운전하는 차량은 상석 위치가 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네, 다릅니다. 전담 운전기사가 있는 관용차·택시에서는 운전석 대각선 뒤(뒷좌석 우측)가 1위 최고 상석이며, 뒷좌석 좌측이 2위, 조수석이 3위, 뒷좌석 중앙이 4위입니다. 반면 상사나 귀빈 본인이 직접 운전할 때는 조수석(운전석 옆자리)이 1위 상석이 됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "기념촬영 단상에서 서열 2위와 3위는 어느 쪽에 서야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "우측 상위의 국제·정부 의전 원칙에 따라 주빈(1위)을 정중앙에 모시고, 주빈 본인의 오른편이 2위, 왼편이 3위가 되며 이후 교차 배치합니다. 단, 사진을 정면에서 바라보는 카메라 시점에서는 좌우가 반전되어 보이므로 현장 리허설 시 바닥 마스킹 테이프로 번호를 미리 붙여 두는 것이 실수를 막는 핵심입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "회의실 헤드테이블에서 상석의 기준은 출입문인가요, 스크린인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "기본 원칙은 출입문에서 가장 멀리 떨어져 문을 정면으로 바라보는 안쪽 중앙석이 최고 상석(1위)입니다. 대형 창문이나 조망이 있는 공간에서는 전망이 잘 보이는 자리에 귀빈을 모시기도 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "완성한 좌석 배치도는 어떤 파일 형식으로 저장되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "우측 상단 '배치도 이미지 저장' 버튼을 누르면 해상도 깨짐이 없는 벡터 그래픽(.svg) 파일로 즉시 다운로드되어 보고서, 행사 시나리오, PPT 안내 자료에 바로 첨부할 수 있습니다."
+      }
+    }
+  ]
 }
   </script>
   <!-- Favicon & Mobile PWA -->
@@ -152,6 +192,82 @@
       </div>
     </div>
   </main>
+
+  <section class="container-guide mx-auto mt-10 mb-12 px-4 sm:px-6 py-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
+      <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/70 text-primary mb-2">정부·기업 행사 의전 실무 가이드</span>
+      <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">차량·회의실·기념촬영 상석 배치 원칙과 의전 실수 예방 체크리스트</h2>
+    </div>
+    <div class="space-y-5 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+      <p>기관장 행사, 협약식(MOU), 외빈 영접에서 좌석·탑승 위치 한 번의 착오는 행사 전체의 인상을 좌우합니다. 이 시뮬레이터는 서열 1위부터 최대 8위까지 참석자 직급·성명을 입력하면 <strong>관용차 1호차 세단</strong>, <strong>회의실 헤드테이블</strong>, <strong>기념촬영 단상</strong> 3가지 현장의 정확한 상석 배치도를 SVG 벡터 다이어그램으로 자동 그려 주고 파일로 저장할 수 있게 해 줍니다.</p>
+
+      <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">3대 현장별 의전 배치 원칙</h3>
+      <ul class="list-disc pl-5 space-y-2">
+        <li><strong>1호차 관용 세단 (전담 운전기사 탑승 기준):</strong> 승하차 시 인도(보도) 쪽으로 바로 내릴 수 있고 사고 위험이 가장 낮은 <strong>뒷좌석 우측이 1위(최고 상석)</strong>입니다. 이후 뒷좌석 좌측(2위) → 앞 조수석(3위) → 뒷좌석 중앙(4위) 순으로 배치합니다.</li>
+        <li><strong>회의실 헤드테이블:</strong> 출입문에서 가장 먼 안쪽 중앙이 1위 주빈석이며, 주빈을 기준으로 우측(2위)과 좌측(3위)으로 교차 배치하고 맞은편 중앙에 4위 또는 실무 책임자를 배치합니다.</li>
+        <li><strong>기념촬영 단상:</strong> 1위 주빈을 정중앙에 세우고 2위·3위·4위·5위 순으로 중앙에서 바깥쪽으로 지그재그 대칭 배치합니다. 참석자가 짝수 명일 때는 중앙 오른쪽 자리가 최고 상석이 됩니다.</li>
+      </ul>
+
+      <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">행사 당일 실전 체크리스트</h3>
+      <p>배치도 SVG 파일을 저장해 행사 큐시트에 첨부할 때는 <strong>① 단상 바닥에 이름표 스티커 사전 부착</strong>, <strong>② 1호차 동선상 우측 문이 행사장 출입구 쪽을 향하도록 차량 진입 방향 확인</strong>, <strong>③ 양 기관 공동 주최 시 주최 측(Host)과 초청 귀빈(Guest) 중 누구를 1위 상석으로 예우할지 사전 합의</strong> 세 가지를 미리 확정해 두면 현장 혼선을 100% 막을 수 있습니다.</p>
+    </div>
+
+    <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+      <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">자주 묻는 질문 (FAQ)</h3>
+      <div class="space-y-3">
+        <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+          <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+            <span>운전기사가 운전하는 1호차(세단)와 상사가 직접 운전하는 차량은 상석 위치가 다른가요?</span>
+            <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+          </summary>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">네, 다릅니다. 전담 운전기사가 있는 관용차·택시에서는 운전석 대각선 뒤(뒷좌석 우측)가 1위 최고 상석이며, 뒷좌석 좌측이 2위, 조수석이 3위, 뒷좌석 중앙이 4위입니다. 반면 상사나 귀빈 본인이 직접 운전할 때는 조수석(운전석 옆자리)이 1위 상석이 됩니다.</p>
+        </details>
+        <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+          <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+            <span>기념촬영 단상에서 서열 2위와 3위는 어느 쪽에 서야 하나요?</span>
+            <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+          </summary>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">우측 상위의 국제·정부 의전 원칙에 따라 주빈(1위)을 정중앙에 모시고, 주빈 본인의 오른편이 2위, 왼편이 3위가 되며 이후 교차 배치합니다. 사진을 정면에서 바라보는 카메라 시점에서는 좌우가 반전되어 보이므로 현장 리허설 시 바닥에 번호를 미리 표시해 두는 것이 안전합니다.</p>
+        </details>
+        <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+          <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+            <span>회의실 헤드테이블에서 상석의 기준은 출입문인가요, 스크린인가요?</span>
+            <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+          </summary>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">기본 원칙은 출입문에서 가장 멀리 떨어져 문을 정면으로 바라보는 안쪽 중앙석이 최고 상석(1위)입니다. 대형 창문이나 조망이 있는 공간에서는 전망이 잘 보이는 자리에 귀빈을 모시기도 합니다.</p>
+        </details>
+        <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+          <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+            <span>완성한 좌석 배치도는 어떤 파일 형식으로 저장되나요?</span>
+            <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+          </summary>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">우측 상단 ‘배치도 이미지 저장’ 버튼을 누르면 해상도 깨짐이 없는 벡터 그래픽(<code>.svg</code>) 파일로 즉시 다운로드되어 보고서, 행사 시나리오, PPT 안내 자료에 바로 첨부할 수 있습니다.</p>
+        </details>
+      </div>
+    </div>
+
+    <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+      <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-3">함께 쓰면 좋은 관련 도구</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+        <a href="/tools/cat02-public/press-release-gen/" class="block p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-primary transition-colors">
+          <div class="font-bold text-slate-900 dark:text-white">공공 보도자료 초안 생성기</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">VIP 행사·협약식 종료 직후 배포할 보도자료 초안 작성</div>
+        </a>
+        <a href="/tools/cat02-public/official-converter/" class="block p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-primary transition-colors">
+          <div class="font-bold text-slate-900 dark:text-white">기안문·공문서체 변환기</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">행사 계획안과 초청 공문을 표준 행정 문체로 변환</div>
+        </a>
+        <a href="/tools/cat02-public/admin-vocabulary/" class="block p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-primary transition-colors">
+          <div class="font-bold text-slate-900 dark:text-white">행정 용어·결재 약어 사전</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">의전·공문·보고에 쓰이는 공공 행정 전문 용어 빠른 조회</div>
+        </a>
+        <a href="/tools/cat02-public/audit-checker/" class="block p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-primary transition-colors">
+          <div class="font-bold text-slate-900 dark:text-white">자체 감사 사전 점검 &amp; 방어 12계명</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">행사비·업무추진비 집행 전 감사 취약점 자가 진단</div>
+        </a>
+      </div>
+    </div>
+  </section>
 
   
 <div id="footer-placeholder"></div>

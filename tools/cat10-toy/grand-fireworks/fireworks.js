@@ -54,8 +54,9 @@
   }
 
   function resizeCanvas() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
+    const parent = canvas.parentElement;
+    canvas.width = parent ? parent.clientWidth : window.innerWidth;
+    canvas.height = parent ? parent.clientHeight : window.innerHeight;
   }
 
   // Background Twinkling Stars
@@ -556,7 +557,8 @@
       canvas.addEventListener('pointerdown', (e) => {
         // Prevent click if clicking on top banner / buttons
         if (e.target.closest('#controlPanel') || e.target.closest('a')) return;
-        launchFirework(e.clientX, e.clientY);
+        const rect = canvas.getBoundingClientRect();
+        launchFirework(e.clientX - rect.left, e.clientY - rect.top);
       });
     }
 

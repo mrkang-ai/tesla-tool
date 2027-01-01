@@ -68,9 +68,9 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
+  "@type": "SoftwareApplication",
   "name": "전투식량 발열팩 보글보글 대기 타이머 - ToolBox",
-  "description": "발열끈을 당기는 순간 터져 나오는 수증기와 보글보글 끓는 소리! 10분 골든타임 완성 시뮬레이터",
+  "description": "즉각취식형 전투식량 발열끈을 당긴 뒤 10분(600초) 조리 골든타임 카운트다운과 Web Audio 대역통과 필터 기반 수증기 ASMR 사운드를 제공하는 타이머.",
   "url": "https://toolbox100.com/tools/cat04-military/mre-timer/",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "All",
@@ -80,7 +80,47 @@
     "price": "0",
     "priceCurrency": "KRW"
   },
-  "featureList": "100% 무설치 웹 구동, 실시간 연산, 반응형 모바일 지원, 개인정보 서버 비저장"
+  "featureList": "100% 무설치 웹 구동, 10분(600초) 발열 조리 카운트다운, Web Audio 1200Hz 대역통과 수증기 사운드, 수증기 애니메이션"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "실제 즉각취식형 전투식량 발열팩은 어떤 화학 원리로 불 없이 뜨거워지나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "발열끈을 당기면 파우치 내부의 물 주머니가 터지면서 발열제(산화칼슘 생석회 또는 마그네슘-철 합금 분말)와 수분이 만나 강한 발열 반응을 일으켜 약 90~100℃의 고온 수증기를 발생시킵니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "실제 전투식량 발열팩 조리 시 10분 이상 기다려야 하는 이유와 안전 수칙은 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "10분(겨울철 혹한기에는 12~15분) 정도 뜸을 들여야 밥알과 반찬 속까지 고르게 데워집니다. 조리 중에는 100℃에 가까운 뜨거운 수증기가 배출되므로 증기 구멍에 손이나 얼굴을 가까이 대지 말고, 환기가 잘되는 평평한 바닥에 세워 두어야 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "이 타이머의 ‘치이익’ 수증기 소리는 어떻게 재생되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "외부 녹음 파일을 받지 않고 브라우저의 Web Audio API에서 화이트 노이즈를 생성한 뒤 중심 주파수 1,200Hz(Q=3)의 대역통과(Bandpass) 필터를 통과시켜 5초간 사실적인 수증기 분출음을 실시간 합성합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "전투식량뿐 아니라 컵라면·발열 도시락·캠핑 간편식 10분 타이머로 써도 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 캠핑·등산 중 사용하는 시중 발열 도시락(보통 10~15분 가열)이나 즉석 솥밥 뜸 들이기 타이머로도 별도 앱 설치 없이 바로 활용할 수 있습니다."
+      }
+    }
+  ]
 }
   </script>
   <!-- Favicon & Mobile PWA -->
@@ -138,6 +178,79 @@
       </p>
     </div>
   </main>
+
+  <section class="container-guide mx-auto mt-10 mb-12 px-4 sm:px-6 py-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
+      <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/70 text-primary mb-2">전투식량 발열 원리·캠핑 조리 타이머 가이드</span>
+      <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">즉각취식형 발열팩의 화학 반응 원리와 10분 조리 안전 수칙</h2>
+    </div>
+    <div class="space-y-5 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+      <p>혹한기 훈련이나 야외 캠핑·백패킹에서 화기 없이 따뜻한 식사를 만들어 주는 즉각취식형 전투식량(및 시중 발열 도시락)은 <strong>정확한 발열·뜸 들이기 시간</strong>이 맛을 좌우합니다. 너무 일찍 열면 밥이 설익고, 너무 오래 방치하면 식어 버립니다. 이 타이머는 발열끈을 당기는 순간 <code>10:00</code> 카운트다운과 함께 1,200Hz 대역통과 필터로 합성한 수증기 사운드와 증기 애니메이션을 실행합니다.</p>
+
+      <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">발열팩 작동 원리와 야외 조리 실전 팁</h3>
+      <ul class="list-disc pl-5 space-y-2">
+        <li><strong>화기 없는 발열 화학 반응:</strong> 발열끈을 힘차게 당기면 내부 물 팩이 파열되어 생석회(산화칼슘) 또는 마그네슘 계열 발열제와 반응하며 수 초 내에 90℃ 이상의 열과 수증기를 방출합니다.</li>
+        <li><strong>기온별 최적 대기 시간:</strong> 상온(봄·여름·가을)에서는 기본 <strong>10분</strong>이면 충분하지만, 영하권 동계 야외에서는 열 손실이 크므로 <strong>12~15분</strong> 정도 넉넉히 기다리고 겉봉투를 방한복이나 단열 패드 위에 올려두면 보온 효과가 높아집니다.</li>
+        <li><strong>화상·질식 주의:</strong> 발열 중 팽창하는 파우치의 증기 배출구는 매우 뜨거우므로 맨손으로 누르지 말고, 텐트 내부처럼 완전히 밀폐된 공간보다는 환기가 되는 곳에서 조리한 뒤 완전히 식힌 발열팩만 일반 쓰레기로 분리 배출하세요.</li>
+      </ul>
+    </div>
+
+    <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+      <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">자주 묻는 질문 (FAQ)</h3>
+      <div class="space-y-3">
+        <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+          <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+            <span>실제 즉각취식형 전투식량 발열팩은 어떤 화학 원리로 불 없이 뜨거워지나요?</span>
+            <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+          </summary>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">발열끈을 당기면 파우치 내부의 물 주머니가 터지면서 발열제(산화칼슘 생석회 또는 마그네슘-철 합금 분말)와 수분이 만나 강한 발열 반응을 일으켜 약 90~100℃의 고온 수증기를 발생시킵니다.</p>
+        </details>
+        <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+          <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+            <span>실제 전투식량 발열팩 조리 시 10분 이상 기다려야 하는 이유와 안전 수칙은 무엇인가요?</span>
+            <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+          </summary>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">10분(겨울철 혹한기에는 12~15분) 정도 뜸을 들여야 밥알과 반찬 속까지 고르게 데워집니다. 조리 중에는 뜨거운 수증기가 배출되므로 증기 구멍에 손이나 얼굴을 가까이 대지 말고 환기가 잘되는 평평한 바닥에 세워 두어야 합니다.</p>
+        </details>
+        <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+          <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+            <span>이 타이머의 ‘치이익’ 수증기 소리는 어떻게 재생되나요?</span>
+            <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+          </summary>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">외부 녹음 파일을 받지 않고 브라우저의 Web Audio API에서 화이트 노이즈를 생성한 뒤 중심 주파수 1,200Hz(Q=3)의 대역통과 필터를 통과시켜 5초간 수증기 분출음을 실시간 합성합니다.</p>
+        </details>
+        <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+          <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+            <span>전투식량뿐 아니라 컵라면·발열 도시락·캠핑 간편식 10분 타이머로 써도 되나요?</span>
+            <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+          </summary>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">네. 캠핑·등산 중 사용하는 시중 발열 도시락(보통 10~15분 가열)이나 즉석 솥밥 뜸 들이기 타이머로도 별도 앱 설치 없이 바로 활용할 수 있습니다.</p>
+        </details>
+      </div>
+    </div>
+
+    <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+      <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-3">함께 쓰면 좋은 관련 도구</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+        <a href="/tools/cat04-military/barracks-meal/" class="block p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-primary transition-colors">
+          <div class="font-bold text-slate-900 dark:text-white">군대 짬밥 탈주율 &amp; PX 폭풍 지수</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">병영 식단 조합별 결식률 예측과 PX 인기 냉동 레시피</div>
+        </a>
+        <a href="/tools/cat04-military/night-guard/" class="block p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-primary transition-colors">
+          <div class="font-bold text-slate-900 dark:text-white">불침번·당직 공평무사 난수 추첨기</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">야간 경계·당직·MT 설거지 당번을 공정하게 무작위 배정</div>
+        </a>
+        <a href="/tools/cat04-military/zulu-time/" class="block p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-primary transition-colors">
+          <div class="font-bold text-slate-900 dark:text-white">밀리터리 24시간제 &amp; 줄루 타임 변환기</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">군용 24시간제 표기와 국제 표준 작전시(Zulu) 실시간 변환</div>
+        </a>
+        <a href="/tools/cat04-military/reserve-calendar/" class="block p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-primary transition-colors">
+          <div class="font-bold text-slate-900 dark:text-white">예비군·민방위 연차 계산기</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">전역 연도별 올해 예비군 훈련 유형과 민방위 종료일 조회</div>
+        </a>
+      </div>
+    </div>
+  </section>
 
   
 <div id="footer-placeholder"></div>

@@ -6,6 +6,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const state = document.getElementById('catState');
   const desc = document.getElementById('catDesc');
 
+  if (box) box.addEventListener('click', () => btn.click());
+
   btn.addEventListener('click', () => {
     if (!isOpened) {
       isOpened = true;

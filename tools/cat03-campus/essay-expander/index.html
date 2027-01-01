@@ -59,9 +59,9 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
+  "@type": "SoftwareApplication",
   "name": "대학 레포트 만연체 단어 뻥튀기기 - ToolBox",
-  "description": "5장 레포트 채우기 고통 해소! 빈약한 단문 문장을 고품격 학술적 만연체와 접속사로 3배 증폭",
+  "description": "짧은 단문 아이디어를 학술 논문 스타일의 만연체 수식어와 담화 연결구로 확장하고 원본 대비 분량 증폭률(%)을 실시간 계산하는 글쓰기 보조 웹 도구.",
   "url": "https://toolbox100.com/tools/cat03-campus/essay-expander/",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "All",
@@ -71,7 +71,7 @@
     "price": "0",
     "priceCurrency": "KRW"
   },
-  "featureList": "100% 무설치 웹 구동, 실시간 연산, 반응형 모바일 지원, 개인정보 서버 비저장"
+  "featureList": "100% 무설치 웹 구동, 단문→학술 만연체 자동 확장, 원본/변환 글자 수 및 증폭률(%) 표시, 원클릭 복사"
 }
   </script>
   <script type="application/ld+json">
@@ -81,26 +81,34 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Q1. '팽 대학 레포트 만연체 분량 뻥튀기기' 화면에서 어떤 결과를 얻나요?",
+      "name": "단문 문장을 학술 만연체로 확장하는 원리는 무엇인가요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A1. 화면의 입력 항목을 채우면 '단 한 줄의 생각도 고품격 학술 미사여구로 3배 이상 풍성하게 확장' 결과가 바로 아래 카드에 나타납니다."
+        "text": "'매우 유용하다', '부작용도 있다', '중요하다', '생각한다' 같은 단문 표현을 학술 어휘 구문으로 치환한 뒤, 9자 이상 문장 앞뒤에 '주지하다시피, ~는 사실을 우리는 거시적 안목에서 재조명할 필요가 있다' 같은 학술 연결구를 덧붙여 글자 수를 늘립니다."
       }
     },
     {
       "@type": "Question",
-      "name": "Q2. '팽 대학 레포트 만연체 분량 뻥튀기기' 결과를 상업적으로 활용할 수 있나요?",
+      "name": "생성된 만연체 문장을 실제 대학 과제나 논문에 그대로 제출해도 괜찮을까요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A2. 결과를 공유하는 것은 자유이고 '단 한 줄의 생각도 고품격 학술 미사여구로 3배 이상 풍성하게 확장'처럼 기준이 있는 계산이라면 조건을 함께 적어 두는 편이 좋습니다."
+        "text": "그대로 제출하기보다는 표현 발상용 초안으로 참고하는 것이 좋습니다. 실제 A+ 레포트는 미사여구보다 구체적 통계 수치, 선행 연구 인용, 반론 검토와 구체적 사례가 핵심이므로 변환된 문장 뼈대에 실제 근거 자료를 채워 넣어 다듬으세요."
       }
     },
     {
       "@type": "Question",
-      "name": "Q3. '팽 대학 레포트 만연체 분량 뻥튀기기'에 입력한 내용이 서버로 가나요?",
+      "name": "이 도구를 사용하면 표절 검사(카피킬러)에 걸릴 위험은 없나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A3. '팽 대학 레포트 만연체 분량 뻥튀기기' 페이지에는 입력값을 모으는 기능이 없고 결과를 만드는 코드가 사용자 기기에서만 실행됩니다."
+        "text": "사용자가 직접 쓴 원문을 규칙 기반으로 변환하므로 타인의 논문을 복제하지는 않습니다. 다만 반복적인 상투적 접속구('주지하다시피' 등)가 과도하면 문장 품질이 떨어질 수 있으니 문단마다 다양한 연결어(반면, 이에 따라, 구체적으로)로 변형해 쓰는 것이 자연스럽습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "반대로 너무 길어진 보고서나 에세이 분량을 줄이고 싶을 때는 어떤 도구를 쓰면 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ToolBox의 '보고서 쪽수 마술사(분량 증폭·압축기)'를 이용하면 장황한 서술어를 간결한 개조식 문장으로 압축하고 한글(HWP) 자간·장평 단축키도 함께 확인할 수 있습니다."
       }
     }
   ]
@@ -125,7 +133,7 @@
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/10 text-teal-400 text-sm font-semibold uppercase tracking-wider mb-2 border border-teal-500/20">
           <i class="fa-solid fa-file-word"></i> CAT-03 / No.27
         </div>
-        <h1 class="text-2xl sm:text-3xl font-bold" data-lang-ko="팽 대학 레포트 만연체 분량 뻥튀기기" data-lang-en="Academic Essay Expander">팽 대학 레포트 만연체 분량 뻥튀기기</h1>
+        <h1 class="text-2xl sm:text-3xl font-bold" data-lang-ko="대학 레포트 만연체 분량 뻥튀기기" data-lang-en="Academic Essay Expander">대학 레포트 만연체 분량 뻥튀기기</h1>
         <p class="text-slate-600 dark:text-slate-400 text-sm mt-1" data-lang-ko="5장 레포트 채우기 고통 해소! 빈약한 단문 문장을 고품격 학술적 만연체와 접속사로 3배 증폭" data-lang-en="Transform short blunt sentences into grandiose academic paragraphs to hit page requirements">
           5장 레포트 채우기 고통 해소! 빈약한 단문 문장을 고품격 학술적 만연체와 접속사로 3배 증폭
         </p>
@@ -165,6 +173,83 @@
       </div>
     </div>
   </main>
+
+  <section class="container-guide mx-auto mt-10 mb-12 px-4 sm:px-6 py-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
+      <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/70 text-primary mb-2">학술 글쓰기·레포트 분량 보강 가이드</span>
+      <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">단문을 논리적 에세이로 확장하는 구조와 레포트 분량 늘리기 정석 4단계</h2>
+    </div>
+    <div class="space-y-5 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+      <p>교양·전공 레포트 최소 분량(A4 3~5장 또는 2,000자 이상)을 채워야 하는데 핵심 주장 몇 줄만 쓰고 막막해질 때가 많습니다. 이 도구는 짧은 단문 아이디어를 <strong>학술 어휘 구문과 연결 문장으로 즉시 확장</strong>해 글자 수 증가율(%)을 보여주어, 백지 공포를 깨고 초안을 전개하는 출발점으로 쓰기 좋습니다.</p>
+
+      <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">작동 방식과 실제 과제 품질을 높이는 4단계 보강법</h3>
+      <ul class="list-disc pl-5 space-y-2">
+        <li><strong>규칙 기반 학술 표현 치환:</strong> 일상적 단문(“매우 유용하다”, “부작용도 있다”, “중요하다”, “생각한다”)을 학술 논문에서 쓰이는 맥락 표현으로 확장하고 문장 단위로 문단을 재구성합니다.</li>
+        <li><strong>1) 개념 정의 추가:</strong> 본론 첫 문단에 핵심 용어의 학술적 정의와 등장 배경을 2~3문장 덧붙이면 논지가 단단해집니다.</li>
+        <li><strong>2) 근거·통계·사례 삽입:</strong> 만연체로 늘린 주장 문장 바로 뒤에 국내외 공식 통계, 논문 인용, 실제 기업·정책 사례 1~2건을 붙이면 분량과 설득력이 동시에 올라갑니다.</li>
+        <li><strong>3) 반론과 한계 서술:</strong> “한편 ~라는 비판적 시각도 존재한다. 그러나 ~라는 점에서…” 구조를 추가하면 사고의 깊이를 보여줄 수 있습니다.</li>
+      </ul>
+
+      <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">실전 주의사항</h3>
+      <p>모든 문장에 동일한 접속구(“주지하다시피…”)가 반복되면 읽는 사람이 금방 부자연스러움을 느낍니다. 확장 결과를 복사한 뒤 문단별로 <strong>“더불어”, “반면”, “구체적인 사례로”, “요컨대”</strong>처럼 논리 흐름에 맞는 연결어로 교체하고, 최종 제출 전 ‘글자수 &amp; 바이트 계산기’로 공백 제외 글자 수 기준을 확인하세요.</p>
+    </div>
+
+    <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+      <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">자주 묻는 질문 (FAQ)</h3>
+      <div class="space-y-3">
+        <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+          <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+            <span>단문 문장을 학술 만연체로 확장하는 원리는 무엇인가요?</span>
+            <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+          </summary>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">‘매우 유용하다’, ‘부작용도 있다’, ‘중요하다’, ‘생각한다’ 같은 단문 표현을 학술 어휘 구문으로 치환한 뒤, 9자 이상 문장 앞뒤에 학술 연결구를 덧붙여 글자 수를 늘립니다.</p>
+        </details>
+        <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+          <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+            <span>생성된 만연체 문장을 실제 대학 과제나 논문에 그대로 제출해도 괜찮을까요?</span>
+            <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+          </summary>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">그대로 제출하기보다는 표현 발상용 초안으로 참고하는 것이 좋습니다. 실제 A+ 레포트는 미사여구보다 구체적 통계 수치, 선행 연구 인용, 반론 검토와 구체적 사례가 핵심이므로 변환된 문장 뼈대에 실제 근거 자료를 채워 넣어 다듬으세요.</p>
+        </details>
+        <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+          <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+            <span>이 도구를 사용하면 표절 검사(카피킬러)에 걸릴 위험은 없나요?</span>
+            <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+          </summary>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">사용자가 직접 쓴 원문을 규칙 기반으로 변환하므로 타인의 논문을 복제하지는 않습니다. 다만 반복적인 상투적 접속구가 과도하면 문장 품질이 떨어질 수 있으니 문단마다 다양한 연결어로 변형해 쓰는 것이 자연스럽습니다.</p>
+        </details>
+        <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+          <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+            <span>반대로 너무 길어진 보고서나 에세이 분량을 줄이고 싶을 때는 어떤 도구를 쓰면 되나요?</span>
+            <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+          </summary>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">ToolBox의 ‘보고서 쪽수 마술사(분량 증폭·압축기)’를 이용하면 장황한 서술어를 간결한 개조식 문장으로 압축하고 한글(HWP) 자간·장평 단축키도 함께 확인할 수 있습니다.</p>
+        </details>
+      </div>
+    </div>
+
+    <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+      <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-3">함께 쓰면 좋은 관련 도구</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+        <a href="/tools/classic/TextCount/" class="block p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-primary transition-colors">
+          <div class="font-bold text-slate-900 dark:text-white">글자수 &amp; 바이트 계산기</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">공백 포함·제외 글자 수와 단어 수, 원고지 매수 즉시 계산</div>
+        </a>
+        <a href="/tools/cat02-public/doc-page-adjuster/" class="block p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-primary transition-colors">
+          <div class="font-bold text-slate-900 dark:text-white">보고서 쪽수 마술사</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">한글(HWP) 마지막 장 넘침 압축·증폭 및 단축키 확인</div>
+        </a>
+        <a href="/tools/cat03-campus/deadline-panic/" class="block p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-primary transition-colors">
+          <div class="font-bold text-slate-900 dark:text-white">과제 마감 카운트다운 &amp; 패닉 HUD</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">제출 마감 10분 전 집중 타이머와 LMS 오류 대응 팁</div>
+        </a>
+        <a href="/tools/cat03-campus/dear-professor/" class="block p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-primary transition-colors">
+          <div class="font-bold text-slate-900 dark:text-white">교수님 심기 경호 이메일 빌더</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">완성된 과제 제출·질문·면담 요청 정식 이메일 작성</div>
+        </a>
+      </div>
+    </div>
+  </section>
 
   
 <div id="footer-placeholder"></div>

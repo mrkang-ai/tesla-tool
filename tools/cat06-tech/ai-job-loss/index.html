@@ -50,7 +50,13 @@
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "내 직업의 AI 대체 확률 & 수명 계산기 - ToolBox",
+      "name": "AI & 미래 테크 샌드박스",
+      "item": "https://toolbox100.com/category/cat06-tech/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "내 직업의 AI 대체 확률 & 수명 계산기",
       "item": "https://toolbox100.com/tools/cat06-tech/ai-job-loss/"
     }
   ]
@@ -59,19 +65,59 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
+  "@type": "SoftwareApplication",
   "name": "내 직업의 AI 대체 확률 & 수명 계산기 - ToolBox",
-  "description": "옥스퍼드대 및 최신 LLM 자동화 연구 기반, 내 직무의 AI 대체 위험도(%) 및 인간 생존 전략",
+  "description": "행정 사무·번역·프로그래밍·법률·의료·현장 기술·행위 예술 7대 직무군의 AI 자동화 위험도(8%~95%)와 직무별 생존 전환 전략을 진단하는 커리어 시뮬레이터",
   "url": "https://toolbox100.com/tools/cat06-tech/ai-job-loss/",
   "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "All",
+  "operatingSystem": "Web Browser",
   "browserRequirements": "Requires JavaScript. Requires HTML5.",
   "offers": {
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "KRW"
   },
-  "featureList": "100% 무설치 웹 구동, 실시간 연산, 반응형 모바일 지원, 개인정보 서버 비저장"
+  "featureList": "7대 직군별 자동화 위험 지수(8~95%) 진단, 3단계 위험 등급 배지, 직무별 맞춤형 AI 공존 생존 가이드"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "이 도구의 AI 대체 확률(8%~95%)은 어떤 기준으로 산정되었나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "옥스퍼드대 프레이-오스본 자동화 연구와 최신 생성형 AI(LLM) 과업 노출도 연구 흐름을 반영해, 정형 데이터 반복성·디지털 입출력 비중·물리적 손재주·법적 책임 및 대면 신뢰도를 종합한 참고 지표로 7개 대표 직군을 분류했습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "왜 개발자(58%)나 번역가(85%)보다 배관공(8%)의 AI 대체 위험도가 훨씬 낮나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "컴퓨터 과학의 '모라벡의 역설(Moravec's Paradox)' 때문입니다. 텍스트 요약·번역·코드 작성 같은 고차원 지적 추론은 LLM이 빠르게 자동화하지만, 좁고 비정형적인 물리 현장에서 미세한 손감각으로 배관과 전선을 수리하는 작업은 로봇 공학에서 여전히 가장 난이도가 높습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "위험도가 높게 나온 사무·번역·개발 직군은 커리어를 어떻게 전환해야 할까요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "직업 전체가 사라지기보다 '단순 초안 작성' 과업이 사라지는 흐름입니다. 결과물을 직접 타이핑하는 실무자에서 AI 출력물의 품질·보안·비즈니스 맥락을 검증하고 최종 책임을 지는 디렉터·아키텍트·도메인 전문가 역할로 비중을 옮기는 것이 핵심입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "의사(25%)와 변호사(45%)가 AI 시대에 상대적으로 안전한 이유는 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "판례 검색이나 영상 판독 보조에는 AI가 활발히 도입되지만, 면허 기반의 법적 책임 귀속, 환자·의뢰인과의 대면 라포 형성, 예측 불가능한 현장 의사결정은 제도적·윤리적으로 인간 전문가의 영역으로 남아 있기 때문입니다."
+      }
+    }
+  ]
 }
   </script>
   <!-- Favicon & Mobile PWA -->
@@ -89,7 +135,7 @@
   <main class="flex-grow container-tool py-8 sm:py-12">
     <div class="mb-6 border-b border-slate-200 dark:border-slate-700 pb-4 flex flex-wrap justify-between items-center gap-4">
       <div>
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/10 text-rose-400 text-sm font-semibold uppercase tracking-wider mb-2 border border-rose-500/20">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/10 text-rose-600 dark:text-rose-400 text-sm font-semibold uppercase tracking-wider mb-2 border border-rose-500/20">
           <i class="fa-solid fa-briefcase"></i> CAT-06 / No.54
         </div>
         <h1 class="text-2xl sm:text-3xl font-bold" data-lang-ko=" 내 직업의 AI 대체 확률 & 수명 계산기" data-lang-en=" AI Job Replacement Risk Meter"><span class="mi" aria-hidden="true">warning</span> 내 직업의 AI 대체 확률 & 수명 계산기</h1>
@@ -101,7 +147,7 @@
 
     <div class="grid grid-cols-1 sm:grid-cols-12 gap-6">
       <div class="sm:col-span-5 bg-white dark:bg-slate-800/80 rounded-xl p-5 border border-slate-200 dark:border-slate-700 space-y-4">
-        <h2 class="text-sm font-bold text-rose-400 uppercase tracking-wider">직무 선택</h2>
+        <h2 class="text-sm font-bold text-rose-600 dark:text-rose-400 uppercase tracking-wider">직무 선택</h2>
 
         <div>
           <label class="block text-sm text-slate-700 dark:text-slate-300 mb-1">내 현재 직무</label>
@@ -128,7 +174,7 @@
           <div id="jobRiskScore" class="text-5xl sm:text-6xl font-black font-mono text-rose-400 my-2">
             92%
           </div>
-          <span id="jobRiskBadge" class="inline-block px-3 py-1 bg-rose-500/20 text-rose-300 border border-rose-500/30 rounded-full text-sm font-bold font-mono">
+          <span id="jobRiskBadge" class="inline-block px-3 py-1 bg-rose-500/20 text-rose-700 dark:text-rose-300 border border-rose-500/30 rounded-full text-sm font-bold font-mono">
             위험 등급: 멸종 위기종
           </span>
         </div>
@@ -142,6 +188,96 @@
       </div>
     </div>
   </main>
+
+    <section class="container-guide mx-auto mt-10 mb-12 px-4 sm:px-6 py-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+      <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
+        <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/70 text-primary mb-2">AI 직무 자동화 &amp; 모라벡의 역설 가이드</span>
+        <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">직군별 AI 대체 위험도 비교와 커리어 생존 전략</h2>
+      </div>
+      <div class="space-y-5 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+        <p><strong>내 직업의 AI 대체 확률 &amp; 수명 계산기</strong>는 왼쪽 드롭다운에서 7가지 대표 직무 중 하나를 고르면 예상 자동화 위험 지수(8%~95%), 3단계 경고 등급(70% 이상 고위험 · 40~69% 부분 자동화 · 40% 미만 안전), 그리고 각 직군에 맞춘 현실적인 피봇 가이드를 즉시 보여줍니다.</p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm border-collapse border border-slate-200 dark:border-slate-700">
+            <thead class="bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white">
+              <tr><th class="p-3 border border-slate-200 dark:border-slate-700">직무군</th><th class="p-3 border border-slate-200 dark:border-slate-700">위험 지수</th><th class="p-3 border border-slate-200 dark:border-slate-700">핵심 생존 전환 축</th></tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+              <tr><td class="p-3 font-bold">데이터 입력 / 행정 사무</td><td class="p-3 font-mono font-bold">95%</td><td class="p-3">RPA·자동화 파이프라인 운영 및 데이터 기획으로 이동</td></tr>
+              <tr><td class="p-3 font-bold">번역가 / 통역사</td><td class="p-3 font-mono font-bold">85%</td><td class="p-3">문화적 로컬라이징 디렉팅·법률/계약 검수 전문화</td></tr>
+              <tr><td class="p-3 font-bold">웹 개발자 / 프로그래머</td><td class="p-3 font-mono font-bold">58%</td><td class="p-3">시스템 아키텍처·보안 검증·도메인 문제 정의 역량 집중</td></tr>
+              <tr><td class="p-3 font-bold">변호사 / 회계사 / 세무사</td><td class="p-3 font-mono font-bold">45%</td><td class="p-3">AI 리서치 도구 활용 + 최종 법적 책임·협상·변론 특화</td></tr>
+              <tr><td class="p-3 font-bold">의사·임상(25%) / 예술가(15%) / 배관공(8%)</td><td class="p-3 font-mono font-bold">8~25%</td><td class="p-3">비정형 물리 작업·현장 임기응변·인간적 교감과 면허 책임</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="mt-6 space-y-4 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">AI 시대에 대체되지 않는 직무의 3가지 공통 조건</h3>
+        <p>단순히 "학력이 높으면 안전하다"는 과거 공식은 생성형 AI 이후 완전히 뒤집혔습니다. 대신 아래 3가지 요소가 많이 포함된 일일수록 AI가 대체하기 어렵고 오히려 AI를 지렛대로 생산성을 몇 배로 키울 수 있습니다.</p>
+        <ul class="list-disc pl-5 space-y-2">
+          <li><strong>비정형 물리 환경(모라벡의 역설):</strong> 배관 수리, 전기 설비, 현장 시공처럼 매번 공간과 변수가 다른 육체 기술은 디지털 AI가 가장 늦게 도달하는 영역입니다.</li>
+          <li><strong>책임과 신뢰의 귀속:</strong> 의료 시술, 법률 대리, 경영 의사결정처럼 최종 결과에 법적·사회적 책임을 져야 하는 일은 인간 주체가 필수입니다.</li>
+          <li><strong>문제 정의와 조율 능력:</strong> 이미 정해진 문제를 푸는 능력보다 이해관계자 사이에서 "무엇을 풀어야 하는가"를 합의하고 AI 워크플로우를 설계하는 역량이 핵심 프리미엄이 됩니다.</li>
+        </ul>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">자주 묻는 질문 (FAQ)</h3>
+        <div class="space-y-3">
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>이 도구의 AI 대체 확률(8%~95%)은 어떤 기준으로 산정되었나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">옥스퍼드대 프레이-오스본 자동화 연구와 최신 생성형 AI(LLM) 과업 노출도 연구 흐름을 반영해, 정형 데이터 반복성·디지털 입출력 비중·물리적 손재주·법적 책임 및 대면 신뢰도를 종합한 참고 지표로 7개 대표 직군을 분류했습니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>왜 개발자(58%)나 번역가(85%)보다 배관공(8%)의 AI 대체 위험도가 훨씬 낮나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">컴퓨터 과학의 '모라벡의 역설(Moravec's Paradox)' 때문입니다. 텍스트 요약·번역·코드 작성 같은 고차원 지적 추론은 LLM이 빠르게 자동화하지만, 좁고 비정형적인 물리 현장에서 미세한 손감각으로 배관과 전선을 수리하는 작업은 로봇 공학에서 여전히 가장 난이도가 높습니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>위험도가 높게 나온 사무·번역·개발 직군은 커리어를 어떻게 전환해야 할까요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">직업 전체가 사라지기보다 '단순 초안 작성' 과업이 사라지는 흐름입니다. 결과물을 직접 타이핑하는 실무자에서 AI 출력물의 품질·보안·비즈니스 맥락을 검증하고 최종 책임을 지는 디렉터·아키텍트·도메인 전문가 역할로 비중을 옮기는 것이 핵심입니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>의사(25%)와 변호사(45%)가 AI 시대에 상대적으로 안전한 이유는 무엇인가요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">판례 검색이나 영상 판독 보조에는 AI가 활발히 도입되지만, 면허 기반의 법적 책임 귀속, 환자·의뢰인과의 대면 라포 형성, 예측 불가능한 현장 의사결정은 제도적·윤리적으로 인간 전문가의 영역으로 남아 있기 때문입니다.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">함께 쓰면 좋은 관련 도구</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <a href="/tools/cat06-tech/prompt-enhancer/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">프롬프트 인셉션 강화기</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">AI를 내 업무 지휘 아래 두는 전문가 페르소나 프롬프트 빌더</p>
+          </a>
+          <a href="/tools/cat06-tech/turing-test/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">인간 vs AI 블라인드 튜링 테스트</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">인간 화법과 AI 문체의 차이를 직접 비교해 보는 블라인드 퀴즈</p>
+          </a>
+          <a href="/tools/cat06-tech/ai-hallucination/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">가짜 AI 환각(Hallucination) 백과사전</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">AI의 한계인 환각 현상을 사례로 익히고 팩트체크 역량 강화</p>
+          </a>
+          <a href="/tools/cat06-tech/json-beautifier/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">인스턴트 JSON 뷰어 &amp; 포맷터</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">LLM API 응답 JSON 구조를 즉시 정렬하고 문법 오류 검증</p>
+          </a>
+        </div>
+      </div>
+    </section>
 
   
 <div id="footer-placeholder"></div>

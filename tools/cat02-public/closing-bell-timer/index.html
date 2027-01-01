@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko" style="--c-primary: 16 185 129">
 <head>
-  <meta name="description" content="18시 정각 정년퇴임 및 퇴근 종소리와 함께 칼퇴 카운트다운 울림" data-lang-ko="18시 정각 정년퇴임 및 퇴근 종소리와 함께 칼퇴 카운트다운 울림" data-lang-en="Plays classic closing chimes and sounds a countdown to pack your bags 10 minutes before departure">
+  <meta name="description" content="18:00 민원실·관공서 업무 마감 카운트다운, 평정심 호흡 서클, 17:59 마감 직전 방문 응대 멘트(TTS 음성 읽기)와 퇴근 팡파레를 제공합니다." data-lang-ko="18:00 민원실·관공서 업무 마감 카운트다운, 평정심 호흡 서클, 17:59 마감 직전 방문 응대 멘트(TTS 음성 읽기)와 퇴근 팡파레를 제공합니다." data-lang-en="18:00 closing countdown timer with calm breathing pacer, last-minute visitor scripts with TTS readout, and celebratory chime.">
   <meta charset="UTF-8">
   <meta name="robots" content="noindex, follow">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -28,7 +28,7 @@
   <!-- OpenGraph & Social Media SEO -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="17:59 칼퇴 수호 & 포커페이스 타이머 | ToolBox">
-  <meta property="og:description" content="18시 정각 정년퇴임 및 퇴근 종소리와 함께 칼퇴 카운트다운 울림" data-lang-ko="18시 정각 정년퇴임 및 퇴근 종소리와 함께 칼퇴 카운트다운 울림" data-lang-en="Plays classic closing chimes and sounds a countdown to pack your bags 10 minutes before departure">
+  <meta property="og:description" content="18:00 민원실·관공서 업무 마감 카운트다운, 평정심 호흡 서클, 17:59 마감 직전 방문 응대 멘트(TTS 음성 읽기)와 퇴근 팡파레를 제공합니다." data-lang-ko="18:00 민원실·관공서 업무 마감 카운트다운, 평정심 호흡 서클, 17:59 마감 직전 방문 응대 멘트(TTS 음성 읽기)와 퇴근 팡파레를 제공합니다." data-lang-en="18:00 closing countdown timer with calm breathing pacer, last-minute visitor scripts with TTS readout, and celebratory chime.">
   <meta property="og:url" content="https://toolbox100.com/tools/cat02-public/closing-bell-timer/">
   <meta property="og:image" content="https://toolbox100.com/images/og/tools-cat02-public-closing-bell-timer-v3.jpg">
   <meta property="og:image:width" content="1200">
@@ -68,9 +68,9 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
+  "@type": "SoftwareApplication",
   "name": "17:59 칼퇴 수호 & 포커페이스 타이머 - ToolBox",
-  "description": "18:00 마감 직전 난입 민원인 방어 멘트 매뉴얼, 평정심 심호흡 서클 & 퇴근 팡파레",
+  "description": "18:00 마감 10분 전 카운트다운, 4단계 평정심 호흡 가이드, 마감 직전 방문 응대 3단계 멘트(클립보드 복사·TTS 읽기) 및 퇴근 팡파레를 제공하는 웹 도구.",
   "url": "https://toolbox100.com/tools/cat02-public/closing-bell-timer/",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "All",
@@ -80,7 +80,47 @@
     "price": "0",
     "priceCurrency": "KRW"
   },
-  "featureList": "100% 무설치 웹 구동, 실시간 연산, 반응형 모바일 지원, 개인정보 서버 비저장"
+  "featureList": "100% 무설치 웹 구동, 18:00 마감 카운트다운, 10초 전 시뮬레이션, Web Audio 팡파레, 한국어 TTS 응대 멘트 읽기"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "오후 5시 50분 이전에도 퇴근 팡파레와 마감 카운트다운을 테스트해 볼 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 왼쪽 시계 카드 하단의 '10초 뒤 18:00 시뮬레이션' 버튼을 누르면 내부 시계가 17:59:50으로 설정되어 10초 카운트다운과 18:00 정각 Web Audio 팡파레를 바로 체험할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "오른쪽 방어 멘트 카드를 클릭하면 어떤 동작이 실행되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "카드를 클릭하면 해당 안내 멘트 전문이 클립보드에 자동 복사되며, 브라우저가 Web Speech API(speechSynthesis)를 지원하는 경우 한국어 음성(ko-KR)으로 즉시 읽어 줍니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "18시 정각 퇴근 팡파레 소리는 어떻게 재생되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "외부 음원 파일 없이 Web Audio API의 삼각파 오실레이터로 C5–E5–G5–C6 6음 팡파레를 실시간 합성합니다. 브라우저 자동재생 정책상 사전에 '퇴근 팡파레 미리듣기'를 한 번 눌러 오디오 권한을 활성화해 두면 확실히 재생됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "실제 민원실에서 18시 직전 방문객을 안내할 때 가장 중요한 포인트는 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "단순 거절 대신 '정부24 온라인 발급', '24시간 무인민원발급기 위치', '익일 09:00 우선 접수'처럼 민원인이 바로 이용할 수 있는 구체적 대안을 함께 안내하면 마찰을 크게 줄일 수 있습니다."
+      }
+    }
+  ]
 }
   </script>
   <!-- Favicon & Mobile PWA -->
@@ -185,6 +225,83 @@
       </div>
     </div>
   </main>
+
+  <section class="container-guide mx-auto mt-10 mb-12 px-4 sm:px-6 py-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
+      <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/70 text-primary mb-2">업무 마감 관리·민원 안내 가이드</span>
+      <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">17:59 마감 카운트다운, 평정심 호흡 서클과 정중한 마감 안내 전략</h2>
+    </div>
+    <div class="space-y-5 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+      <p>관공서 민원창구, 은행, 행정실처럼 정해진 영업 마감 시각(<code>18:00</code>)이 있는 현장에서는 마감 1~10분 전의 긴장감이 하루 중 가장 높습니다. 이 도구는 실시간 18:00 마감 카운트다운과 8초 주기 <strong>평정심 호흡 서클</strong>, 그리고 클릭 즉시 복사·음성 읽기(TTS)를 지원하는 <strong>3단계 마감 안내 멘트</strong>를 한곳에 모았습니다.</p>
+
+      <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">주요 기능과 작동 방식</h3>
+      <ul class="list-disc pl-5 space-y-2">
+        <li><strong>마감 10분 전 자동 경보 전환:</strong> 현재 시각이 <code>17:50:00 ~ 17:59:59</code> 구간에 진입하면 배지가 붉은색 카운트다운으로 전환되고, <code>18:00:00</code> 정각에 C5–E5–G5–C6 Web Audio 팡파레가 울립니다.</li>
+        <li><strong>10초 전 시뮬레이션:</strong> 마감 시간 외에 기능을 확인하려면 ‘10초 뒤 18:00 시뮬레이션’ 버튼을 눌러 <code>17:59:50</code>부터 마감 순간을 바로 테스트할 수 있습니다.</li>
+        <li><strong>평정심 호흡 서클:</strong> 들숨 → 멈춤 → 날숨 → 휴식 단계로 원이 부드럽게 팽창·수축하며 마감 직전 높아진 심박수를 안정시킵니다.</li>
+        <li><strong>3단계 응대 멘트(복사 + TTS):</strong> 전산 마감 안내형, 결재권자 부재 안내형, 정부24·24시간 무인민원발급기 우회 안내형 카드를 클릭하면 클립보드 복사 및 한국어 음성 읽기가 동작합니다.</li>
+      </ul>
+
+      <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">실전 활용 팁</h3>
+      <p>실제 창구에서는 “마감이라 안 됩니다”라고 단정하기보다 <strong>“전산 마감으로 오늘 접수 시 누락 위험이 있으니, 24시간 무인민원발급기·정부24 앱을 이용하시거나 내일 오전 9시 우선 접수해 드리겠습니다”</strong>처럼 대안을 먼저 제시하는 편이 민원인의 납득도와 만족도가 훨씬 높습니다.</p>
+    </div>
+
+    <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+      <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">자주 묻는 질문 (FAQ)</h3>
+      <div class="space-y-3">
+        <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+          <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+            <span>오후 5시 50분 이전에도 퇴근 팡파레와 마감 카운트다운을 테스트해 볼 수 있나요?</span>
+            <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+          </summary>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">네. 왼쪽 시계 카드 하단의 ‘10초 뒤 18:00 시뮬레이션’ 버튼을 누르면 내부 시계가 17:59:50으로 설정되어 10초 카운트다운과 18:00 정각 Web Audio 팡파레를 바로 체험할 수 있습니다.</p>
+        </details>
+        <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+          <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+            <span>오른쪽 방어 멘트 카드를 클릭하면 어떤 동작이 실행되나요?</span>
+            <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+          </summary>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">카드를 클릭하면 해당 안내 멘트 전문이 클립보드에 자동 복사되며, 브라우저가 Web Speech API(<code>speechSynthesis</code>)를 지원하는 경우 한국어 음성(ko-KR)으로 즉시 읽어 줍니다.</p>
+        </details>
+        <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+          <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+            <span>18시 정각 퇴근 팡파레 소리는 어떻게 재생되나요?</span>
+            <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+          </summary>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">외부 음원 파일 없이 Web Audio API의 삼각파 오실레이터로 C5–E5–G5–C6 6음 팡파레를 실시간 합성합니다. 브라우저 자동재생 정책상 사전에 ‘퇴근 팡파레 미리듣기’를 한 번 눌러 오디오 권한을 활성화해 두면 확실히 재생됩니다.</p>
+        </details>
+        <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+          <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+            <span>실제 민원실에서 18시 직전 방문객을 안내할 때 가장 중요한 포인트는 무엇인가요?</span>
+            <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+          </summary>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">단순 거절 대신 ‘정부24 온라인 발급’, ‘24시간 무인민원발급기 위치’, ‘익일 09:00 우선 접수’처럼 민원인이 바로 이용할 수 있는 구체적 대안을 함께 안내하면 마찰을 크게 줄일 수 있습니다.</p>
+        </details>
+      </div>
+    </div>
+
+    <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+      <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-3">함께 쓰면 좋은 관련 도구</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+        <a href="/tools/cat02-public/civil-defense/" class="block p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-primary transition-colors">
+          <div class="font-bold text-slate-900 dark:text-white">악성 민원 방어 멘탈 쉴드</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">폭언·반복·협박 민원 3단계 법적 표준 대응 스크립트</div>
+        </a>
+        <a href="/tools/cat01-work/escape-office/" class="block p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-primary transition-colors">
+          <div class="font-bold text-slate-900 dark:text-white">칼퇴 카운트다운 &amp; 탈출 핑계 생성기</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">밀리초 단위 퇴근 카운트다운과 긴급 가짜 전화벨</div>
+        </a>
+        <a href="/tools/cat02-public/official-converter/" class="block p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-primary transition-colors">
+          <div class="font-bold text-slate-900 dark:text-white">기안문·공문서체 변환기</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">구어체 메모를 정식 행정 개조식 문체로 자동 변환</div>
+        </a>
+        <a href="/tools/cat02-public/audit-checker/" class="block p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-primary transition-colors">
+          <div class="font-bold text-slate-900 dark:text-white">자체 감사 사전 점검 &amp; 방어 12계명</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">퇴근 전 클린데스크·증빙·결재 리스크 12항목 점검</div>
+        </a>
+      </div>
+    </div>
+  </section>
 
   
 <div id="footer-placeholder"></div>

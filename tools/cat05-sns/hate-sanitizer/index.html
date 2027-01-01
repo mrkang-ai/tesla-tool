@@ -50,7 +50,13 @@
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "악플 정화 마법 필터 - ToolBox",
+      "name": "SNS & 인플루언서 랩",
+      "item": "https://toolbox100.com/category/cat05-sns/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "악플 정화 마법 필터",
       "item": "https://toolbox100.com/tools/cat05-sns/hate-sanitizer/"
     }
   ]
@@ -59,19 +65,59 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
+  "@type": "SoftwareApplication",
   "name": "악플 정화 마법 필터 - ToolBox",
-  "description": "상처 주는 악플과 비난을 '츤데레 애정 공세' 및 '꽃밭 문장'으로 실시간 정화 변환",
+  "description": "공격적인 온라인 악플 속 부정 키워드를 긍정적인 칭찬과 츤데레 응원 문구로 실시간 치환해 인지적 거리두기와 멘탈 회복을 돕는 텍스트 정화 필터",
   "url": "https://toolbox100.com/tools/cat05-sns/hate-sanitizer/",
   "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "All",
+  "operatingSystem": "Web Browser",
   "browserRequirements": "Requires JavaScript. Requires HTML5.",
   "offers": {
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "KRW"
   },
-  "featureList": "100% 무설치 웹 구동, 실시간 연산, 반응형 모바일 지원, 개인정보 서버 비저장"
+  "featureList": "실시간 정규식 키워드 치환, 츤데레 응원 문구 래핑, 서버 비전송 100% 브라우저 로컬 처리"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "붙여넣은 악플이나 사적인 메시지가 외부 서버에 저장되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 모든 텍스트 치환은 사용자 브라우저 내부 JavaScript 정규식(String.replace)으로만 즉시 처리되며, 입력 내용은 외부 서버로 전송되거나 기록되지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "어떤 단어들이 자동으로 칭찬 문구로 바뀌나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "'개노잼', '때려쳐라', '이딴 걸', '극혐', 'ㅉㅉ' 같은 대표적 온라인 조롱 표현이 '너무나 매력적이고 흥미진진', '평생 작품을 만들어주세요', '박수를 짝짝 보냅니다' 등 유쾌한 응원 표현으로 치환되며, 전체 문장도 츤데레 고백 톤으로 감싸집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "악플을 유머로 바꿔 읽는 것이 실제로 멘탈 보호에 도움이 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "심리학에서는 위협적인 언어 자극을 우스꽝스러운 맥락으로 재프레이밍하는 것을 '인지적 탈융합(Cognitive Defusion)' 기법이라고 합니다. 비난의 정서적 타격을 즉각 희석하고 감정을 객관화하는 데 유효한 보조 수단이 됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "심각한 명예훼손·모욕성 악플을 받았을 때는 어떻게 대처해야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "유머로 가볍게 넘기기 어려운 반복적 모욕·협박·허위사실 유포라면 댓글과 작성자 ID, 작성 시각, URL이 모두 보이도록 원본 화면을 캡처해 증거를 확보한 뒤 플랫폼 신고 및 사이버범죄 신고시스템(ECRM) 등 공식 절차를 밟아야 합니다."
+      }
+    }
+  ]
 }
   </script>
   <!-- Favicon & Mobile PWA -->
@@ -109,12 +155,100 @@
         <div class="flex justify-between items-center">
           <label class="text-sm font-bold text-purple-700 dark:text-purple-400">정화된 힐링 꽃밭 문장 <span class="mi" aria-hidden="true">local_florist</span></label>
         </div>
-        <div id="sanitizedOut" class="flex-1 min-h-[220px] bg-purple-950/20 border border-purple-500/40 rounded-lg p-4 text-sm text-purple-200 font-serif leading-relaxed overflow-y-auto whitespace-pre-wrap flex items-center justify-center text-center">
+        <div id="sanitizedOut" class="flex-1 min-h-[220px] bg-purple-50 dark:bg-purple-950/30 border border-purple-500/40 rounded-lg p-4 text-sm text-purple-700 dark:text-purple-200 font-serif leading-relaxed overflow-y-auto whitespace-pre-wrap flex items-center justify-center text-center">
 "당신의 다음 작품이 너무나도 기대되어 밤잠을 설친 나머지, 츤데레처럼 서툴게 사랑을 표현하고 갑니다! 언제나 응원해요 <span class="mi" aria-hidden="true">favorite</span>"
         </div>
       </div>
     </div>
   </main>
+
+    <section class="container-guide mx-auto mt-10 mb-12 px-4 sm:px-6 py-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+      <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
+        <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/70 text-primary mb-2">크리에이터 멘탈 케어 &amp; 텍스트 필터</span>
+        <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">악플 정화 마법 필터 작동 원리와 온라인 비난 대처 가이드</h2>
+      </div>
+      <div class="space-y-5 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+        <p><strong>악플 정화 마법 필터</strong>는 유튜브·인스타그램·블로그·커뮤니티에서 마주친 거친 댓글을 왼쪽 입력창에 붙여넣으면, 실시간으로 공격적인 표현을 유쾌한 팬심과 츤데레 응원 문구로 치환해 주는 멘탈 완충 도구입니다. 입력 이벤트(<code>input</code>)에 반응해 글자를 고치는 즉시 오른쪽 결과창이 갱신됩니다.</p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm border-collapse border border-slate-200 dark:border-slate-700">
+            <thead class="bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white">
+              <tr><th class="p-3 border border-slate-200 dark:border-slate-700">원본 부정 표현</th><th class="p-3 border border-slate-200 dark:border-slate-700">정화 변환 결과</th></tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+              <tr><td class="p-3 font-mono">개노잼 / 극혐</td><td class="p-3">너무나 매력적이고 흥미진진 / 극도로 치명적인 매력</td></tr>
+              <tr><td class="p-3 font-mono">때려쳐라</td><td class="p-3">평생 작품을 만들어주세요</td></tr>
+              <tr><td class="p-3 font-mono">이딴 걸 / ㅉㅉ</td><td class="p-3">이토록 소중한 것을 / 박수를 짝짝 보냅니다</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="mt-6 space-y-4 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">크리에이터와 직장인을 위한 건강한 댓글 관리 3단계</h3>
+        <p>우리 뇌는 100개의 칭찬보다 단 1개의 악플에 훨씬 오래 반응하는 <strong>부정성 편향(Negativity Bias)</strong>을 갖고 있습니다. 날 선 문장을 잠시 우스꽝스러운 찬사로 바꿔 보며 감정의 열기를 식힌 뒤, 아래 기준으로 냉정하게 분류해 대응하는 것이 현명합니다.</p>
+        <ul class="list-disc pl-5 space-y-2">
+          <li><strong>건설적 비판 vs 감정 배설 구분:</strong> 구체적인 개선 지점이 담긴 의견만 메모하고, 인신공격이나 맥락 없는 비난은 읽지 않고 숨김·차단 처리하세요.</li>
+          <li><strong>플랫폼 금칙어 필터 활용:</strong> 유튜브 스튜디오와 인스타그램의 '숨겨진 단어' 목록에 반복되는 비속어를 등록해 두면 애초에 눈으로 보지 않고 차단할 수 있습니다.</li>
+          <li><strong>법적 대응이 필요한 경우:</strong> 지속적 모욕·협박·허위사실 유포는 즉각 원문 캡처(URL·시간·닉네임 포함) 후 공식 신고 절차를 진행하세요.</li>
+        </ul>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">자주 묻는 질문 (FAQ)</h3>
+        <div class="space-y-3">
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>붙여넣은 악플이나 사적인 메시지가 외부 서버에 저장되나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">아니요. 모든 텍스트 치환은 사용자 브라우저 내부 JavaScript 정규식(String.replace)으로만 즉시 처리되며, 입력 내용은 외부 서버로 전송되거나 기록되지 않습니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>어떤 단어들이 자동으로 칭찬 문구로 바뀌나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">'개노잼', '때려쳐라', '이딴 걸', '극혐', 'ㅉㅉ' 같은 대표적 온라인 조롱 표현이 '너무나 매력적이고 흥미진진', '평생 작품을 만들어주세요', '박수를 짝짝 보냅니다' 등 유쾌한 응원 표현으로 치환되며, 전체 문장도 츤데레 고백 톤으로 감싸집니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>악플을 유머로 바꿔 읽는 것이 실제로 멘탈 보호에 도움이 되나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">심리학에서는 위협적인 언어 자극을 우스꽝스러운 맥락으로 재프레이밍하는 것을 '인지적 탈융합(Cognitive Defusion)' 기법이라고 합니다. 비난의 정서적 타격을 즉각 희석하고 감정을 객관화하는 데 유효한 보조 수단이 됩니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>심각한 명예훼손·모욕성 악플을 받았을 때는 어떻게 대처해야 하나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">유머로 가볍게 넘기기 어려운 반복적 모욕·협박·허위사실 유포라면 댓글과 작성자 ID, 작성 시각, URL이 모두 보이도록 원본 화면을 캡처해 증거를 확보한 뒤 플랫폼 신고 및 사이버범죄 신고시스템(ECRM) 등 공식 절차를 밟아야 합니다.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">함께 쓰면 좋은 관련 도구</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <a href="/tools/cat07-mind/compliment-gun/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">세상 모든 칭찬 머신건</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">색종이 꽃가루와 함께 자존감을 즉각 충전하는 칭찬 발사기</p>
+          </a>
+          <a href="/tools/cat05-sns/viral-score/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">SNS 어그로 &amp; 논란 유발 지수 테스터</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">글을 올리기 전 댓글 논쟁 가능성을 미리 0~99점으로 점검</p>
+          </a>
+          <a href="/tools/cat07-mind/screen-smasher/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">분노의 모니터 부수기 펀치</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">가상 모니터 유리 파쇄 사운드로 쌓인 스트레스를 시원하게 해소</p>
+          </a>
+          <a href="/tools/cat01-work/corporate-cushion/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">직장인 쿠션어 순화기</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">직설적인 업무 문장을 정중하고 부드러운 비즈니스 화법으로 변환</p>
+          </a>
+        </div>
+      </div>
+    </section>
 
   
 <div id="footer-placeholder"></div>

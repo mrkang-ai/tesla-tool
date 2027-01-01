@@ -58,11 +58,11 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
+  "@type": "SoftwareApplication",
   "name": "슈뢰딩거의 고양이 상자 열기",
-  "description": "상자를 열기 전까지는 살아있으면서 동시에 죽어있는 양자 중첩 고양이를 관측해 파동함수를 붕괴시킵니다.",
+  "description": "상자를 열기 전까지 살아있으면서 동시에 죽어있는 양자 중첩 상태를 체험하고, 클릭 관측 순간 50:50 확률로 파동함수가 붕괴되어 결과가 확정되는 인터랙티브 양자역학 사고실험 토이입니다.",
   "url": "https://toolbox100.com/tools/cat08-sf/schrodinger-box/",
-  "applicationCategory": "UtilitiesApplication",
+  "applicationCategory": "EntertainmentApplication",
   "operatingSystem": "All",
   "browserRequirements": "Requires JavaScript. Requires HTML5.",
   "offers": {
@@ -70,7 +70,47 @@
     "price": "0",
     "priceCurrency": "KRW"
   },
-  "featureList": "100% 무설치 웹 구동, 실시간 연산, 반응형 모바일 지원, 개인정보 서버 비저장"
+  "featureList": "양자 중첩/관측 붕괴 원클릭 체험, 생존·소멸 시각 피드백 및 효과음, 코펜하겐 해석과 다세계 해석 비교 해설"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "슈뢰딩거는 정말로 살아있는 고양이를 상자에 넣고 실험했나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아닙니다. 1935년 물리학자 에르빈 슈뢰딩거가 양자역학의 코펜하겐 해석을 거시 세계에 그대로 적용했을 때 생기는 부조리함을 비판하기 위해 종이 위에서 고안한 '사고실험(Thought Experiment)'입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "이 도구에서 고양이가 살아남을 확률은 정확히 몇 퍼센트인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "상자를 여는 순간 JavaScript의 균등 난수(Math.random() > 0.5)로 50% 생존, 50% 소멸을 독립적으로 판정합니다. 상자를 다시 닫고 열 때마다 이전 결과와 무관하게 새로운 중첩 상태가 생성됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "코펜하겐 해석과 다세계 해석은 슈뢰딩거의 고양이를 어떻게 다르게 설명하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "코펜하겐 해석은 관측하는 순간 중첩된 파동함수가 '생존' 또는 '소멸' 하나로 붕괴한다고 봅니다. 반면 다세계 해석은 파동함수가 붕괴하지 않고 '살아있는 고양이를 본 우주'와 '죽은 고양이를 본 우주' 두 갈래로 분기된다고 설명합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "실제 거시 세계에서 고양이 같은 큰 물체가 양자 중첩을 유지하지 못하는 이유는 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "양자 결어긋남(Quantum Decoherence) 때문입니다. 거시 물체는 공기 분자, 빛(광자), 열복사 등 주변 환경과 끊임없이 상호작용하므로 순식간에 양자 간섭성이 사라지고 고전적 상태로 고정됩니다."
+      }
+    }
+  ]
 }
   </script>
   <!-- Favicon & Mobile PWA -->
@@ -107,6 +147,101 @@
       </button>
     </div>
   </main>
+
+  <section class="container-guide mx-auto mt-10 mb-12 px-4 sm:px-6 py-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm font-sans text-slate-800 dark:text-slate-100 select-text">
+    <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
+      <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/70 text-primary mb-2">양자역학 사고실험 &amp; 해석 비교</span>
+      <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">슈뢰딩거의 고양이 원리와 양자 중첩·관측자 효과 해설</h2>
+    </div>
+
+    <div class="space-y-6 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+      <div>
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2">1. 체험 방법: 파동함수 붕괴 관측하기</h3>
+        <ol class="list-decimal pl-5 space-y-2">
+          <li><strong>양자 중첩 상태 확인:</strong> 처음 상자가 닫힌 상태에서는 방사성 원소의 붕괴 여부가 결정되지 않아 <code>살아있음 + 죽어있음</code>이 공존하는 중첩 상태로 표시됩니다.</li>
+          <li><strong>상자 열기(관측):</strong> 상자 그림 또는 <code>상자 열어서 관측하기</code> 버튼을 누르면 50:50 확률로 파동함수가 수렴하여 에메랄드빛 생존 상태 또는 흑백 소멸 상태가 사운드와 함께 확정됩니다.</li>
+          <li><strong>새로운 중첩 생성:</strong> <code>상자 다시 닫기</code>를 눌러 동전 던지기나 Yes/No 양자 결정 도구처럼 반복 실험할 수 있습니다.</li>
+        </ol>
+      </div>
+
+      <div>
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2">2. 양자역학 주요 해석 비교표</h3>
+        <p>1935년 슈뢰딩거가 제시한 이 사고실험은 미시 세계의 <strong>방사성 원자 붕괴(확률 50%)</strong>를 독가스 장치로 거시 세계의 <strong>고양이 생사</strong>에 연결해, "관측 전의 현실이란 무엇인가?"라는 철학적·물리학적 질문을 던졌습니다.</p>
+        <div class="overflow-x-auto mt-3">
+          <table class="w-full text-left text-sm border-collapse border border-slate-200 dark:border-slate-700">
+            <thead class="bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white">
+              <tr>
+                <th class="p-3 border border-slate-200 dark:border-slate-700">해석 이론</th>
+                <th class="p-3 border border-slate-200 dark:border-slate-700">관측 전 상태</th>
+                <th class="p-3 border border-slate-200 dark:border-slate-700">상자를 여는 순간의 설명</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+              <tr><td class="p-3 font-semibold">코펜하겐 해석</td><td class="p-3">확률 파동함수의 중첩</td><td class="p-3">측정과 동시에 하나의 고유 상태로 파동함수가 붕괴</td></tr>
+              <tr><td class="p-3 font-semibold">다세계 해석</td><td class="p-3">우주 전체 파동함수 중첩</td><td class="p-3">붕괴 없이 생존 우주와 소멸 우주로 평행 분기</td></tr>
+              <tr><td class="p-3 font-semibold">양자 결어긋남</td><td class="p-3">환경과 즉각 얽힘 발생</td><td class="p-3">상자를 열기 훨씬 전에 이미 거시적 상태가 확정</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">자주 묻는 질문 (FAQ)</h3>
+        <div class="space-y-3">
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>슈뢰딩거는 정말로 살아있는 고양이를 상자에 넣고 실험했나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">아닙니다. 1935년 물리학자 에르빈 슈뢰딩거가 양자역학의 코펜하겐 해석을 거시 세계에 그대로 적용했을 때 생기는 부조리함을 비판하기 위해 종이 위에서 고안한 '사고실험(Thought Experiment)'입니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>이 도구에서 고양이가 살아남을 확률은 정확히 몇 퍼센트인가요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">상자를 여는 순간 JavaScript의 균등 난수(Math.random() &gt; 0.5)로 50% 생존, 50% 소멸을 독립적으로 판정합니다. 상자를 다시 닫고 열 때마다 이전 결과와 무관하게 새로운 중첩 상태가 생성됩니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>코펜하겐 해석과 다세계 해석은 슈뢰딩거의 고양이를 어떻게 다르게 설명하나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">코펜하겐 해석은 관측하는 순간 중첩된 파동함수가 '생존' 또는 '소멸' 하나로 붕괴한다고 봅니다. 반면 다세계 해석은 파동함수가 붕괴하지 않고 '살아있는 고양이를 본 우주'와 '죽은 고양이를 본 우주' 두 갈래로 분기된다고 설명합니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>실제 거시 세계에서 고양이 같은 큰 물체가 양자 중첩을 유지하지 못하는 이유는 무엇인가요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">양자 결어긋남(Quantum Decoherence) 때문입니다. 거시 물체는 공기 분자, 빛(광자), 열복사 등 주변 환경과 끊임없이 상호작용하므로 순식간에 양자 간섭성이 사라지고 고전적 상태로 고정됩니다.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">함께 쓰면 좋은 관련 도구</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+          <a href="/tools/cat08-sf/multiverse-id/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">평행세계 신분증 발급기</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">다세계 해석 속 또 다른 지구에서 내 직업과 연봉 확인</div>
+          </a>
+          <a href="/tools/cat08-sf/teleport-drift/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">순간이동 좌표 오차 계산기</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">양자 텔레포트 시 지구 곡률과 자전 속도 오차 시뮬레이션</div>
+          </a>
+          <a href="/tools/cat06-tech/quantum-password/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">양자 내성 암호 생성기</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">암호학적 난수로 해독 불가능한 초강력 비밀번호 생성</div>
+          </a>
+          <a href="/tools/cat07-mind/indecision-terminator/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">결정 장애 종결기</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">고민되는 두 선택지를 즉석에서 하나로 확정하는 도구</div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 
 <div id="footer-placeholder"></div>
   <script src="/language.js?v=320"></script>

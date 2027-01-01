@@ -49,6 +49,12 @@
     {
       "@type": "ListItem",
       "position": 2,
+      "name": "심리 & 멘탈 & 운명",
+      "item": "https://toolbox100.com/category/cat07-mind/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
       "name": "가상 로또 1등 당첨금 20억 행복회로 분배기",
       "item": "https://toolbox100.com/tools/cat07-mind/lotto-planner/"
     }
@@ -58,19 +64,59 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "가상 로또 1등 당첨금 20억 행복회로 분배기",
-  "description": "세금 공제 후 실수령액 14억 원으로 아파트, 슈퍼카, 부모님 용돈을 배분하며 즐기는 행복회로 계산기입니다.",
+  "@type": "SoftwareApplication",
+  "name": "가상 로또 1등 당첨금 20억 행복회로 분배기 - ToolBox",
+  "description": "로또 1등 당첨금 20억 원의 세후 실수령액 14.1억 원을 부동산·가족 효도·드림카·세계일주 4개 슬라이더로 실시간 배분하고 잔여 안전자산 또는 초과 지출 파산 여부를 시뮬레이션하는 재무 플래너",
   "url": "https://toolbox100.com/tools/cat07-mind/lotto-planner/",
-  "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "All",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web Browser",
   "browserRequirements": "Requires JavaScript. Requires HTML5.",
   "offers": {
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "KRW"
   },
-  "featureList": "100% 무설치 웹 구동, 실시간 연산, 반응형 모바일 지원, 개인정보 서버 비저장"
+  "featureList": "20억 세후 14.1억 원 기준 예산 보드, 4대 지출 슬라이더 실시간 배분, 잔여 안전자산·초과 파산 경고 표시"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "로또 1등 당첨금이 20억 원이면 실제 세후 실수령액은 어떻게 계산되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "대한민국 현행 소득세법상 복권 당첨금은 200만 원 초과~3억 원 이하 구간에 22%(소득세 20%+지방소득세 2%), 3억 원 초과 구간에 33%(소득세 30%+지방소득세 3%)가 누진 적용됩니다. 20억 원 당첨 시 세금은 약 6억 2,700만 원(구입비 1,000원 공제 기준)이며, 본 시뮬레이터는 이해하기 쉽게 약 14.1억 원을 기준으로 배분 체험을 제공합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "당첨금을 부모님이나 가족에게 현금으로 나눠 주면 증여세가 나오나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 복권 당첨금에 대해 소득세를 이미 냈더라도, 본인 통장으로 수령한 뒤 가족에게 이체하면 별도의 증여세가 과세됩니다. 10년 합산 공제 한도는 배우자 6억 원, 직계존비속(부모·성인 자녀) 5,000만 원, 기타 친족 1,000만 원이므로 가족 배분 시 세후 여력을 반드시 고려해야 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "잔여 금액을 안전자산(예금·배당주)에 넣으면 월 이자는 대략 어느 정도인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "예를 들어 부동산 8억·효도 2억·차량 1.5억·여행 0.6억을 쓰고 남은 2억 원을 연 3.5% 예금이나 채권에 넣으면 세전 연 700만 원(세후 약 592만 원, 월 약 49만 원) 수준입니다. 반대로 10억 원을 연 4% 배당 포트폴리오로 운용하면 세전 연 4,000만 원의 현금흐름이 만들어집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "슬라이더 합계가 14.1억 원을 넘으면 어떻게 표시되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "상단 배분 후 잔여 금액 영역이 즉시 '파산! O.O억 원 초과 지출' 경고로 전환됩니다. 큰 목돈이 생겼을 때 주택 취득세·차량 유지비·증여세까지 감안해 지출 상한선을 지키는 감각을 재미있게 체험할 수 있습니다."
+      }
+    }
+  ]
 }
   </script>
   <!-- Favicon & Mobile PWA -->
@@ -110,7 +156,7 @@
           <div class="text-3xl font-black mt-1 text-yellow-200">14억 1,000만 원</div>
         </div>
       </div>
-      <div class="mt-4 pt-4 border-t border-amber-400/40 flex justify-between items-center text-sm">
+      <div class="mt-4 pt-4 border-t border-amber-400/40 flex flex-wrap justify-between items-center gap-2 text-sm">
         <span data-lang-ko="배분 후 잔여 금액" data-lang-en="Remaining Budget">배분 후 잔여 금액:</span>
         <span id="remainingBudget" class="text-xl font-mono font-black text-white">14억 1,000만 원</span>
       </div>
@@ -167,6 +213,94 @@
       </div>
     </div>
   </main>
+
+    <section class="container-guide mx-auto mt-10 mb-12 px-4 sm:px-6 py-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+      <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
+        <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/70 text-primary mb-2">복권 세금 구조 &amp; 목돈 자산 배분 시뮬레이션</span>
+        <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">로또 1등 20억 세후 실수령액 계산과 현실적인 자산 배분 시나리오</h2>
+      </div>
+      <div class="space-y-5 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+        <p><strong>가상 로또 1등 20억 분배 플래너</strong>는 당첨금 20억 원에서 세금을 제하고 손에 쥐는 약 <strong>14.1억 원</strong>을 4가지 대표 항목(<code>내 집 마련 0~14억</code> · <code>부모님·가족 선물 0~5억</code> · <code>드림카 0~4억</code> · <code>세계일주·쇼핑 0~2억</code>)에 슬라이더로 직접 배분해 보는 자산 시뮬레이터입니다. 슬라이더를 움직이는 즉시 남은 안전자산 여력이나 초과 지출 경고가 상단 보드에 실시간 반영됩니다.</p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm border-collapse border border-slate-200 dark:border-slate-700">
+            <thead class="bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white">
+              <tr><th class="p-3 border border-slate-200 dark:border-slate-700">배분 유형</th><th class="p-3 border border-slate-200 dark:border-slate-700">부동산 / 효도 / 차량 / 여행</th><th class="p-3 border border-slate-200 dark:border-slate-700">잔여 안전자산</th></tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+              <tr><td class="p-3 font-bold">안정 은퇴형</td><td class="p-3 font-mono">6.0억 / 1.0억 / 0.5억 / 0.3억</td><td class="p-3 font-mono font-bold">6.3억 (배당·예금)</td></tr>
+              <tr><td class="p-3 font-bold">균형 라이프형 (기본값)</td><td class="p-3 font-mono">8.0억 / 2.0억 / 1.5억 / 0.6억</td><td class="p-3 font-mono font-bold">2.0억 (비상자금)</td></tr>
+              <tr><td class="p-3 font-bold">올인 내집마련형</td><td class="p-3 font-mono">12.5억 / 1.0억 / 0.4억 / 0.2억</td><td class="p-3 font-mono font-bold">0.0억 (취득세 주의)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="mt-6 space-y-4 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">실제 복권 당첨자들이 가장 자주 놓치는 '숨은 비용' 3가지</h3>
+        <p>막상 14억 원이 통장에 찍혀도 고정 지출과 세금을 고려하지 않고 소비를 늘리면 몇 년 안에 자산이 급격히 줄어드는 사례가 많습니다.</p>
+        <ul class="list-disc pl-5 space-y-2">
+          <li><strong>취득세·보유세·유지비:</strong> 10억 원대 주택 매입 시 취득세·중개수수료·인테리어만으로 수천만 원이 들고, 1.5억 원대 수입차는 보험료·세금·정비비가 매년 수백만 원씩 발생합니다.</li>
+          <li><strong>가족 증여세 공제 한도:</strong> 부모님이나 형제에게 큰돈을 송금할 때는 10년 합산 비과세 공제 한도(직계존비속 5,000만 원, 기타 친족 1,000만 원) 초과분에 증여세가 부과됩니다.</li>
+          <li><strong>6개월 냉각기 원칙:</strong> 재무설계 전문가들은 예상치 못한 목돈이 생기면 최소 3~6개월은 정기예금에 묶어 두고 흥분이 가라앉은 뒤 최종 배분 계획을 확정하라고 조언합니다.</li>
+        </ul>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">자주 묻는 질문 (FAQ)</h3>
+        <div class="space-y-3">
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>로또 1등 당첨금이 20억 원이면 실제 세후 실수령액은 어떻게 계산되나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">대한민국 현행 소득세법상 복권 당첨금은 200만 원 초과~3억 원 이하 구간에 22%(소득세 20%+지방소득세 2%), 3억 원 초과 구간에 33%(소득세 30%+지방소득세 3%)가 누진 적용됩니다. 20억 원 당첨 시 세금은 약 6억 2,700만 원(구입비 1,000원 공제 기준)이며, 본 시뮬레이터는 이해하기 쉽게 약 14.1억 원을 기준으로 배분 체험을 제공합니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>당첨금을 부모님이나 가족에게 현금으로 나눠 주면 증여세가 나오나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">네. 복권 당첨금에 대해 소득세를 이미 냈더라도, 본인 통장으로 수령한 뒤 가족에게 이체하면 별도의 증여세가 과세됩니다. 10년 합산 공제 한도는 배우자 6억 원, 직계존비속(부모·성인 자녀) 5,000만 원, 기타 친족 1,000만 원이므로 가족 배분 시 세후 여력을 반드시 고려해야 합니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>잔여 금액을 안전자산(예금·배당주)에 넣으면 월 이자는 대략 어느 정도인가요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">예를 들어 부동산 8억·효도 2억·차량 1.5억·여행 0.6억을 쓰고 남은 2억 원을 연 3.5% 예금이나 채권에 넣으면 세전 연 700만 원(세후 약 592만 원, 월 약 49만 원) 수준입니다. 반대로 10억 원을 연 4% 배당 포트폴리오로 운용하면 세전 연 4,000만 원의 현금흐름이 만들어집니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>슬라이더 합계가 14.1억 원을 넘으면 어떻게 표시되나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">상단 배분 후 잔여 금액 영역이 즉시 '파산! O.O억 원 초과 지출' 경고로 전환됩니다. 큰 목돈이 생겼을 때 주택 취득세·차량 유지비·증여세까지 감안해 지출 상한선을 지키는 감각을 재미있게 체험할 수 있습니다.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">함께 쓰면 좋은 관련 도구</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <a href="/tools/classic/lotto/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">로또 6/45 스마트 번호 추첨기</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">행복회로 계획에 이어 이번 주 6/45 번호 조합 추출</p>
+          </a>
+          <a href="/guides/lotto-mathematics" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">로또 확률과 조합 수학 가이드</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">1/8,145,060 당첨 확률과 기대값의 수학적 원리 해설</p>
+          </a>
+          <a href="/tools/cat01-work/salary-ticker/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">실시간 월급 루팡 초당 카운터</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">로또 대신 현실 월급이 초 단위로 쌓이는 속도 실시간 확인</p>
+          </a>
+          <a href="/tools/cat07-mind/fortune-cookie/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">바삭한 디지털 포춘쿠키</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">오늘의 행운 숫자 6개와 현실 조언을 바삭하게 확인</p>
+          </a>
+        </div>
+      </div>
+    </section>
 
 <div id="footer-placeholder"></div>
   <script src="/language.js?v=320"></script>

@@ -50,7 +50,13 @@
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "프롬프트 인셉션 강화기 - ToolBox",
+      "name": "AI & 미래 테크 샌드박스",
+      "item": "https://toolbox100.com/category/cat06-tech/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "프롬프트 인셉션 강화기",
       "item": "https://toolbox100.com/tools/cat06-tech/prompt-enhancer/"
     }
   ]
@@ -59,19 +65,59 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
+  "@type": "SoftwareApplication",
   "name": "프롬프트 인셉션 강화기 - ToolBox",
-  "description": "단순 1줄 요청을 전문가 페르소나, 사고의 사슬(CoT), Few-shot이 장착된 마스터 프롬프트로 확장",
+  "description": "짧은 1줄 질문을 소프트웨어 아키텍트·그로스 마케터·연구위원 페르소나, 사고의 사슬(CoT), 구체적 예시·엣지 케이스·액션 체크리스트 규약이 결합된 구조화 마스터 프롬프트로 확장하는 도구",
   "url": "https://toolbox100.com/tools/cat06-tech/prompt-enhancer/",
   "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "All",
+  "operatingSystem": "Web Browser",
   "browserRequirements": "Requires JavaScript. Requires HTML5.",
   "offers": {
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "KRW"
   },
-  "featureList": "100% 무설치 웹 구동, 실시간 연산, 반응형 모바일 지원, 개인정보 서버 비저장"
+  "featureList": "3대 전문가 페르소나 프리셋, 사고의 사슬(CoT) 및 4대 제약 규약 자동 삽입, ChatGPT/Claude/Gemini 원클릭 복사"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "ChatGPT, Claude, Gemini 중 어느 AI 모델에 붙여넣어도 효과가 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 역할(Persona), 작업 목표(Task), 단계별 추론(CoT), 엣지 케이스 점검, 마크다운 출력 형식은 모든 최신 대규모 언어모델(LLM)에서 공통적으로 응답 깊이와 일관성을 높여 주는 범용 프롬프트 엔지니어링 구조입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "한 줄 질문에 페르소나와 제약 조건을 덧붙이면 왜 답변 품질이 달라지나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "모호한 1줄 질문은 LLM이 가장 평범하고 교과서적인 평균 답변을 내놓게 만듭니다. 반면 전문가 역할, 단계별 근거 전개, 구체적 예시와 함정(Gotcha) 점검을 명시하면 모델이 실무 수준의 구조화된 분석을 우선 출력합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "생성된 마스터 프롬프트를 더 강력하게 커스터마이징하는 팁이 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "복사한 프롬프트의 [작업 목표] 아래에 현재 내 상황(예: 사용 중인 언어·버전, 예산 범위, 타깃 독자)과 '원하는 출력 예시 1개(One-shot)'를 덧붙이면 추상적인 일반론이 사라지고 곧바로 실행 가능한 답을 얻을 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "입력한 사내 업무 아이디어나 질문이 외부 AI API로 전송되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 이 도구는 외부 LLM API를 호출하지 않고 브라우저 로컬 템플릿 엔진으로 프롬프트 문장만 구조화합니다. 복사한 뒤 실제 AI 챗봇에 붙여넣을 때만 회사 보안 정책에 맞춰 기밀 정보·개인정보를 가려 주세요."
+      }
+    }
+  ]
 }
   </script>
   <!-- Favicon & Mobile PWA -->
@@ -89,7 +135,7 @@
   <main class="flex-grow container-tool py-8 sm:py-12">
     <div class="mb-6 border-b border-slate-200 dark:border-slate-700 pb-4 flex flex-wrap justify-between items-center gap-4">
       <div>
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-400 text-sm font-semibold uppercase tracking-wider mb-2 border border-indigo-500/20">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 text-sm font-semibold uppercase tracking-wider mb-2 border border-indigo-500/20">
           <i class="fa-solid fa-microchip"></i> CAT-06 / No.51
         </div>
         <h1 class="text-2xl sm:text-3xl font-bold" data-lang-ko=" 프롬프트 인셉션 강화기" data-lang-en=" Prompt Inception Supercharger"><span class="mi" aria-hidden="true">psychology</span> 프롬프트 인셉션 강화기</h1>
@@ -129,6 +175,87 @@
       </div>
     </div>
   </main>
+
+    <section class="container-guide mx-auto mt-10 mb-12 px-4 sm:px-6 py-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+      <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
+        <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/70 text-primary mb-2">프롬프트 엔지니어링 구조화 가이드</span>
+        <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">1줄 질문을 전문가급 AI 마스터 프롬프트로 바꾸는 4단 설계 원칙</h2>
+      </div>
+      <div class="space-y-5 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+        <p><strong>프롬프트 인셉션 강화기</strong>는 ChatGPT·Claude·Gemini에게 매번 역할과 출력 형식을 타이핑하기 번거로울 때, 핵심 요청 1줄과 분야별 페르소나만 고르면 <strong>[시스템 페르소나] → [작업 목표] → [4대 작동 규약] → [마크다운 출력 지시]</strong> 구조의 완성형 프롬프트를 즉시 만들어 주는 도구입니다.</p>
+        <ol class="list-decimal pl-5 space-y-2">
+          <li><strong>전문가 페르소나 3종:</strong> <code>시니어 소프트웨어 아키텍트</code>(코드 최적화·설계), <code>글로벌 그로스 마케터</code>(전환율·퍼포먼스), <code>석학 수석 연구위원</code>(논리 정밀성·다각도 분석) 중 질문 성격에 맞는 역할을 고릅니다.</li>
+          <li><strong>사고의 사슬(Chain-of-Thought):</strong> 결론만 단답으로 뱉지 않고 단계별 추론 과정을 먼저 전개하도록 강제해 논리 오류를 줄입니다.</li>
+          <li><strong>예시·엣지 케이스·액션 체크리스트:</strong> 추상적 이론 대신 실제 코드/데이터 예시, 실무 함정(Gotcha) 경고, 즉시 실행할 체크리스트 3가지를 한 번에 받아 볼 수 있습니다.</li>
+        </ol>
+      </div>
+
+      <div class="mt-6 space-y-4 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">AI 답변 품질을 한 단계 더 끌어올리는 실전 프롬프트 팁</h3>
+        <p>강화된 초안을 복사한 뒤 아래 3가지 맥락 정보를 1~2줄만 덧붙이면 1회 질문만으로 원하는 결과물에 도달할 확률이 크게 높아집니다.</p>
+        <ul class="list-disc pl-5 space-y-2">
+          <li><strong>대상 독자와 제약 명시:</strong> "초보 개발자가 읽을 문서, Python 3.12 기준, 외부 유료 라이브러리 제외"처럼 범위를 좁혀 주세요.</li>
+          <li><strong>금지 조건(Negative Constraint):</strong> "추측한 수치를 지어내지 말고, 확인이 필요한 부분은 [검증 필요]로 표기할 것"을 추가하면 환각을 효과적으로 억제합니다.</li>
+          <li><strong>출력 스키마 지정:</strong> 표(Markdown Table)나 JSON 구조로 받고 싶다면 원하는 열 이름이나 키 이름을 1줄로 제시하세요.</li>
+        </ul>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">자주 묻는 질문 (FAQ)</h3>
+        <div class="space-y-3">
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>ChatGPT, Claude, Gemini 중 어느 AI 모델에 붙여넣어도 효과가 있나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">네. 역할(Persona), 작업 목표(Task), 단계별 추론(CoT), 엣지 케이스 점검, 마크다운 출력 형식은 모든 최신 대규모 언어모델(LLM)에서 공통적으로 응답 깊이와 일관성을 높여 주는 범용 프롬프트 엔지니어링 구조입니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>한 줄 질문에 페르소나와 제약 조건을 덧붙이면 왜 답변 품질이 달라지나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">모호한 1줄 질문은 LLM이 가장 평범하고 교과서적인 평균 답변을 내놓게 만듭니다. 반면 전문가 역할, 단계별 근거 전개, 구체적 예시와 함정(Gotcha) 점검을 명시하면 모델이 실무 수준의 구조화된 분석을 우선 출력합니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>생성된 마스터 프롬프트를 더 강력하게 커스터마이징하는 팁이 있나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">복사한 프롬프트의 [작업 목표] 아래에 현재 내 상황(예: 사용 중인 언어·버전, 예산 범위, 타깃 독자)과 '원하는 출력 예시 1개(One-shot)'를 덧붙이면 추상적인 일반론이 사라지고 곧바로 실행 가능한 답을 얻을 수 있습니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>입력한 사내 업무 아이디어나 질문이 외부 AI API로 전송되나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">아니요. 이 도구는 외부 LLM API를 호출하지 않고 브라우저 로컬 템플릿 엔진으로 프롬프트 문장만 구조화합니다. 복사한 뒤 실제 AI 챗봇에 붙여넣을 때만 회사 보안 정책에 맞춰 기밀 정보·개인정보를 가려 주세요.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">함께 쓰면 좋은 관련 도구</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <a href="/tools/cat06-tech/json-beautifier/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">인스턴트 JSON 뷰어 &amp; 포맷터</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">AI 구조화 출력(JSON)을 즉시 들여쓰기 정리하고 문법 검증</p>
+          </a>
+          <a href="/tools/cat06-tech/visual-regex/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">비주얼 정규표현식(Regex) 샌드박스</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">AI가 작성해 준 정규식 패턴이 실제로 잘 매칭되는지 실시간 검증</p>
+          </a>
+          <a href="/tools/cat06-tech/ai-hallucination/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">가짜 AI 환각(Hallucination) 백과사전</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">AI 답변의 거짓 정보를 걸러내는 환각 원리와 팩트체크 요령</p>
+          </a>
+          <a href="/tools/cat09-life/markdown-scratchpad/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">마크다운 실시간 스크래치패드</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">AI가 생성한 마크다운 결과물을 실시간 렌더링으로 깔끔하게 편집</p>
+          </a>
+        </div>
+      </div>
+    </section>
 
   
 <div id="footer-placeholder"></div>

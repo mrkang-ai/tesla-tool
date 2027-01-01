@@ -16,19 +16,19 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:alt" content="가위바위보 게임">
-    <meta property="og:url" content="https://toolbox100.com/tools/games/Rock-paper-scissors/index.html">
+    <meta property="og:url" content="https://toolbox100.com/tools/games/Rock-paper-scissors/">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="가위바위보 게임 | ToolBox" data-lang-ko="가위바위보 게임" data-lang-en="Rock-Paper-Scissors Game">
     <meta name="twitter:description" content="컴퓨터와 가위바위보 게임을 즐겨보세요. 당신의 운을 시험하고 승률을 확인하세요." data-lang-ko="컴퓨터와 가위바위보 게임을 즐겨보세요. 당신의 운을 시험하고 승률을 확인하세요." data-lang-en="Play rock-paper-scissors against the computer. Test your luck and check your win rate.">
     <meta name="twitter:image" content="https://toolbox100.com/images/og/tools-games-Rock-paper-scissors-v3.jpg">
     
     <!-- Google Analytics & Other Scripts -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-6WTS1DYYQC"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-NL87MVDM35"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-      gtag('config', 'G-6WTS1DYYQC');
+      gtag('config', 'G-NL87MVDM35');
     </script>
     
     <!-- New Design Scripts and Links -->
@@ -65,7 +65,7 @@
                     <!-- Player Card -->
                     <div id="player-card" class="flex flex-col items-center justify-center p-6 rounded-2xl border border-slate-200/60 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/10 min-h-[200px] transition-all duration-300">
                         <span class="text-sm font-extrabold text-text-muted dark:text-slate-500 uppercase tracking-widest" data-lang-ko="나의 선택" data-lang-en="YOU">나의 선택</span>
-                        <div id="user-choice" class="text-7xl md:text-8xl my-4 transition-transform duration-300"><span class="mi" aria-hidden="true">help</span></div>
+                        <div id="user-choice" class="my-4 min-h-[88px] flex flex-col items-center justify-center gap-1 text-5xl md:text-6xl font-black text-text-main dark:text-white transition-transform duration-300"><span class="mi" aria-hidden="true">help</span></div>
                     </div>
 
                     <!-- VS Center Badge -->
@@ -77,7 +77,7 @@
                     <!-- Computer Card -->
                     <div id="computer-card" class="flex flex-col items-center justify-center p-6 rounded-2xl border border-slate-200/60 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/10 min-h-[200px] transition-all duration-300">
                         <span class="text-sm font-extrabold text-text-muted dark:text-slate-500 uppercase tracking-widest" data-lang-ko="컴퓨터의 선택" data-lang-en="COMPUTER">컴퓨터의 선택</span>
-                        <div id="computer-choice" class="text-7xl md:text-8xl my-4 transition-transform duration-300"><span class="mi" aria-hidden="true">help</span></div>
+                        <div id="computer-choice" class="my-4 min-h-[88px] flex flex-col items-center justify-center gap-1 text-5xl md:text-6xl font-black text-text-main dark:text-white transition-transform duration-300"><span class="mi" aria-hidden="true">help</span></div>
                     </div>
                 </div>
 
@@ -92,10 +92,19 @@
                 <!-- Action / Choices Row (Disabled by default) -->
                 <div class="flex flex-col items-center gap-3">
                     <p id="game-hint" class="text-sm font-bold text-text-muted dark:text-slate-400" data-lang-ko="시작 버튼을 누르면 컴퓨터가 흔들기 시작합니다." data-lang-en="Click Start Game to begin shuffling!">시작 버튼을 누르면 컴퓨터가 흔들기 시작합니다.</p>
-                    <div id="choices-container" class="choices flex justify-center gap-5 md:gap-8 opacity-40 pointer-events-none transition-all duration-300">
-                        <button class="choice-btn text-6xl md:text-7xl p-4 rounded-3xl border-2 border-slate-200/80 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-primary active:scale-95 transition-all duration-200" data-choice="rock"><span class="mi" aria-hidden="true">front_hand</span></button>
-                        <button class="choice-btn text-6xl md:text-7xl p-4 rounded-3xl border-2 border-slate-200/80 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-primary active:scale-95 transition-all duration-200" data-choice="scissors"><span class="mi" aria-hidden="true">back_hand</span></button>
-                        <button class="choice-btn text-6xl md:text-7xl p-4 rounded-3xl border-2 border-slate-200/80 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-primary active:scale-95 transition-all duration-200" data-choice="paper"><span class="mi" aria-hidden="true">back_hand</span></button>
+                    <div id="choices-container" class="choices flex flex-wrap justify-center gap-3 sm:gap-5 md:gap-8 opacity-40 pointer-events-none transition-all duration-300">
+                        <button class="choice-btn flex flex-col items-center justify-center gap-1 w-24 sm:w-28 py-3 px-2 rounded-2xl border-2 border-slate-200/80 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-primary active:scale-95 transition-all duration-200 text-text-main dark:text-white" data-choice="rock" aria-label="바위 선택">
+                            <span class="material-symbols-outlined text-4xl sm:text-5xl text-amber-500" aria-hidden="true">sports_mma</span>
+                            <span class="text-sm font-extrabold" data-lang-ko="바위" data-lang-en="Rock">바위</span>
+                        </button>
+                        <button class="choice-btn flex flex-col items-center justify-center gap-1 w-24 sm:w-28 py-3 px-2 rounded-2xl border-2 border-slate-200/80 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-primary active:scale-95 transition-all duration-200 text-text-main dark:text-white" data-choice="scissors" aria-label="가위 선택">
+                            <span class="material-symbols-outlined text-4xl sm:text-5xl text-sky-500" aria-hidden="true">content_cut</span>
+                            <span class="text-sm font-extrabold" data-lang-ko="가위" data-lang-en="Scissors">가위</span>
+                        </button>
+                        <button class="choice-btn flex flex-col items-center justify-center gap-1 w-24 sm:w-28 py-3 px-2 rounded-2xl border-2 border-slate-200/80 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-primary active:scale-95 transition-all duration-200 text-text-main dark:text-white" data-choice="paper" aria-label="보 선택">
+                            <span class="material-symbols-outlined text-4xl sm:text-5xl text-emerald-500" aria-hidden="true">pan_tool</span>
+                            <span class="text-sm font-extrabold" data-lang-ko="보" data-lang-en="Paper">보</span>
+                        </button>
                     </div>
                 </div>
             </section>
@@ -142,18 +151,25 @@
                 </h2>
                 
                 <div class="space-y-6 text-sm text-text-muted dark:text-slate-400 leading-relaxed font-medium">
+                    <div class="p-4 rounded-2xl bg-sky-50/60 dark:bg-sky-950/20 border border-sky-100 dark:border-sky-900/40">
+                        <h3 class="text-base font-bold text-text-main dark:text-white mb-2">플레이 방법 &amp; 60ms 고속 셔플 메커니즘</h3>
+                        <ol class="list-decimal pl-5 space-y-1.5">
+                            <li><strong>게임 시작 클릭:</strong> 중앙의 <strong>게임 시작</strong> 버튼을 누르면 컴퓨터 카드가 0.06초(60ms) 간격으로 바위 → 가위 → 보를 빠르게 순환하며 대기합니다.</li>
+                            <li><strong>타이밍 선택:</strong> 하단의 <strong>바위·가위·보</strong> 버튼이 활성화되면 원하는 순간에 클릭하세요. 클릭 즉시 컴퓨터의 셔플이 멈추며 승·무·패가 판정됩니다.</li>
+                            <li><strong>전적 자동 누적:</strong> 총 경기 수, 승리 횟수, 승률(%)과 회차별 상세 로그는 브라우저의 <code>localStorage</code>에 자동 저장되어 새로고침 후에도 이어서 기록을 비교할 수 있습니다.</li>
+                        </ol>
+                    </div>
+
                     <div>
                         <h3 class="text-base font-bold text-text-main dark:text-white mb-2" data-lang-ko="1. 초보자들의 심리적 편향 (First-Round Biases)" data-lang-en="1. First-Round Biases in Beginners">1. 초보자들의 심리적 편향 (First-Round Biases)</h3>
                         <p data-lang-ko="처음 가위바위보를 할 때 사람들은 본능적으로 특정한 선택을 선호하는 경향이 있습니다. 특히 남성은 첫 패로 주먹(바위)을 내는 성향이 강하고, 여성은 가위를 많이 냅니다. 이는 주먹이 가장 단단하고 '강하다'는 심리적 안정감을 주기 때문입니다. 따라서 초반 대결에서 상대방의 첫 수 성향을 미리 예측하는 것만으로 승률을 크게 올릴 수 있습니다."
-                           data-lang-en="When playing rock-paper-scissors for the first time, people tend to favor certain choices. Statistically, males are highly likely to lead with Rock () because it represents strength and power, while females often lean toward Scissors (). Anticipating this bias gives you an immediate tactical edge in the opening round.">
-                        </p>
+                           data-lang-en="When playing rock-paper-scissors for the first time, people tend to favor certain choices. Statistically, males are highly likely to lead with Rock because it represents strength and power, while females often lean toward Scissors. Anticipating this bias gives you an immediate tactical edge in the opening round.">처음 가위바위보를 할 때 사람들은 본능적으로 특정한 선택을 선호하는 경향이 있습니다. 특히 남성은 첫 패로 주먹(바위)을 내는 성향이 강하고, 여성은 가위를 많이 냅니다. 이는 주먹이 가장 단단하고 '강하다'는 심리적 안정감을 주기 때문입니다. 따라서 초반 대결에서 상대방의 첫 수 성향을 미리 예측하는 것만으로 승률을 크게 올릴 수 있습니다.</p>
                     </div>
 
                     <div>
                         <h3 class="text-base font-bold text-text-main dark:text-white mb-2" data-lang-ko="2. '승자는 유지하고, 패자는 바꾼다' 법칙 (Win-Stay, Lose-Shift)" data-lang-en="2. The 'Win-Stay, Lose-Shift' Heuristic">2. '승자는 유지하고, 패자는 바꾼다' 법칙 (Win-Stay, Lose-Shift)</h3>
                         <p data-lang-ko="인간의 의사결정은 무작위적이지 않습니다. 한 게임에서 이긴 사람은 다음 게임에도 방금 이겼던 패를 그대로 유지하는 경향이 매우 강합니다. 반면, 진 사람은 자신이 냈던 패를 바꿀 확률이 높습니다. 예를 들어 상대방이 바위로 이겼다면 다음에도 바위를 낼 확률이 높으므로, 당신은 보를 내야 합니다. 반대로 상대방이 졌다면, 방금 낸 패를 이기는 패로 바꿀 가능성이 큽니다."
-                           data-lang-en="Human choices are rarely truly random. Winners tend to stick to their winning choice (Win-Stay), while losers usually switch to a different hand (Lose-Shift). If your opponent just won with Rock, expect them to play Rock again (so play Paper). If they lost, they will likely switch to the hand that would beat their own previous choice.">
-                        </p>
+                           data-lang-en="Human choices are rarely truly random. Winners tend to stick to their winning choice (Win-Stay), while losers usually switch to a different hand (Lose-Shift). If your opponent just won with Rock, expect them to play Rock again (so play Paper). If they lost, they will likely switch to the hand that would beat their own previous choice.">인간의 의사결정은 무작위적이지 않습니다. 한 게임에서 이긴 사람은 다음 게임에도 방금 이겼던 패를 그대로 유지하는 경향이 매우 강합니다. 반면, 진 사람은 자신이 냈던 패를 바꿀 확률이 높습니다. 예를 들어 상대방이 바위로 이겼다면 다음에도 바위를 낼 확률이 높으므로, 당신은 보를 내야 합니다. 반대로 상대방이 졌다면, 방금 낸 패를 이기는 패로 바꿀 가능성이 큽니다.</p>
                     </div>
 
                     <div>
@@ -186,8 +202,7 @@
                     <div class="border-t border-slate-150 dark:border-slate-800/80 pt-5">
                         <h3 class="text-base font-bold text-text-main dark:text-white mb-2" data-lang-ko="4. 게임 이론과 내시 균형 (Nash Equilibrium)" data-lang-en="4. Game Theory and Nash Equilibrium">4. 게임 이론과 내시 균형 (Nash Equilibrium)</h3>
                         <p data-lang-ko="수학자 존 내시(John Nash)의 게임 이론에 따르면 가위바위보는 완벽한 2인 제로섬(Zero-Sum) 게임입니다. 어느 한쪽도 편향된 전략을 쓰지 않는 유일한 수학적 최적해(혼합 전략 내시 균형)는 가위, 바위, 보를 각각 정확히 1/3의 확률로 무작위 제시하는 것입니다. 어느 한 손을 1%라도 더 자주 내는 순간, 상대방이 이를 간파하면 장기 승률은 33% 미만으로 추락하게 됩니다."
-                           data-lang-en="Under John Nash's Game Theory, RPS is a symmetric 2-player zero-sum game. The unique Mixed Strategy Nash Equilibrium is to choose Rock, Paper, and Scissors with exactly 1/3 probability each. Deviating even slightly exposes an exploitable weakness.">
-                        </p>
+                           data-lang-en="Under John Nash's Game Theory, RPS is a symmetric 2-player zero-sum game. The unique Mixed Strategy Nash Equilibrium is to choose Rock, Paper, and Scissors with exactly 1/3 probability each. Deviating even slightly exposes an exploitable weakness.">수학자 존 내시(John Nash)의 게임 이론에 따르면 가위바위보는 완벽한 2인 제로섬(Zero-Sum) 게임입니다. 어느 한쪽도 편향된 전략을 쓰지 않는 유일한 수학적 최적해(혼합 전략 내시 균형)는 가위, 바위, 보를 각각 정확히 1/3의 확률로 무작위 제시하는 것입니다. 어느 한 손을 1%라도 더 자주 내는 순간, 상대방이 이를 간파하면 장기 승률은 33% 미만으로 추락하게 됩니다.</p>
                     </div>
 
                     <div class="border-t border-slate-150 dark:border-slate-800/80 pt-5">
@@ -196,13 +211,43 @@
                         </h3>
                         <div class="space-y-3 text-sm">
                             <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800">
-                                <h4 class="font-bold text-text-main dark:text-white mb-1">Q. 컴퓨터는 사용자가 내는 패를 미리 알고 이기나요?</h4>
-                                <p class="text-text-muted dark:text-slate-400">아닙니다. 컴퓨터는 웹 표준 암호학적 난수 생성기(PRNG)를 통해 1/3 확률로 사전에 독립적인 패를 선택하며, 사용자의 선택을 실시간으로 훔쳐보지 않아 100% 공정합니다.</p>
+                                <h4 class="font-bold text-text-main dark:text-white mb-1">Q. 컴퓨터는 사용자가 누른 패를 보고 이기도록 조작하나요?</h4>
+                                <p class="text-text-muted dark:text-slate-400">아닙니다. 게임 시작을 누르면 컴퓨터가 60ms 주기로 바위·가위·보를 독립적으로 순환시키며, 플레이어가 버튼을 누르는 순간 그 시점의 패로 즉시 정지해 판정하므로 인위적인 조작이 없습니다.</p>
                             </div>
                             <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800">
-                                <h4 class="font-bold text-text-main dark:text-white mb-1">Q. 가위바위보에서 절대 지지 않는 비법이 존재하나요?</h4>
-                                <p class="text-text-muted dark:text-slate-400">인간 상대에게는 심리적 패턴(승자유지, 패자변경)을 파악하여 60% 이상의 승률을 노릴 수 있습니다. 하지만 컴퓨터처럼 완전한 무작위 난수를 생성하는 상대에게는 장기적으로 승률 33.3%로 수렴합니다.</p>
+                                <h4 class="font-bold text-text-main dark:text-white mb-1">Q. 가위바위보에서 절대 지지 않는 필승법이 존재하나요?</h4>
+                                <p class="text-text-muted dark:text-slate-400">사람과의 대결에서는 승자유지·패자변경(Win-Stay, Lose-Shift) 같은 심리적 편향을 읽어 승률을 높일 수 있습니다. 반면 무작위 순환에 가까운 상대에게는 어떤 전략을 쓰더라도 장기적으로 승·무·패가 각각 33.3%에 수렴합니다.</p>
                             </div>
+                            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800">
+                                <h4 class="font-bold text-text-main dark:text-white mb-1">Q. 누적 승률과 경기 로그는 어디에 저장되나요?</h4>
+                                <p class="text-text-muted dark:text-slate-400">모든 전적과 회차 기록은 사용자 기기의 브라우저 <code>localStorage</code>에만 저장되며 외부 서버로 전송되지 않습니다. 브라우저 사이트 데이터를 지우면 기록을 처음부터 다시 시작할 수 있습니다.</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800">
+                                <h4 class="font-bold text-text-main dark:text-white mb-1">Q. 모바일 스마트폰에서도 버튼이 잘리지 않고 플레이할 수 있나요?</h4>
+                                <p class="text-text-muted dark:text-slate-400">네, 390px 이하 스마트폰 화면에서도 나의 선택·컴퓨터 카드가 세로로 정렬되고 하단 바위·가위·보 버튼이 터치하기 편한 크기로 자동 배치됩니다.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-slate-150 dark:border-slate-800/80 pt-5">
+                        <h3 class="text-base font-bold text-text-main dark:text-white mb-3">함께 쓰면 좋은 관련 도구</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                            <a href="/tools/games/ladder/" class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-sky-500 transition-colors block">
+                                <div class="font-bold text-text-main dark:text-white text-sm">실시간 사다리 타기</div>
+                                <div class="text-xs text-text-muted dark:text-slate-400 mt-1">2~12명 커피·벌칙 1:1 공정 매칭</div>
+                            </a>
+                            <a href="/tools/games/roulette/" class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-sky-500 transition-colors block">
+                                <div class="font-bold text-text-main dark:text-white text-sm">원판 돌리기 룰렛</div>
+                                <div class="text-xs text-text-muted dark:text-slate-400 mt-1">항목 커스텀으로 빠른 복불복 결정</div>
+                            </a>
+                            <a href="/tools/cat07-mind/indecision-terminator/" class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-sky-500 transition-colors block">
+                                <div class="font-bold text-text-main dark:text-white text-sm">결정장애 종결기</div>
+                                <div class="text-xs text-text-muted dark:text-slate-400 mt-1">고민되는 선택지를 단호하게 판결</div>
+                            </a>
+                            <a href="/tools/games/carrot-dodger/" class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-sky-500 transition-colors block">
+                                <div class="font-bold text-text-main dark:text-white text-sm">당근 피하기</div>
+                                <div class="text-xs text-text-muted dark:text-slate-400 mt-1">순발력과 콤보로 겨루는 미니 아케이드</div>
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -220,37 +265,63 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "WebPage",
-      "@id": "https://toolbox100.com/tools/games/Rock-paper-scissors/index.html",
-      "name": "가위바위보 게임 및 승률 분석기 - 온라인 도구모음",
-      "description": "컴퓨터와 가위바위보 대결을 펼치고 승률 통계와 게임 이론 심리학 전략을 확인해 보세요.",
-      "url": "https://toolbox100.com/tools/games/Rock-paper-scissors/index.html"
+      "@type": "VideoGame",
+      "@id": "https://toolbox100.com/tools/games/Rock-paper-scissors/#game",
+      "name": "가위바위보 대결 게임",
+      "description": "60ms 고속 셔플 타이밍으로 컴퓨터와 대결하고 승률 통계·전적 로그와 게임이론 심리 전략을 확인할 수 있는 무료 웹 가위바위보 게임.",
+      "url": "https://toolbox100.com/tools/games/Rock-paper-scissors/",
+      "genre": ["Casual", "Strategy"],
+      "playMode": "SinglePlayer",
+      "applicationCategory": "Game",
+      "operatingSystem": "Web Browser",
+      "inLanguage": "ko",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://toolbox100.com/" },
+        { "@type": "ListItem", "position": 2, "name": "미니 게임", "item": "https://toolbox100.com/#games" },
+        { "@type": "ListItem", "position": 3, "name": "가위바위보 대결", "item": "https://toolbox100.com/tools/games/Rock-paper-scissors/" }
+      ]
     },
     {
       "@type": "FAQPage",
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Q1. 스마트폰에서도 '가위바위보 대결' 화면이 똑같이 동작하나요?",
+          "name": "컴퓨터는 사용자가 누른 패를 보고 이기도록 조작하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A1. 화면 폭이 좁아도 나의 선택과 컴퓨터의 선택 카드가 세로로 쌓여 '가위바위보 대결'의 규칙은 그대로 유지됩니다."
+            "text": "아닙니다. 게임 시작을 누르면 컴퓨터가 60ms 주기로 바위·가위·보를 독립적으로 순환시키며, 플레이어가 버튼을 누르는 순간 그 시점의 패로 즉시 정지해 판정하므로 인위적인 조작이 없습니다."
           }
         },
         {
           "@type": "Question",
-          "name": "Q2. '가위바위보 대결'에 입력한 내용이 서버로 가나요?",
+          "name": "가위바위보에서 절대 지지 않는 필승법이 존재하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A2. 로그인이나 입력 폼이 없는 게임이라 '가위바위보 대결' 화면에서 만든 선택과 결과는 서버로 보내지 않습니다."
+            "text": "사람과의 대결에서는 승자유지·패자변경(Win-Stay, Lose-Shift) 같은 심리적 편향을 읽어 승률을 높일 수 있습니다. 반면 무작위 순환에 가까운 상대에게는 어떤 전략을 쓰더라도 장기적으로 승·무·패가 각각 33.3%에 수렴합니다."
           }
         },
         {
           "@type": "Question",
-          "name": "Q3. '가위바위보 대결'에서 무엇을 확인할 수 있나요?",
+          "name": "누적 승률과 경기 로그는 어디에 저장되나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A3. 게임 시작 버튼, 나의 선택과 컴퓨터의 선택, 판의 결과가 '가위바위보 대결' 화면 한 곳에 모여 있습니다."
+            "text": "모든 전적과 회차 기록은 사용자 기기의 브라우저 localStorage에만 저장되며 외부 서버로 전송되지 않습니다. 브라우저 사이트 데이터를 지우면 기록을 처음부터 다시 시작할 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "모바일 스마트폰에서도 버튼이 잘리지 않고 플레이할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네, 390px 이하 스마트폰 화면에서도 나의 선택·컴퓨터 카드가 세로로 정렬되고 하단 바위·가위·보 버튼이 터치하기 편한 크기로 자동 배치됩니다."
           }
         }
       ]

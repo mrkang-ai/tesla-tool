@@ -51,7 +51,13 @@
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "인스턴트 JSON 뷰어 & 비주얼 포맷터 - ToolBox",
+      "name": "AI & 미래 테크 샌드박스",
+      "item": "https://toolbox100.com/category/cat06-tech/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "인스턴트 JSON 뷰어 & 비주얼 포맷터",
       "item": "https://toolbox100.com/tools/cat06-tech/json-beautifier/"
     }
   ]
@@ -60,19 +66,59 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
+  "@type": "SoftwareApplication",
   "name": "인스턴트 JSON 뷰어 & 비주얼 포맷터 - ToolBox",
-  "description": "복잡하고 긴 1줄 JSON을 0.01초 만에 깔끔한 들여쓰기 포맷팅 및 구문 오류 실시간 검증",
+  "description": "복잡하고 긴 1줄 JSON을 2칸 들여쓰기로 즉시 포맷팅하고 JSON.parse 기반 구문 오류 메시지를 실시간 검증하는 웹 개발자용 JSON 뷰어",
   "url": "https://toolbox100.com/tools/cat06-tech/json-beautifier/",
-  "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "All",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Web Browser",
   "browserRequirements": "Requires JavaScript. Requires HTML5.",
   "offers": {
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "KRW"
   },
-  "featureList": "100% 무설치 웹 구동, 실시간 연산, 반응형 모바일 지원, 개인정보 서버 비저장"
+  "featureList": "2칸 들여쓰기 실시간 포맷팅, VALID/SYNTAX ERROR 실시간 구문 진단, 예제 JSON 자동 입력, 클립보드 원클릭 복사"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "JSON과 JavaScript 객체 리터럴은 무엇이 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "JavaScript 객체는 작은따옴표, 따옴표 없는 키, 함수, 주석, 마지막 쉼표를 허용하지만 표준 JSON(RFC 8259)은 큰따옴표로 묶인 키와 6가지 데이터 타입만 허용합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "큰 JSON 파일을 붙여넣어도 안전한가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "모든 포맷팅과 구문 검사는 사용자 브라우저의 JSON.parse/stringify로 처리되므로 외부 서버로 전송되지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "YAML이나 JSONC 파일도 그대로 검사되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 주석(#, //)이나 들여쓰기 기반 문법이 포함된 YAML/JSONC는 표준 JSON 파싱 규칙에 어긋나므로 오류로 표시됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "구문 오류(SYNTAX ERROR)가 떴을 때 위치를 빠르게 찾는 방법은 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "오른쪽 출력창에 표시되는 오류 메시지(예: Unexpected token, Expected property name, position 숫자)를 먼저 확인하고, 마지막 쉼표(,)·작은따옴표(')·닫히지 않은 괄호(}, ]) 3가지를 점검하면 대부분의 파싱 에러를 즉시 해결할 수 있습니다."
+      }
+    }
+  ]
 }
   </script>
   <!-- Favicon & Mobile PWA -->
@@ -93,13 +139,13 @@
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 text-sm font-semibold uppercase tracking-wider mb-2 border border-emerald-500/20">
           <i class="fa-solid fa-code"></i> CAT-06 / No.57
         </div>
-        <h1 class="text-2xl sm:text-3xl font-bold" data-lang-ko=" 인스턴트 JSON 뷰어 & 포맷터" data-lang-en=" Instant JSON Beautifier & Tree"><span class="mi" aria-hidden="true">inventory_2</span> 인스턴트 JSON 뷰어 & 포맷터</h1>
+        <h1 class="text-2xl sm:text-3xl font-bold" data-lang-ko="인스턴트 JSON 뷰어 & 포맷터" data-lang-en="Instant JSON Beautifier & Tree"><span class="mi" aria-hidden="true">inventory_2</span> 인스턴트 JSON 뷰어 & 포맷터</h1>
         <p class="text-slate-600 dark:text-slate-400 text-sm mt-1" data-lang-ko="복잡하고 긴 1줄 JSON을 0.01초 만에 깔끔한 들여쓰기 포맷팅 및 구문 오류 실시간 검증" data-lang-en="Beautify, validate, and inspect JSON payloads with real-time error detection">
           복잡하고 긴 1줄 JSON을 0.01초 만에 깔끔한 들여쓰기 포맷팅 및 구문 오류 실시간 검증
         </p>
       </div>
       <div>
-        <button id="copyJsonBtn" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-bold text-sm rounded-lg transition">
+        <button id="copyJsonBtn" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm rounded-lg transition">
           정리된 JSON 복사
         </button>
       </div>
@@ -131,7 +177,6 @@
         <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">JSON 파싱 에러가 자주 나는 원인 5가지와 해결법</h2>
       </div>
       <div class="space-y-5 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
-        
         <p>JSON(JavaScript Object Notation)은 JavaScript 객체 문법에서 왔지만 <strong>규칙이 훨씬 엄격한 데이터 교환 포맷</strong>(RFC 8259)입니다. 브라우저 콘솔에서는 문제없던 코드가 API 요청이나 설정 파일에서 파싱 에러를 내는 이유는 대부분 아래 5가지입니다.</p>
         <ol class="list-decimal pl-5 space-y-2">
           <li><strong>마지막 쉼표(Trailing Comma):</strong> 배열이나 객체의 마지막 항목 뒤에 붙은 쉼표(<code>{"a": 1,}</code>)는 표준 JSON에서 문법 오류입니다.</li>
@@ -141,9 +186,8 @@
           <li><strong>특수 값(<code>NaN</code>, <code>undefined</code>, <code>Infinity</code>):</strong> JSON은 문자열, 숫자, 불리언(<code>true</code>/<code>false</code>), <code>null</code>, 배열, 객체 6가지 자료형만 허용합니다.</li>
         </ol>
         <p class="text-xs text-slate-500 dark:text-slate-400">안내: 붙여넣은 JSON 데이터는 외부 서버로 전송되지 않고 브라우저 메모리 안에서만 정렬·검증됩니다. 다만 API 비밀키·개인정보가 포함된 운영 로그는 화면 공유 전 가림 처리하세요.</p>
-        
       </div>
-    
+
       <div class="mt-6 space-y-4 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
         <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">API 응답 디버깅 시 JSON을 빠르게 읽는 팁</h3>
         <p>서버에서 내려오는 한 줄짜리 압축 JSON(Minified JSON)은 전송량을 줄여주지만, 사람이 중첩 구조나 누락된 필드를 찾기 어렵게 만듭니다. 들여쓰기 2칸 또는 4칸으로 정렬한 뒤 아래 순서로 점검하면 오류 원인을 빠르게 좁힐 수 있습니다.</p>
@@ -153,7 +197,7 @@
           <li><strong>유니코드 이스케이프:</strong> <code>\uXXXX</code> 형태로 내려오는 한글 문자열은 파서를 거치면 정상 문자로 디코딩됩니다.</li>
         </ul>
       </div>
-      
+
       <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
         <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">자주 묻는 질문 (FAQ)</h3>
         <div class="space-y-3">
@@ -178,12 +222,39 @@
             </summary>
             <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">아니요. 주석(#, //)이나 들여쓰기 기반 문법이 포함된 YAML/JSONC는 표준 JSON 파싱 규칙에 어긋나므로 오류로 표시됩니다.</p>
           </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>구문 오류(SYNTAX ERROR)가 떴을 때 위치를 빠르게 찾는 방법은 무엇인가요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">오른쪽 출력창에 표시되는 오류 메시지(예: Unexpected token, Expected property name, position 숫자)를 먼저 확인하고, 마지막 쉼표(,)·작은따옴표(')·닫히지 않은 괄호(}, ]) 3가지를 점검하면 대부분의 파싱 에러를 즉시 해결할 수 있습니다.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">함께 쓰면 좋은 관련 도구</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <a href="/tools/cat06-tech/visual-regex/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">비주얼 정규표현식(Regex) 샌드박스</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">JSON 문자열 필드와 로그 패턴을 실시간 하이라이트로 테스트</p>
+          </a>
+          <a href="/tools/cat09-life/case-slug-converter/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">영문 케이스 &amp; URL 슬러그 변환기</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">camelCase, snake_case, kebab-case JSON 키 네이밍 즉시 변환</p>
+          </a>
+          <a href="/tools/cat06-tech/prompt-enhancer/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">프롬프트 인셉션 강화기</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">LLM에게 정확한 JSON 스키마 출력을 지시하는 프롬프트 작성</p>
+          </a>
+          <a href="/tools/cat06-tech/quantum-password/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">양자컴퓨터 비밀번호 해킹 시간 측정기</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">API 키·계정 비밀번호의 고전 vs 양자 컴퓨팅 해독 강도 진단</p>
+          </a>
         </div>
       </div>
     </section>
 
-
-  
 <div id="footer-placeholder"></div>
   <script src="/language.js?v=320"></script>
   <script src="beautifier.js"></script>

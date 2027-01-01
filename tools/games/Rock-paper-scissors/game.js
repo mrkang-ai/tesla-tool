@@ -16,10 +16,34 @@ const historyLogElem = document.getElementById('history-log');
 
 const choiceKeys = ['rock', 'scissors', 'paper'];
 const choiceMap = {
-    rock: '',
-    scissors: '',
-    paper: ''
+    rock: '바위',
+    scissors: '가위',
+    paper: '보'
 };
+const choiceMapEn = {
+    rock: 'Rock',
+    scissors: 'Scissors',
+    paper: 'Paper'
+};
+const choiceIconMeta = {
+    rock: { icon: 'sports_mma', color: 'text-amber-500' },
+    scissors: { icon: 'content_cut', color: 'text-sky-500' },
+    paper: { icon: 'pan_tool', color: 'text-emerald-500' }
+};
+
+function getChoiceLabel(key) {
+    const lang = document.documentElement.lang || 'ko';
+    return lang === 'en' ? (choiceMapEn[key] || key) : (choiceMap[key] || key);
+}
+
+function renderHandChoice(elem, key) {
+    const meta = choiceIconMeta[key];
+    if (!meta) {
+        elem.innerHTML = '<span class="material-symbols-outlined text-5xl text-slate-400" aria-hidden="true">help</span>';
+        return;
+    }
+    elem.innerHTML = `<span class="material-symbols-outlined text-6xl ${meta.color}" aria-hidden="true">${meta.icon}</span><span class="text-lg font-extrabold text-text-main dark:text-white">${getChoiceLabel(key)}</span>`;
+}
 
 let totalRounds = 0;
 let winCount = 0;
@@ -61,8 +85,8 @@ function startGame() {
     resetCardStyles();
 
     // Reset hands view
-    userChoiceElem.textContent = '';
-    computerChoiceElem.textContent = '';
+    userChoiceElem.innerHTML = '<span class="material-symbols-outlined text-5xl text-slate-400" aria-hidden="true">help</span>';
+    renderHandChoice(computerChoiceElem, computerCurrentChoice);
 
     // Remove text transitions
     userChoiceElem.classList.remove('scale-110');
@@ -72,11 +96,11 @@ function startGame() {
     updateStatusText();
 
     // Start shuffling animation
-    let index = 0;
+    let index = Math.floor(Math.random() * choiceKeys.length);
     shuffleInterval = setInterval(() => {
         index = (index + 1) % choiceKeys.length;
         computerCurrentChoice = choiceKeys[index];
-        computerChoiceElem.textContent = choiceMap[computerCurrentChoice];
+        renderHandChoice(computerChoiceElem, computerCurrentChoice);
     }, 60);
 
     // Apply active styles to computer card (glowing)
@@ -104,7 +128,8 @@ function makeChoice(userChoice) {
     choicesContainer.classList.add('opacity-40', 'pointer-events-none');
 
     // Set user hand
-    userChoiceElem.textContent = choiceMap[userChoice];
+    renderHandChoice(userChoiceElem, userChoice);
+    renderHandChoice(computerChoiceElem, computerCurrentChoice);
 
     // Compute result
     const result = getResult(userChoice, computerCurrentChoice);
@@ -249,7 +274,7 @@ function addHistoryLog(user, computer, result) {
     }
 
     const roundText = lang === 'en' ? `Round ${totalRounds}` : `제 ${totalRounds}회`;
-    const vsText = lang === 'en' ? `You: ${choiceMap[user]} vs Computer: ${choiceMap[computer]}` : `나: ${choiceMap[user]} vs 컴퓨터: ${choiceMap[computer]}`;
+    const vsText = lang === 'en' ? `You: ${getChoiceLabel(user)} vs Computer: ${getChoiceLabel(computer)}` : `나: ${getChoiceLabel(user)} vs 컴퓨터: ${getChoiceLabel(computer)}`;
 
     logItem.innerHTML = `
         <div class="flex items-center gap-3">

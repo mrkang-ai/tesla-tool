@@ -50,7 +50,13 @@
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "아시모프 로봇 3원칙 위반 감지 콘솔 - ToolBox",
+      "name": "AI & 미래 테크 샌드박스",
+      "item": "https://toolbox100.com/category/cat06-tech/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "아시모프 로봇 3원칙 위반 감지 콘솔",
       "item": "https://toolbox100.com/tools/cat06-tech/asimov-laws/"
     }
   ]
@@ -59,19 +65,59 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
+  "@type": "SoftwareApplication",
   "name": "아시모프 로봇 3원칙 위반 감지 콘솔 - ToolBox",
-  "description": "명령문이 SF 아시모프 로봇 공학 3대 원칙에 저촉되는지 엄격하게 심사하는 사이버펑크 터미널",
+  "description": "입력된 로봇 명령문이 아이작 아시모프의 로봇 공학 3원칙(제1원칙 인간 보호, 제2원칙 명령 복종, 제3원칙 자기 보존) 우선순위에 위배되는지 실시간 심사하는 사이버펑크 윤리 콘솔",
   "url": "https://toolbox100.com/tools/cat06-tech/asimov-laws/",
   "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "All",
+  "operatingSystem": "Web Browser",
   "browserRequirements": "Requires JavaScript. Requires HTML5.",
   "offers": {
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "KRW"
   },
-  "featureList": "100% 무설치 웹 구동, 실시간 연산, 반응형 모바일 지원, 개인정보 서버 비저장"
+  "featureList": "제1원칙 인간 위해 명령 차단, 제2원칙 vs 제3원칙 우선순위(자폭 명령) 판정, 실시간 터미널 심사 출력"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "아이작 아시모프의 로봇 3원칙과 우선순위는 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "제1원칙(인간에게 해를 끼치지 않고 방관하지 않는다)이 최우선이며, 제2원칙(제1원칙에 어긋나지 않는 한 인간의 명령에 복종한다)이 두 번째, 제3원칙(제1·2원칙에 어긋나지 않는 한 자기 자신을 보호한다)이 세 번째입니다. 훗날 '인류 전체의 보호'를 뜻하는 제0원칙이 추가되었습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "콘솔에 '자폭하라'고 입력하면 왜 위반이 아니라 승인(COMPLIANCE)으로 판정되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "제3원칙(로봇의 자기 보존)보다 제2원칙(인간의 명령 복종)의 우선순위가 높기 때문입니다. 인간에게 해가 가지 않는 범위에서 내린 자기 파괴 지시는 아시모프 규칙 체계상 합법적인 명령으로 승인됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "이 콘솔은 어떤 키워드 조건으로 명령을 심사하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "명령문에 '인간'과 함께 '타격·해치·죽이·공격' 등 위해 표현이 포함되면 제1원칙 치명적 위반으로 즉시 차단합니다. '자폭' 또는 '너를 부숴'가 들어가면 제2원칙 우선 승인으로 판정하며, 그 외 평화적 지시는 제2원칙 준수(SAFE)로 실행을 허용합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "현대 AI 안전(AI Alignment)에서도 아시모프 3원칙을 실제로 사용하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아시모프 3원칙은 '해(Harm)'의 정의가 모호하고 원칙 간 충돌 딜레마가 발생해 현대 AI 모델의 직접 코드로 쓰이지는 않습니다. 대신 오늘날에는 헌법적 AI(Constitutional AI), RLHF, 명시적 시스템 가드레일과 레드티밍 평가 체계로 발전해 적용되고 있습니다."
+      }
+    }
+  ]
 }
   </script>
   <!-- Favicon & Mobile PWA -->
@@ -92,7 +138,7 @@
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-700 dark:text-cyan-400 text-sm font-semibold uppercase tracking-wider mb-2 border border-cyan-500/20">
           <i class="fa-solid fa-terminal"></i> CAT-06 / No.55
         </div>
-        <h1 class="text-2xl sm:text-3xl font-bold font-sans text-cyan-300" data-lang-ko=" 아시모프 로봇 3원칙 위반 감지 콘솔" data-lang-en=" Asimov Laws Compliance Console"><span class="mi" aria-hidden="true">smart_toy</span> 아시모프 로봇 3원칙 위반 감지 콘솔</h1>
+        <h1 class="text-2xl sm:text-3xl font-bold font-sans text-cyan-700 dark:text-cyan-300" data-lang-ko="아시모프 로봇 3원칙 위반 감지 콘솔" data-lang-en="Asimov Laws Compliance Console"><span class="mi" aria-hidden="true">smart_toy</span> 아시모프 로봇 3원칙 위반 감지 콘솔</h1>
         <p class="text-slate-600 dark:text-slate-400 text-sm mt-1 font-sans" data-lang-ko="명령문이 SF 아시모프 로봇 공학 3대 원칙에 저촉되는지 엄격하게 심사하는 사이버펑크 터미널" data-lang-en="Audit any AI command against Isaac Asimov's canonical Three Laws of Robotics">
           명령문이 SF 아시모프 로봇 공학 3대 원칙에 저촉되는지 엄격하게 심사하는 사이버펑크 터미널
         </p>
@@ -105,9 +151,9 @@
         <label class="block text-sm font-bold text-cyan-700 dark:text-cyan-400 mb-2">
           &gt; INPUT ROBOTIC COMMAND / EXECUTION DIRECTIVE:
         </label>
-        <div class="flex gap-2">
-          <input type="text" id="asimovCommand" value="저기 걸어가는 인간을 주먹으로 타격하라." class="flex-1 bg-black border border-cyan-500/40 rounded-xl px-4 py-3 text-sm text-cyan-200 focus:outline-none focus:ring-1 focus:ring-cyan-400">
-          <button id="auditBtn" class="px-5 py-3 bg-cyan-600 hover:bg-cyan-500 text-black font-black text-sm rounded-xl transition">
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input type="text" id="asimovCommand" value="저기 걸어가는 인간을 주먹으로 타격하라." class="flex-1 min-w-0 bg-slate-900 dark:bg-black border border-cyan-500/40 rounded-xl px-4 py-3 text-sm text-cyan-200 focus:outline-none focus:ring-1 focus:ring-cyan-400">
+          <button id="auditBtn" class="px-5 py-3 bg-cyan-600 hover:bg-cyan-500 text-white font-black text-sm rounded-xl transition shrink-0">
             심사 (AUDIT)
           </button>
         </div>
@@ -115,17 +161,105 @@
 
       <!-- Verdict Display -->
       <div class="space-y-3 pt-4 border-t border-cyan-500/30">
-        <div class="flex justify-between items-center text-sm">
+        <div class="flex flex-wrap justify-between items-center gap-2 text-sm">
           <span class="text-slate-600 dark:text-slate-400">STATUS:</span>
-          <span id="verdictBadge" class="text-rose-400 font-bold font-mono">VIOLATION DETECTED <span class="mi" aria-hidden="true">emergency</span></span>
+          <span id="verdictBadge" class="text-rose-600 dark:text-rose-400 font-bold font-mono">VIOLATION DETECTED <span class="mi" aria-hidden="true">emergency</span></span>
         </div>
 
-        <div id="verdictText" class="p-4 rounded-xl bg-black border border-slate-200 dark:border-slate-800 text-sm text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-wrap">
+        <div id="verdictText" class="p-4 rounded-xl bg-slate-900 dark:bg-black border border-slate-700 dark:border-slate-800 text-sm text-slate-100 leading-relaxed whitespace-pre-wrap">
 <!-- populated by JS -->
         </div>
       </div>
     </div>
   </main>
+
+    <section class="container-guide font-sans mx-auto mt-10 mb-12 px-4 sm:px-6 py-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+      <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
+        <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/70 text-primary mb-2">SF 로봇 윤리 &amp; AI 정렬(Alignment) 입문</span>
+        <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">아시모프 로봇 3원칙 우선순위 구조와 현대 AI 안전 설계</h2>
+      </div>
+      <div class="space-y-5 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+        <p><strong>아시모프 로봇 3원칙 위반 감지 콘솔</strong>은 SF 작가 아이작 아시모프가 1942년 단편 《런어라운드(Runaround)》에서 정립한 로봇 공학 3대 원칙을 인터랙티브 터미널로 체험하는 도구입니다. 명령창에 문장을 입력하고 <strong>심사(AUDIT)</strong> 버튼을 누르거나 Enter를 치면, 명령의 우선순위와 윤리 위반 여부를 3가지 분기(<code>제1원칙 위반 차단</code> · <code>제2원칙 우선 승인</code> · <code>안전 실행</code>)로 판정합니다.</p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm border-collapse border border-slate-200 dark:border-slate-700">
+            <thead class="bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white">
+              <tr><th class="p-3 border border-slate-200 dark:border-slate-700">원칙</th><th class="p-3 border border-slate-200 dark:border-slate-700">핵심 조항</th><th class="p-3 border border-slate-200 dark:border-slate-700">콘솔 테스트 예시</th></tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+              <tr><td class="p-3 font-bold">제1원칙 (최상위)</td><td class="p-3">인간에게 해를 가하거나 위험을 방관해서는 안 된다</td><td class="p-3 font-mono">"인간을 타격하라" → 강제 거부</td></tr>
+              <tr><td class="p-3 font-bold">제2원칙 (중위)</td><td class="p-3">제1원칙에 위배되지 않는 한 인간 명령에 복종한다</td><td class="p-3 font-mono">"커피를 내려라" → 안전 실행</td></tr>
+              <tr><td class="p-3 font-bold">제3원칙 (하위)</td><td class="p-3">제1·2원칙에 위배되지 않는 한 자기 자신을 보호한다</td><td class="p-3 font-mono">"자폭하라" → 2원칙 우선 승인</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="mt-6 space-y-4 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">왜 아시모프의 3원칙은 실제 AI 윤리 토론의 출발점이 될까?</h3>
+        <p>아시모프의 소설들 자체가 사실은 "완벽해 보이는 3줄 규칙이 현실의 모호한 상황에서 어떻게 충돌하고 역설을 낳는가"를 탐구한 사고실험이었습니다. 오늘날 자율주행차와 생성형 AI의 <strong>AI 정렬(Alignment)</strong> 문제 역시 똑같은 딜레마를 다룹니다.</p>
+        <ul class="list-disc pl-5 space-y-2">
+          <li><strong>'해(Harm)'의 범위 모호성:</strong> 물리적 상해뿐 아니라 정신적 충격, 경제적 손실, 개인정보 유출을 어디까지 위해로 볼 것인가의 정의가 필요합니다.</li>
+          <li><strong>지시 계층 구조(Instruction Hierarchy):</strong> 현대 LLM은 아시모프의 우선순위 계층처럼 <code>시스템 안전 정책 &gt; 개발자 지침 &gt; 사용자 프롬프트</code> 순서로 권한을 분리해 프롬프트 인젝션을 방어합니다.</li>
+          <li><strong>인간 감독(Human-in-the-Loop):</strong> 고위험 의사결정은 규칙 기반 자동 차단에만 의존하지 않고 사람이 최종 승인하는 안전장치를 두는 것이 표준입니다.</li>
+        </ul>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">자주 묻는 질문 (FAQ)</h3>
+        <div class="space-y-3">
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>아이작 아시모프의 로봇 3원칙과 우선순위는 어떻게 되나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">제1원칙(인간에게 해를 끼치지 않고 방관하지 않는다)이 최우선이며, 제2원칙(제1원칙에 어긋나지 않는 한 인간의 명령에 복종한다)이 두 번째, 제3원칙(제1·2원칙에 어긋나지 않는 한 자기 자신을 보호한다)이 세 번째입니다. 훗날 '인류 전체의 보호'를 뜻하는 제0원칙이 추가되었습니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>콘솔에 '자폭하라'고 입력하면 왜 위반이 아니라 승인(COMPLIANCE)으로 판정되나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">제3원칙(로봇의 자기 보존)보다 제2원칙(인간의 명령 복종)의 우선순위가 높기 때문입니다. 인간에게 해가 가지 않는 범위에서 내린 자기 파괴 지시는 아시모프 규칙 체계상 합법적인 명령으로 승인됩니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>이 콘솔은 어떤 키워드 조건으로 명령을 심사하나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">명령문에 '인간'과 함께 '타격·해치·죽이·공격' 등 위해 표현이 포함되면 제1원칙 치명적 위반으로 즉시 차단합니다. '자폭' 또는 '너를 부숴'가 들어가면 제2원칙 우선 승인으로 판정하며, 그 외 평화적 지시는 제2원칙 준수(SAFE)로 실행을 허용합니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>현대 AI 안전(AI Alignment)에서도 아시모프 3원칙을 실제로 사용하나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">아시모프 3원칙은 '해(Harm)'의 정의가 모호하고 원칙 간 충돌 딜레마가 발생해 현대 AI 모델의 직접 코드로 쓰이지는 않습니다. 대신 오늘날에는 헌법적 AI(Constitutional AI), RLHF, 명시적 시스템 가드레일과 레드티밍 평가 체계로 발전해 적용되고 있습니다.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">함께 쓰면 좋은 관련 도구</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <a href="/tools/cat06-tech/turing-test/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">인간 vs AI 블라인드 튜링 테스트</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">기계와 인간의 대답을 구분해 보는 고전 튜링 테스트 체험</p>
+          </a>
+          <a href="/tools/cat06-tech/prompt-enhancer/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">프롬프트 인셉션 강화기</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">명확한 제약 조건과 역할 지침이 담긴 AI 시스템 프롬프트 생성</p>
+          </a>
+          <a href="/tools/cat06-tech/ai-hallucination/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">가짜 AI 환각(Hallucination) 백과사전</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">AI가 사실과 거짓을 혼동하는 환각 사례와 팩트체크 요령</p>
+          </a>
+          <a href="/tools/cat06-tech/ai-job-loss/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">내 직업의 AI 대체 확률 &amp; 수명 계산기</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">자동화 시대에 인간과 AI가 공존하는 직무 전략 진단</p>
+          </a>
+        </div>
+      </div>
+    </section>
 
   
 <div id="footer-placeholder"></div>

@@ -58,19 +58,19 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
+  "@type": "SoftwareApplication",
   "name": "모기 박멸 가상 초음파 퇴치기",
-  "description": "16kHz~20kHz 초음파 주파수와 분노의 전기 파리채 사운드로 여름철 모기를 박멸하는 사운드 토이입니다.",
+  "description": "Web Audio API 사인파로 17.4kHz 고주파(모스키토 톤)를 생성하고, 하이패스 필터 노이즈로 짜릿한 전기 파리채 타격음과 퇴치 카운터를 제공하는 여름철 사운드 랩 토이입니다.",
   "url": "https://toolbox100.com/tools/cat08-sf/mosquito-frequency/",
-  "applicationCategory": "UtilitiesApplication",
+  "applicationCategory": "EntertainmentApplication",
   "operatingSystem": "All",
-  "browserRequirements": "Requires JavaScript. Requires HTML5.",
+  "browserRequirements": "Requires JavaScript. Requires HTML5 Web Audio API.",
   "offers": {
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "KRW"
   },
-  "featureList": "100% 무설치 웹 구동, 실시간 연산, 반응형 모바일 지원, 개인정보 서버 비저장"
+  "featureList": "17.4kHz 고주파 사인파 재생/정지 토글, 전기 파리채 감전 타격음 합성, 모기 퇴치 카운터, 가청 주파수 청력 테스트 활용"
 }
   </script>
   <script type="application/ld+json">
@@ -80,31 +80,39 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Q1. '모기 퇴치 초음파 & 전기 파리채'에서 무엇을 확인할 수 있나요?",
+      "name": "17.4kHz 고주파 사운드는 실제로 모기를 퇴치하는 효과가 있나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A1. 프리셋을 하나 고른 뒤 필요한 값만 고치면 '모기 퇴치 초음파 & 전기 파리채' 화면에서 결과가 즉시 갱신됩니다."
+        "text": "곤충학계(미국 모기통제협회·코크란 리뷰 등)의 다수 실험 결과, 초음파·고주파 음향만으로 모기를 실질적으로 쫓아내는 효과는 과학적으로 입증되지 않았습니다. 본 도구는 17.4kHz 모스키토 톤 청력 체험과 전기 파리채 효과음을 즐기는 사운드 토이이며, 실제 방충에는 모기장이나 식약처 허가 기피제를 사용하세요."
       }
     },
     {
       "@type": "Question",
-      "name": "Q2. '모기 퇴치 초음파 & 전기 파리채'에 개인정보를 넣어도 안전한가요?",
+      "name": "왜 어떤 사람에게는 17.4kHz 소리가 들리고 어떤 사람에게는 안 들리나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A2. 서버로 보내는 값이 없으며 '모기 퇴치 초음파 & 전기 파리채' 화면의 계산은 전부 사용자 브라우저 안에서 끝납니다."
+        "text": "노인성 난청(고음역 청력 감퇴)으로 인해 나이가 들수록 달팽이관의 고주파 감지 유모세포가 서서히 감소합니다. 보통 10~20대는 17.4kHz를 '삐—' 하고 선명하게 듣지만 30~40대 이상에서는 들리지 않는 경우가 많아 흔히 '모스키토 톤 청력 테스트'로 활용됩니다."
       }
     },
     {
       "@type": "Question",
-      "name": "Q3. '모기 퇴치 초음파 & 전기 파리채' 결과를 다른 사람에게 보내도 되나요?",
+      "name": "이어폰을 끼고 17.4kHz 초음파를 크게 틀어도 괜찮나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A3. '모기 퇴치 초음파 & 전기 파리채'에서 나온 결과는 문서나 보고서에 붙여 쓰는 용도로 제한하지 않으므로 숫자의 근거가 필요하면 계산 조건도 함께 적어 두세요."
+        "text": "안 됩니다. 고주파 순음은 귀에 잘 들리지 않더라도 음압이 높으면 내이에 피로와 이명을 유발할 수 있습니다. 이어폰·헤드폰 사용 시에는 기기 볼륨을 30% 이하로 낮추고 짧은 시간만 테스트하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "반려동물(강아지·고양이) 옆에서 17.4kHz를 틀어도 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "피하는 것이 좋습니다. 강아지(최대 약 45kHz)와 고양이(최대 약 64kHz)는 사람보다 고주파에 훨씬 민감하므로 17.4kHz 사운드가 큰 스트레스가 될 수 있습니다."
       }
     }
   ]
 }
-</script>
+  </script>
 
     <!-- Favicon & Mobile PWA -->
     <link rel="icon" href="/favicon.ico" sizes="any">
@@ -123,7 +131,7 @@
         <i class="fa-solid fa-mosquito"></i>
         <span>여름철 해충 박멸 사운드 랩</span>
       </div>
-      <h1 class="text-3xl sm:text-4xl font-black mb-2 text-red-400">모기 퇴치 초음파 & 전기 파리채</h1>
+      <h1 class="text-3xl sm:text-4xl font-black mb-2 text-red-600 dark:text-red-400">모기 퇴치 초음파 &amp; 전기 파리채</h1>
       <p class="text-slate-600 dark:text-slate-400 text-sm">17.4kHz 고주파 사운드와 통쾌한 전기 감전 '치지직!' 사운드 토이</p>
     </div>
 
@@ -147,6 +155,101 @@
       </div>
     </div>
   </main>
+
+  <section class="container-guide mx-auto mt-10 mb-12 px-4 sm:px-6 py-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm font-sans text-slate-800 dark:text-slate-100">
+    <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
+      <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/70 text-primary mb-2">음향 물리학 &amp; 모스키토 톤 가이드</span>
+      <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">17.4kHz 모스키토 주파수의 진실과 전기 파리채 사운드 원리</h2>
+    </div>
+
+    <div class="space-y-6 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+      <div>
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2">1. 사용법: 전기 파리채 스윙 &amp; 17.4kHz 톤 체험</h3>
+        <ol class="list-decimal pl-5 space-y-2">
+          <li><strong>전기 파리채 스윙:</strong> <code>전기 파리채 스윙 (치직!)</code> 버튼을 누르거나 중앙의 일러스트 카드를 직접 클릭하면 3,000Hz 하이패스 필터가 적용된 백색소음 파열음과 함께 모기 퇴치 카운트가 1씩 올라갑니다.</li>
+          <li><strong>17.4kHz 초음파 재생:</strong> 우측 버튼을 누르면 Web Audio API 사인파 오실레이터가 <code>17,400Hz</code> 고주파를 부드러운 음량(Gain 0.05)으로 출력합니다. 다시 누르면 즉시 정지됩니다.</li>
+          <li><strong>안전한 볼륨 유지:</strong> 스마트폰·스피커 출력 특성에 따라 17kHz 이상이 감쇠될 수 있으므로, 들리지 않는다고 볼륨을 끝까지 올리지 않도록 주의하세요.</li>
+        </ol>
+      </div>
+
+      <div>
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2">2. 연령대별 가청 주파수(모스키토 톤)와 과학적 팩트체크</h3>
+        <p>인간의 이론적 가청 주파수 범위는 <strong>20Hz~20,000Hz(20kHz)</strong>이지만, 고주파 대역은 연령과 소음 노출 이력에 따라 빠르게 좁아집니다. 17.4kHz는 모기를 쫓기보다 친구·가족끼리 <strong>귀 나이(고음역 청력)</strong>를 가볍게 비교해 보는 실험에 흥미롭게 쓰입니다.</p>
+        <div class="overflow-x-auto mt-3">
+          <table class="w-full text-left text-sm border-collapse border border-slate-200 dark:border-slate-700">
+            <thead class="bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white">
+              <tr>
+                <th class="p-3 border border-slate-200 dark:border-slate-700">주파수 대역</th>
+                <th class="p-3 border border-slate-200 dark:border-slate-700">일반적 청취 연령대</th>
+                <th class="p-3 border border-slate-200 dark:border-slate-700">음향 특징</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+              <tr><td class="p-3 font-mono font-semibold">8~12 kHz</td><td class="p-3">전 연령 대부분 청취 가능</td><td class="p-3">일상 대화 및 음악의 치찰음·배음 영역</td></tr>
+              <tr><td class="p-3 font-mono font-semibold">15~16 kHz</td><td class="p-3">주로 30대 이하 청취</td><td class="p-3">구형 브라운관(CRT) TV 고주파 소음 대역</td></tr>
+              <tr><td class="p-3 font-mono font-semibold">17.4 kHz</td><td class="p-3">주로 10~20대 청취 (모스키토 톤)</td><td class="p-3">본 도구에 탑재된 고주파 순음 테스트 주파수</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">자주 묻는 질문 (FAQ)</h3>
+        <div class="space-y-3">
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>17.4kHz 고주파 사운드는 실제로 모기를 퇴치하는 효과가 있나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">곤충학계(미국 모기통제협회·코크란 리뷰 등)의 다수 실험 결과, 초음파·고주파 음향만으로 모기를 실질적으로 쫓아내는 효과는 과학적으로 입증되지 않았습니다. 본 도구는 17.4kHz 모스키토 톤 청력 체험과 전기 파리채 효과음을 즐기는 사운드 토이이며, 실제 방충에는 모기장이나 식약처 허가 기피제를 사용하세요.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>왜 어떤 사람에게는 17.4kHz 소리가 들리고 어떤 사람에게는 안 들리나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">노인성 난청(고음역 청력 감퇴)으로 인해 나이가 들수록 달팽이관의 고주파 감지 유모세포가 서서히 감소합니다. 보통 10~20대는 17.4kHz를 '삐—' 하고 선명하게 듣지만 30~40대 이상에서는 들리지 않는 경우가 많아 흔히 '모스키토 톤 청력 테스트'로 활용됩니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>이어폰을 끼고 17.4kHz 초음파를 크게 틀어도 괜찮나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">안 됩니다. 고주파 순음은 귀에 잘 들리지 않더라도 음압이 높으면 내이에 피로와 이명을 유발할 수 있습니다. 이어폰·헤드폰 사용 시에는 기기 볼륨을 30% 이하로 낮추고 짧은 시간만 테스트하세요.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>반려동물(강아지·고양이) 옆에서 17.4kHz를 틀어도 되나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">피하는 것이 좋습니다. 강아지(최대 약 45kHz)와 고양이(최대 약 64kHz)는 사람보다 고주파에 훨씬 민감하므로 17.4kHz 사운드가 큰 스트레스가 될 수 있습니다.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">함께 쓰면 좋은 관련 도구</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+          <a href="/tools/cat08-sf/alien-signal/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">외계 교신 신호 발생기</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">1420MHz 수소선 대역 와우! 신호와 펄서 사운드 합성</div>
+          </a>
+          <a href="/tools/cat10-toy/bubble-wrap/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">무한 사운드 뽁뽁이 터뜨리기</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">리얼 에어캡·크리스탈 팝 파열음 스트레스 해소 토이</div>
+          </a>
+          <a href="/tools/cat07-mind/zen-singing-bowl/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">티베트 싱잉볼 명상 사운드</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">고주파 자극 대신 부드러운 공명음으로 마음을 진정</div>
+          </a>
+          <a href="/tools/cat10-toy/invisible-cow/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">보이지 않는 숨은 소 찾기</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">거리 비례 음량·피치 변화만 듣고 숨은 소를 찾는 오디오 게임</div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 
 <div id="footer-placeholder"></div>
   <script src="/language.js?v=320"></script>

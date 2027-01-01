@@ -59,9 +59,9 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
+  "@type": "SoftwareApplication",
   "name": "불침번·당직 공평무사 난수 추첨기 - ToolBox",
-  "description": "새벽 02:00~04:00 헬 타임 불만을 종식시키는 암호학적 난수(CSPRNG) 공평 근무표 생성기",
+  "description": "생활관·팀 인원 명단을 Fisher-Yates 균등 셔플 알고리즘으로 공정하게 섞어 22:00 1초번부터 06:30 말번까지 6개 야간 근무 시간대에 자동 배정하고 텍스트로 복사하는 웹 도구.",
   "url": "https://toolbox100.com/tools/cat04-military/night-guard/",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "All",
@@ -71,7 +71,47 @@
     "price": "0",
     "priceCurrency": "KRW"
   },
-  "featureList": "100% 무설치 웹 구동, 실시간 연산, 반응형 모바일 지원, 개인정보 서버 비저장"
+  "featureList": "100% 무설치 웹 구동, Fisher-Yates 균등 셔플 배정, 1초번~말번 6개 시간대 피로도 표시, 근무 명령서 원클릭 복사"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "근무 배정 추첨에는 어떤 알고리즘이 사용되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "배열의 끝에서 앞으로 이동하며 남은 원소와 균등 확률로 맞바꾸는 피셔-예이츠 셔플(Fisher-Yates Shuffle) 알고리즘을 사용해 모든 인원이 1초번~말번 6개 시간대에 동일한 확률로 배정되도록 구현했습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "최소 몇 명부터 추첨할 수 있으며 6명보다 많으면 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "6개 시간대(22:00~06:30)에 중복 없이 1명씩 배정하기 위해 최소 6명 이상을 줄바꿈으로 입력해야 합니다. 7명 이상을 입력하면 무작위 셔플 후 상위 6명이 오늘 밤 근무에 배정되고 나머지는 당일 열외(휴식)가 됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "3초번(01:00~02:30)과 4초번(02:30~04:00)이 ‘극악·지옥’ 피로도로 표시되는 이유는 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "인간의 수면 주기(약 90분)상 가장 깊은 서파수면(Deep Sleep)에 진입하는 새벽 1시~4시 사이에 강제로 기상해 다시 잠들어야 하므로 수면 단절과 다음 날 피로도가 가장 크기 때문입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "군대 불침번 외에 직장 야간 당직, 해커톤 교대 근무, MT 당번 뽑기에도 쓸 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 왼쪽 명단 입력창에 팀원이나 친구 이름을 줄바꿈으로 넣고 추첨한 뒤 '근무표 복사' 버튼을 누르면 단톡방이나 사내 메신저에 바로 공지할 수 있는 깔끔한 텍스트 표로 복사됩니다."
+      }
+    }
+  ]
 }
   </script>
   <!-- Favicon & Mobile PWA -->
@@ -147,6 +187,83 @@
       </div>
     </div>
   </main>
+
+  <section class="container-guide mx-auto mt-10 mb-12 px-4 sm:px-6 py-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
+      <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/70 text-primary mb-2">공정 당직 추첨·교대 근무 배정 가이드</span>
+      <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">피셔-예이츠 셔플 기반 불침번 배정 원리와 야간 수면 피로도 관리</h2>
+    </div>
+    <div class="space-y-5 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+      <p>야간 불침번이나 교대 당직표에서 가장 큰 불만은 “왜 나만 계속 새벽 2시~4시 근무에 걸리느냐”는 형평성 시비입니다. 이 추첨기는 명단을 줄바꿈으로 입력하면 <strong>피셔-예이츠 셔플(Fisher-Yates Shuffle)</strong>로 모든 순열이 동일한 확률을 갖도록 무작위 섞기를 수행해 <code>22:00 ~ 06:30</code> 6개 구간에 깔끔하게 배정합니다.</p>
+
+      <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">6개 표준 근무 시간대와 수면 주기별 피로도</h3>
+      <ul class="list-disc pl-5 space-y-2">
+        <li><strong>1초번 (22:00 ~ 23:30 · 꿀):</strong> 취침 직전 시간대라 수면이 끊기지 않고 근무 후 연속 숙면이 가능합니다.</li>
+        <li><strong>2초번 (23:30 ~ 01:00 · 보통):</strong> 첫 수면 주기가 끝나기 직전이라 기상은 다소 힘들지만 복귀 후 5시간 이상 연속 취침할 수 있습니다.</li>
+        <li><strong>3초번 (01:00 ~ 02:30 · 극악) &amp; 4초번 (02:30 ~ 04:00 · 지옥):</strong> 밤을 정확히 반으로 가르는 구간으로, 깊은 서파수면이 절단되어 다음 날 체감 피로가 가장 높습니다.</li>
+        <li><strong>5초번 (04:00 ~ 05:30 · 피곤) &amp; 말번 (05:30 ~ 06:30 · 꿀):</strong> 말번은 기상 시각과 바로 이어져 1시간만 근무하면 되어 선호도가 높습니다.</li>
+      </ul>
+
+      <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">실전 활용 팁</h3>
+      <p>실제 부대 당직, IT 야간 온콜(On-call) 순번, 병원·연구실 야간 당번, 대학 MT 새벽 지킴이 순서를 정할 때는 전날 3·4초번 근무자를 명단에서 빼고(또는 1·말번으로 우선 고정) 남은 인원만 추첨하면 공정성과 피로 회복을 모두 잡을 수 있습니다.</p>
+    </div>
+
+    <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+      <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">자주 묻는 질문 (FAQ)</h3>
+      <div class="space-y-3">
+        <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+          <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+            <span>근무 배정 추첨에는 어떤 알고리즘이 사용되나요?</span>
+            <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+          </summary>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">배열의 끝에서 앞으로 이동하며 남은 원소와 균등 확률로 맞바꾸는 피셔-예이츠 셔플(Fisher-Yates Shuffle) 알고리즘을 사용해 모든 인원이 1초번~말번 6개 시간대에 동일한 확률로 배정되도록 구현했습니다.</p>
+        </details>
+        <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+          <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+            <span>최소 몇 명부터 추첨할 수 있으며 6명보다 많으면 어떻게 되나요?</span>
+            <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+          </summary>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">6개 시간대(22:00~06:30)에 중복 없이 1명씩 배정하기 위해 최소 6명 이상을 줄바꿈으로 입력해야 합니다. 7명 이상을 입력하면 무작위 셔플 후 상위 6명이 오늘 밤 근무에 배정되고 나머지는 당일 열외가 됩니다.</p>
+        </details>
+        <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+          <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+            <span>3초번(01:00~02:30)과 4초번(02:30~04:00)이 ‘극악·지옥’ 피로도로 표시되는 이유는 무엇인가요?</span>
+            <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+          </summary>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">인간의 수면 주기(약 90분)상 가장 깊은 서파수면에 진입하는 새벽 1시~4시 사이에 강제로 기상해 다시 잠들어야 하므로 수면 단절과 다음 날 피로도가 가장 크기 때문입니다.</p>
+        </details>
+        <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+          <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+            <span>군대 불침번 외에 직장 야간 당직, 해커톤 교대 근무, MT 당번 뽑기에도 쓸 수 있나요?</span>
+            <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+          </summary>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">네. 왼쪽 명단 입력창에 팀원이나 친구 이름을 줄바꿈으로 넣고 추첨한 뒤 ‘근무표 복사’ 버튼을 누르면 단톡방이나 사내 메신저에 바로 공지할 수 있는 깔끔한 텍스트 표로 복사됩니다.</p>
+        </details>
+      </div>
+    </div>
+
+    <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+      <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-3">함께 쓰면 좋은 관련 도구</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+        <a href="/tools/games/ladder/" class="block p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-primary transition-colors">
+          <div class="font-bold text-slate-900 dark:text-white">사다리 타기 게임</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">6명 미만 소규모 당번·간식 내기를 1:1 공정 매칭으로 추첨</div>
+        </a>
+        <a href="/tools/games/roulette/" class="block p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-primary transition-colors">
+          <div class="font-bold text-slate-900 dark:text-white">원판 돌리기 (커스텀 룰렛)</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">원하는 항목과 인원수로 공정한 랜덤 원판 추첨</div>
+        </a>
+        <a href="/tools/cat04-military/zulu-time/" class="block p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-primary transition-colors">
+          <div class="font-bold text-slate-900 dark:text-white">밀리터리 24시간제 &amp; 줄루 타임 변환기</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">야간 근무 24시간제 표기(0100I, 0230I)와 UTC Zulu 시계 확인</div>
+        </a>
+        <a href="/tools/cat04-military/discharge-ticker/" class="block p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-primary transition-colors">
+          <div class="font-bold text-slate-900 dark:text-white">초정밀 전역일 &amp; 복무율 티커</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">전역까지 남은 밤과 실시간 복무 진행률 소수점 확인</div>
+        </a>
+      </div>
+    </div>
+  </section>
 
   
 <div id="footer-placeholder"></div>

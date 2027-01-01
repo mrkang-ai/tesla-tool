@@ -58,11 +58,11 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
+  "@type": "SoftwareApplication",
   "name": "타임머신 탑승권 발권기",
-  "description": "과거(비트코인 피자데이)나 미래를 선택하면 할아버지 역설 경고가 포함된 타임머신 탑승권을 발권합니다.",
+  "description": "여행자 성명과 목적지 시간대(2010년 비트코인 피자데이, 기원전 6,500만년 공룡 시대, 서기 44년 로마, 서기 2999년 은하연합)를 선택해 할아버지 역설 경고가 담긴 CHRONO-AIRWAYS 가상 탑승권을 발권하는 SF 도구입니다.",
   "url": "https://toolbox100.com/tools/cat08-sf/time-machine-ticket/",
-  "applicationCategory": "UtilitiesApplication",
+  "applicationCategory": "EntertainmentApplication",
   "operatingSystem": "All",
   "browserRequirements": "Requires JavaScript. Requires HTML5.",
   "offers": {
@@ -70,7 +70,47 @@
     "price": "0",
     "priceCurrency": "KRW"
   },
-  "featureList": "100% 무설치 웹 구동, 실시간 연산, 반응형 모바일 지원, 개인정보 서버 비저장"
+  "featureList": "4종 역사·미래 시간대 프리셋, 맞춤형 여행자 성명 각인, CHRONO-AIRWAYS 보딩패스 실시간 인쇄, 할아버지 역설 경고문"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "탑승권에 적힌 '할아버지 역설(Grandfather Paradox)'이란 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "과거로 돌아가 자신의 조부모가 만나지 못하게 방해하면, 결과적으로 나 자신이 태어나지 못해 과거로 시간여행을 떠날 수 없게 되는 인과율 모순을 뜻합니다. 시간여행 SF에서 가장 유명한 논리적 역설입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "목적지 중 '2010년 5월 22일 비트코인 피자데이'는 실제 사건인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 2010년 5월 22일 프로그래머 라슬로 하니예츠가 10,000 BTC로 파파존스 피자 두 판을 결제한 역사상 최초의 암호화폐 실물 거래일입니다. '과거로 돌아가면 언제로 가고 싶은가' 설문에서 항상 상위권에 꼽히는 날입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "물리학적으로 과거로의 시간여행과 미래로의 시간여행 중 가능한 것이 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아인슈타인의 특수·일반 상대성이론에 따라 미래로의 시간여행(시간 지연)은 빛의 속도에 가깝게 이동하거나 강한 중력장 근처에 머무르는 방식으로 이론·실험적으로 검증되어 있습니다. 반면 과거로의 이동은 닫힌 시간꼴 곡선이나 통과 가능한 웜홀 등 미검증 가설 영역에 머물러 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "발권한 타임머신 탑승권에 입력한 이름 정보는 저장되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 입력한 성명과 목적지 선택값은 오직 현재 브라우저 화면의 보딩패스 텍스트를 갱신하는 데만 사용되며 서버로 전송되지 않습니다."
+      }
+    }
+  ]
 }
   </script>
   <!-- Favicon & Mobile PWA -->
@@ -123,7 +163,7 @@
     <div id="boardingPass" class="w-full bg-gradient-to-r from-cyan-950 via-slate-900 to-cyan-950 border-2 border-dashed border-cyan-400 rounded-2xl p-6 shadow-2xl relative">
       <div class="flex justify-between items-center border-b border-cyan-800 pb-3 mb-4">
         <div class="flex items-center gap-2">
-          <i class="fa-solid fa-shuttle-space text-cyan-700 dark:text-cyan-400 text-xl"></i>
+          <i class="fa-solid fa-shuttle-space text-cyan-400 text-xl"></i>
           <span class="font-mono text-sm font-black text-cyan-300">CHRONO-AIRWAYS // PASS</span>
         </div>
         <span class="font-mono text-sm bg-cyan-900 text-cyan-200 px-2 py-1 rounded">CLASS: FIRST TIME</span>
@@ -131,16 +171,16 @@
 
       <div class="grid grid-cols-2 gap-4 text-sm font-mono mb-4">
         <div>
-          <span class="text-slate-600 dark:text-slate-400 block">TRAVELER:</span>
-          <span id="passName" class="text-base font-bold text-slate-900 dark:text-white">시간 여행자</span>
+          <span class="text-slate-300 block">TRAVELER:</span>
+          <span id="passName" class="text-base font-bold text-white">시간 여행자</span>
         </div>
         <div>
-          <span class="text-slate-600 dark:text-slate-400 block">GATE / SEAT:</span>
-          <span class="text-base font-bold text-cyan-700 dark:text-cyan-400">GATE T-42 / SEAT 01A</span>
+          <span class="text-slate-300 block">GATE / SEAT:</span>
+          <span class="text-base font-bold text-cyan-300">GATE T-42 / SEAT 01A</span>
         </div>
         <div class="col-span-2">
-          <span class="text-slate-600 dark:text-slate-400 block">DESTINATION TIME:</span>
-          <span id="passDest" class="text-sm font-bold text-amber-700 dark:text-amber-300">2010-05-22 비트코인 피자데이</span>
+          <span class="text-slate-300 block">DESTINATION TIME:</span>
+          <span id="passDest" class="text-sm font-bold text-amber-300">2010-05-22 비트코인 피자데이</span>
         </div>
       </div>
 
@@ -149,6 +189,102 @@
       </div>
     </div>
   </main>
+
+  <section class="container-guide mx-auto mt-10 mb-12 px-4 sm:px-6 py-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm font-sans text-slate-800 dark:text-slate-100">
+    <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
+      <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/70 text-primary mb-2">시간여행 물리학 &amp; 타임 패러독스 가이드</span>
+      <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">타임머신 탑승권 발권법과 4대 시간대·할아버지 역설 해설</h2>
+    </div>
+
+    <div class="space-y-6 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+      <div>
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2">1. 사용법: 나만의 CHRONO-AIRWAYS 보딩패스 발급</h3>
+        <ol class="list-decimal pl-5 space-y-2">
+          <li><strong>여행자 성명 입력:</strong> 탑승권에 인쇄될 이름이나 별명을 입력합니다.</li>
+          <li><strong>목적지 시간대 선택:</strong> 2010년 비트코인 피자데이, 기원전 6,500만년 백악기 말 티라노사우루스 서식기, 서기 44년 로마 공화정 말기, 서기 2999년 미래 은하연합 창설기 중 하나를 선택합니다.</li>
+          <li><strong>탑승권 즉시 발권:</strong> 버튼을 누르면 하단 <code>GATE T-42 / SEAT 01A</code> 보딩패스가 즉시 갱신되며, 화면을 캡처해 기념 티켓이나 SNS 유머 이미지로 활용할 수 있습니다.</li>
+        </ol>
+      </div>
+
+      <div>
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2">2. 목적지별 시간여행 주의사항 &amp; 패러독스 해소 가설</h3>
+        <p>시간여행이 인과율 역설을 피하는 방법으로 SF와 이론물리학에서는 크게 <strong>노비코프 자기일관성 원리</strong>(과거는 바꿀 수 없고 이미 일어난 역사의 일부가 된다)와 <strong>평행우주 분기 가설</strong>(과거를 바꾸면 새로운 타임라인이 갈라진다) 두 가지 해법을 제시합니다.</p>
+        <div class="overflow-x-auto mt-3">
+          <table class="w-full text-left text-sm border-collapse border border-slate-200 dark:border-slate-700">
+            <thead class="bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white">
+              <tr>
+                <th class="p-3 border border-slate-200 dark:border-slate-700">목적지 시간대</th>
+                <th class="p-3 border border-slate-200 dark:border-slate-700">역사·SF 포인트</th>
+                <th class="p-3 border border-slate-200 dark:border-slate-700">필수 준비물(농담)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+              <tr><td class="p-3 font-semibold">2010년 5월 22일</td><td class="p-3">피자 2판 = 10,000 BTC 실물 거래일</td><td class="p-3">피자 쿠폰 2장과 콜드월렛 백업 종이</td></tr>
+              <tr><td class="p-3 font-semibold">기원전 6,500만년</td><td class="p-3">백악기 말기 대형 공룡 전성기 직후 소행성 충돌</td><td class="p-3">운석 충돌 D-Day 달력과 빠른 운동화</td></tr>
+              <tr><td class="p-3 font-semibold">서기 44년 로마</td><td class="p-3">율리우스 카이사르 시대 (3월 15일 암살 사건)</td><td class="p-3">라틴어 회화집과 토가(Toga) 복장</td></tr>
+              <tr><td class="p-3 font-semibold">서기 2999년</td><td class="p-3">신인류 은하연합 창설기</td><td class="p-3">은하 크레딧 환전권과 범용 번역기</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">자주 묻는 질문 (FAQ)</h3>
+        <div class="space-y-3">
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>탑승권에 적힌 '할아버지 역설(Grandfather Paradox)'이란 무엇인가요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">과거로 돌아가 자신의 조부모가 만나지 못하게 방해하면, 결과적으로 나 자신이 태어나지 못해 과거로 시간여행을 떠날 수 없게 되는 인과율 모순을 뜻합니다. 시간여행 SF에서 가장 유명한 논리적 역설입니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>목적지 중 '2010년 5월 22일 비트코인 피자데이'는 실제 사건인가요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">네. 2010년 5월 22일 프로그래머 라슬로 하니예츠가 10,000 BTC로 파파존스 피자 두 판을 결제한 역사상 최초의 암호화폐 실물 거래일입니다. '과거로 돌아가면 언제로 가고 싶은가' 설문에서 항상 상위권에 꼽히는 날입니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>물리학적으로 과거로의 시간여행과 미래로의 시간여행 중 가능한 것이 있나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">아인슈타인의 특수·일반 상대성이론에 따라 미래로의 시간여행(시간 지연)은 빛의 속도에 가깝게 이동하거나 강한 중력장 근처에 머무르는 방식으로 이론·실험적으로 검증되어 있습니다. 반면 과거로의 이동은 닫힌 시간꼴 곡선이나 통과 가능한 웜홀 등 미검증 가설 영역에 머물러 있습니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>발권한 타임머신 탑승권에 입력한 이름 정보는 저장되나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">아니요. 입력한 성명과 목적지 선택값은 오직 현재 브라우저 화면의 보딩패스 텍스트를 갱신하는 데만 사용되며 서버로 전송되지 않습니다.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">함께 쓰면 좋은 관련 도구</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+          <a href="/tools/cat08-sf/teleport-drift/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">순간이동 좌표 오차 계산기</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">시간여행 전 지구 공전 위치·곡률 오차까지 계산</div>
+          </a>
+          <a href="/tools/cat08-sf/multiverse-id/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">평행세계 신분증 발급기</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">시간선 분기로 탄생한 평행세계 속 내 직업 여권</div>
+          </a>
+          <a href="/tools/games/lotto-simulator/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">로또 1등 당첨 시뮬레이터</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">당첨 후 서대문 농협 본점 원정대 6단계 생존 RPG</div>
+          </a>
+          <a href="/tools/cat09-life/korean-age-zodiac/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">만 나이 &amp; 띠 &amp; D-Day 계산기</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">내가 태어난 날부터 오늘까지 살아온 정확한 일수 계산</div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 
 <div id="footer-placeholder"></div>
   <script src="/language.js?v=320"></script>

@@ -204,7 +204,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const avatarEl = document.getElementById('animal-avatar');
       const nameEl = document.getElementById('animal-name');
       const hintEl = document.getElementById('animal-hint');
-      if (avatarEl) avatarEl.textContent = info.icon;
+      if (avatarEl && info.icon) avatarEl.textContent = info.icon;
       if (nameEl) nameEl.textContent = info.name;
       if (hintEl) hintEl.textContent = info.hint;
 

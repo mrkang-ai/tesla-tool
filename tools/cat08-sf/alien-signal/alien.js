@@ -4,15 +4,17 @@ document.addEventListener('DOMContentLoaded', () => {
   const ctx = canvas.getContext('2d');
   const transmitBtn = document.getElementById('transmitBtn');
   const signalMode = document.getElementById('signalMode');
+  const txPower = document.getElementById('txPower');
 
   let audioCtx = null;
   let isTransmitting = false;
   let osc = null;
+  let lfo = null;
   let gain = null;
   let animId = null;
 
   function resize() {
-    canvas.width = canvas.parentElement.clientWidth - 48;
+    canvas.width = Math.max(240, canvas.parentElement.clientWidth - 48);
     canvas.height = 190;
   }
   window.addEventListener('resize', resize);
@@ -27,8 +29,11 @@ document.addEventListener('DOMContentLoaded', () => {
     ctx.beginPath();
 
     const t = Date.now() * 0.005;
+    const powerScale = txPower ? parseInt(txPower.value, 10) / 80 : 1;
+    const mode = signalMode ? signalMode.value : 'wow';
+    const freqFactor = mode === 'pulsar' ? 0.11 : (mode === 'morse' ? 0.03 : 0.05);
     for (let x = 0; x < canvas.width; x++) {
-      const y = canvas.height / 2 + Math.sin(x * 0.05 + t) * 35 * (isTransmitting ? 1.5 : 0.2) + (Math.random() - 0.5) * (isTransmitting ? 15 : 4);
+      const y = canvas.height / 2 + Math.sin(x * freqFactor + t) * 35 * (isTransmitting ? 1.3 * powerScale : 0.2) + (Math.random() - 0.5) * (isTransmitting ? 14 * powerScale : 4);
       if (x === 0) ctx.moveTo(x, y);
       else ctx.lineTo(x, y);
     }
@@ -38,37 +43,66 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   drawWave();
 
+  function applyModeParams() {
+    if (!audioCtx || !osc || !lfo || !gain) return;
+    const mode = signalMode ? signalMode.value : 'wow';
+    const power = txPower ? parseInt(txPower.value, 10) / 100 : 0.8;
+    const now = audioCtx.currentTime;
+    if (mode === 'pulsar') {
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(320, now);
+      lfo.frequency.setValueAtTime(1.4, now);
+    } else if (mode === 'morse') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(700, now);
+      lfo.frequency.setValueAtTime(3.2, now);
+    } else {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(440, now);
+      lfo.frequency.setValueAtTime(6, now);
+    }
+    gain.gain.setValueAtTime(Math.max(0.03, power * 0.32), now);
+  }
+
   function startAudio() {
     if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
     osc = audioCtx.createOscillator();
     gain = audioCtx.createGain();
 
-    osc.type = 'sawtooth';
-    osc.frequency.setValueAtTime(440, audioCtx.currentTime);
-
     // Alien modulation
-    const lfo = audioCtx.createOscillator();
+    lfo = audioCtx.createOscillator();
     lfo.type = 'sine';
-    lfo.frequency.value = 6;
     const lfoGain = audioCtx.createGain();
     lfoGain.gain.value = 80;
 
-    lfo.connect(osc.frequency);
-    lfo.start();
-
-    gain.gain.value = 0.3;
+    lfo.connect(lfoGain);
+    lfoGain.connect(osc.frequency);
     osc.connect(gain);
     gain.connect(audioCtx.destination);
+
+    applyModeParams();
+    lfo.start();
     osc.start();
   }
 
   function stopAudio() {
     if (osc) {
-      osc.stop();
-      osc.disconnect();
+      try { osc.stop(); osc.disconnect(); } catch (e) {}
       osc = null;
     }
+    if (lfo) {
+      try { lfo.stop(); lfo.disconnect(); } catch (e) {}
+      lfo = null;
+    }
+    if (gain) {
+      try { gain.disconnect(); } catch (e) {}
+      gain = null;
+    }
   }
+
+  if (signalMode) signalMode.addEventListener('change', applyModeParams);
+  if (txPower) txPower.addEventListener('input', applyModeParams);
 
   transmitBtn.addEventListener('click', () => {
     isTransmitting = !isTransmitting;

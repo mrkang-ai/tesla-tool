@@ -17,7 +17,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:alt" content="원판 돌리기">
-    <meta property="og:url" content="https://toolbox100.com/tools/games/roulette/index.html">
+    <meta property="og:url" content="https://toolbox100.com/tools/games/roulette/">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="원판 돌리기 | ToolBox" data-lang-ko="원판 돌리기" data-lang-en="Spin the Wheel">
     <meta name="twitter:description" content="결정이 필요할 때 항목들을 입력하고 원판을 돌려보세요." data-lang-ko="결정이 필요할 때 항목들을 입력하고 원판을 돌려보세요." data-lang-en="Enter items and spin the wheel when you need to make a decision.">
@@ -171,8 +171,26 @@
                 </a>
             </div>
 
-            <!-- Bottom: Decisions Psychology Article -->
+            <!-- Bottom: Usage Guide & Decisions Psychology Article -->
             <section class="w-full mt-10 border-t border-slate-200/60 dark:border-slate-800/80 pt-10">
+                <!-- Usage Guide -->
+                <div class="mb-10 p-6 md:p-8 rounded-3xl bg-card-bg-light dark:bg-card-bg-dark border border-slate-100 dark:border-slate-800 shadow-sm">
+                    <h2 class="text-2xl font-extrabold text-text-main dark:text-white mb-4 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-primary">attractions</span>
+                        원판 돌리기 사용법 &amp; 커스텀 기능 안내
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-text-muted dark:text-slate-300 leading-relaxed">
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li><strong>3종 추천 퀵 프리셋:</strong> 우측 패널의 <strong>오늘 점심</strong>, <strong>내기 벌칙</strong>, <strong>진실 게임</strong> 버튼을 누르면 인기 항목 세트가 1초 만에 원판에 채워집니다.</li>
+                            <li><strong>원판 항목 자유 편집:</strong> <strong>항목 추가</strong> 버튼으로 후보를 늘리거나 텍스트를 직접 수정·삭제할 수 있으며, 원판은 등록된 개수(N)에 맞춰 360도를 정확히 N등분합니다.</li>
+                        </ul>
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li><strong>회전 시간 &amp; 효과음 제어:</strong> 슬라이더로 회전 지속 시간을 <strong>2.0초~8.0초</strong>까지 조절하고, 칸을 지나칠 때 울리는 클릭 효과음을 토글로 켜거나 끌 수 있습니다.</li>
+                            <li><strong>Cubic Ease-Out 감속 연출:</strong> 중앙의 <strong>SPIN</strong> 버튼을 누르면 물리적인 감속 곡선으로 자연스럽게 멈추며, 12시 빨간 화살표에 걸린 최종 당첨 항목을 컨페티와 함께 발표합니다.</li>
+                        </ul>
+                    </div>
+                </div>
+
                 <header class="text-center mb-10">
                     <span class="px-3 py-1 rounded-full bg-purple-100 dark:bg-purple-950/30 text-primary text-sm font-bold tracking-wide uppercase" data-lang-ko="심리학 및 결정 과학" data-lang-en="Decision Psychology">심리학 및 결정 과학</span>
                     <h2 class="text-3xl font-extrabold text-text-main dark:text-white mt-2" data-lang-ko=" 결정 장애(결정 피로)를 현명하게 극복하는 법" data-lang-en=" The Science of Overcoming Decision Fatigue"><span class="mi" aria-hidden="true">lightbulb</span> 결정 장애(결정 피로)를 현명하게 극복하는 법</h2>
@@ -238,12 +256,47 @@
                     <div class="space-y-3 text-sm">
                         <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800">
                             <h4 class="font-bold text-text-main dark:text-white mb-1">Q. 원판의 각 항목이 당첨될 확률은 완벽하게 공평한가요?</h4>
-                            <p class="text-text-muted dark:text-slate-400">네, 원판은 등록된 항목의 개수(N)에 따라 360도를 정확히 N등분하여 각 섹터의 면적을 균등하게 배정하며, 난수 각도를 회전시켜 100% 공평한 기댓값을 보장합니다.</p>
+                            <p class="text-text-muted dark:text-slate-400">네, 원판은 등록된 항목의 개수(N)에 따라 360도를 정확히 N등분하여 각 섹터의 면적을 균등하게 배정하며, 매 회전마다 무작위 목표 각도로 Cubic Ease-Out 감속해 100% 동일한 당첨 기댓값을 보장합니다.</p>
                         </div>
                         <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800">
                             <h4 class="font-bold text-text-main dark:text-white mb-1">Q. 내가 입력한 룰렛 항목들이 브라우저를 닫아도 유지되나요?</h4>
-                            <p class="text-text-muted dark:text-slate-400">네, 사용자가 추가하거나 수정한 룰렛 옵션들은 브라우저 로컬 저장소(LocalStorage)에 안전하게 자동 저장되어 재방문 시에도 그대로 유지됩니다.</p>
+                            <p class="text-text-muted dark:text-slate-400">네, 사용자가 추가하거나 수정한 룰렛 옵션들은 브라우저 로컬 저장소(LocalStorage)에 자동 저장되어 재방문 시에도 그대로 유지되며 외부 서버로 전송되지 않습니다.</p>
                         </div>
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800">
+                            <h4 class="font-bold text-text-main dark:text-white mb-1">Q. 회전 시간이나 효과음은 조용한 곳에서 끌 수 있나요?</h4>
+                            <p class="text-text-muted dark:text-slate-400">우측 하단의 '회전 및 소리 옵션' 카드에서 회전 시간을 2.0초부터 8.0초까지 0.5초 단위로 조절할 수 있고, '클릭 효과음 켜기' 스위치를 끄면 사무실이나 도서관에서도 무음으로 사용할 수 있습니다.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800">
+                            <h4 class="font-bold text-text-main dark:text-white mb-1">Q. 원판 항목을 일일이 치기 귀찮을 때 바로 쓸 수 있는 프리셋이 있나요?</h4>
+                            <p class="text-text-muted dark:text-slate-400">네, '추천 퀵 프리셋'에서 오늘 점심·내기 벌칙·진실 게임 3가지 기본 세트를 원클릭으로 불러온 뒤 우리 모임에 맞게 일부만 수정해서 바로 돌릴 수 있습니다.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800">
+                            <h4 class="font-bold text-text-main dark:text-white mb-1">Q. 스마트폰에서도 원판이 잘리지 않고 정상 작동하나요?</h4>
+                            <p class="text-text-muted dark:text-slate-400">네, HTML5 캔버스가 기기 화면 폭과 레티나 해상도(DPR)에 맞춰 자동 스케일링되어 모바일에서도 선명한 글자와 부드러운 회전 애니메이션을 제공합니다.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Related Tools -->
+                <div class="mt-8 pt-8 border-t border-slate-100 dark:border-slate-800">
+                    <h3 class="text-lg font-bold text-text-main dark:text-white mb-4">함께 쓰면 좋은 관련 도구</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
+                        <a href="/tools/games/eat/" class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-sky-500 transition-colors block">
+                            <div class="font-bold text-text-main dark:text-white">오늘 뭐 먹지?</div>
+                            <div class="text-xs text-text-muted dark:text-slate-400 mt-1">사진과 함께 랜덤 점심 메뉴 추천·식단표</div>
+                        </a>
+                        <a href="/tools/games/ladder/" class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-sky-500 transition-colors block">
+                            <div class="font-bold text-text-main dark:text-white">실시간 사다리 타기</div>
+                            <div class="text-xs text-text-muted dark:text-slate-400 mt-1">2~12명 전원을 1:1로 공정하게 매칭</div>
+                        </a>
+                        <a href="/tools/cat07-mind/indecision-terminator/" class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-sky-500 transition-colors block">
+                            <div class="font-bold text-text-main dark:text-white">결정장애 종결기</div>
+                            <div class="text-xs text-text-muted dark:text-slate-400 mt-1">단호한 한 문장으로 양자택일 고민 종결</div>
+                        </a>
+                        <a href="/tools/games/Rock-paper-scissors/" class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-sky-500 transition-colors block">
+                            <div class="font-bold text-text-main dark:text-white">가위바위보 대결</div>
+                            <div class="text-xs text-text-muted dark:text-slate-400 mt-1">컴퓨터와 즉석 셔플 대결 및 승률 분석</div>
+                        </a>
                     </div>
                 </div>
             </section>
@@ -260,29 +313,71 @@
       "@context": "https://schema.org",
       "@graph": [
         {
-          "@type": "WebPage",
-          "@id": "https://toolbox100.com/tools/games/roulette/index.html",
-          "name": "원판 돌리기 및 복불복 룰렛 - 온라인 도구모음",
-          "description": "점심 메뉴 선택, 내기 벌칙 결정에 유용한 인터랙티브 원판 돌리기 룰렛 도구와 결정 피로 극복 가이드입니다.",
-          "url": "https://toolbox100.com/tools/games/roulette/index.html"
+          "@type": "VideoGame",
+          "@id": "https://toolbox100.com/tools/games/roulette/#game",
+          "name": "원판 돌리기 복불복 룰렛",
+          "description": "점심 메뉴·내기 벌칙·진실 게임 퀵 프리셋과 자유 항목 편집, 2~8초 회전 시간 및 클릭 효과음 조절을 지원하는 무료 온라인 원판 돌리기 게임.",
+          "url": "https://toolbox100.com/tools/games/roulette/",
+          "genre": ["Casual", "Party"],
+          "playMode": "MultiPlayer",
+          "applicationCategory": "Game",
+          "operatingSystem": "Web Browser",
+          "inLanguage": "ko",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "KRW"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://toolbox100.com/" },
+            { "@type": "ListItem", "position": 2, "name": "미니 게임", "item": "https://toolbox100.com/#games" },
+            { "@type": "ListItem", "position": 3, "name": "원판 돌리기", "item": "https://toolbox100.com/tools/games/roulette/" }
+          ]
         },
         {
           "@type": "FAQPage",
           "mainEntity": [
             {
               "@type": "Question",
-              "name": "원판의 각 항목이 당첨될 확률은 공평한가요?",
+              "name": "원판의 각 항목이 당첨될 확률은 완벽하게 공평한가요?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "원판은 항목 개수에 따라 360도를 균등 분할하며 공정한 물리 감속 알고리즘으로 100% 동일한 확률을 보장합니다."
+                "text": "네, 원판은 등록된 항목의 개수(N)에 따라 360도를 정확히 N등분하여 각 섹터의 면적을 균등하게 배정하며, 매 회전마다 무작위 목표 각도로 Cubic Ease-Out 감속해 100% 동일한 당첨 기댓값을 보장합니다."
               }
             },
             {
               "@type": "Question",
-              "name": "입력한 룰렛 옵션이 저장되나요?",
+              "name": "내가 입력한 룰렛 항목들이 브라우저를 닫아도 유지되나요?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "네, 브라우저 로컬 스토리지에 자동 저장되어 다시 방문해도 이전 항목이 유지됩니다."
+                "text": "네, 사용자가 추가하거나 수정한 룰렛 옵션들은 브라우저 로컬 저장소(LocalStorage)에 자동 저장되어 재방문 시에도 그대로 유지되며 외부 서버로 전송되지 않습니다."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "회전 시간이나 효과음은 조용한 곳에서 끌 수 있나요?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "우측 하단의 회전 및 소리 옵션 카드에서 회전 시간을 2.0초부터 8.0초까지 0.5초 단위로 조절할 수 있고, 클릭 효과음 켜기 스위치를 끄면 사무실이나 도서관에서도 무음으로 사용할 수 있습니다."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "원판 항목을 일일이 치기 귀찮을 때 바로 쓸 수 있는 프리셋이 있나요?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "네, 추천 퀵 프리셋에서 오늘 점심·내기 벌칙·진실 게임 3가지 기본 세트를 원클릭으로 불러온 뒤 우리 모임에 맞게 일부만 수정해서 바로 돌릴 수 있습니다."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "스마트폰에서도 원판이 잘리지 않고 정상 작동하나요?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "네, HTML5 캔버스가 기기 화면 폭과 레티나 해상도(DPR)에 맞춰 자동 스케일링되어 모바일에서도 선명한 글자와 부드러운 회전 애니메이션을 제공합니다."
               }
             }
           ]

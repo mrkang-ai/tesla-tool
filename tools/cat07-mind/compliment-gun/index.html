@@ -60,6 +60,12 @@
     {
       "@type": "ListItem",
       "position": 2,
+      "name": "심리 & 멘탈 & 운명",
+      "item": "https://toolbox100.com/category/cat07-mind/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
       "name": "세상 모든 칭찬 머신건 & Confetti",
       "item": "https://toolbox100.com/tools/cat07-mind/compliment-gun/"
     }
@@ -69,19 +75,59 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "세상 모든 칭찬 머신건 & Confetti",
-  "description": "클릭할 때마다 폭풍 칭찬과 색종이 가루(Confetti)가 쏟아져 나오는 자존감 충전 머신건입니다.",
+  "@type": "SoftwareApplication",
+  "name": "세상 모든 칭찬 머신건 & Confetti - ToolBox",
+  "description": "클릭이나 스페이스바 연타마다 50개 색종이(Confetti) 폭죽과 Web Audio 삼각파 팝 사운드, 10종의 응원·극찬 메시지를 즉시 발사하는 자존감 충전 인터랙티브 도구",
   "url": "https://toolbox100.com/tools/cat07-mind/compliment-gun/",
-  "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "All",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Web Browser",
   "browserRequirements": "Requires JavaScript. Requires HTML5.",
   "offers": {
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "KRW"
   },
-  "featureList": "100% 무설치 웹 구동, 실시간 연산, 반응형 모바일 지원, 개인정보 서버 비저장"
+  "featureList": "클릭·스페이스바 연사 지원, canvas-confetti 색종이 50입자 연출, Web Audio 팝 효과음, 실시간 발사 탄환 카운터"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "키보드로 빠르게 칭찬을 연사할 수 있는 단축키가 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. PC에서는 스페이스바(Space)를 누르거나 길게 꾹 누르고 있으면 마우스 클릭 없이도 칭찬 문구와 색종이 폭죽이 연속 발사됩니다. 모바일에서는 중앙 분홍색 버튼을 연타하면 동일하게 작동합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "칭찬 버튼을 누를 때 나는 경쾌한 효과음은 어디서 재생되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "별도 MP3 파일을 내려받지 않고 브라우저 내장 Web Audio API의 삼각파(Triangle) 오실레이터가 440~640Hz에서 880Hz로 0.1초간 상승하는 팝 사운드를 매 발사마다 실시간 합성해 들려줍니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "긍정 확언(Self-Affirmation)과 칭찬 자극이 실제로 기분 전환에 도움이 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "긍정심리학 연구에 따르면 짧은 자기 확언과 시각·청각적 축하 자극(Confetti·상승 음계)을 결합하면 스트레스 직후의 자기 비판적 사고 고리를 끊고 즉각적인 정서 환기를 유도하는 데 보조적인 효과가 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "누적 발사된 칭찬 탄환 수는 페이지를 닫아도 저장되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 발사 횟수 카운터는 현재 세션 메모리에서만 증가하며 외부 서버나 계정에 기록되지 않습니다. 새로고침하면 0발부터 다시 시작합니다."
+      }
+    }
+  ]
 }
   </script>
   <!-- Favicon & Mobile PWA -->
@@ -117,7 +163,7 @@
         </p>
       </div>
 
-      <button id="fireBtn" class="px-8 py-4 bg-gradient-to-r from-rose-500 via-pink-500 to-red-500 hover:from-rose-600 hover:to-red-600 text-white font-extrabold rounded-2xl shadow-xl hover:shadow-2xl transition-all text-xl flex items-center gap-3 transform active:scale-95 cursor-pointer">
+      <button id="fireBtn" class="px-6 sm:px-8 py-4 bg-gradient-to-r from-rose-500 via-pink-500 to-red-500 hover:from-rose-600 hover:to-red-600 text-white font-extrabold rounded-2xl shadow-xl hover:shadow-2xl transition-all text-lg sm:text-xl flex items-center gap-3 transform active:scale-95 cursor-pointer">
         <i class="fa-solid fa-wand-magic-sparkles text-2xl"></i>
         <span data-lang-ko="칭찬 난사하기 (빵야!)" data-lang-en="Fire Compliment (Bang!)">칭찬 난사하기 (빵야!)</span>
       </button>
@@ -125,6 +171,87 @@
       <p class="text-sm text-slate-400 mt-4">스페이스바를 꾹 눌러도 연사가 가능합니다.</p>
     </div>
   </main>
+
+    <section class="container-guide mx-auto mt-10 mb-12 px-4 sm:px-6 py-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+      <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
+        <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/70 text-primary mb-2">긍정 확언 &amp; 자존감 리부트 토이</span>
+        <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">세상 모든 칭찬 머신건 작동 방식과 30초 멘탈 환기 루틴</h2>
+      </div>
+      <div class="space-y-5 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+        <p><strong>세상 모든 칭찬 머신건</strong>은 유독 지치거나 자신감이 떨어지는 순간, 클릭 한 번 또는 스페이스바 연타만으로 <strong>50발의 색종이(Confetti) 폭죽 + 상승 음계 팝 사운드 + 10종의 응원·극찬 문구</strong>를 쉴 새 없이 터뜨려 주는 즉효성 기분 전환 도구입니다.</p>
+        <ol class="list-decimal pl-5 space-y-2">
+          <li><strong>원클릭·스페이스바 연사:</strong> 중앙의 <strong>칭찬 난사하기(빵야!)</strong> 버튼을 누르거나 PC 키보드 스페이스바를 길게 눌러 버튼 반동 애니메이션과 폭죽을 연속 발사합니다.</li>
+          <li><strong>Web Audio 팝 사운드:</strong> 매 발사마다 기준 주파수(<code>440~640Hz</code>)가 무작위로 변하며 <code>880Hz</code>로 경쾌하게 튀어 올라 지루하지 않은 청각적 보상을 제공합니다.</li>
+          <li><strong>발사 카운터 기록:</strong> 상단 <code>발사된 칭찬 탄환</code> 카운터로 오늘 나에게 몇 발의 응원을 선물했는지 직관적으로 확인할 수 있습니다.</li>
+        </ol>
+      </div>
+
+      <div class="mt-6 space-y-4 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">작은 성공을 축하하는 습관이 번아웃을 막는 이유</h3>
+        <p>많은 직장인과 수험생이 큰 목표를 달성할 때만 스스로를 칭찬하고, 매일의 크고 작은 수고는 당연하게 넘깁니다. 인지심리학에서는 이러한 <strong>즉시 보상 결핍</strong>이 무기력과 번아웃을 앞당긴다고 봅니다.</p>
+        <ul class="list-disc pl-5 space-y-2">
+          <li><strong>업무 완료 의식(Micro-Celebration):</strong> 미루던 메일 한 통을 보냈거나 운동 20분을 끝냈을 때 3발만 연사하며 뇌에 "완료 = 즐거움" 신호를 각인시켜 보세요.</li>
+          <li><strong>자기 비판 중단 스위치:</strong> 실수 후 자책이 꼬리를 물 때 화면 가득 터지는 색종이와 과장된 극찬 문장이 긴장을 웃음으로 환기해 줍니다.</li>
+          <li><strong>동료·친구에게 링크 보내기:</strong> 발표·시험·면접을 앞둔 지인에게 페이지 링크를 건네며 "10발 쏘고 들어가라"고 응원해 보세요.</li>
+        </ul>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">자주 묻는 질문 (FAQ)</h3>
+        <div class="space-y-3">
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>키보드로 빠르게 칭찬을 연사할 수 있는 단축키가 있나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">네. PC에서는 스페이스바(Space)를 누르거나 길게 꾹 누르고 있으면 마우스 클릭 없이도 칭찬 문구와 색종이 폭죽이 연속 발사됩니다. 모바일에서는 중앙 분홍색 버튼을 연타하면 동일하게 작동합니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>칭찬 버튼을 누를 때 나는 경쾌한 효과음은 어디서 재생되나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">별도 MP3 파일을 내려받지 않고 브라우저 내장 Web Audio API의 삼각파(Triangle) 오실레이터가 440~640Hz에서 880Hz로 0.1초간 상승하는 팝 사운드를 매 발사마다 실시간 합성해 들려줍니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>긍정 확언(Self-Affirmation)과 칭찬 자극이 실제로 기분 전환에 도움이 되나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">긍정심리학 연구에 따르면 짧은 자기 확언과 시각·청각적 축하 자극(Confetti·상승 음계)을 결합하면 스트레스 직후의 자기 비판적 사고 고리를 끊고 즉각적인 정서 환기를 유도하는 데 보조적인 효과가 있습니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>누적 발사된 칭찬 탄환 수는 페이지를 닫아도 저장되나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">아니요. 발사 횟수 카운터는 현재 세션 메모리에서만 증가하며 외부 서버나 계정에 기록되지 않습니다. 새로고침하면 0발부터 다시 시작합니다.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">함께 쓰면 좋은 관련 도구</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <a href="/tools/cat07-mind/fortune-cookie/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">바삭한 디지털 포춘쿠키</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">바삭한 ASMR 효과음과 함께 오늘의 현실 조언과 행운 숫자 뽑기</p>
+          </a>
+          <a href="/tools/cat07-mind/screen-smasher/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">분노의 모니터 부수기 펀치</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">화가 날 땐 유리 파쇄 캔버스로 시원하게 스트레스 분출</p>
+          </a>
+          <a href="/tools/cat05-sns/hate-sanitizer/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">악플 정화 마법 필터</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">상처 주는 비난 문장을 츤데레 응원 메시지로 실시간 순화</p>
+          </a>
+          <a href="/tools/cat07-mind/zen-singing-bowl/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">432Hz 싱잉볼 &amp; 빗소리 백색소음 믹서</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">흥분을 가라앉히고 싶을 때 깊은 공명음과 자연 소리로 명상</p>
+          </a>
+        </div>
+      </div>
+    </section>
 
 <div id="footer-placeholder"></div>
   <script src="/language.js?v=320"></script>

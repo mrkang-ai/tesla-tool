@@ -4,8 +4,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const ctx = canvas.getContext('2d');
 
   function resize() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight - 120;
+    const parent = canvas.parentElement;
+    canvas.width = parent ? parent.clientWidth : Math.min(window.innerWidth, 880);
+    canvas.height = parent ? parent.clientHeight : 480;
   }
   window.addEventListener('resize', resize);
   resize();
@@ -54,6 +55,13 @@ document.addEventListener('DOMContentLoaded', () => {
   canvas.addEventListener('pointermove', (e) => {
     const rect = canvas.getBoundingClientRect();
     addParticles(e.clientX - rect.left, e.clientY - rect.top);
+  });
+
+  canvas.addEventListener('pointerdown', (e) => {
+    const rect = canvas.getBoundingClientRect();
+    for (let i = 0; i < 12; i++) {
+      particles.push(new Particle(e.clientX - rect.left, e.clientY - rect.top));
+    }
   });
 
   function loop() {

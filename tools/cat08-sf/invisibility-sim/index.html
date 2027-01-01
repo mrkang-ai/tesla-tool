@@ -58,11 +58,11 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
+  "@type": "SoftwareApplication",
   "name": "투명인간 시뮬레이터",
-  "description": "카메라 앞에 서 있어도 아무도 당신을 보지 못하는 허무주의 투명인간 시뮬레이터입니다.",
+  "description": "버튼 하나로 완전 광학 클로킹 모드를 켜고 끄며 투명 망토의 광학적 원리(메타물질·음의 굴절률)와 투명인간이 되었을 때의 물리적 역설을 유쾌하게 체험하는 SF 토이입니다.",
   "url": "https://toolbox100.com/tools/cat08-sf/invisibility-sim/",
-  "applicationCategory": "UtilitiesApplication",
+  "applicationCategory": "EntertainmentApplication",
   "operatingSystem": "All",
   "browserRequirements": "Requires JavaScript. Requires HTML5.",
   "offers": {
@@ -70,7 +70,47 @@
     "price": "0",
     "priceCurrency": "KRW"
   },
-  "featureList": "100% 무설치 웹 구동, 실시간 연산, 반응형 모바일 지원, 개인정보 서버 비저장"
+  "featureList": "원클릭 광학 클로킹 ON/OFF 전환, 실시간 투명도·블러 필드 전환, 메타물질 광학 해설"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "진짜 투명인간이 되면 앞을 볼 수 없다는 말이 사실인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "물리학적으로 맞습니다. 사람이 사물을 보려면 빛이 수정체를 거쳐 망막에 흡수·결상되어야 합니다. 몸이 완전히 투명해 빛을 100% 그대로 통과시키면 망막에 빛이 맺히지 않아 시력을 잃게 되는 '투명인간의 광학적 역설'이 발생합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "현실 과학에서 투명 망토를 만드는 가장 유력한 기술은 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "빛의 파장보다 작은 나노 구조로 빛을 물체 주위로 휘감아 통과시키는 '광학 메타물질(Metamaterial)'과, 반대편 배경을 카메라로 촬영해 앞면 디스플레이에 투사하는 '능동 광학 위장(Active Camouflage)'이 대표적입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "이 시뮬레이터를 켜면 실제로 웹캠이나 카메라 권한을 사용하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 카메라·마이크 권한을 일절 요청하지 않으며 오직 화면 속 광학 망토 시각 효과와 상태 메시지만 브라우저 안에서 전환됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "투명화 모드를 켜고 끌 때 어떤 변화가 생기나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "투명화 망토 켜기 버튼을 누르면 상태 표시등이 시안 네온으로 점등되고 중앙 클로킹 필드가 5% 불투명도·10px 광학 블러 상태로 전환되며, 현실 복귀 버튼을 누르면 즉시 원래 상태로 돌아옵니다."
+      }
+    }
+  ]
 }
   </script>
   <!-- Favicon & Mobile PWA -->
@@ -90,7 +130,7 @@
         <i class="fa-solid fa-ghost"></i>
         <span>완전 투명화 클로킹 시스템</span>
       </div>
-      <h1 class="text-3xl sm:text-4xl font-black mb-2 text-cyan-300">투명인간 시뮬레이터</h1>
+      <h1 class="text-3xl sm:text-4xl font-black mb-2 text-cyan-700 dark:text-cyan-300">투명인간 시뮬레이터</h1>
       <p class="text-slate-600 dark:text-slate-400 text-sm">투명화 망토를 두르고 세상의 모든 시선에서 벗어나 보세요.</p>
     </div>
 
@@ -108,6 +148,100 @@
       </button>
     </div>
   </main>
+
+  <section class="container-guide mx-auto mt-10 mb-12 px-4 sm:px-6 py-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm font-sans text-slate-800 dark:text-slate-100">
+    <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
+      <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/70 text-primary mb-2">광학 물리학 &amp; 메타물질 가이드</span>
+      <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">투명 망토의 과학: 빛을 휘는 메타물질과 투명인간의 역설</h2>
+    </div>
+
+    <div class="space-y-6 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+      <div>
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2">1. 시뮬레이터 사용법</h3>
+        <ol class="list-decimal pl-5 space-y-2">
+          <li><strong>클로킹 가동:</strong> 하단의 <code>투명화 망토 켜기</code> 버튼을 클릭하면 상단 상태 LED가 활성화되고 중앙 클로킹 필드가 광학 굴절(불투명도 5%·블러) 상태로 전환됩니다.</li>
+          <li><strong>현실 복귀:</strong> 회의나 출근길의 피로를 잠시 잊고 한숨 돌린 뒤 <code>투명화 해제</code> 버튼을 누르면 즉시 가시 상태로 복귀합니다.</li>
+        </ol>
+      </div>
+
+      <div>
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2">2. 현실 과학에서 연구 중인 3가지 투명화 기술</h3>
+        <p>소설과 영화 속 투명 망토는 현대 광학 연구에서도 실제로 탐구되는 주제입니다. 다만 가시광선 전체 파장을 왜곡 없이 우회시키는 일에는 물리적 제약이 따릅니다.</p>
+        <div class="overflow-x-auto mt-3">
+          <table class="w-full text-left text-sm border-collapse border border-slate-200 dark:border-slate-700">
+            <thead class="bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white">
+              <tr>
+                <th class="p-3 border border-slate-200 dark:border-slate-700">기술 방식</th>
+                <th class="p-3 border border-slate-200 dark:border-slate-700">작동 원리</th>
+                <th class="p-3 border border-slate-200 dark:border-slate-700">현재 한계</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+              <tr><td class="p-3 font-semibold">메타물질 클로킹</td><td class="p-3">음(-)의 굴절률 나노 구조로 빛을 물체 둘레로 우회</td><td class="p-3">특정 좁은 파장·각도에서만 구현 가능</td></tr>
+              <tr><td class="p-3 font-semibold">렌티큘러 광학 시트</td><td class="p-3">미세 원통 렌즈 배열로 정면 배경을 수평 확산</td><td class="p-3">배경 패턴이 균일할 때만 자연스러움</td></tr>
+              <tr><td class="p-3 font-semibold">능동 광학 위장</td><td class="p-3">후면 카메라 영상을 전면 OLED·재귀반사 천에 투사</td><td class="p-3">관찰자 시점이 여러 방향이면 시차 불일치</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">자주 묻는 질문 (FAQ)</h3>
+        <div class="space-y-3">
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>진짜 투명인간이 되면 앞을 볼 수 없다는 말이 사실인가요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">물리학적으로 맞습니다. 사람이 사물을 보려면 빛이 수정체를 거쳐 망막에 흡수·결상되어야 합니다. 몸이 완전히 투명해 빛을 100% 그대로 통과시키면 망막에 빛이 맺히지 않아 시력을 잃게 되는 '투명인간의 광학적 역설'이 발생합니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>현실 과학에서 투명 망토를 만드는 가장 유력한 기술은 무엇인가요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">빛의 파장보다 작은 나노 구조로 빛을 물체 주위로 휘감아 통과시키는 '광학 메타물질(Metamaterial)'과, 반대편 배경을 카메라로 촬영해 앞면 디스플레이에 투사하는 '능동 광학 위장(Active Camouflage)'이 대표적입니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>이 시뮬레이터를 켜면 실제로 웹캠이나 카메라 권한을 사용하나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">아니요. 카메라·마이크 권한을 일절 요청하지 않으며 오직 화면 속 광학 망토 시각 효과와 상태 메시지만 브라우저 안에서 전환됩니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>투명화 모드를 켜고 끌 때 어떤 변화가 생기나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">투명화 망토 켜기 버튼을 누르면 상태 표시등이 시안 네온으로 점등되고 중앙 클로킹 필드가 5% 불투명도·10px 광학 블러 상태로 전환되며, 현실 복귀 버튼을 누르면 즉시 원래 상태로 돌아옵니다.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">함께 쓰면 좋은 관련 도구</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+          <a href="/tools/cat08-sf/schrodinger-box/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">슈뢰딩거의 고양이 상자</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">관측하기 전까지 상태가 결정되지 않는 양자 중첩 실험</div>
+          </a>
+          <a href="/tools/cat10-toy/invisible-cow/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">보이지 않는 숨은 소 찾기</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">투명한 소를 소리 크기와 주기만으로 찾아내는 오디오 게임</div>
+          </a>
+          <a href="/tools/cat01-work/stealth-excel/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">가짜 엑셀 몰컴 뷰어</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">사무실에서 화면을 엑셀 시트로 위장하는 직장인 생존 도구</div>
+          </a>
+          <a href="/tools/cat08-sf/multiverse-id/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">평행세계 신분증 발급기</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">다른 차원 지구에서의 기상천외한 내 직업과 체질 확인</div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 
 <div id="footer-placeholder"></div>
   <script src="/language.js?v=320"></script>

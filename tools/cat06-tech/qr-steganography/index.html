@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta name="description" content="비밀번호를 입력해야만 본래의 비밀 텍스트가 해독되어 나타나는 암호 QR" data-lang-ko="비밀번호를 입력해야만 본래의 비밀 텍스트가 해독되어 나타나는 암호 QR" data-lang-en="Generates encrypted QR codes that reveal hidden text payloads only upon entering the correct PIN">
+  <meta name="description" content="전경·배경 색상을 자유롭게 조합해 오류 복원 등급 H(30%)의 커스텀 컬러 QR 코드를 즉시 생성하는 웹 도구" data-lang-ko="전경·배경 색상을 자유롭게 조합해 오류 복원 등급 H(30%)의 커스텀 컬러 QR 코드를 즉시 생성하는 웹 도구" data-lang-en="Generates high error-correction (Level H) custom-colored QR codes for URLs and text directly in your browser">
   <meta charset="UTF-8">
   <meta name="robots" content="noindex, follow">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -20,7 +20,7 @@
   <!-- OpenGraph & Social Media SEO -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="예술적 QR & 비밀 텍스트 은닉기 | ToolBox">
-  <meta property="og:description" content="비밀번호를 입력해야만 본래의 비밀 텍스트가 해독되어 나타나는 암호 QR" data-lang-ko="비밀번호를 입력해야만 본래의 비밀 텍스트가 해독되어 나타나는 암호 QR" data-lang-en="Generates encrypted QR codes that reveal hidden text payloads only upon entering the correct PIN">
+  <meta property="og:description" content="전경·배경 색상을 자유롭게 조합해 오류 복원 등급 H(30%)의 커스텀 컬러 QR 코드를 즉시 생성하는 웹 도구" data-lang-ko="전경·배경 색상을 자유롭게 조합해 오류 복원 등급 H(30%)의 커스텀 컬러 QR 코드를 즉시 생성하는 웹 도구" data-lang-en="Generates high error-correction (Level H) custom-colored QR codes for URLs and text directly in your browser">
   <meta property="og:url" content="https://toolbox100.com/tools/cat06-tech/qr-steganography/">
   <meta property="og:image" content="https://toolbox100.com/images/og/tools-cat06-tech-qr-steganography-v3.jpg">
   <meta property="og:image:width" content="1200">
@@ -32,7 +32,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="예술적 QR & 비밀 텍스트 은닉기 | ToolBox">
-  <meta name="twitter:description" content="커스텀 컬러 QR 코드 생성 및 이미지 픽셀 속에 비밀 암호 텍스트를 숨기는 스테가노그래피 툴">
+  <meta name="twitter:description" content="전경·배경 색상을 실시간으로 조합해 오류 복원력 30%(Level H) 커스텀 컬러 QR 코드를 생성">
   <meta name="twitter:image" content="https://toolbox100.com/images/og/tools-cat06-tech-qr-steganography-v3.jpg">
 
 
@@ -51,7 +51,13 @@
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "예술적 QR & 비밀 텍스트 은닉기 - ToolBox",
+      "name": "AI & 미래 테크 샌드박스",
+      "item": "https://toolbox100.com/category/cat06-tech/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "예술적 QR & 비밀 텍스트 은닉기",
       "item": "https://toolbox100.com/tools/cat06-tech/qr-steganography/"
     }
   ]
@@ -60,19 +66,59 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
+  "@type": "SoftwareApplication",
   "name": "예술적 QR & 비밀 텍스트 은닉기 - ToolBox",
-  "description": "커스텀 컬러 QR 코드 생성 및 이미지 픽셀 속에 비밀 암호 텍스트를 숨기는 스테가노그래피 툴",
+  "description": "URL이나 텍스트를 전경·배경 커스텀 컬러와 최고 오류 복원 등급(QRCode CorrectLevel H, 30% 복원)으로 실시간 렌더링하는 브라우저 QR 생성기",
   "url": "https://toolbox100.com/tools/cat06-tech/qr-steganography/",
   "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "All",
+  "operatingSystem": "Web Browser",
   "browserRequirements": "Requires JavaScript. Requires HTML5.",
   "offers": {
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "KRW"
   },
-  "featureList": "100% 무설치 웹 구동, 실시간 연산, 반응형 모바일 지원, 개인정보 서버 비저장"
+  "featureList": "커스텀 전경·배경 색상 실시간 QR 렌더링, 오류 정정 등급 H(30% 복원), URL·비밀 메모 인코딩, 무설치 브라우저 처리"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "컬러 QR 코드를 만들 때 스마트폰 인식이 잘 되게 하려면 색상을 어떻게 골라야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "배경색은 밝게, 전경(패턴) 색상은 어둡게 조합해 명도 대비(Contrast Ratio)를 최소 4.5:1 이상 확보해야 합니다. 배경이 전경보다 어두운 반전(Inverted) 색상이나 노랑·형광 연두 같은 저대비 조합은 구형 카메라 앱에서 스캔 실패율이 높아집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "이 도구가 사용하는 오류 복원 등급 H(CorrectLevel.H)는 무엇을 의미하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "QR 코드는 리드-솔로몬(Reed-Solomon) 오류 정정 부호를 사용하며 L(7%), M(15%), Q(25%), H(30%) 4단계가 있습니다. 본 도구는 최고 단계인 H 등급을 적용해 코드 면적의 최대 30%가 오염되거나 중앙에 작은 로고를 얹어도 정상 복원됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "생성한 QR 코드에 유효기간이나 스캔 횟수 제한이 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "없습니다. 중간 리다이렉트 서버를 거치는 동적 QR이 아니라 입력한 URL·텍스트 자체를 이미지 행렬에 직접 인코딩하는 정적(Static) QR 코드이므로, 연결된 링크가 살아 있는 한 영구적으로 스캔됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "QR 코드에 넣은 텍스트나 URL이 외부 서버에 저장되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. qrcode.js 라이브러리가 사용자 브라우저 캔버스에서 직접 QR 이미지를 그리므로 입력 데이터는 외부 서버로 전송되지 않습니다. 다만 QR 이미지 자체는 누구나 카메라로 해독할 수 있으므로 비밀번호·금융정보는 평문으로 넣지 마세요."
+      }
+    }
+  ]
 }
   </script>
   <!-- Favicon & Mobile PWA -->
@@ -90,12 +136,12 @@
   <main class="flex-grow container-tool py-8 sm:py-12">
     <div class="mb-6 border-b border-slate-200 dark:border-slate-700 pb-4 flex flex-wrap justify-between items-center gap-4">
       <div>
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 text-sky-400 text-sm font-semibold uppercase tracking-wider mb-2 border border-sky-500/20">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 text-sky-600 dark:text-sky-400 text-sm font-semibold uppercase tracking-wider mb-2 border border-sky-500/20">
           <i class="fa-solid fa-qrcode"></i> CAT-06 / No.56
         </div>
-        <h1 class="text-2xl sm:text-3xl font-bold" data-lang-ko=" 예술적 QR & 비밀 텍스트 은닉기" data-lang-en=" Artistic QR & Secret Steganography"><span class="mi" aria-hidden="true">crop_square</span> 예술적 QR & 비밀 텍스트 은닉기</h1>
-        <p class="text-slate-600 dark:text-slate-400 text-sm mt-1" data-lang-ko="커스텀 컬러 QR 코드 생성 및 이미지 픽셀 속에 비밀 암호 텍스트를 숨기는 스테가노그래피 툴" data-lang-en="Generate stylish custom QR codes and encode secret hidden messages into image pixels">
-          커스텀 컬러 QR 코드 생성 및 이미지 픽셀 속에 비밀 암호 텍스트를 숨기는 스테가노그래피 툴
+        <h1 class="text-2xl sm:text-3xl font-bold" data-lang-ko="예술적 QR &amp; 비밀 텍스트 은닉기" data-lang-en="Artistic QR &amp; Custom Color QR Studio"><span class="mi" aria-hidden="true">crop_square</span> 예술적 QR &amp; 비밀 텍스트 은닉기</h1>
+        <p class="text-slate-600 dark:text-slate-400 text-sm mt-1" data-lang-ko="전경·배경 색상을 자유롭게 조합해 오류 복원 등급 H(30%)의 커스텀 컬러 QR 코드를 즉시 생성" data-lang-en="Generate custom-colored Level-H error-correction QR codes for URLs and hidden text notes">
+          전경·배경 색상을 자유롭게 조합해 오류 복원 등급 H(30%)의 커스텀 컬러 QR 코드를 즉시 생성
         </p>
       </div>
     </div>
@@ -131,6 +177,87 @@
       </div>
     </div>
   </main>
+
+    <section class="container-guide mx-auto mt-10 mb-12 px-4 sm:px-6 py-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+      <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
+        <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/70 text-primary mb-2">ISO/IEC 18004 QR 코드 &amp; 오류 정정 가이드</span>
+        <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">커스텀 컬러 QR 코드 제작법과 스캔 인식률 100% 유지 원칙</h2>
+      </div>
+      <div class="space-y-5 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+        <p><strong>예술적 QR &amp; 비밀 텍스트 은닉기</strong>는 웹사이트 URL, 이벤트 안내 문구, 짧은 비밀 편지 텍스트를 브랜드 컬러에 맞춘 <code>200×200px</code> 커스텀 QR 코드로 즉시 렌더링해 주는 브라우저 도구입니다. 전경 색상과 배경 색상 컬러 피커를 움직이면 실시간으로 코드가 다시 그려지며, 최고 수준의 오류 정정 등급인 <strong>Level H(최대 30% 손상 복원)</strong>가 기본 적용됩니다.</p>
+        <ol class="list-decimal pl-5 space-y-2">
+          <li><strong>인코딩 콘텐츠 입력:</strong> 웹사이트 링크(<code>https://...</code>), 와이파이 접속 문자열, 또는 친구에게 건네는 비밀 텍스트 메모를 입력합니다. 문자열이 짧을수록 QR 모듈(점)이 굵고 단순해져 먼 거리에서도 빠르게 스캔됩니다.</li>
+          <li><strong>전경·배경 색상 조합:</strong> 명함·포스터의 브랜드 컬러를 선택하되, 인쇄·스캔 안정성이 중요하다면 밝은 배경(예: <code>#FFFFFF</code>, <code>#F8FAFC</code>) + 어두운 전경(예: <code>#0F172A</code>, <code>#0369A1</code>) 조합을 추천합니다.</li>
+          <li><strong>스캔 테스트 필수:</strong> 생성된 QR 코드를 내 스마트폰 기본 카메라(iOS/Android)로 직접 비춰 인식 속도와 연결 결과를 반드시 확인한 뒤 인쇄물이나 디지털 카드에 적용하세요.</li>
+        </ol>
+      </div>
+
+      <div class="mt-6 space-y-4 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">QR 코드 인쇄·배포 시 흔히 생기는 스캔 실패 원인 3가지</h3>
+        <p>디자인을 예쁘게 꾸민 컬러 QR이 현장에서 찍히지 않는 이유는 대부분 아래 3가지 물리·광학 조건을 놓쳤기 때문입니다.</p>
+        <ul class="list-disc pl-5 space-y-2">
+          <li><strong>여백(Quiet Zone) 침범:</strong> QR 코드 사방 바깥쪽에는 최소 모듈 4칸 너비의 깨끗한 단색 여백이 있어야 카메라가 모서리 위치 탐지 패턴(Finder Pattern)을 분리해 읽을 수 있습니다.</li>
+          <li><strong>저대비·색상 반전:</strong> 어두운 배경 위에 밝은 전경을 쓰면 일부 구형 스캐너와 저조도 실내 조명에서 인식이 지연되거나 실패할 수 있습니다.</li>
+          <li><strong>과도한 한글 텍스트 길이:</strong> UTF-8 한글은 1글자당 3바이트를 차지하므로 150자 이상의 긴 문장을 넣으면 점 밀도가 급격히 높아집니다. 긴 내용은 웹페이지 URL로 연결하는 편이 안전합니다.</li>
+        </ul>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">자주 묻는 질문 (FAQ)</h3>
+        <div class="space-y-3">
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>컬러 QR 코드를 만들 때 스마트폰 인식이 잘 되게 하려면 색상을 어떻게 골라야 하나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">배경색은 밝게, 전경(패턴) 색상은 어둡게 조합해 명도 대비(Contrast Ratio)를 최소 4.5:1 이상 확보해야 합니다. 배경이 전경보다 어두운 반전(Inverted) 색상이나 노랑·형광 연두 같은 저대비 조합은 구형 카메라 앱에서 스캔 실패율이 높아집니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>이 도구가 사용하는 오류 복원 등급 H(CorrectLevel.H)는 무엇을 의미하나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">QR 코드는 리드-솔로몬(Reed-Solomon) 오류 정정 부호를 사용하며 L(7%), M(15%), Q(25%), H(30%) 4단계가 있습니다. 본 도구는 최고 단계인 H 등급을 적용해 코드 면적의 최대 30%가 오염되거나 중앙에 작은 로고를 얹어도 정상 복원됩니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>생성한 QR 코드에 유효기간이나 스캔 횟수 제한이 있나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">없습니다. 중간 리다이렉트 서버를 거치는 동적 QR이 아니라 입력한 URL·텍스트 자체를 이미지 행렬에 직접 인코딩하는 정적(Static) QR 코드이므로, 연결된 링크가 살아 있는 한 영구적으로 스캔됩니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>QR 코드에 넣은 텍스트나 URL이 외부 서버에 저장되나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">아니요. qrcode.js 라이브러리가 사용자 브라우저 캔버스에서 직접 QR 이미지를 그리므로 입력 데이터는 외부 서버로 전송되지 않습니다. 다만 QR 이미지 자체는 누구나 카메라로 해독할 수 있으므로 비밀번호·금융정보는 평문으로 넣지 마세요.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">함께 쓰면 좋은 관련 도구</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <a href="/tools/cat09-life/barcode-qr-scanner/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">바코드 &amp; QR 스캐너</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">방금 만든 컬러 QR 코드가 정상 해독되는지 웹캠·이미지로 즉시 검증</p>
+          </a>
+          <a href="/tools/cat09-life/color-contrast/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">WCAG 색상 명도 대비 계산기</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">QR 전경색과 배경색의 명도 대비가 스캔 안전 기준(4.5:1+)인지 확인</p>
+          </a>
+          <a href="/tools/cat06-tech/quantum-password/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">양자컴퓨터 비밀번호 해킹 시간 측정기</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">와이파이·계정 비밀번호의 고전 vs 양자 컴퓨팅 해독 강도 비교</p>
+          </a>
+          <a href="/tools/cat06-tech/json-beautifier/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">인스턴트 JSON 뷰어 &amp; 포맷터</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">QR에 담을 구조화 JSON 페이로드의 구문과 압축 포맷 사전 점검</p>
+          </a>
+        </div>
+      </div>
+    </section>
 
   
 <div id="footer-placeholder"></div>

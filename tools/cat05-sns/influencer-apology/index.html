@@ -50,7 +50,13 @@
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "인플루언서 4K 사과문 공식 생성기 - ToolBox",
+      "name": "SNS & 인플루언서 랩",
+      "item": "https://toolbox100.com/category/cat05-sns/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "인플루언서 4K 사과문 공식 생성기",
       "item": "https://toolbox100.com/tools/cat05-sns/influencer-apology/"
     }
   ]
@@ -59,19 +65,19 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
+  "@type": "SoftwareApplication",
   "name": "인플루언서 4K 사과문 공식 생성기 - ToolBox",
-  "description": "검은 화면, 진지한 명조체, '수익 창출 중지 및 자숙' 등 법적 리스크를 회피하는 교과서적 사과문 빌더",
+  "description": "채널명과 논란 사안을 입력하면 검은 화면 명조체 5단 구성 사과문 템플릿을 실시간 생성하고 원클릭 복사할 수 있는 위기 커뮤니케이션 패러디 및 초안 빌더",
   "url": "https://toolbox100.com/tools/cat05-sns/influencer-apology/",
   "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "All",
+  "operatingSystem": "Web Browser",
   "browserRequirements": "Requires JavaScript. Requires HTML5.",
   "offers": {
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "KRW"
   },
-  "featureList": "100% 무설치 웹 구동, 실시간 연산, 반응형 모바일 지원, 개인정보 서버 비저장"
+  "featureList": "채널명·사안 실시간 반영, 4K 검은 화면 명조체 프리뷰, 클립보드 원클릭 복사, 위기 사과문 구조 가이드"
 }
   </script>
   <script type="application/ld+json">
@@ -81,31 +87,39 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Q1. '인플루언서 4K 공식 사과문 생성기'에 입력한 내용이 서버로 가나요?",
+      "name": "생성된 사과문을 실제 위기 대응 공지나 공식 입장문으로 그대로 써도 되나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A1. '인플루언서 4K 공식 사과문 생성기' 페이지에는 입력값을 모으는 기능이 없고 결과를 만드는 코드가 사용자 기기에서만 실행됩니다."
+        "text": "이 도구는 전형적인 인플루언서 사과문의 클리셰 구조를 풍자·참고용 초안으로 제공합니다. 실제 브랜드나 크리에이터의 위기 상황에서는 추상적인 반성 문구 대신 구체적인 사실관계, 피해 보상 범위, 재발 방지 대책과 이행 일정을 직접 작성해야 합니다."
       }
     },
     {
       "@type": "Question",
-      "name": "Q2. '인플루언서 4K 공식 사과문 생성기' 결과를 상업적으로 활용할 수 있나요?",
+      "name": "왜 인플루언서 사과문은 주로 검은 배경에 명조체와 '수익 창출 중지' 문구를 넣나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A2. '인플루언서 4K 공식 사과문 생성기'에서 나온 결과는 문서나 보고서에 붙여 쓰는 용도로 제한하지 않으므로 숫자의 근거가 필요하면 계산 조건도 함께 적어 두세요."
+        "text": "시각적 자극을 최소화해 엄숙함과 진정성을 강조하고, 사과 영상으로 광고 수익을 얻는다는 2차 논란을 선제 차단하기 위한 일종의 관행적 포맷으로 자리 잡았기 때문입니다."
       }
     },
     {
       "@type": "Question",
-      "name": "Q3. '인플루언서 4K 공식 사과문 생성기'에서 무엇을 확인할 수 있나요?",
+      "name": "실제 위기 커뮤니케이션에서 신뢰를 잃게 만드는 최악의 사과문 표현은 무엇인가요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A3. 프리셋을 하나 고른 뒤 필요한 값만 고치면 '인플루언서 4K 공식 사과문 생성기' 화면에서 결과가 즉시 갱신됩니다."
+        "text": "'오해가 있었다면 죄송합니다', '의도는 그렇지 않았지만 불편하셨다면 사과드립니다'처럼 책임을 피해자의 감정 탓으로 돌리는 조건부 사과(Non-apology)와 핵심 쟁점을 흐리는 변명이 가장 큰 역풍을 부릅니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "입력한 채널명과 사안 텍스트가 외부에 저장되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "전혀 저장되지 않습니다. 입력값은 현재 열려 있는 브라우저 메모리에서만 조합되어 화면에 표시되며, 페이지를 새로고침하거나 닫으면 즉시 사라집니다."
       }
     }
   ]
 }
-</script>
+  </script>
 
     <!-- Favicon & Mobile PWA -->
     <link rel="icon" href="/favicon.ico" sizes="any">
@@ -125,7 +139,7 @@
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-500/10 text-slate-600 dark:text-slate-400 text-sm font-semibold uppercase tracking-wider mb-2 border border-slate-500/20">
           <i class="fa-solid fa-person-praying"></i> CAT-05 / No.47
         </div>
-        <h1 class="text-2xl sm:text-3xl font-bold" data-lang-ko="‍ 인플루언서 4K 공식 사과문 생성기" data-lang-en="‍ Influencer 4K Official Apology Generator"><span class="mi" aria-hidden="true">self_improvement</span>‍<span class="mi" aria-hidden="true">male</span> 인플루언서 4K 공식 사과문 생성기</h1>
+        <h1 class="text-2xl sm:text-3xl font-bold" data-lang-ko="인플루언서 4K 공식 사과문 생성기" data-lang-en="Influencer 4K Official Apology Generator"><span class="mi" aria-hidden="true">self_improvement</span> 인플루언서 4K 공식 사과문 생성기</h1>
         <p class="text-slate-600 dark:text-slate-400 text-sm mt-1" data-lang-ko="검은 화면, 진지한 명조체, '수익 창출 중지 및 자숙' 등 법적 리스크를 회피하는 교과서적 사과문 빌더" data-lang-en="Generate classic black-screen textbook influencer apology statements with legal evasion phrasing">
           검은 화면, 진지한 명조체, '수익 창출 중지 및 자숙' 등 법적 리스크를 회피하는 교과서적 사과문 빌더
         </p>
@@ -138,14 +152,14 @@
     </div>
 
     <!-- 4K Black Screen Box -->
-    <div class="bg-black text-slate-700 dark:text-slate-300 rounded-2xl p-8 sm:p-12 border border-slate-200 dark:border-slate-800 shadow-2xl font-serif space-y-6 text-center">
-      <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-widest uppercase">
+    <div class="bg-black text-slate-200 rounded-2xl p-6 sm:p-12 border border-slate-800 shadow-2xl font-serif space-y-6 text-center">
+      <h2 class="text-xl sm:text-2xl font-black text-white tracking-widest uppercase">
         죄송합니다.
       </h2>
-      <div id="apologyBody" class="text-sm sm:text-sm leading-relaxed text-slate-600 dark:text-slate-400 max-w-2xl mx-auto space-y-4 text-left whitespace-pre-wrap">
+      <div id="apologyBody" class="text-sm leading-relaxed text-slate-300 max-w-2xl mx-auto space-y-4 text-left whitespace-pre-wrap">
 <!-- Dynamic apology text -->
       </div>
-      <div class="pt-6 border-t border-slate-900 text-sm text-slate-600 font-sans">
+      <div class="pt-6 border-t border-slate-800 text-sm text-slate-400 font-sans">
         * 본 영상(게시물)은 광고 및 수익 창출을 일체 하지 않습니다.
       </div>
     </div>
@@ -162,6 +176,88 @@
       </div>
     </div>
   </main>
+
+    <section class="container-guide mx-auto mt-10 mb-12 px-4 sm:px-6 py-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+      <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
+        <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/70 text-primary mb-2">위기 커뮤니케이션 &amp; PR 사과문 구조</span>
+        <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">인플루언서 4K 사과문 공식 분석과 진정성 있는 위기 대응 원칙</h2>
+      </div>
+      <div class="space-y-5 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+        <p><strong>인플루언서 4K 공식 사과문 생성기</strong>는 하단의 <strong>채널명/크리에이터 닉네임</strong>과 <strong>논란 발생 사안</strong> 두 항목만 입력하면 검은 배경·명조체·수익 창출 중지 고지까지 갖춘 전형적인 5단 사과문을 즉시 완성해 주는 도구입니다. 친구 사이의 유쾌한 장난 사과문(예: 약속 10분 지각, 단톡방 읽씹)이나 콘텐츠 패러디 소품으로 바로 복사해 쓸 수 있습니다.</p>
+        <ol class="list-decimal pl-5 space-y-2">
+          <li><strong>도입부(사죄 인사):</strong> 화자 신원을 밝히고 실망감을 안긴 대상(구독자·팬·이용자)에게 우선 고개를 숙입니다.</li>
+          <li><strong>사안 명시 및 책임 인정:</strong> 입력한 사안을 <code>[대괄호]</code>로 특정해 변명 없이 본인의 불찰임을 인정합니다.</li>
+          <li><strong>초기 대응 성찰:</strong> 미흡했던 대처와 비판을 겸허히 수용한다는 태도를 밝힙니다.</li>
+          <li><strong>후속 조치·자숙 선언:</strong> 피해자 직접 사과와 활동 중단·자숙 기간을 선언하고 배상으로 마무리합니다.</li>
+        </ol>
+      </div>
+
+      <div class="mt-6 space-y-4 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">클리셰 사과문을 넘어 진짜 신뢰를 회복하는 PR 체크리스트</h3>
+        <p>패러디 사과문이 웃음을 주는 이유는 실제 논란에서 천편일률적인 문장이 반복되기 때문입니다. 반대로 실제 기업·브랜드·크리에이터가 위기를 수습해야 한다면 정형화된 미사여구보다 아래 4가지 요소가 핵심입니다.</p>
+        <ul class="list-disc pl-5 space-y-2">
+          <li><strong>구체적 사실 인정:</strong> "불미스러운 일"처럼 모호하게 감추지 말고 무엇이 언제 잘못되었는지 정확히 적시하세요.</li>
+          <li><strong>조건부 사과 금지:</strong> "불편을 느끼셨다면 죄송합니다"가 아니라 "저의 잘못된 판단으로 피해를 드려 죄송합니다"로 주어를 명확히 쓰세요.</li>
+          <li><strong>검증 가능한 보상·재발 방지안:</strong> 환불 절차, 검수 프로세스 개편, 제3자 감사 등 실행 기한이 담긴 약속을 함께 공개하세요.</li>
+        </ul>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">자주 묻는 질문 (FAQ)</h3>
+        <div class="space-y-3">
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>생성된 사과문을 실제 위기 대응 공지나 공식 입장문으로 그대로 써도 되나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">이 도구는 전형적인 인플루언서 사과문의 클리셰 구조를 풍자·참고용 초안으로 제공합니다. 실제 브랜드나 크리에이터의 위기 상황에서는 추상적인 반성 문구 대신 구체적인 사실관계, 피해 보상 범위, 재발 방지 대책과 이행 일정을 직접 작성해야 합니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>왜 인플루언서 사과문은 주로 검은 배경에 명조체와 '수익 창출 중지' 문구를 넣나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">시각적 자극을 최소화해 엄숙함과 진정성을 강조하고, 사과 영상으로 광고 수익을 얻는다는 2차 논란을 선제 차단하기 위한 일종의 관행적 포맷으로 자리 잡았기 때문입니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>실제 위기 커뮤니케이션에서 신뢰를 잃게 만드는 최악의 사과문 표현은 무엇인가요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">'오해가 있었다면 죄송합니다', '의도는 그렇지 않았지만 불편하셨다면 사과드립니다'처럼 책임을 피해자의 감정 탓으로 돌리는 조건부 사과(Non-apology)와 핵심 쟁점을 흐리는 변명이 가장 큰 역풍을 부릅니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>입력한 채널명과 사안 텍스트가 외부에 저장되나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">전혀 저장되지 않습니다. 입력값은 현재 열려 있는 브라우저 메모리에서만 조합되어 화면에 표시되며, 페이지를 새로고침하거나 닫으면 즉시 사라집니다.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">함께 쓰면 좋은 관련 도구</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <a href="/tools/cat05-sns/viral-score/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">SNS 어그로 &amp; 논란 유발 지수 테스터</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">게시 전 논란·댓글 전쟁 유발 위험도를 미리 체크</p>
+          </a>
+          <a href="/tools/cat05-sns/hate-sanitizer/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">악플 정화 마법 필터</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">거친 비난 댓글을 유쾌한 츤데레 응원 문장으로 순화</p>
+          </a>
+          <a href="/tools/cat01-work/corporate-cushion/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">직장인 쿠션어 순화기</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">단호하거나 민감한 안내 문구를 정중한 공식 표현으로 다듬기</p>
+          </a>
+          <a href="/tools/cat02-public/press-release-gen/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">공식 보도자료 생성기</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">육하원칙 기반의 정식 공지·보도자료 초안 작성 도구</p>
+          </a>
+        </div>
+      </div>
+    </section>
 
   
 <div id="footer-placeholder"></div>

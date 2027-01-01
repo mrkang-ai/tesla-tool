@@ -58,11 +58,11 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
+  "@type": "SoftwareApplication",
   "name": "순간이동 좌표 오차 계산기",
-  "description": "10m 앞 공간으로 텔레포트할 때 지구 자전과 공전 오차로 땅바닥에 박히거나 우주로 튕겨 나갈 확률을 계산합니다.",
+  "description": "10m 옆 방부터 1km 동네 마트, 400km 부산, 12,000km 지구 반대편까지 순간이동할 때 지구 표면 곡률과 위도별 자전 관성 차이로 발생하는 착지 좌표 오차와 위험도를 시뮬레이션하는 SF 물리 계산기입니다.",
   "url": "https://toolbox100.com/tools/cat08-sf/teleport-drift/",
-  "applicationCategory": "UtilitiesApplication",
+  "applicationCategory": "EntertainmentApplication",
   "operatingSystem": "All",
   "browserRequirements": "Requires JavaScript. Requires HTML5.",
   "offers": {
@@ -70,7 +70,47 @@
     "price": "0",
     "priceCurrency": "KRW"
   },
-  "featureList": "100% 무설치 웹 구동, 실시간 연산, 반응형 모바일 지원, 개인정보 서버 비저장"
+  "featureList": "4단계 점프 거리 프리셋(10m·1km·400km·12,000km), 지구 곡률·자전 관성 오차 판정, 착지 안전 상태 리포트"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "왜 장거리 순간이동을 하면 땅에 박히거나 하늘로 튕겨 나갈 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "지구는 반지름 약 6,371km의 구체이기 때문에 직선 기준으로 1km만 이동해도 지구 표면은 약 7.8cm 아래로 휘어집니다. 게다가 위도마다 동쪽 자전 선속도가 달라 운동량을 보정하지 않으면 도착 지점 지면과 엄청난 상대 속도 충돌이 발생합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "서울에서 지구 반대편이나 적도로 순간이동하면 속도 차이는 얼마나 나나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "적도의 자전 속도는 약 1,674km/h, 서울(북위 37.5°)은 약 1,328km/h입니다. 적도로 운동량 보존 상태에서 텔레포트하면 시속 약 346km의 옆바람·충돌 에너지를 맞고, 지구 정반대편(경도 180° 차이)으로 가면 자전 방향 자체가 반대여서 시속 2,600km 이상의 상대 속도 차가 생깁니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "10m 앞 옆 방처럼 짧은 거리 순간이동은 비교적 안전한가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "지구 곡률 낙차와 자전 각속도 차이는 10m 거리에서 0.01mm 미만으로 무시할 수 있습니다. 다만 물리적으로 가장 위험한 변수는 도착 지점의 벽·가구·공기 분자와 몸이 겹치는 '물질 중첩(Telefrag)' 문제입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "현대 물리학의 '양자 텔레포테이션'은 사람도 순간이동시킬 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아닙니다. 양자 텔레포테이션은 물리적 입자 자체를 공간 이동시키는 것이 아니라, 양자 얽힘과 고전 통신을 이용해 한 입자의 양자 상태(정보)를 원격 입자에 복제·전송하는 기술입니다."
+      }
+    }
+  ]
 }
   </script>
   <!-- Favicon & Mobile PWA -->
@@ -90,7 +130,7 @@
         <i class="fa-solid fa-atom"></i>
         <span>QUANTUM TELEPORTATION SAFETY</span>
       </div>
-      <h1 class="text-3xl sm:text-4xl font-black mb-2 text-cyan-300">순간이동 좌표 오차 계산기</h1>
+      <h1 class="text-3xl sm:text-4xl font-black mb-2 text-cyan-700 dark:text-cyan-300">순간이동 좌표 오차 계산기</h1>
       <p class="text-slate-600 dark:text-slate-400 text-sm">텔레포트 시 지구 자전 관성과 고도 곡률 오차로 벽에 박힐 확률 시뮬레이션</p>
     </div>
 
@@ -115,12 +155,107 @@
     <!-- Result -->
     <div class="bg-white dark:bg-slate-900 border-2 border-cyan-500/50 rounded-2xl p-6 text-center shadow-xl">
       <div class="text-sm text-cyan-700 dark:text-cyan-400 font-bold uppercase tracking-wider">LANDING SAFETY STATUS</div>
-      <div id="landingStatus" class="text-2xl font-black text-rose-400 my-2"><span class="mi" aria-hidden="true">warning</span> 벽에 50cm 파묻힘 (위험)</div>
+      <div id="landingStatus" class="text-2xl font-black text-rose-600 dark:text-rose-400 my-2"><span class="mi" aria-hidden="true">warning</span> 벽에 50cm 파묻힘 (위험)</div>
       <p id="driftDetail" class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed max-w-lg mx-auto">
         지구 표면의 곡률과 각속도 차이로 인해 도착 지점의 지면과 1.2도의 각도 오차가 발생합니다.
       </p>
     </div>
   </main>
+
+  <section class="container-guide mx-auto mt-10 mb-12 px-4 sm:px-6 py-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm font-sans text-slate-800 dark:text-slate-100">
+    <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
+      <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/70 text-primary mb-2">SF 초능력 물리학 &amp; 지구 곡률 해설</span>
+      <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">순간이동 초능력이 실제로 위험한 3가지 물리 법칙</h2>
+    </div>
+
+    <div class="space-y-6 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+      <div>
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2">1. 시뮬레이터 사용법</h3>
+        <ol class="list-decimal pl-5 space-y-2">
+          <li><strong>점프 거리 선택:</strong> 드롭다운에서 <code>10m 앞(옆 방)</code>, <code>1km 앞(옆 동네 마트)</code>, <code>400km(서울→부산)</code>, <code>12,000km(지구 반대편 뉴욕)</code> 중 목표 거리를 선택합니다.</li>
+          <li><strong>착지 안전도 확인:</strong> <code>좌표 오차 및 생존율 시뮬레이션</code> 버튼을 누르면 거리 구간별 안전 착지 여부(안전·경미한 찰과상·대참사)와 원인 분석이 표시됩니다.</li>
+        </ol>
+      </div>
+
+      <div>
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2">2. 거리별 지구 곡률 낙차(Drop)와 운동량 보정 문제</h3>
+        <p>지구의 평균 반지름 <code>R ≈ 6,371 km</code>를 기준으로 직선 접평면과 구면 사이의 고도 차이(곡률 낙차)는 근사적으로 <code>h ≈ d² / (2R)</code>입니다. 또한 도착지의 해발 고도, 위도별 자전 선속도, 공기가 차지하던 공간의 기압 차이까지 모두 보정하지 않으면 대참사가 벌어집니다.</p>
+        <div class="overflow-x-auto mt-3">
+          <table class="w-full text-left text-sm border-collapse border border-slate-200 dark:border-slate-700">
+            <thead class="bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white">
+              <tr>
+                <th class="p-3 border border-slate-200 dark:border-slate-700">이동 거리</th>
+                <th class="p-3 border border-slate-200 dark:border-slate-700">직선 대비 지구 곡률 낙차</th>
+                <th class="p-3 border border-slate-200 dark:border-slate-700">주요 물리 위험</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+              <tr><td class="p-3 font-semibold">10 m (옆 방)</td><td class="p-3 font-mono">약 0.000008 m</td><td class="p-3">곡률 무시 가능, 가구·벽 충돌만 회피 필요</td></tr>
+              <tr><td class="p-3 font-semibold">1 km (동네 마트)</td><td class="p-3 font-mono">약 7.8 cm</td><td class="p-3">지형 고도차·곡률로 허공 착지 또는 발목 매몰</td></tr>
+              <tr><td class="p-3 font-semibold">400 km (서울↔부산)</td><td class="p-3 font-mono">약 12.5 km</td><td class="p-3">성층권 높이 사출 또는 위도 자전 속도차 충돌</td></tr>
+              <tr><td class="p-3 font-semibold">12,000 km (지구 반대편)</td><td class="p-3 font-mono">지각 관통급 편차</td><td class="p-3">자전 방향 반전으로 시속 1,600km+ 지면 충격</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">자주 묻는 질문 (FAQ)</h3>
+        <div class="space-y-3">
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>왜 장거리 순간이동을 하면 땅에 박히거나 하늘로 튕겨 나갈 수 있나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">지구는 반지름 약 6,371km의 구체이기 때문에 직선 기준으로 1km만 이동해도 지구 표면은 약 7.8cm 아래로 휘어집니다. 게다가 위도마다 동쪽 자전 선속도가 달라 운동량을 보정하지 않으면 도착 지점 지면과 엄청난 상대 속도 충돌이 발생합니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>서울에서 지구 반대편이나 적도로 순간이동하면 속도 차이는 얼마나 나나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">적도의 자전 속도는 약 1,674km/h, 서울(북위 37.5°)은 약 1,328km/h입니다. 적도로 운동량 보존 상태에서 텔레포트하면 시속 약 346km의 옆바람·충돌 에너지를 맞고, 지구 정반대편(경도 180° 차이)으로 가면 자전 방향 자체가 반대여서 시속 2,600km 이상의 상대 속도 차가 생깁니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>10m 앞 옆 방처럼 짧은 거리 순간이동은 비교적 안전한가요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">지구 곡률 낙차와 자전 각속도 차이는 10m 거리에서 0.01mm 미만으로 무시할 수 있습니다. 다만 물리적으로 가장 위험한 변수는 도착 지점의 벽·가구·공기 분자와 몸이 겹치는 '물질 중첩(Telefrag)' 문제입니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>현대 물리학의 '양자 텔레포테이션'은 사람도 순간이동시킬 수 있나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">아닙니다. 양자 텔레포테이션은 물리적 입자 자체를 공간 이동시키는 것이 아니라, 양자 얽힘과 고전 통신을 이용해 한 입자의 양자 상태(정보)를 원격 입자에 복제·전송하는 기술입니다.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">함께 쓰면 좋은 관련 도구</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+          <a href="/tools/cat08-sf/horizon-anchor/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">지평좌표계 고정기</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">지구 자전·공전 속도를 초 단위로 체감하는 궤도 앵커</div>
+          </a>
+          <a href="/tools/cat08-sf/time-machine-ticket/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">타임머신 탑승권 발권기</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">공간이 아닌 시간축으로 점프하는 시공간 탑승권 발급</div>
+          </a>
+          <a href="/tools/cat08-sf/apocalypse-calc/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">아포칼립스 생존 계산기</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">좀비·AI·EMP 재난 시 내 체력과 식량으로 버티는 생존 일수</div>
+          </a>
+          <a href="/tools/cat09-life/global-timezone/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">글로벌 시차 &amp; 회의 플래너</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">서울·샌프란시스코·런던 실시간 시차와 골든타임 비교</div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 
 <div id="footer-placeholder"></div>
   <script src="/language.js?v=320"></script>

@@ -59,6 +59,12 @@
     {
       "@type": "ListItem",
       "position": 2,
+      "name": "심리 & 멘탈 & 운명",
+      "item": "https://toolbox100.com/category/cat07-mind/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
       "name": "바삭한 디지털 포춘쿠키 & 현실 조언기",
       "item": "https://toolbox100.com/tools/cat07-mind/fortune-cookie/"
     }
@@ -68,19 +74,59 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "바삭한 디지털 포춘쿠키 & 현실 조언기",
-  "description": "포춘쿠키를 쪼개면 바삭 소리와 함께 위트 있고 뼈 때리는 현실 조언이 출력됩니다.",
+  "@type": "SoftwareApplication",
+  "name": "바삭한 디지털 포춘쿠키 & 현실 조언기 - ToolBox",
+  "description": "골든 포춘쿠키를 터치하면 하이패스 필터 기반 바삭한 크랙 ASMR 효과음과 함께 10종의 현실 조언 문구, 중복 없는 1~45 행운의 숫자 6개, 7종의 행운 컬러를 즉시 뽑아주는 디지털 포춘쿠키",
   "url": "https://toolbox100.com/tools/cat07-mind/fortune-cookie/",
-  "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "All",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Web Browser",
   "browserRequirements": "Requires JavaScript. Requires HTML5.",
   "offers": {
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "KRW"
   },
-  "featureList": "100% 무설치 웹 구동, 실시간 연산, 반응형 모바일 지원, 개인정보 서버 비저장"
+  "featureList": "Web Audio 바삭 크랙 사운드 합성, 10종 현실 조언 랜덤 뽑기, 1~45 중복 없는 행운 숫자 6개 정렬 출력, 7종 행운 컬러 추천"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "포춘쿠키에서 나오는 행운의 숫자 6개는 로또 6/45 범위와 똑같나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 1부터 45까지의 정수 중 중복 없이 무작위 6개를 추출해 오름차순으로 정렬해 보여줍니다. 재미 삼아 오늘의 행운 번호나 로또 참고 조합으로 활용하실 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "하루에 한 번만 쪼갤 수 있나요, 아니면 여러 번 뽑을 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "제한 없이 원하는 만큼 뽑을 수 있습니다. 쿠키가 열린 뒤 하단에 나타나는 '다른 쿠키 쪼개기' 버튼을 누르면 새 쿠키가 다시 준비되며 다른 현실 조언과 행운 숫자·색상이 무작위로 등장합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "포춘쿠키는 실제로 어느 나라에서 유래한 과자인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "중식당 디저트로 널리 알려져 있지만, 역사학 연구에 따르면 19세기 말 일본 교토 신사 근처의 과자 '츠지우라 센베이'가 미국 캘리포니아로 건너간 뒤 20세기 초 샌프란시스코·로스앤젤레스 중식당을 통해 전 세계로 퍼진 것이 유력한 기원입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "왜 포춘쿠키 같은 짧은 운세 문구가 묘하게 내 이야기처럼 느껴지나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "심리학의 '바넘 효과(Barnum Effect)' 때문입니다. 사람은 누구나 겪는 보편적인 고민(미룬 답장, 시작의 어려움, 타인의 시선)을 자신의 현재 상황과 연결해 의미를 부여하는 경향이 있어, 짧은 한 줄 조언이 의외의 행동 계기가 되곤 합니다."
+      }
+    }
+  ]
 }
   </script>
   <!-- Favicon & Mobile PWA -->
@@ -122,7 +168,7 @@
           <i class="fa-solid fa-sparkles"></i> <span>TODAY'S FORTUNE</span> <i class="fa-solid fa-sparkles"></i>
         </div>
         <p id="fortuneText" class="text-lg md:text-xl font-black text-slate-800 dark:text-amber-100 leading-relaxed my-3"></p>
-        <div class="border-t border-amber-200 dark:border-amber-800/60 pt-3 mt-4 flex items-center justify-around text-sm font-semibold text-amber-800 dark:text-amber-300">
+        <div class="border-t border-amber-200 dark:border-amber-800/60 pt-3 mt-4 flex flex-wrap items-center justify-around gap-2 text-sm font-semibold text-amber-800 dark:text-amber-300">
           <div><i class="fa-solid fa-clover mr-1"></i> <span data-lang-ko="행운의 숫자" data-lang-en="Lucky Numbers">행운의 숫자</span>: <span id="luckyNums" class="font-mono text-rose-600 dark:text-rose-400"></span></div>
           <div><i class="fa-solid fa-palette mr-1"></i> <span data-lang-ko="행운의 색" data-lang-en="Lucky Color">행운의 색</span>: <span id="luckyColor"></span></div>
         </div>
@@ -133,6 +179,87 @@
       </button>
     </div>
   </main>
+
+    <section class="container-guide mx-auto mt-10 mb-12 px-4 sm:px-6 py-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+      <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
+        <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/70 text-primary mb-2">데일리 현실 운세 &amp; 행운 번호 뽑기</span>
+        <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">디지털 포춘쿠키 작동 원리와 바넘 효과로 보는 하루 의식</h2>
+      </div>
+      <div class="space-y-5 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+        <p><strong>바삭한 디지털 포춘쿠키 &amp; 현실 조언기</strong>는 중앙의 골든 포춘쿠키 이미지를 톡 누르는 순간 바삭한 파쇄 효과음과 함께 종이 쪽지가 펼쳐지며 <strong>오늘의 현실 조언 1줄, 중복 없는 1~45 행운의 숫자 6개, 행운의 색 1종</strong>을 즉시 뽑아주는 데일리 멘탈 리프레시 도구입니다.</p>
+        <ol class="list-decimal pl-5 space-y-2">
+          <li><strong>Web Audio 바삭 ASMR 효과음:</strong> 클릭 시 <code>1,200Hz</code> 하이패스 필터를 통과시킨 화이트 노이즈 버스트(0.15초)가 실제 과자가 부러지는 듯한 경쾌한 소리를 만들어 냅니다.</li>
+          <li><strong>팩트폭행 현실 조언 10종:</strong> 추상적인 점괘 대신 "지금 보내지 않은 카톡 10초 만에 보내기", "책상 앞에 엉덩이 붙이기"처럼 당장 실행 가능한 10가지 현실 조언을 무작위로 제시합니다.</li>
+          <li><strong>행운의 숫자(6/45) &amp; 컬러 7종:</strong> 중복 없이 뽑아 오름차순 정렬한 6개 숫자와 7가지 행운 컬러(민트 그린, 로얄 블루, 따스한 앰버 등)를 매일의 작은 즐거움으로 활용할 수 있습니다.</li>
+        </ol>
+      </div>
+
+      <div class="mt-6 space-y-4 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">아침 10초 포춘쿠키를 '행동 트리거'로 활용하는 팁</h3>
+        <p>운세를 맹신하기보다 하루를 시작하는 <strong>마이크로 루틴(Micro-Ritual)</strong>으로 삼으면 의외로 실행력이 높아집니다.</p>
+        <ul class="list-disc pl-5 space-y-2">
+          <li><strong>미룬 일 1가지 매칭:</strong> 쿠키에서 뽑힌 문장을 보며 "오늘 딱 하나만 치워야 할 미룬 일"을 떠올리고 바로 5분 타이머로 착수해 보세요.</li>
+          <li><strong>팀 모닝 아이스브레이킹:</strong> 주간 회의 시작 전 팀원들과 각자 포춘쿠키를 쪼개 나온 한 줄을 공유하면 딱딱한 회의 분위기가 순식간에 부드러워집니다.</li>
+          <li><strong>행운의 색 소품 매칭:</strong> 추천된 행운의 색을 텀블러, 노트, 메신저 테마처럼 가벼운 일상 디테일에 맞춰 보는 재미도 쏠쏠합니다.</li>
+        </ul>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">자주 묻는 질문 (FAQ)</h3>
+        <div class="space-y-3">
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>포춘쿠키에서 나오는 행운의 숫자 6개는 로또 6/45 범위와 똑같나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">네. 1부터 45까지의 정수 중 중복 없이 무작위 6개를 추출해 오름차순으로 정렬해 보여줍니다. 재미 삼아 오늘의 행운 번호나 로또 참고 조합으로 활용하실 수 있습니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>하루에 한 번만 쪼갤 수 있나요, 아니면 여러 번 뽑을 수 있나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">제한 없이 원하는 만큼 뽑을 수 있습니다. 쿠키가 열린 뒤 하단에 나타나는 '다른 쿠키 쪼개기' 버튼을 누르면 새 쿠키가 다시 준비되며 다른 현실 조언과 행운 숫자·색상이 무작위로 등장합니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>포춘쿠키는 실제로 어느 나라에서 유래한 과자인가요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">중식당 디저트로 널리 알려져 있지만, 역사학 연구에 따르면 19세기 말 일본 교토 신사 근처의 과자 '츠지우라 센베이'가 미국 캘리포니아로 건너간 뒤 20세기 초 샌프란시스코·로스앤젤레스 중식당을 통해 전 세계로 퍼진 것이 유력한 기원입니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>왜 포춘쿠키 같은 짧은 운세 문구가 묘하게 내 이야기처럼 느껴지나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">심리학의 '바넘 효과(Barnum Effect)' 때문입니다. 사람은 누구나 겪는 보편적인 고민(미룬 답장, 시작의 어려움, 타인의 시선)을 자신의 현재 상황과 연결해 의미를 부여하는 경향이 있어, 짧은 한 줄 조언이 의외의 행동 계기가 되곤 합니다.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">함께 쓰면 좋은 관련 도구</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <a href="/tools/classic/lotto/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">로또 6/45 스마트 번호 추첨기</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">포춘쿠키 행운 숫자에 이어 다중 조합 로또 번호 생성</p>
+          </a>
+          <a href="/tools/cat07-mind/lotto-planner/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">가상 로또 1등 20억 분배 플래너</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">세후 실수령 14.1억 원으로 내 집·효도·투자 행복회로 설계</p>
+          </a>
+          <a href="/tools/cat07-mind/indecision-terminator/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">결정장애 종결자: 3초 동전 던지기</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">두 선택지 사이에서 망설일 때 동전을 던져 진짜 진심 확인</p>
+          </a>
+          <a href="/tools/cat07-mind/compliment-gun/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">세상 모든 칭찬 머신건</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">현실 조언 대신 따뜻한 칭찬 폭격이 필요할 때 바로 충전</p>
+          </a>
+        </div>
+      </div>
+    </section>
 
 <div id="footer-placeholder"></div>
   <script src="/language.js?v=320"></script>

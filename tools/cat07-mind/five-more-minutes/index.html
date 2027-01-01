@@ -49,6 +49,12 @@
     {
       "@type": "ListItem",
       "position": 2,
+      "name": "심리 & 멘탈 & 운명",
+      "item": "https://toolbox100.com/category/cat07-mind/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
       "name": "침대 속 5분 더 자기 양심 계산기",
       "item": "https://toolbox100.com/tools/cat07-mind/five-more-minutes/"
     }
@@ -58,19 +64,19 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "침대 속 5분 더 자기 양심 계산기",
-  "description": "알람을 끄고 침대에서 5분, 10분 더 잘 때 발생하는 지각 확률과 택시비 지출액을 시뮬레이션합니다.",
+  "@type": "SoftwareApplication",
+  "name": "침대 속 5분 더 자기 양심 계산기 - ToolBox",
+  "description": "알람 후 침대에서 더 잔 시간(0~60분), 정상 통근 시간(30/50/80분), 이동 수단(택시 vs 대중교통)을 조합해 지각 확률(%), 예상 택시비, 4단계 아침 생존 전략을 즉시 계산하는 모닝 시뮬레이터",
   "url": "https://toolbox100.com/tools/cat07-mind/five-more-minutes/",
-  "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "All",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Web Browser",
   "browserRequirements": "Requires JavaScript. Requires HTML5.",
   "offers": {
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "KRW"
   },
-  "featureList": "100% 무설치 웹 구동, 실시간 연산, 반응형 모바일 지원, 개인정보 서버 비저장"
+  "featureList": "5분 단위 스누즈 슬라이더(0~60분), 통근 거리·교통수단 조합 시뮬레이션, 지각 확률 및 예상 택시비 실시간 계산, 4단계 행동 강령"
 }
   </script>
   <script type="application/ld+json">
@@ -80,31 +86,39 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Q1. '침대 속 5분 더 자기 양심 계산기' 화면에서 어떤 결과를 얻나요?",
+      "name": "지각 확률(%)과 예상 택시비는 어떤 수식으로 계산되나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A1. 프리셋을 하나 고른 뒤 필요한 값만 고치면 '침대 속 5분 더 자기 양심 계산기' 화면에서 결과가 즉시 갱신됩니다."
+        "text": "지각 확률은 기본 (스누즈 분 ÷ 45) × 100으로 계산되며, 통근 시간이 80분 이상 장거리면 +15%p가 가산됩니다(최대 100%). 택시비는 카카오택시 선택 시 기본 8,000원 + 스누즈 분당 700원 + 거리 할증(장거리 12,000원, 일반 4,000원)으로 추산됩니다."
       }
     },
     {
       "@type": "Question",
-      "name": "Q2. '침대 속 5분 더 자기 양심 계산기' 결과를 다른 사람에게 보내도 되나요?",
+      "name": "왜 알람을 5분씩 여러 번 미루면(스누즈) 오히려 더 피곤한가요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A2. 결과를 공유하는 것은 자유이고 '알람 끄고 침대에서 비빈 시간대별 지각 확률과 출혈 택시비 시뮬레이션'처럼 기준이 있는 계산이라면 조건을 함께 적어 두는 편이 좋습니다."
+        "text": "수면학에서는 이를 '수면 관성(Sleep Inertia)'이라고 부릅니다. 5~10분 간격으로 알람을 끄고 다시 잠들면 뇌가 얕은 수면 주기에 새로 진입했다가 강제로 깨어나기를 반복해, 한 번에 일어난 것보다 훨씬 극심한 몽롱함과 피로를 유발합니다."
       }
     },
     {
       "@type": "Question",
-      "name": "Q3. '침대 속 5분 더 자기 양심 계산기' 계산 기록이 외부로 전송되나요?",
+      "name": "4단계 생존 전략은 스누즈 몇 분 기준으로 바뀌나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A3. '침대 속 5분 더 자기 양심 계산기' 화면에서 넣은 값은 서버로 전송되지 않고 계산은 브라우저 안에서만 돌다가 창을 닫으면 함께 사라집니다."
+        "text": "0~5분은 '평화로운 아침', 10~20분은 '물세수 3초컷', 25~35분은 '전력질주 모드', 40분 이상은 '비상사태(영혼 가출)' 단계로 전환되며 각 상황에 맞는 비상 행동 강령이 표시됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "아침 스누즈 유혹과 출근 택시비 지출을 줄이는 가장 현실적인 방법은 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "알람을 5분 간격으로 6개 맞추지 말고 실제 기상 한계 시각에 딱 1~2개만 설정한 뒤, 스마트폰을 침대에서 일어나 두 걸음 이상 걸어가야 끄는 위치에 두는 것이 수면 관성과 지각 택시비를 동시에 줄이는 가장 검증된 방법입니다."
       }
     }
   ]
 }
-</script>
+  </script>
 
     <!-- Favicon & Mobile PWA -->
     <link rel="icon" href="/favicon.ico" sizes="any">
@@ -134,12 +148,12 @@
             <i class="fa-regular fa-clock mr-1 text-indigo-500"></i> <span data-lang-ko="알람 끈 후 침대에서 비빈 시간 (분)" data-lang-en="Extra Minutes in Bed">알람 끈 후 침대에서 비빈 시간 (분)</span>: <span id="snoozeDisplay" class="text-indigo-600 font-extrabold text-lg">15분</span>
           </label>
           <input type="range" id="snoozeMinutes" min="0" max="60" step="5" value="15" class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-indigo-600">
-          <div class="flex justify-between text-sm text-slate-400 mt-1">
-            <span>칼기상 (0분)</span>
+          <div class="flex justify-between gap-1 text-xs text-slate-500 dark:text-slate-400 mt-1">
+            <span><span class="hidden sm:inline">칼기상 </span>0분</span>
             <span>15분</span>
             <span>30분</span>
             <span>45분</span>
-            <span>지각 확정 (60분)</span>
+            <span><span class="hidden sm:inline">지각 </span>60분</span>
           </div>
         </div>
 
@@ -194,6 +208,95 @@
       </div>
     </div>
   </main>
+
+    <section class="container-guide mx-auto mt-10 mb-12 px-4 sm:px-6 py-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+      <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
+        <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/70 text-primary mb-2">스누즈 기회비용 &amp; 수면 관성 분석</span>
+        <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">아침 5분 더 자기의 숨은 대가(택시비·지각 확률)와 칼기상 전략</h2>
+      </div>
+      <div class="space-y-5 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+        <p><strong>침대 속 5분 더 자기 양심 계산기</strong>는 알람을 끄고 침대에서 버틴 시간(<code>0~60분</code>, 5분 단위 슬라이더), 평소 통근 소요시간(<code>30분 / 50분 / 80분+</code>), 비상 이동 수단(<code>카카오택시 / 대중교통</code>)을 조합해 내가 치르게 될 <strong>지각 확률, 예상 택시비, 4단계 생존 모드</strong>를 실시간 숫자로 보여줍니다.</p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm border-collapse border border-slate-200 dark:border-slate-700">
+            <thead class="bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white">
+              <tr><th class="p-3 border border-slate-200 dark:border-slate-700">스누즈 시간</th><th class="p-3 border border-slate-200 dark:border-slate-700">지각 확률 (50분 통근)</th><th class="p-3 border border-slate-200 dark:border-slate-700">추정 택시비</th><th class="p-3 border border-slate-200 dark:border-slate-700">생존 단계</th></tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+              <tr><td class="p-3 font-mono font-bold">0~5분</td><td class="p-3 font-mono">0~11%</td><td class="p-3 font-mono">0~15,500원</td><td class="p-3">평화로운 아침 (커피 여유)</td></tr>
+              <tr><td class="p-3 font-mono font-bold">10~20분</td><td class="p-3 font-mono">22~44%</td><td class="p-3 font-mono">19,000~26,000원</td><td class="p-3">물세수 3초컷 (샤워 단축)</td></tr>
+              <tr><td class="p-3 font-mono font-bold">25~35분</td><td class="p-3 font-mono">56~78%</td><td class="p-3 font-mono">29,500~36,500원</td><td class="p-3">전력질주 모드 (아침 생략)</td></tr>
+              <tr><td class="p-3 font-mono font-bold">40~60분</td><td class="p-3 font-mono">89~100%</td><td class="p-3 font-mono">40,000~54,000원</td><td class="p-3">비상사태 (영혼 가출)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="mt-6 space-y-4 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">주 2회 지각 택시가 1년이면 얼마? 스누즈 습관 끊는 3가지 팁</h3>
+        <p>예를 들어 15분 스누즈로 회당 22,500원의 택시비를 주 2회만 지출해도 한 달에 약 18만 원, 1년이면 <strong>216만 원</strong>이 순식간에 사라집니다. 침대에서 15분 더 누워 있는 비용 치고는 매우 비싼 대가입니다.</p>
+        <ul class="list-disc pl-5 space-y-2">
+          <li><strong>알람은 딱 1개, 최종 데드라인에:</strong> 6시 30분부터 5분마다 울리는 6개의 알람보다 7시 정각 알람 1개가 수면의 질을 높이고 수면 관성을 크게 줄입니다.</li>
+          <li><strong>전날 밤 '아침 의사결정' 제거:</strong> 입을 옷, 가방, 이어폰, 우산을 전날 밤 현관 앞에 두면 기상 후 준비 시간을 10분 이상 단축할 수 있습니다.</li>
+          <li><strong>기상 직후 빛과 찬물:</strong> 눈을 뜨자마자 커튼을 열거나 실내등을 켜 망막에 빛을 들이면 멜라토닌 분비가 멈추고 각성이 빨라집니다.</li>
+        </ul>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">자주 묻는 질문 (FAQ)</h3>
+        <div class="space-y-3">
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>지각 확률(%)과 예상 택시비는 어떤 수식으로 계산되나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">지각 확률은 기본 (스누즈 분 ÷ 45) × 100으로 계산되며, 통근 시간이 80분 이상 장거리면 +15%p가 가산됩니다(최대 100%). 택시비는 카카오택시 선택 시 기본 8,000원 + 스누즈 분당 700원 + 거리 할증(장거리 12,000원, 일반 4,000원)으로 추산됩니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>왜 알람을 5분씩 여러 번 미루면(스누즈) 오히려 더 피곤한가요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">수면학에서는 이를 '수면 관성(Sleep Inertia)'이라고 부릅니다. 5~10분 간격으로 알람을 끄고 다시 잠들면 뇌가 얕은 수면 주기에 새로 진입했다가 강제로 깨어나기를 반복해, 한 번에 일어난 것보다 훨씬 극심한 몽롱함과 피로를 유발합니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>4단계 생존 전략은 스누즈 몇 분 기준으로 바뀌나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">0~5분은 '평화로운 아침', 10~20분은 '물세수 3초컷', 25~35분은 '전력질주 모드', 40분 이상은 '비상사태(영혼 가출)' 단계로 전환되며 각 상황에 맞는 비상 행동 강령이 표시됩니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>아침 스누즈 유혹과 출근 택시비 지출을 줄이는 가장 현실적인 방법은 무엇인가요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">알람을 5분 간격으로 6개 맞추지 말고 실제 기상 한계 시각에 딱 1~2개만 설정한 뒤, 스마트폰을 침대에서 일어나 두 걸음 이상 걸어가야 끄는 위치에 두는 것이 수면 관성과 지각 택시비를 동시에 줄이는 가장 검증된 방법입니다.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">함께 쓰면 좋은 관련 도구</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <a href="/tools/cat03-campus/commute-misery/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">통학·통근 지옥도 측정기</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">환승 횟수와 편도 이동 시간으로 출퇴근 피로도 수치화</p>
+          </a>
+          <a href="/tools/cat01-work/salary-ticker/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">실시간 월급 루팡 초당 카운터</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">택시비로 날린 금액을 벌기 위해 몇 분 일해야 하는지 체감</p>
+          </a>
+          <a href="/tools/cat07-mind/memento-mori/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">인생 잔여 시간 메멘토 모리 시계</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">소중한 오늘 하루와 남은 주말 횟수를 한눈에 확인</p>
+          </a>
+          <a href="/tools/cat07-mind/fortune-cookie/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">바삭한 디지털 포춘쿠키</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">침대에서 바로 일어나게 만드는 뼈 때리는 아침 현실 조언 뽑기</p>
+          </a>
+        </div>
+      </div>
+    </section>
 
 <div id="footer-placeholder"></div>
   <script src="/language.js?v=320"></script>

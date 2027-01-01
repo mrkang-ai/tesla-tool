@@ -54,6 +54,12 @@
     {
       "@type": "ListItem",
       "position": 2,
+      "name": "심리 & 멘탈 & 운명",
+      "item": "https://toolbox100.com/category/cat07-mind/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
       "name": "분노의 스트레스 모니터 부수기 펀치",
       "item": "https://toolbox100.com/tools/cat07-mind/screen-smasher/"
     }
@@ -63,19 +69,59 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "분노의 스트레스 모니터 부수기 펀치",
-  "description": "마우스 클릭으로 모니터 화면 유리를 쩍쩍 깨부수며 사운드와 함께 스트레스를 통쾌하게 날려버리세요!",
+  "@type": "SoftwareApplication",
+  "name": "분노의 스트레스 모니터 부수기 펀치 - ToolBox",
+  "description": "HTML5 Canvas 모니터 화면을 클릭·터치할 때마다 방사형 거미줄 유리 균열과 Web Audio 유리 파쇄음을 합성해 실시간 타격 수와 화면 내구도(HP)를 기록하는 스트레스 해소 토이",
   "url": "https://toolbox100.com/tools/cat07-mind/screen-smasher/",
-  "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "All",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Web Browser",
   "browserRequirements": "Requires JavaScript. Requires HTML5.",
   "offers": {
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "KRW"
   },
-  "featureList": "100% 무설치 웹 구동, 실시간 연산, 반응형 모바일 지원, 개인정보 서버 비저장"
+  "featureList": "HTML5 Canvas 절차적 거미줄 유리 파쇄 렌더링, Web Audio 톱니파+밴드패스 파쇄음 합성, 타격 수·내구도 HP 카운터, 원클릭 새 액정 교체"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "화면을 계속 클릭해도 실제 내 모니터나 스마트폰 액정에 영향이 없나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "당연히 전혀 영향이 없습니다! 웹페이지 안의 HTML5 Canvas 그래픽 요소 위에 흰색 선과 원으로 가상 유리 균열을 그리는 시뮬레이션일 뿐이며, 상단 '새 액정으로 교체(수리)' 버튼을 누르면 즉시 깨끗한 화면으로 복구됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "모니터 내구도(Screen HP)는 몇 번 타격하면 0%가 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "1회 클릭·터치당 화면 내구도가 4%씩 감소하므로 총 25회 타격 시 0%에 도달합니다. 내구도가 0%가 된 뒤에도 계속해서 클릭해 화면 전체를 거미줄 균열로 덮을 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "클릭할 때마다 균열 모양이 다르게 그려지는 원리는 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "미리 준비된 이미지 스티커를 붙이는 방식이 아니라, 터치 좌표(x, y)를 중심으로 8~15갈래의 방사형 균열선과 2~4개의 동심원 거미줄, 중앙 파공점을 매번 난수 알고리즘으로 절차적(Procedural) 렌더링하기 때문에 매 타격마다 자연스럽게 다른 균열이 생깁니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "직장에서 잠깐 쓸 때 유리 깨지는 소리를 끄고 무음으로 할 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 브라우저 탭 우클릭 → '사이트 음소거' 또는 상단 오디오 음소거 설정, 기기 볼륨 0으로 설정하면 소리 없이 시각적 유리 파쇄 효과만 조용히 즐길 수 있습니다."
+      }
+    }
+  ]
 }
   </script>
   <!-- Favicon & Mobile PWA -->
@@ -91,7 +137,7 @@
   <div id="header-placeholder"></div>
   <main class="flex-grow container-tool py-8 sm:py-12 flex flex-col items-center">
     <div class="text-center mb-4">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-900/40 text-red-300 text-sm font-medium mb-2">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-100 dark:bg-rose-900/40 text-red-700 dark:text-red-300 text-sm font-medium mb-2">
         <i class="fa-solid fa-hammer"></i>
         <span data-lang-ko="분노 조절 & 스트레스 해소 토이" data-lang-en="Rage Control & Stress Relief Toy">분노 조절 & 스트레스 해소 토이</span>
       </div>
@@ -100,9 +146,9 @@
     </div>
 
     <!-- Toolbar -->
-    <div class="w-full flex items-center justify-between mb-3 px-2">
-      <div class="flex items-center gap-4 text-sm font-bold">
-        <span class="text-rose-400"><i class="fa-solid fa-burst mr-1"></i> <span data-lang-ko="타격 수" data-lang-en="Smash Count">타격 수</span>: <span id="smashCount" class="text-slate-900 dark:text-white text-lg font-mono">0</span></span>
+    <div class="w-full flex flex-wrap items-center justify-between gap-3 mb-3 px-2">
+      <div class="flex flex-wrap items-center gap-4 text-sm font-bold">
+        <span class="text-rose-600 dark:text-rose-400"><i class="fa-solid fa-burst mr-1"></i> <span data-lang-ko="타격 수" data-lang-en="Smash Count">타격 수</span>: <span id="smashCount" class="text-slate-900 dark:text-white text-lg font-mono">0</span></span>
         <span class="text-amber-700 dark:text-amber-400"><i class="fa-solid fa-heart-pulse mr-1"></i> <span data-lang-ko="화면 내구도" data-lang-en="Screen HP">화면 내구도</span>: <span id="screenHp" class="text-slate-900 dark:text-white text-lg font-mono">100%</span></span>
       </div>
       <div class="flex items-center gap-2">
@@ -119,6 +165,86 @@
       <div class="w-48 h-2.5 bg-slate-600 rounded-full"></div>
     </div>
   </main>
+
+    <section class="container-guide mx-auto mt-10 mb-12 px-4 sm:px-6 py-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+      <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
+        <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/70 text-primary mb-2">가상 파괴 카타르시스 &amp; 캔버스 토이</span>
+        <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">분노의 모니터 부수기 펀치 작동 원리와 건강한 화 다스리기</h2>
+      </div>
+      <div class="space-y-5 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+        <p><strong>분노의 스트레스 모니터 부수기 펀치</strong>는 기획서 반려, 시스템 오류, 억울한 업무 상황 등으로 울화가 치밀 때 실제 장비를 망가뜨리지 않고 브라우저 위 가상 모니터를 클릭·연타해 스트레스를 즉각 발산하는 인터랙티브 캔버스 토이입니다. 타격 1회당 화면 내구도가 <code>4%</code>씩 깎이며, 언제든 <strong>새 액정으로 교체(수리)</strong> 버튼으로 100% 원상복구할 수 있습니다.</p>
+        <ol class="list-decimal pl-5 space-y-2">
+          <li><strong>절차적 거미줄 균열 엔진:</strong> 클릭 좌표에서 <code>8~15갈래</code>의 꺾인 방사선 균열과 <code>2~4겹</code> 동심원 금, 중앙 검은 파공점을 실시간 Canvas 2D 경로로 그려 매번 고유한 파쇄 패턴을 만듭니다.</li>
+          <li><strong>이중 레이어 파쇄 사운드:</strong> Web Audio API로 저역 타격 펀치음(<code>140Hz → 30Hz</code> 톱니파)과 고역 유리 파편음(<code>3,500Hz</code> 밴드패스 노이즈)을 동시에 합성해 짜릿한 타격감을 제공합니다.</li>
+          <li><strong>모바일 터치·데스크톱 포인터 대응:</strong> <code>pointerdown</code> 이벤트를 사용해 마우스 클릭과 스마트폰 손가락 연타 모두 정확한 좌표에 반응합니다.</li>
+        </ol>
+      </div>
+
+      <div class="mt-6 space-y-4 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">화난 직후 90초를 안전하게 넘기는 감정 조절 팁</h3>
+        <p>신경과학자 질 볼트 테일러의 연구에 따르면 강한 분노 반응의 생화학적 호르몬 파도는 <strong>약 90초</strong> 동안 지속된 뒤 점차 가라앉습니다. 이 90초 동안 충동적인 메신저 답장이나 말실수를 막는 것이 핵심입니다.</p>
+        <ul class="list-disc pl-5 space-y-2">
+          <li><strong>답장 전 25회 타격 규칙:</strong> 화가 난 상태로 이메일·카톡 '전송' 버튼을 누르기 전에 가상 모니터를 내구도 0%(25회)까지 깨부수며 30초만 열기를 식혀 보세요.</li>
+          <li><strong>발산 후 이완 전환:</strong> 스트레스를 터뜨린 직후에는 호흡을 천천히 내쉬며 싱잉볼이나 5분 블랙홀 타이머로 교감신경을 가라앉히면 훨씬 빠르게 평정심을 되찾습니다.</li>
+        </ul>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">자주 묻는 질문 (FAQ)</h3>
+        <div class="space-y-3">
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>화면을 계속 클릭해도 실제 내 모니터나 스마트폰 액정에 영향이 없나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">당연히 전혀 영향이 없습니다! 웹페이지 안의 HTML5 Canvas 그래픽 요소 위에 흰색 선과 원으로 가상 유리 균열을 그리는 시뮬레이션일 뿐이며, 상단 '새 액정으로 교체(수리)' 버튼을 누르면 즉시 깨끗한 화면으로 복구됩니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>모니터 내구도(Screen HP)는 몇 번 타격하면 0%가 되나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">1회 클릭·터치당 화면 내구도가 4%씩 감소하므로 총 25회 타격 시 0%에 도달합니다. 내구도가 0%가 된 뒤에도 계속해서 클릭해 화면 전체를 거미줄 균열로 덮을 수 있습니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>클릭할 때마다 균열 모양이 다르게 그려지는 원리는 무엇인가요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">미리 준비된 이미지 스티커를 붙이는 방식이 아니라, 터치 좌표(x, y)를 중심으로 8~15갈래의 방사형 균열선과 2~4개의 동심원 거미줄, 중앙 파공점을 매번 난수 알고리즘으로 절차적(Procedural) 렌더링하기 때문에 매 타격마다 자연스럽게 다른 균열이 생깁니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>직장에서 잠깐 쓸 때 유리 깨지는 소리를 끄고 무음으로 할 수 있나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">네. 브라우저 탭 우클릭 → '사이트 음소거' 또는 상단 오디오 음소거 설정, 기기 볼륨 0으로 설정하면 소리 없이 시각적 유리 파쇄 효과만 조용히 즐길 수 있습니다.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">함께 쓰면 좋은 관련 도구</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <a href="/tools/cat07-mind/zen-singing-bowl/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">432Hz 싱잉볼 &amp; 빗소리 백색소음 믹서</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">스트레스 발산 후 마음을 차분하게 가라앉히는 힐링 사운드</p>
+          </a>
+          <a href="/tools/cat07-mind/compliment-gun/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">세상 모든 칭찬 머신건</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">분노 대신 색종이와 폭풍 칭찬으로 떨어진 자존감 즉시 회복</p>
+          </a>
+          <a href="/tools/cat05-sns/hate-sanitizer/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">악플 정화 마법 필터</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">화나게 만든 거친 댓글·메시지를 츤데레 응원으로 순화</p>
+          </a>
+          <a href="/tools/cat10-toy/bubble-wrap/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">무한 뽁뽁이(에어캡) 터뜨리기</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">톡톡 터지는 촉감 사운드로 손끝의 긴장을 푸는 힐링 토이</p>
+          </a>
+        </div>
+      </div>
+    </section>
 
 <div id="footer-placeholder"></div>
   <script src="/language.js?v=320"></script>

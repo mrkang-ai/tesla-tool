@@ -59,9 +59,9 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
+  "@type": "SoftwareApplication",
   "name": "대학생 통학 고통 지수 계산기 - ToolBox",
-  "description": "왕복 통학 시간, 지옥철 환승 횟수로 산출하는 '길바닥에 버린 시간' & 자취 vs 통학 손익분기점",
+  "description": "편도 통학 시간, 주당 등교 일수, 노선 혼잡 가중치(0.7~1.5배), 환승 횟수를 바탕으로 1학기(16주) 누적 이동 시간과 통학 고통 지수 및 자취 손익을 계산하는 웹 도구.",
   "url": "https://toolbox100.com/tools/cat03-campus/commute-misery/",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "All",
@@ -71,7 +71,47 @@
     "price": "0",
     "priceCurrency": "KRW"
   },
-  "featureList": "100% 무설치 웹 구동, 실시간 연산, 반응형 모바일 지원, 개인정보 서버 비저장"
+  "featureList": "100% 무설치 웹 구동, 16주 1학기 왕복 통학 누적 시간 계산, 노선 혼잡 가중치·환승 페널티 반영, 자취 vs 통학 의사결정 가이드"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "1학기 누적 통학 시간과 통학 고통 지수는 어떤 공식으로 계산되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "1학기 16주 기준으로 누적 시간은 (편도 분 × 2 × 주당 등교 일수 × 16) ÷ 60으로 계산합니다. 고통 지수는 (누적 시간 × 노선 난이도 배수 0.7~1.5) + (편도 환승 횟수 × 15)로 산출하며 250점 이상이면 자취·기숙사 전환 검토 구간으로 판정합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "같은 60분 통학이라도 환승 횟수와 노선 특성이 왜 점수에 큰 영향을 주나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "기점 탑승으로 앉아 이동하면 독서·강의 복습·수면이 가능해 체감 피로가 낮지만(0.7배), 9호선 급행·2호선 환승 구간처럼 만원 열차 입석과 환승 대기가 반복되면(1.5배 + 환승당 15점) 집중력 회복이 불가능해 학습 효율 저하가 훨씬 크기 때문입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "자취 vs 통학 손익분기점을 내 실제 월세와 비교하려면 어떻게 계산하면 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "계산된 1학기 누적 통학 시간을 4개월로 나눈 월간 통학 시간에 최저시급(또는 아르바이트 시급)을 곱하고 월 교통비를 더한 금액과, 학교 앞 원룸 월세·관리비·식비 증가분의 합을 비교하면 객관적인 경제적 손익을 가늠할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "직장인 출퇴근 시간 계산에도 이 도구를 쓸 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 주당 등교 일수를 '주 5일'로 맞추면 약 4개월(16주) 기준 출퇴근 누적 시간이 산출되며, 여기에 3을 곱하면 연간 출퇴근으로 소모하는 총 시간을 바로 추정할 수 있습니다."
+      }
+    }
+  ]
 }
   </script>
   <!-- Favicon & Mobile PWA -->
@@ -160,6 +200,83 @@
       </div>
     </div>
   </main>
+
+  <section class="container-guide mx-auto mt-10 mb-12 px-4 sm:px-6 py-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
+      <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/70 text-primary mb-2">통학 시간·자취 기회비용 분석 가이드</span>
+      <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">1학기 통학 누적 시간 공식과 자취·기숙사 전환 판단 기준</h2>
+    </div>
+    <div class="space-y-5 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+      <p>편도 1시간 30분 통학은 하루 단위로 보면 “참을 만한 거리”처럼 느껴지지만, 한 학기(16주)로 합산하면 시험 준비나 아르바이트·대외활동을 통째로 바꿀 만큼 거대한 시간이 됩니다. 이 계산기는 <strong>왕복 시간, 등교 일수, 노선 혼잡도 배수, 환승 횟수</strong>를 한 번에 반영해 통학의 체감 피로도를 수치화해 줍니다.</p>
+
+      <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">내부 계산 공식과 가중치 체계</h3>
+      <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 font-mono text-sm">
+        1학기 누적 통학 시간(h) = (편도 분 × 2 × 주당 등교 일수 × 16주) ÷ 60<br/>
+        통학 고통 지수 = (누적 시간 × 노선 배수) + (편도 환승 횟수 × 15)
+      </div>
+      <ul class="list-disc pl-5 space-y-2">
+        <li><strong>노선 특성 배수:</strong> 기점 100% 착석(<code>0.7배</code>) · 일반 지하철/버스(<code>1.0배</code>) · 광역버스 대기/입석금지(<code>1.3배</code>) · 9호선 급행·2호선 지옥철(<code>1.5배</code>).</li>
+        <li><strong>실전 수치 예시:</strong> 편도 95분·주 4일·일반 노선(1.0배)·환승 2회 조건이면 1학기 동안 <strong>203시간(약 8.5일 연속)</strong>을 길 위에서 보내며, 고통 지수는 <strong>233점</strong>입니다. 같은 조건에서 9호선 급행(1.5배)을 타면 고통 지수가 <strong>334점</strong>으로 치솟아 기숙사·자취 전환 권고 구간(250점 이상)에 진입합니다.</li>
+        <li><strong>통학 유지 시 시간표 전략:</strong> 불가피하게 장거리 통학을 이어가야 한다면 수강신청 단계에서 <strong>주 3일(월·화·수 또는 화·수·목) 압축 시간표</strong>를 짜는 것만으로도 1학기 통학 시간을 주 5일 대비 <strong>40% 절감</strong>할 수 있습니다.</li>
+      </ul>
+    </div>
+
+    <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+      <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">자주 묻는 질문 (FAQ)</h3>
+      <div class="space-y-3">
+        <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+          <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+            <span>1학기 누적 통학 시간과 통학 고통 지수는 어떤 공식으로 계산되나요?</span>
+            <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+          </summary>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">1학기 16주 기준으로 누적 시간은 <code>(편도 분 × 2 × 주당 등교 일수 × 16) ÷ 60</code>으로 계산합니다. 고통 지수는 <code>(누적 시간 × 노선 난이도 배수) + (편도 환승 횟수 × 15)</code>로 산출하며 250점 이상이면 자취·기숙사 전환 검토 구간으로 판정합니다.</p>
+        </details>
+        <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+          <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+            <span>같은 60분 통학이라도 환승 횟수와 노선 특성이 왜 점수에 큰 영향을 주나요?</span>
+            <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+          </summary>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">기점 탑승으로 앉아 이동하면 독서·강의 복습·수면이 가능해 체감 피로가 낮지만(0.7배), 만원 열차 입석과 환승 대기가 반복되면(1.5배 + 환승당 15점) 집중력 회복이 불가능해 학습 효율 저하가 훨씬 크기 때문입니다.</p>
+        </details>
+        <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+          <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+            <span>자취 vs 통학 손익분기점을 내 실제 월세와 비교하려면 어떻게 계산하면 되나요?</span>
+            <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+          </summary>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">계산된 1학기 누적 통학 시간을 4개월로 나눈 월간 통학 시간에 최저시급(또는 아르바이트 시급)을 곱하고 월 교통비를 더한 금액과, 학교 앞 원룸 월세·관리비·식비 증가분의 합을 비교하면 객관적인 경제적 손익을 가늠할 수 있습니다.</p>
+        </details>
+        <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+          <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+            <span>직장인 출퇴근 시간 계산에도 이 도구를 쓸 수 있나요?</span>
+            <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+          </summary>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">네. 주당 등교 일수를 ‘주 5일’로 맞추면 약 4개월(16주) 기준 출퇴근 누적 시간이 산출되며, 여기에 3을 곱하면 연간 출퇴근으로 소모하는 총 시간을 바로 추정할 수 있습니다.</p>
+        </details>
+      </div>
+    </div>
+
+    <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+      <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-3">함께 쓰면 좋은 관련 도구</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+        <a href="/tools/cat03-campus/gpa-recovery/" class="block p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-primary transition-colors">
+          <div class="font-bold text-slate-900 dark:text-white">학점 복구 시뮬레이터</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">목표 학점 달성을 위한 남은 학기 필요 평점 계산</div>
+        </a>
+        <a href="/tools/cat03-campus/caffeine-limit/" class="block p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-primary transition-colors">
+          <div class="font-bold text-slate-900 dark:text-white">벼락치기 카페인 치사량 계산기</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">통학·시험 기간 누적 카페인(mg)과 5시간 반감기 확인</div>
+        </a>
+        <a href="/tools/cat03-campus/campus-lunch/" class="block p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-primary transition-colors">
+          <div class="font-bold text-slate-900 dark:text-white">캠퍼스 지갑 잔고 연동 점심 룰렛</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">생활비 예산에 맞춘 학식·편의점·후문 식당 추천</div>
+        </a>
+        <a href="/tools/cat01-work/salary-ticker/" class="block p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-primary transition-colors">
+          <div class="font-bold text-slate-900 dark:text-white">실시간 연봉 시급화 계산기</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">시간의 가치를 초당·시간당 금액으로 환산해 체감하기</div>
+        </a>
+      </div>
+    </div>
+  </section>
 
   
 <div id="footer-placeholder"></div>

@@ -59,9 +59,9 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
+  "@type": "SoftwareApplication",
   "name": "팀플 무임승차 빌런 판독기 - ToolBox",
-  "description": "카톡 읽씹, 나무위키 복붙, 발표 전날 잠수 등 10대 빌런 행태 판독 & 교수님 제출용 기여도 산출표",
+  "description": "카톡 읽씹·나무위키 복붙·발표 전날 잠수 등 10대 팀플 무임승차 행태를 가중치 감점 방식으로 채점해 실질 기여도(%)를 계산하고, 교수님 제출용 기여도 소명서와 단톡방 안내문을 자동 생성하는 웹 도구.",
   "url": "https://toolbox100.com/tools/cat03-campus/free-rider-detector/",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "All",
@@ -71,7 +71,47 @@
     "price": "0",
     "priceCurrency": "KRW"
   },
-  "featureList": "100% 무설치 웹 구동, 실시간 연산, 반응형 모바일 지원, 개인정보 서버 비저장"
+  "featureList": "100% 무설치 웹 구동, 10대 무임승차 행태 가중치 감점 계산, 3단계 빌런 등급 판정, 교수님 제출용 기여도 보고서 & 단톡방 통보문 자동 생성"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "실질 기여도(%)와 빌런 등급은 어떤 방식으로 계산되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "기준 기여도 100%에서 체크된 무임승차 행태 10항목의 항목별 감점(8점~15점)을 합산해 차감합니다(최소 0%). 체크 항목이 7개 이상이면 '재앙급 빌런(99%)', 4~6개면 '숙련된 버스 승객(75%)', 3개 이하면 '소통 부진 주의(35%)'로 판정합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "실제로 팀플에서 조원 이름을 빼거나 기여도를 차등 보고할 때 꼭 챙겨야 할 증빙은 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "감정적 호소보다 객관적 타임라인이 중요합니다. 단톡방 역할 분담 합의 캡처, 마감 독촉 메시지와 미응답 날짜 기록, 구글 문서·노션 편집 이력(버전 기록), 회의 출석표 4가지를 함께 정리해 제출해야 교수님이 공정하게 차등 평가할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "단톡방 손절 통보문을 바로 보내기 전에 확인해야 할 절차가 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "최종 제외 통보 전에는 최소 1회 '○월 ○일 ○시까지 담당 파트 제출이 없을 경우 다른 조원 합의하에 기여도 제외로 보고하겠습니다'라는 최종 경고 기한을 서면(단톡방)으로 남겨 두어야 사후 분쟁을 예방할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "입력한 조원 이름과 담당 파트가 서버에 저장되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "저장되지 않습니다. 모든 입력 정보와 소명서 초안 생성은 사용자 브라우저 내에서만 동작하며 외부로 전송되지 않습니다."
+      }
+    }
+  ]
 }
   </script>
   <!-- Favicon & Mobile PWA -->
@@ -136,7 +176,7 @@
         <!-- Result summary box -->
         <div class="bg-white dark:bg-slate-800/80 rounded-xl p-5 border border-slate-200 dark:border-slate-700 text-center">
           <span class="text-sm text-slate-600 dark:text-slate-400 uppercase font-bold">기여도 판정 결과</span>
-          <div id="contribScore" class="text-2xl sm:text-3xl font-black font-mono text-rose-500 dark:text-rose-400 my-2 whitespace-nowrap">
+          <div id="contribScore" class="text-2xl sm:text-3xl font-black font-mono text-rose-500 dark:text-rose-400 my-2">
             기여도 5% (무임승차 확정)
           </div>
           <p id="villainType" class="text-sm font-bold text-amber-700 dark:text-amber-300">
@@ -174,6 +214,82 @@
       </div>
     </div>
   </main>
+
+  <section class="container-guide mx-auto mt-10 mb-12 px-4 sm:px-6 py-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
+      <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/70 text-primary mb-2">대학 조별과제 기여도 관리 가이드</span>
+      <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">무임승차 기여도 산출 기준과 갈등 없이 차등 보고하는 실전 절차</h2>
+    </div>
+    <div class="space-y-5 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+      <p>대학 조별과제(팀플)에서 가장 고통스러운 순간은 마감 전날까지 연락이 두절되거나 복붙 자료만 던져 놓고 최종 표지에 이름만 올리려는 무임승차 조원을 마주할 때입니다. 이 도구는 <strong>10가지 대표적 무임승차 행태를 가중치 감점(8~15점)으로 객관화</strong>해 실질 기여도(%)를 계산하고, 교수님 제출용 기여도 소명서와 단톡방 정중한 통보문 초안을 자동으로 만들어 줍니다.</p>
+
+      <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">채점 로직과 10대 핵심 점검 항목</h3>
+      <ul class="list-disc pl-5 space-y-2">
+        <li><strong>고감점 핵심 항목 (-15점):</strong> 나무위키·블로그 서식 그대로 복붙 제출, 발표 전날 연락 두절 및 당일 지각 등 팀 전체 학점에 직접 타격을 주는 행위입니다.</li>
+        <li><strong>중감점 항목 (-12점):</strong> 24시간 이상 단톡방 읽씹, 마감 직전 상투적 핑계, 폰트·레이아웃이 깨진 무성의한 슬라이드 제출.</li>
+        <li><strong>기본 감점 항목 (-8~10점):</strong> 쉬운 파트 유도, “다 좋아요” 무임승차형 답변, 3회 이상 독촉 후 단답 제출, 피드백 떠넘기기, 최종 표지 이름 오타만 확인.</li>
+      </ul>
+
+      <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">팀플 시작 첫날 무임승차를 원천 차단하는 3가지 규칙</h3>
+      <p>사후 소명보다 좋은 것은 사전 예방입니다. 첫 회의에서 <strong>① 구글 문서·노션·캔바 등 수정 이력(기록)이 남는 공유 툴 사용</strong>, <strong>② 1차 중간 마감일을 공식 마감 48시간 전으로 설정</strong>, <strong>③ 중간 마감 미제출 시 기여도 차등 표기 원칙을 단톡방 공지에 올리고 전원 ‘확인’ 답장 받기</strong> 세 가지만 합의해도 무임승차 발생률이 현저히 줄어듭니다.</p>
+    </div>
+
+    <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+      <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">자주 묻는 질문 (FAQ)</h3>
+      <div class="space-y-3">
+        <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+          <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+            <span>실질 기여도(%)와 빌런 등급은 어떤 방식으로 계산되나요?</span>
+            <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+          </summary>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">기준 기여도 100%에서 체크된 무임승차 행태 10항목의 항목별 감점(8~15점)을 합산해 차감합니다(최소 0%). 체크 항목이 7개 이상이면 ‘재앙급 빌런(99%)’, 4~6개면 ‘숙련된 버스 승객(75%)’, 3개 이하면 ‘소통 부진 주의(35%)’로 판정합니다.</p>
+        </details>
+        <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+          <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+            <span>실제로 팀플에서 조원 이름을 빼거나 기여도를 차등 보고할 때 꼭 챙겨야 할 증빙은 무엇인가요?</span>
+            <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+          </summary>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">감정적 호소보다 객관적 타임라인이 중요합니다. 단톡방 역할 분담 합의 캡처, 마감 독촉 메시지와 미응답 날짜 기록, 구글 문서·노션 편집 이력, 회의 출석표 4가지를 함께 정리해 제출해야 교수님이 공정하게 차등 평가할 수 있습니다.</p>
+        </details>
+        <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+          <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+            <span>단톡방 손절 통보문을 바로 보내기 전에 확인해야 할 절차가 있나요?</span>
+            <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+          </summary>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">최종 제외 통보 전에는 최소 1회 ‘○월 ○일 ○시까지 담당 파트 제출이 없을 경우 다른 조원 합의하에 기여도 제외로 보고하겠습니다’라는 최종 경고 기한을 서면(단톡방)으로 남겨 두어야 사후 분쟁을 예방할 수 있습니다.</p>
+        </details>
+        <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+          <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+            <span>입력한 조원 이름과 담당 파트가 서버에 저장되나요?</span>
+            <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+          </summary>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">저장되지 않습니다. 모든 입력 정보와 소명서 초안 생성은 사용자 브라우저 내에서만 동작하며 외부로 전송되지 않습니다.</p>
+        </details>
+      </div>
+    </div>
+
+    <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+      <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-3">함께 쓰면 좋은 관련 도구</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+        <a href="/tools/cat03-campus/dear-professor/" class="block p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-primary transition-colors">
+          <div class="font-bold text-slate-900 dark:text-white">교수님 심기 경호 이메일 빌더</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">기여도 보고서 첨부 및 면담 요청 정식 이메일 작성</div>
+        </a>
+        <a href="/tools/cat01-work/corporate-cushion/" class="block p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-primary transition-colors">
+          <div class="font-bold text-slate-900 dark:text-white">직장인 쿠션어 변환기</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">감정을 빼고 단호하게 마감 독촉·역할 확인 멘트 작성</div>
+        </a>
+        <a href="/tools/cat03-campus/deadline-panic/" class="block p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-primary transition-colors">
+          <div class="font-bold text-slate-900 dark:text-white">과제 마감 카운트다운 &amp; 패닉 HUD</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">조별과제 취합 마감 직전 초정밀 카운트다운 타이머</div>
+        </a>
+        <a href="/tools/cat01-work/dutch-pay-chaser/" class="block p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-primary transition-colors">
+          <div class="font-bold text-slate-900 dark:text-white">회식 더치페이 미수금 독촉기</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">팀플 뒤풀이·회의 카페 비용 1/N 깔끔하게 정산</div>
+        </a>
+      </div>
+    </div>
+  </section>
 
   
 <div id="footer-placeholder"></div>

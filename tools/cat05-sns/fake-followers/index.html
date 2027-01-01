@@ -50,7 +50,13 @@
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "팔로워 100만 가상 도파민 시뮬레이터 - ToolBox",
+      "name": "SNS & 인플루언서 랩",
+      "item": "https://toolbox100.com/category/cat05-sns/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "팔로워 100만 가상 도파민 시뮬레이터",
       "item": "https://toolbox100.com/tools/cat05-sns/fake-followers/"
     }
   ]
@@ -59,19 +65,59 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
+  "@type": "SoftwareApplication",
   "name": "팔로워 100만 가상 도파민 시뮬레이터 - ToolBox",
-  "description": "초당 30개씩 쏟아져 내리는 좋아요·댓글·팔로우 알림 폭포수 & 무한 도파민 충전기",
+  "description": "180ms 간격으로 쏟아지는 가상 좋아요·댓글·팔로워 알림 스트림과 Web Audio 효과음을 체험하고, SNS 가변 보상 심리(도파민 루프)를 이해하는 인터랙티브 시뮬레이터",
   "url": "https://toolbox100.com/tools/cat05-sns/fake-followers/",
   "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "All",
+  "operatingSystem": "Web Browser",
   "browserRequirements": "Requires JavaScript. Requires HTML5.",
   "offers": {
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "KRW"
   },
-  "featureList": "100% 무설치 웹 구동, 실시간 연산, 반응형 모바일 지원, 개인정보 서버 비저장"
+  "featureList": "180ms 실시간 알림 스트림, 팔로워·누적 좋아요 실시간 카운터, Web Audio 팝 효과음, 100% 로컬 브라우저 구동"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "이 시뮬레이터의 알림과 팔로워 수치는 실제 SNS 계정과 연동되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 인스타그램·틱톡·유튜브 등 어떤 외부 SNS 계정에도 로그인하거나 연동하지 않으며, 브라우저 내부 JavaScript 타이머(180ms 간격)로 가상 팔로워(+1~5명)와 좋아요(+5~24개) 증가를 시뮬레이션합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "알림이 뜰 때 나는 효과음이 안 들리면 어떻게 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "브라우저 정책상 사용자가 '도파민 폭풍 가동 START' 버튼을 직접 클릭해야 Web Audio API가 활성화됩니다. 기기 음소거 모드나 브라우저 탭 음소거가 꺼져 있는지 확인해 주세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "왜 SNS 알림이 쏟아질 때 쾌감과 몰입감이 커지나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "행동심리학의 '가변 비율 강화(Variable Ratio Schedule)' 원리 때문입니다. 언제, 누가, 어떤 반응(좋아요 vs 칭찬 댓글)을 남길지 예측할 수 없는 불규칙한 보상이 뇌의 보상 회로를 강하게 자극합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "가상 알림 화면을 숏폼 영상이나 프레젠테이션 소품으로 촬영해도 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네, 유머 영상, 크리에이터 연출 소품, SNS 중독 및 알림 피로도 강연 자료 등으로 자유롭게 화면 녹화해 활용하실 수 있습니다. 단, 실제 계정 실적으로 오인되지 않도록 연출임을 명확히 밝히는 것이 안전합니다."
+      }
+    }
+  ]
 }
   </script>
   <!-- Favicon & Mobile PWA -->
@@ -98,7 +144,7 @@
         </p>
       </div>
       <div>
-        <button id="toggleStormBtn" class="px-5 py-3 bg-gradient-to-r from-pink-600 to-rose-500 hover:from-pink-500 hover:to-rose-400 text-slate-900 dark:text-white font-black text-sm rounded-xl shadow-lg transition flex items-center gap-2">
+        <button id="toggleStormBtn" class="px-5 py-3 bg-gradient-to-r from-pink-600 to-rose-500 hover:from-pink-500 hover:to-rose-400 text-white font-black text-sm rounded-xl shadow-lg transition flex items-center gap-2">
           <i class="fa-solid fa-bolt"></i> 도파민 폭풍 가동 START
         </button>
       </div>
@@ -121,7 +167,7 @@
         </div>
       </div>
 
-      <div class="flex gap-6 text-center font-mono">
+      <div class="flex flex-wrap justify-center gap-4 sm:gap-6 text-center font-mono">
         <div>
           <span class="text-slate-600 dark:text-slate-400 text-sm block">게시물</span>
           <span class="text-base font-bold text-slate-900 dark:text-white">128</span>
@@ -147,6 +193,87 @@
       </div>
     </div>
   </main>
+
+    <section class="container-guide mx-auto mt-10 mb-12 px-4 sm:px-6 py-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+      <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
+        <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/70 text-primary mb-2">SNS 알림 심리 &amp; 도파민 루프 가이드</span>
+        <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">팔로워 100만 알림 폭풍 시뮬레이터 작동 원리와 디지털 알림 심리</h2>
+      </div>
+      <div class="space-y-5 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+        <p><strong>팔로워 100만 가상 도파민 시뮬레이터</strong>는 메가 인플루언서 계정이 게시물을 올린 직후 경험하는 폭발적인 푸시 알림 스트림을 브라우저에서 즉시 재현합니다. 상단의 <strong>도파민 폭풍 가동 START</strong> 버튼을 누르면 <code>180ms</code>(초당 약 5.5회) 주기로 팔로워 수(회당 +1~5명)와 누적 좋아요(회당 +5~24개)가 실시간으로 치솟으며, 하단 실시간 알림 스트림에 최신 10개의 좋아요·칭찬 댓글 카드가 연속으로 쌓입니다.</p>
+        <ol class="list-decimal pl-5 space-y-2">
+          <li><strong>실시간 프로필 HUD:</strong> <code>@superstar_you</code> 가상 인증 배지와 함께 팔로워 수(기본 1,024,800명)·누적 좋아요(8,940,210개)가 천 단위 쉼표 포맷으로 즉각 갱신됩니다.</li>
+          <li><strong>Web Audio 팝 사운드 합성:</strong> 외부 오디오 파일 없이 브라우저의 <code>AudioContext</code> 사인파 오실레이터가 <code>600Hz → 1,200Hz</code>로 0.08초간 상승하는 경쾌한 알림음을 매 이벤트마다 합성합니다.</li>
+          <li><strong>원클릭 정지 &amp; 연출 활용:</strong> 다시 버튼을 누르면 즉시 알림 스트림과 사운드가 멈추므로, 숏폼 영상 배경 소품이나 기분 전환용 인터랙티브 토이로 부담 없이 사용할 수 있습니다.</li>
+        </ol>
+      </div>
+
+      <div class="mt-6 space-y-4 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">왜 SNS 알림은 짧지만 강하게 뇌를 사로잡을까?</h3>
+        <p>이 시뮬레이터를 30초만 켜 두어도 숫자가 올라가고 <code>팝!</code> 소리가 반복될 때 묘한 흥분감과 동시에 빠른 피로감이 함께 찾아오는 것을 느낄 수 있습니다. 실제 소셜 미디어 플랫폼은 다음과 같은 행동심리학 설계를 정교하게 결합해 체류 시간을 끌어올립니다.</p>
+        <ul class="list-disc pl-5 space-y-2">
+          <li><strong>가변 비율 보상(Variable Ratio):</strong> 매번 똑같은 반응이 아니라 좋아요와 호의적인 댓글이 무작위로 섞여 들어오면 예측 불확실성이 도파민 분비를 자극합니다.</li>
+          <li><strong>사회적 증거 숫자(Social Proof):</strong> 팔로워와 좋아요 수치가 빠르게 증가하는 시각적 카운터는 콘텐츠의 가치와 무관하게 즉각적인 성취감을 유발합니다.</li>
+          <li><strong>건강한 알림 관리 팁:</strong> 실제 크리에이터라면 모든 좋아요 푸시 알림을 끄고 하루 1~2회 정해진 시간에만 인사이트 대시보드를 확인하는 것이 번아웃과 알림 피로를 줄이는 데 효과적입니다.</li>
+        </ul>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">자주 묻는 질문 (FAQ)</h3>
+        <div class="space-y-3">
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>이 시뮬레이터의 알림과 팔로워 수치는 실제 SNS 계정과 연동되나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">아니요. 인스타그램·틱톡·유튜브 등 어떤 외부 SNS 계정에도 로그인하거나 연동하지 않으며, 브라우저 내부 JavaScript 타이머(180ms 간격)로 가상 팔로워(+1~5명)와 좋아요(+5~24개) 증가를 시뮬레이션합니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>알림이 뜰 때 나는 효과음이 안 들리면 어떻게 하나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">브라우저 정책상 사용자가 '도파민 폭풍 가동 START' 버튼을 직접 클릭해야 Web Audio API가 활성화됩니다. 기기 음소거 모드나 브라우저 탭 음소거가 꺼져 있는지 확인해 주세요.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>왜 SNS 알림이 쏟아질 때 쾌감과 몰입감이 커지나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">행동심리학의 '가변 비율 강화(Variable Ratio Schedule)' 원리 때문입니다. 언제, 누가, 어떤 반응(좋아요 vs 칭찬 댓글)을 남길지 예측할 수 없는 불규칙한 보상이 뇌의 보상 회로를 강하게 자극합니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>가상 알림 화면을 숏폼 영상이나 프레젠테이션 소품으로 촬영해도 되나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">네, 유머 영상, 크리에이터 연출 소품, SNS 중독 및 알림 피로도 강연 자료 등으로 자유롭게 화면 녹화해 활용하실 수 있습니다. 단, 실제 계정 실적으로 오인되지 않도록 연출임을 명확히 밝히는 것이 안전합니다.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">함께 쓰면 좋은 관련 도구</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <a href="/tools/cat05-sns/fake-trending/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">가짜 X 실시간 트렌드 1위 렌더러</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">원하는 키워드와 트윗 수를 실시간 트렌드 1위 카드로 합성</p>
+          </a>
+          <a href="/tools/cat06-tech/dopamine-blackhole/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">디지털 도파민 디톡스 블랙홀</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">과잉 자극된 뇌를 칠흑 같은 침묵 타이머로 쉬게 하는 디톡스 도구</p>
+          </a>
+          <a href="/tools/cat07-mind/compliment-gun/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">세상 모든 칭찬 머신건</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">클릭·스페이스바 연타로 색종이와 자존감 칭찬 탄환 발사</p>
+          </a>
+          <a href="/tools/cat05-sns/hashtag-optimizer/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">인스타그램 황금비 해시태그 최적화기</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">실제 계정 성장을 위한 대형·중형·틈새 3:5:4 태그 조합기</p>
+          </a>
+        </div>
+      </div>
+    </section>
 
   
 <div id="footer-placeholder"></div>

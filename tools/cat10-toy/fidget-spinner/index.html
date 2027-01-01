@@ -58,11 +58,11 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
+  "@type": "SoftwareApplication",
   "name": "무한 피젯스피너 RPM 측정기",
-  "description": "마우스나 손가락으로 힘차게 튕기면 관성에 따라 무한 회전하며 실시간 최고 RPM을 기록하는 피젯 토이입니다.",
+  "description": "3날 SVG 피젯스피너를 마우스 클릭이나 손가락 연타로 가속하면 각속도 관성과 베어링 감쇠 마찰(0.985/프레임) 물리 모델에 따라 회전하며 현재 RPM과 최고 기록(Peak RPM)을 실시간 측정하는 손끝 힐링 토이입니다.",
   "url": "https://toolbox100.com/tools/cat10-toy/fidget-spinner/",
-  "applicationCategory": "UtilitiesApplication",
+  "applicationCategory": "EntertainmentApplication",
   "operatingSystem": "All",
   "browserRequirements": "Requires JavaScript. Requires HTML5.",
   "offers": {
@@ -70,7 +70,7 @@
     "price": "0",
     "priceCurrency": "KRW"
   },
-  "featureList": "100% 무설치 웹 구동, 실시간 연산, 반응형 모바일 지원, 개인정보 서버 비저장"
+  "featureList": "관성·감쇠 마찰 기반 60FPS 회전 물리 엔진, 실시간 Current RPM & Peak RPM 대시보드, 멀티 터치/광클 가속 지원"
 }
   </script>
   <script type="application/ld+json">
@@ -80,31 +80,39 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Q1. '무한 피젯스피너 & 최고 RPM' 계산 기록이 외부로 전송되나요?",
+      "name": "RPM(분당 회전수)은 어떤 공식으로 실시간 계산되나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A1. '무한 피젯스피너 & 최고 RPM' 페이지에는 입력값을 모으는 기능이 없고 결과를 만드는 코드가 사용자 기기에서만 실행됩니다."
+        "text": "매 60FPS 프레임마다 누적되는 회전 각속도(도/프레임)를 1분(3,600프레임) 기준 360도 회전 횟수로 환산해 RPM = round((velocity × 60 / 360) × 60) 공식으로 실시간 표시합니다."
       }
     },
     {
       "@type": "Question",
-      "name": "Q2. 스마트폰에서도 '무한 피젯스피너 & 최고 RPM' 화면이 똑같이 동작하나요?",
+      "name": "최고 기록(Peak RPM)을 더 높이는 요령이 있나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A2. '무한 피젯스피너 & 최고 RPM' 페이지는 좁은 화면 폭에 맞춰 카드가 세로로 쌓이고 휴대폰에서도 같은 계산이 돌기 때문에 결과는 동일합니다."
+        "text": "스피너는 매 프레임 1.5%의 베어링 마찰 감쇠(×0.985)가 걸리므로, 회전이 줄어들기 전에 짧은 간격으로 빠르게 연타할수록 속도가 누적됩니다. 스마트폰에서는 두 손가락을 번갈아 빠르게 탭하면 훨씬 높은 Peak RPM에 도달할 수 있습니다."
       }
     },
     {
       "@type": "Question",
-      "name": "Q3. '무한 피젯스피너 & 최고 RPM' 화면에서 어떤 결과를 얻나요?",
+      "name": "고속 회전할 때 스피너 날개가 거꾸로 도는 것처럼 보이는 이유는 무엇인가요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A3. 프리셋을 하나 고른 뒤 필요한 값만 고치면 '무한 피젯스피너 & 최고 RPM' 화면에서 결과가 즉시 갱신됩니다."
+        "text": "마차 바퀴 착시(Wagon-wheel effect)라고 불리는 스트로보스코프 현상입니다. 모니터 주사율(보통 60Hz)과 3날 대칭 구조의 회전 주기가 맞물릴 때 뇌가 가장 가까운 인접 날개 위치로 움직임을 연결해 역회전하거나 멈춘 듯 착각하게 됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "실제 피젯스피너처럼 집중력이나 긴장 완화에 도움이 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "가벼운 반복 시각·촉각 리듬은 대기 시간이나 짧은 휴식 중 지루함과 초조함을 달래는 데 유용합니다. 소리 없이 조용히 돌릴 수 있어 사무실이나 독서실 휴식 시간에도 부담 없이 즐길 수 있습니다."
       }
     }
   ]
 }
-</script>
+  </script>
 
     <!-- Favicon & Mobile PWA -->
     <link rel="icon" href="/favicon.ico" sizes="any">
@@ -123,7 +131,7 @@
         <i class="fa-solid fa-spinner"></i>
         <span>손끝 힐링 토이</span>
       </div>
-      <h1 class="text-3xl sm:text-4xl font-black mb-2 text-indigo-400">무한 피젯스피너 & 최고 RPM</h1>
+      <h1 class="text-3xl sm:text-4xl font-black mb-2 text-indigo-600 dark:text-indigo-400">무한 피젯스피너 &amp; 최고 RPM</h1>
       <p class="text-slate-600 dark:text-slate-400 text-sm">스피너를 잡고 빠르게 드래그하거나 연타하여 최고 회전 속도에 도전하세요!</p>
     </div>
 
@@ -155,6 +163,101 @@
       </div>
     </div>
   </main>
+
+  <section class="container-guide mx-auto mt-10 mb-12 px-4 sm:px-6 py-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm font-sans text-slate-800 dark:text-slate-100 select-text">
+    <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
+      <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/70 text-primary mb-2">회전 관성 물리 &amp; RPM 챌린지 가이드</span>
+      <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">피젯스피너 회전 물리 공식과 최고 RPM 달성 공략</h2>
+    </div>
+
+    <div class="space-y-6 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+      <div>
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2">1. 사용법: 손끝으로 관성 가속하기</h3>
+        <ol class="list-decimal pl-5 space-y-2">
+          <li><strong>회전 시작:</strong> 중앙의 3날 인디고 스피너를 클릭하거나 탭할 때마다 <code>40~70°/프레임</code>의 각속도가 추가되어 힘차게 회전하기 시작합니다.</li>
+          <li><strong>연속 가속:</strong> 멈추기 전에 계속 연타하면 기존 각속도에 새 가속도가 더해지며 상단 <code>현재 회전수(Current)</code>와 <code>최고 기록(Peak)</code>이 실시간으로 갱신됩니다.</li>
+          <li><strong>자연 감속 감상:</strong> 손을 떼면 베어링 마찰 계수(<code>×0.985</code>)에 따라 부드럽게 감속하며 멍하니 바라보기 좋은 회전 리듬을 만듭니다.</li>
+        </ol>
+      </div>
+
+      <div>
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2">2. 체감 RPM 등급 비교표</h3>
+        <p>일반 자동차 엔진 공회전(약 800 RPM)부터 세탁기 탈수(1,200 RPM), 레이싱 엔진(9,000+ RPM)까지 내 손끝 연타가 어느 수준인지 비교해 보세요.</p>
+        <div class="overflow-x-auto mt-3">
+          <table class="w-full text-left text-sm border-collapse border border-slate-200 dark:border-slate-700">
+            <thead class="bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white">
+              <tr>
+                <th class="p-3 border border-slate-200 dark:border-slate-700">Peak RPM 구간</th>
+                <th class="p-3 border border-slate-200 dark:border-slate-700">현실 기계 비유</th>
+                <th class="p-3 border border-slate-200 dark:border-slate-700">달성 난이도</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+              <tr><td class="p-3 font-mono font-semibold">500 ~ 1,500 RPM</td><td class="p-3">세탁기 탈수·일반 선풍기 최고단</td><td class="p-3">가볍게 1~3회 탭</td></tr>
+              <tr><td class="p-3 font-mono font-semibold">3,000 ~ 6,000 RPM</td><td class="p-3">고속도로 주행 중인 승용차 엔진</td><td class="p-3">빠른 리듬으로 연속 연타</td></tr>
+              <tr><td class="p-3 font-mono font-semibold">10,000+ RPM</td><td class="p-3">초고속 하드디스크·F1 레이싱 엔진 영역</td><td class="p-3">양손 교대 광클 챌린지</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">자주 묻는 질문 (FAQ)</h3>
+        <div class="space-y-3">
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>RPM(분당 회전수)은 어떤 공식으로 실시간 계산되나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">매 60FPS 프레임마다 누적되는 회전 각속도(도/프레임)를 1분(3,600프레임) 기준 360도 회전 횟수로 환산해 RPM = round((velocity × 60 / 360) × 60) 공식으로 실시간 표시합니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>최고 기록(Peak RPM)을 더 높이는 요령이 있나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">스피너는 매 프레임 1.5%의 베어링 마찰 감쇠(×0.985)가 걸리므로, 회전이 줄어들기 전에 짧은 간격으로 빠르게 연타할수록 속도가 누적됩니다. 스마트폰에서는 두 손가락을 번갈아 빠르게 탭하면 훨씬 높은 Peak RPM에 도달할 수 있습니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>고속 회전할 때 스피너 날개가 거꾸로 도는 것처럼 보이는 이유는 무엇인가요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">마차 바퀴 착시(Wagon-wheel effect)라고 불리는 스트로보스코프 현상입니다. 모니터 주사율(보통 60Hz)과 3날 대칭 구조의 회전 주기가 맞물릴 때 뇌가 가장 가까운 인접 날개 위치로 움직임을 연결해 역회전하거나 멈춘 듯 착각하게 됩니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>실제 피젯스피너처럼 집중력이나 긴장 완화에 도움이 되나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">가벼운 반복 시각·촉각 리듬은 대기 시간이나 짧은 휴식 중 지루함과 초조함을 달래는 데 유용합니다. 소리 없이 조용히 돌릴 수 있어 사무실이나 독서실 휴식 시간에도 부담 없이 즐길 수 있습니다.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">함께 쓰면 좋은 관련 도구</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+          <a href="/tools/cat10-toy/bubble-wrap/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">무한 사운드 뽁뽁이 터뜨리기</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">연속 스와이프와 3레이어 에어캡 파열음 스트레스 해소</div>
+          </a>
+          <a href="/tools/cat10-toy/neon-particle/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">네온 파티클 분수 캔버스</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">손끝 궤적을 따라 쏟아지는 중력 기반 네온 인터랙티브 아트</div>
+          </a>
+          <a href="/tools/cat10-toy/cursor-dodger/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">약올리는 도망자 버튼 게임</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">다가오면 도망치는 얄미운 버튼을 잡는 순발력 테스트</div>
+          </a>
+          <a href="/tools/games/roulette/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">원판 돌리기 룰렛</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">회전 감속 물리 엔진으로 오늘의 점심·내기 공정 추첨</div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 
 <div id="footer-placeholder"></div>
   <script src="/language.js?v=320"></script>

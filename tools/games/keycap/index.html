@@ -17,7 +17,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:alt" content="키캡 누르기 게임">
-    <meta property="og:url" content="https://toolbox100.com/tools/games/keycap/index.html">
+    <meta property="og:url" content="https://toolbox100.com/tools/games/keycap/">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="키캡 누르기 게임 | ToolBox" data-lang-ko="키캡 누르기 게임" data-lang-en="Keycap Clicking Game">
     <meta name="twitter:description" content="청축, 갈축, 적축 스위치 사운드 ASMR과 다양한 디자인 키캡 레이아웃으로 타건 연습을 즐기세요." data-lang-ko="청축, 갈축, 적축 스위치 사운드 ASMR과 다양한 디자인 키캡 레이아웃으로 타건 연습을 즐기세요." data-lang-en="Enjoy mechanical keyboard typing practice and ASMR switch sounds.">
@@ -119,10 +119,10 @@
                 </div>
 
                 <!-- Keyboard Area -->
-                <div class="lg:col-span-3 bg-card-bg-light dark:bg-card-bg-dark p-6 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-md flex flex-col justify-center items-center overflow-x-auto min-h-[350px]">
+                <div class="lg:col-span-3 min-w-0 w-full bg-card-bg-light dark:bg-card-bg-dark p-4 sm:p-6 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-md flex flex-col justify-center items-start md:items-center overflow-x-auto min-h-[350px]">
                     
                     <!-- Virtual Mechanical Keyboard Frame -->
-                    <div id="keyboard-frame" class="theme-retro relative p-4 rounded-2xl bg-[#2d3748] dark:bg-[#111827] shadow-[0_20px_50px_rgba(0,0,0,0.3)] border-[6px] border-[#4a5568] dark:border-[#374151] select-none min-w-[760px] w-full max-w-[850px]">
+                    <div id="keyboard-frame" class="theme-retro relative p-4 rounded-2xl bg-[#2d3748] dark:bg-[#111827] shadow-[0_20px_50px_rgba(0,0,0,0.3)] border-[6px] border-[#4a5568] dark:border-[#374151] select-none w-full max-w-[850px]">
                         <!-- Rendered Dynamically by game.js -->
                     </div>
                 </div>
@@ -210,6 +210,16 @@
                         <img src="/images/keycap_sakura_icon.webp" class="w-8 h-8 object-contain inline-block" alt="sakura icon"> 기계식 키보드 스위치와 타건음(ASMR)의 과학
                     </h2>
                     <div class="space-y-6 text-base text-text-muted dark:text-slate-300 leading-relaxed">
+                        <section class="p-5 rounded-2xl bg-sky-50/60 dark:bg-sky-950/20 border border-sky-100 dark:border-sky-900/40 text-sm">
+                            <h3 class="text-base font-bold text-text-main dark:text-white mb-2">키캡 누르기 게임 사용법 &amp; 커스텀 기능</h3>
+                            <ul class="list-disc pl-5 space-y-1.5">
+                                <li><strong>5종 키보드 레이아웃:</strong> 60% QWERTY 풀배열, 숫자 키패드, 리듬게임용 8버튼·4버튼, 그리고 오스(OSU!)용 2버튼(Z/X)까지 목적에 맞게 즉시 전환할 수 있습니다.</li>
+                                <li><strong>3종 Web Audio 합성 스위치:</strong> 실제 오디오 파일 로딩 지연 없이 청축(고역 클릭), 갈축(중역 택타일), 적축(저역 리니어) 음색을 브라우저에서 실시간 합성합니다.</li>
+                                <li><strong>RGB 조명 &amp; 4종 키캡 테마:</strong> 반응형 리플·무지개 파도·단색 발광·끄기 4가지 RGB와 레트로·사이버펑크·사쿠라·라벤더 테마를 자유롭게 조합해 보세요.</li>
+                                <li><strong>자유 타건 vs 60초 타자 연습:</strong> 하단 모드를 <strong>타자 연습</strong>으로 전환하면 60초 동안 분당 타수(WPM), 정확도(%), 연속 콤보를 실시간으로 측정할 수 있습니다.</li>
+                            </ul>
+                        </section>
+
                         <section>
                             <h3 class="text-lg font-bold text-text-main dark:text-white mb-2">1. 기계식 스위치의 작동 방식과 세 가지 특징</h3>
                             <p>기계식 키보드는 키마다 독립적인 <strong>'스위치(Switch)'</strong>가 장착되어 있어 각각 독특한 키감과 타건 소리를 만들어 냅니다. 기계식 스위치는 작동 구조에 따라 크게 세 가지로 분류됩니다.</p>
@@ -294,12 +304,46 @@
                             <div class="space-y-3 text-sm">
                                 <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
                                     <h4 class="font-bold text-text-main dark:text-white mb-1">Q. 청축, 갈축, 적축 중 사무실용으로 어떤 스위치가 적합한가요?</h4>
-                                    <p class="text-text-muted dark:text-slate-400">사무실이나 조용한 공간에서는 걸림쇠 소음이 없는 리니어 방식의 '적축'이나 '저소음 적축'이 가장 적합합니다. 청축은 클릭 소음이 커 다인 공간 사용에 부적합합니다.</p>
+                                    <p class="text-text-muted dark:text-slate-400">사무실이나 조용한 공간에서는 걸림쇠 소음이 없는 리니어 방식의 '적축'이나 '저소음 적축'이 가장 적합합니다. 청축은 클릭 소음이 커 다인 공간 사용에 부적합하며, 갈축은 소음과 구분감의 중간 균형을 원할 때 추천합니다.</p>
                                 </div>
                                 <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
                                     <h4 class="font-bold text-text-main dark:text-white mb-1">Q. 키보드 타건 소리가 스트레스 해소나 집중에 도움이 되나요?</h4>
-                                    <p class="text-text-muted dark:text-slate-400">네, 기계식 키보드의 규칙적인 저음역 타건음(Thock)은 뇌의 청각 피질에 백색소음(White Noise) 효과를 주어 알파파(α-wave) 생성을 촉진하고 심리적 안정감을 유도합니다.</p>
+                                    <p class="text-text-muted dark:text-slate-400">네, 기계식 키보드의 규칙적인 저음역 타건음(Thock)은 뇌의 청각 피질에 백색소음(White Noise)과 유사한 리듬감을 주어 심리적 안정감과 업무 몰입도를 높이는 데 도움을 줍니다.</p>
                                 </div>
+                                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
+                                    <h4 class="font-bold text-text-main dark:text-white mb-1">Q. 모바일이나 실제 키보드가 없는 환경에서도 플레이할 수 있나요?</h4>
+                                    <p class="text-text-muted dark:text-slate-400">네. 화면에 표시된 가상 키캡을 마우스 클릭이나 손가락 터치로 바로 눌러 소리와 RGB 리플 효과를 체험할 수 있으며, PC에서는 실제 물리 키보드 입력과 자동으로 연동됩니다.</p>
+                                </div>
+                                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
+                                    <h4 class="font-bold text-text-main dark:text-white mb-1">Q. 타건 소리가 나지 않을 때는 무엇을 확인해야 하나요?</h4>
+                                    <p class="text-text-muted dark:text-slate-400">브라우저 자동 재생 정책 때문에 첫 클릭이나 키 입력 이후 오디오가 활성화됩니다. 소리가 들리지 않는다면 좌측 커스터마이징 패널의 볼륨 슬라이더(기본 70%)와 기기 무음 모드를 확인해 주세요.</p>
+                                </div>
+                                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
+                                    <h4 class="font-bold text-text-main dark:text-white mb-1">Q. 타자 연습 모드의 WPM과 정확도는 어떻게 계산되나요?</h4>
+                                    <p class="text-text-muted dark:text-slate-400">60초 제한 시간 동안 제시된 단어를 입력하고 Spacebar 또는 Enter를 누르면 맞힌 단어 수와 경과 시간을 바탕으로 분당 단어 수(WPM), 전체 대비 정확도(%), 연속 성공 콤보가 실시간 집계됩니다.</p>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="border-t border-slate-100 dark:border-slate-800/80 pt-5">
+                            <h3 class="text-lg font-bold text-text-main dark:text-white mb-3">함께 쓰면 좋은 관련 도구</h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
+                                <a href="/tools/cat10-toy/vintage-typewriter/" class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-sky-500 transition-colors block">
+                                    <div class="font-bold text-text-main dark:text-white">빈티지 타자기 ASMR</div>
+                                    <div class="text-xs text-text-muted dark:text-slate-400 mt-1">기계식 활자 타격음과 리턴 벨 사운드 체험</div>
+                                </a>
+                                <a href="/tools/cat10-toy/animal-piano/" class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-sky-500 transition-colors block">
+                                    <div class="font-bold text-text-main dark:text-white">동물 소리 피아노</div>
+                                    <div class="text-xs text-text-muted dark:text-slate-400 mt-1">키보드로 연주하는 6종 동물 멜로디 건반</div>
+                                </a>
+                                <a href="/tools/cat10-toy/chiptune-maker/" class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-sky-500 transition-colors block">
+                                    <div class="font-bold text-text-main dark:text-white">8비트 칩튠 메이커</div>
+                                    <div class="text-xs text-text-muted dark:text-slate-400 mt-1">레트로 게임 파형으로 나만의 루프 작곡</div>
+                                </a>
+                                <a href="/tools/cat10-toy/bubble-wrap/" class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-sky-500 transition-colors block">
+                                    <div class="font-bold text-text-main dark:text-white">무한 뽁뽁이 터트리기</div>
+                                    <div class="text-xs text-text-muted dark:text-slate-400 mt-1">스트레스 해소를 위한 클릭·터치 피젯 토이</div>
+                                </a>
                             </div>
                         </section>
                     </div>
@@ -364,37 +408,71 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "WebPage",
-      "@id": "https://toolbox100.com/tools/games/keycap/index.html",
-      "name": "기계식 키보드 시뮬레이터 & 타건 연습기 - 온라인 도구모음",
-      "description": "온라인 기계식 키보드 ASMR 시뮬레이터와 타건 연습기입니다. 청축, 갈축, 적축 스위치 사운드와 RGB 커스텀을 체험해 보세요.",
-      "url": "https://toolbox100.com/tools/games/keycap/index.html"
+      "@type": "VideoGame",
+      "@id": "https://toolbox100.com/tools/games/keycap/#game",
+      "name": "키캡 누르기 게임 & 기계식 키보드 ASMR 시뮬레이터",
+      "description": "청축·갈축·적축 Web Audio 기계식 스위치 사운드, 5종 키보드 레이아웃(60%·숫자패드·8키·4키·2키), 4종 RGB 조명과 60초 WPM 타자 연습을 즐길 수 있는 무료 웹 게임.",
+      "url": "https://toolbox100.com/tools/games/keycap/",
+      "genre": ["Simulation", "Casual"],
+      "playMode": "SinglePlayer",
+      "applicationCategory": "Game",
+      "operatingSystem": "Web Browser",
+      "inLanguage": "ko",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://toolbox100.com/" },
+        { "@type": "ListItem", "position": 2, "name": "미니 게임", "item": "https://toolbox100.com/#games" },
+        { "@type": "ListItem", "position": 3, "name": "키캡 누르기 게임", "item": "https://toolbox100.com/tools/games/keycap/" }
+      ]
     },
     {
       "@type": "FAQPage",
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Q. 청축, 갈축, 적축 중 사무실용으로 어떤 스위치가 적합한가요?",
+          "name": "청축, 갈축, 적축 중 사무실용으로 어떤 스위치가 적합한가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "사무실이나 조용한 공간에서는 걸림쇠 소음이 없는 리니어 방식의 '적축'이나 '저소음 적축'이 가장 적합합니다. 청축은 클릭 소음이 커 다인 공간 사용에 부적합합니다."
+            "text": "사무실이나 조용한 공간에서는 걸림쇠 소음이 없는 리니어 방식의 적축이나 저소음 적축이 가장 적합합니다. 청축은 클릭 소음이 커 다인 공간 사용에 부적합하며, 갈축은 소음과 구분감의 중간 균형을 원할 때 추천합니다."
           }
         },
         {
           "@type": "Question",
-          "name": "Q. 키보드 타건 소리가 스트레스 해소나 집중에 도움이 되나요?",
+          "name": "키보드 타건 소리가 스트레스 해소나 집중에 도움이 되나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "네, 기계식 키보드의 규칙적인 저음역 타건음(Thock)은 뇌의 청각 피질에 백색소음(White Noise) 효과를 주어 알파파(α-wave) 생성을 촉진하고 심리적 안정감을 유도합니다."
+            "text": "네, 기계식 키보드의 규칙적인 저음역 타건음(Thock)은 뇌의 청각 피질에 백색소음과 유사한 리듬감을 주어 심리적 안정감과 업무 몰입도를 높이는 데 도움을 줍니다."
           }
         },
         {
           "@type": "Question",
-          "name": "Q. 사무실에서는 어떤 스위치가 좋나요?",
+          "name": "모바일이나 실제 키보드가 없는 환경에서도 플레이할 수 있나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "적축이나 사일런트 레드 같은 리니어 스위치가 공유 사무실에 적합합니다. 클릭 걸림 없이 조용하고 매끄럽습니다."
+            "text": "네. 화면에 표시된 가상 키캡을 마우스 클릭이나 손가락 터치로 바로 눌러 소리와 RGB 리플 효과를 체험할 수 있으며, PC에서는 실제 물리 키보드 입력과 자동으로 연동됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "타건 소리가 나지 않을 때는 무엇을 확인해야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "브라우저 자동 재생 정책 때문에 첫 클릭이나 키 입력 이후 오디오가 활성화됩니다. 소리가 들리지 않는다면 좌측 커스터마이징 패널의 볼륨 슬라이더(기본 70%)와 기기 무음 모드를 확인해 주세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "타자 연습 모드의 WPM과 정확도는 어떻게 계산되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "60초 제한 시간 동안 제시된 단어를 입력하고 Spacebar 또는 Enter를 누르면 맞힌 단어 수와 경과 시간을 바탕으로 분당 단어 수(WPM), 전체 대비 정확도(%), 연속 성공 콤보가 실시간 집계됩니다."
           }
         }
       ]

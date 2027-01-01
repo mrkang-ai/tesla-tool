@@ -49,6 +49,12 @@
     {
       "@type": "ListItem",
       "position": 2,
+      "name": "심리 & 멘탈 & 운명",
+      "item": "https://toolbox100.com/category/cat07-mind/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
       "name": "팩트폭력 T vs 무한공감 F 대사 변환기",
       "item": "https://toolbox100.com/tools/cat07-mind/t-vs-f-switcher/"
     }
@@ -58,19 +64,19 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "팩트폭력 T vs 무한공감 F 대사 변환기",
-  "description": "일상 대화나 고민을 극단적인 T(이성·해결책) 말투와 극단적인 F(감정·우쭈쭈) 말투로 즉시 번역합니다.",
+  "@type": "SoftwareApplication",
+  "name": "팩트폭력 T vs 무한공감 F 대사 변환기 - ToolBox",
+  "description": "감기 몸살·미용실·교통사고 등 일상 고민을 입력하면 MBTI 사고형(T)의 냉정한 원인·해결책 화법과 감정형(F)의 따뜻한 공감·위로 화법으로 즉시 나란히 변환 비교하는 커뮤니케이션 도구",
   "url": "https://toolbox100.com/tools/cat07-mind/t-vs-f-switcher/",
-  "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "All",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Web Browser",
   "browserRequirements": "Requires JavaScript. Requires HTML5.",
   "offers": {
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "KRW"
   },
-  "featureList": "100% 무설치 웹 구동, 실시간 연산, 반응형 모바일 지원, 개인정보 서버 비저장"
+  "featureList": "감기·미용실·교통사고 3종 원클릭 예제, 키워드 기반 극T vs 극F 동시 답변 변환, 성향별 대화 번역 가이드"
 }
   </script>
   <script type="application/ld+json">
@@ -80,31 +86,39 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Q1. '팩트폭력 T vs 무한공감 F 대사 변환기'에서 무엇을 확인할 수 있나요?",
+      "name": "T(사고형)가 해결책부터 말하는 것은 정말 공감이 없어서인가요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A1. 프리셋을 하나 고른 뒤 필요한 값만 고치면 '팩트폭력 T vs 무한공감 F 대사 변환기' 화면에서 결과가 즉시 갱신됩니다."
+        "text": "그렇지 않습니다. 사고형(T)에게 가장 진심 어린 애정 표현은 '상대가 겪는 고통의 원인을 빨리 없애 주는 것'입니다. 보험 접수번호를 묻거나 해열제 교차복용을 알려주는 행동 자체가 T식 걱정과 배려의 표현입니다."
       }
     },
     {
       "@type": "Question",
-      "name": "Q2. '팩트폭력 T vs 무한공감 F 대사 변환기' 결과를 문서나 보고서에 써도 되나요?",
+      "name": "F(감정형) 친구나 연인에게 상처 주지 않는 T의 실전 대화 공식이 있나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A2. '팩트폭력 T vs 무한공감 F 대사 변환기'에서 나온 결과는 문서나 보고서에 붙여 쓰는 용도로 제한하지 않으므로 숫자의 근거가 필요하면 계산 조건도 함께 적어 두세요."
+        "text": "'공감 1문장 + 해결책 1문장' 순서만 지켜도 오해의 90%가 사라집니다. 예를 들어 '차 사고 났어'라는 말에 곧바로 과실 비율을 묻지 말고, '어디 다친 데 없어? 엄청 놀랐겠다'를 먼저 보낸 뒤 10초 후에 보험·블랙박스 절차를 도와주세요."
       }
     },
     {
       "@type": "Question",
-      "name": "Q3. '팩트폭력 T vs 무한공감 F 대사 변환기' 계산 기록이 외부로 전송되나요?",
+      "name": "예제 3가지(감기·미용실·교통사고) 말고 내가 직접 적은 고민도 변환되나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A3. '팩트폭력 T vs 무한공감 F 대사 변환기' 페이지에는 입력값을 모으는 기능이 없고 결과를 만드는 코드가 사용자 기기에서만 실행됩니다."
+        "text": "네. 입력창에 어떤 직장·연애·일상 고민이든 직접 쓰고 버튼을 누르면, 상황 키워드(사고/차, 아파/감기/열, 머리/미용실/우울)에 맞춘 전용 답변 또는 범용 [원인 분석·3단계 플랜] 극T 답변과 [무조건 내 편] 극F 답변을 동시에 생성합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "입력한 개인 고민 내용이 외부 서버나 AI에 전송되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 100% 브라우저 내부 JavaScript 규칙으로 즉시 변환되며, 입력한 고민 문장은 어떤 서버에도 저장되거나 전송되지 않습니다."
       }
     }
   ]
 }
-</script>
+  </script>
 
     <!-- Favicon & Mobile PWA -->
     <link rel="icon" href="/favicon.ico" sizes="any">
@@ -129,14 +143,14 @@
 
     <!-- Input Section -->
     <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-lg border border-slate-200 dark:border-slate-700 p-6 mb-8">
-      <label class="block text-sm font-bold mb-2 flex items-center justify-between">
-        <span><i class="fa-solid fa-comment-dots text-indigo-500 mr-1"></i> <span data-lang-ko="친구에게 털어놓을 고민/상황" data-lang-en="Your Situation / Worry">친구에게 털어놓을 고민/상황</span></span>
-        <div class="flex gap-2">
-          <button class="sample-btn text-sm bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 py-1 px-3 rounded text-slate-600 dark:text-slate-300" data-text="나 오늘 감기 걸려서 열나고 아파...">감기 몸살</button>
-          <button class="sample-btn text-sm bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 py-1 px-3 rounded text-slate-600 dark:text-slate-300" data-text="우울해서 기분 전환하려고 미용실 가서 머리 잘랐어">미용실 머리</button>
-          <button class="sample-btn text-sm bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 py-1 px-3 rounded text-slate-600 dark:text-slate-300" data-text="나 오늘 차 사고 났어...">교통사고</button>
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <label for="situationInput" class="text-sm font-bold"><i class="fa-solid fa-comment-dots text-indigo-500 mr-1"></i> <span data-lang-ko="친구에게 털어놓을 고민/상황" data-lang-en="Your Situation / Worry">친구에게 털어놓을 고민/상황</span></label>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" class="sample-btn text-sm bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 py-1 px-3 rounded text-slate-600 dark:text-slate-300" data-text="나 오늘 감기 걸려서 열나고 아파...">감기 몸살</button>
+          <button type="button" class="sample-btn text-sm bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 py-1 px-3 rounded text-slate-600 dark:text-slate-300" data-text="우울해서 기분 전환하려고 미용실 가서 머리 잘랐어">미용실 머리</button>
+          <button type="button" class="sample-btn text-sm bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 py-1 px-3 rounded text-slate-600 dark:text-slate-300" data-text="나 오늘 차 사고 났어...">교통사고</button>
         </div>
-      </label>
+      </div>
       <textarea id="situationInput" rows="3" class="w-full p-4 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 font-medium text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="예: 오늘 회사 부장님한테 아무 이유 없이 깨져서 너무 서러워..."></textarea>
       <button id="convertBtn" class="w-full mt-4 py-4 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold rounded-xl shadow-md transition-all flex items-center justify-center gap-2">
         <i class="fa-solid fa-wand-magic-sparkles"></i>
@@ -175,6 +189,94 @@
       </div>
     </div>
   </main>
+
+    <section class="container-guide mx-auto mt-10 mb-12 px-4 sm:px-6 py-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+      <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
+        <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/70 text-primary mb-2">MBTI 사고형(T) vs 감정형(F) 대화 번역</span>
+        <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">극T 해결책 화법과 극F 공감 화법이 어긋나는 이유와 소통 공식</h2>
+      </div>
+      <div class="space-y-5 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+        <p><strong>팩트폭력 T vs 무한공감 F 대사 변환기</strong>는 같은 하소연을 들었을 때 <strong>사고형(Thinking)</strong>과 <strong>감정형(Feeling)</strong>이 얼마나 극명하게 다른 첫마디를 꺼내는지 나란히 비교해 주는 대화 시뮬레이터입니다. 상단의 3가지 대표 예제(<code>감기 몸살</code> · <code>미용실 머리</code> · <code>교통사고</code>)를 누르거나 내 고민을 직접 입력하면 파란색 T 카드와 분홍색 F 카드에 즉각 대비되는 반응이 나타납니다.</p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm border-collapse border border-slate-200 dark:border-slate-700">
+            <thead class="bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white">
+              <tr><th class="p-3 border border-slate-200 dark:border-slate-700">상황 예시</th><th class="p-3 border border-slate-200 dark:border-slate-700">T형 첫 반응 (문제 해결)</th><th class="p-3 border border-slate-200 dark:border-slate-700">F형 첫 반응 (정서 지지)</th></tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+              <tr><td class="p-3 font-bold">교통사고</td><td class="p-3">보험 접수번호·블랙박스·과실 비율 확인</td><td class="p-3">다친 곳 없는지·놀란 마음 진정 최우선</td></tr>
+              <tr><td class="p-3 font-bold">감기 몸살</td><td class="p-3">체온 수치·교차복용 약품·실비 서류 안내</td><td class="p-3">식사 여부·전기장판 휴식·대신 아파주고픈 위로</td></tr>
+              <tr><td class="p-3 font-bold">우울해서 머리 자름</td><td class="p-3">비용 대비 효용 분석·복구 펌 대안 제시</td><td class="p-3">우울한 이유 경청·새 머리 칭찬·맛집 약속</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="mt-6 space-y-4 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">연인·친구·동료와 오해 없이 대화하는 'T-F 하이브리드' 3원칙</h3>
+        <p>현실의 갈등은 대부분 "악의"가 아니라 <strong>상대가 원하는 반응의 순서를 반대로 말했을 때</strong> 생깁니다.</p>
+        <ul class="list-disc pl-5 space-y-2">
+          <li><strong>순서의 마법(F → T):</strong> 위로가 필요한 순간에는 감정 공감을 먼저 1~2문장 건넨 뒤 해결책을 제시하세요. 반대로 해결책부터 던지면 아무리 정확한 조언도 "내 편이 아닌가?"라는 서운함으로 들립니다.</li>
+          <li><strong>요청의 명확화:</strong> 고민을 털어놓는 쪽도 "지금은 그냥 욕 같이 해 줘(F 모드)" 또는 "객관적으로 어떻게 처리할지 봐 줘(T 모드)"라고 먼저 신호를 주면 대화가 훨씬 편해집니다.</li>
+          <li><strong>질문의 톤 전환:</strong> "왜 그랬어?(원인 추궁)" 대신 "그래서 지금 제일 막막한 부분이 뭐야?(함께 해결)"로 질문하면 T의 논리력과 F의 따뜻함을 동시에 살릴 수 있습니다.</li>
+        </ul>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">자주 묻는 질문 (FAQ)</h3>
+        <div class="space-y-3">
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>T(사고형)가 해결책부터 말하는 것은 정말 공감이 없어서인가요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">그렇지 않습니다. 사고형(T)에게 가장 진심 어린 애정 표현은 '상대가 겪는 고통의 원인을 빨리 없애 주는 것'입니다. 보험 접수번호를 묻거나 해열제 교차복용을 알려주는 행동 자체가 T식 걱정과 배려의 표현입니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>F(감정형) 친구나 연인에게 상처 주지 않는 T의 실전 대화 공식이 있나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">'공감 1문장 + 해결책 1문장' 순서만 지켜도 오해의 90%가 사라집니다. 예를 들어 '차 사고 났어'라는 말에 곧바로 과실 비율을 묻지 말고, '어디 다친 데 없어? 엄청 놀랐겠다'를 먼저 보낸 뒤 10초 후에 보험·블랙박스 절차를 도와주세요.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>예제 3가지(감기·미용실·교통사고) 말고 내가 직접 적은 고민도 변환되나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">네. 입력창에 어떤 직장·연애·일상 고민이든 직접 쓰고 버튼을 누르면, 상황 키워드(사고/차, 아파/감기/열, 머리/미용실/우울)에 맞춘 전용 답변 또는 범용 [원인 분석·3단계 플랜] 극T 답변과 [무조건 내 편] 극F 답변을 동시에 생성합니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>입력한 개인 고민 내용이 외부 서버나 AI에 전송되나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">아니요. 100% 브라우저 내부 JavaScript 규칙으로 즉시 변환되며, 입력한 고민 문장은 어떤 서버에도 저장되거나 전송되지 않습니다.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">함께 쓰면 좋은 관련 도구</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <a href="/tools/cat07-mind/mbti-clash/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">MBTI 극단 궁합 &amp; 파국 시뮬레이터</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">16가지 MBTI 조합의 여행·조별과제·동거 갈등과 화해 치트키</p>
+          </a>
+          <a href="/tools/cat01-work/corporate-cushion/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">직장인 쿠션어 순화기</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">차가운 T식 업무 문장에 부드러운 배려 쿠션어 입히기</p>
+          </a>
+          <a href="/tools/cat05-sns/hate-sanitizer/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">악플 정화 마법 필터</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">상처 주는 날 선 말을 따뜻한 응원 문장으로 실시간 변환</p>
+          </a>
+          <a href="/tools/cat07-mind/compliment-gun/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">세상 모든 칭찬 머신건</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">지금 당장 무한 공감과 극찬이 필요할 때 클릭 한 번으로 충전</p>
+          </a>
+        </div>
+      </div>
+    </section>
 
 <div id="footer-placeholder"></div>
   <script src="/language.js?v=320"></script>

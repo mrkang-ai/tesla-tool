@@ -58,19 +58,59 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
+  "@type": "SoftwareApplication",
   "name": "김 서린 유리창 닦기 클리너",
-  "description": "겨울철 버스나 카페 창문처럼 김이 서린 뿌연 유리창을 손가락으로 닦아내면 숨겨진 풍경이 드러나는 감성 토이입니다.",
+  "description": "비 내리는 서울 야경·겨울 카페·오로라 등 7종 창밖 풍경과 내 사진 업로드, 손가락·가는 펜·손바닥·스퀴지·하트/별/발자국 스탬프, 핑크 노이즈 빗소리 BGM과 PNG 유리창 아트 저장을 지원하는 힐링 ASMR 캔버스 토이입니다.",
   "url": "https://toolbox100.com/tools/cat10-toy/window-wiper/",
-  "applicationCategory": "UtilitiesApplication",
+  "applicationCategory": "EntertainmentApplication",
   "operatingSystem": "All",
-  "browserRequirements": "Requires JavaScript. Requires HTML5.",
+  "browserRequirements": "Requires JavaScript. Requires HTML5 Canvas & Web Audio API.",
   "offers": {
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "KRW"
   },
-  "featureList": "100% 무설치 웹 구동, 실시간 연산, 반응형 모바일 지원, 개인정보 서버 비저장"
+  "featureList": "7종 창밖 풍경 테마 + 내 사진 업로드, 4종 닦기 브러시·3종 스탬프, 빗방울 흘리기 및 입김 불기 애니메이션, 실시간 핑크노이즈 빗소리 BGM·유리 뽀드득 효과음, PNG 스냅샷 저장"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "창밖 풍경에 내가 찍은 사진을 넣을 수도 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 상단 창밖 풍경 테마 목록 맨 끝의 '내 사진 업로드' 버튼을 눌러 기기의 이미지를 선택하면 즉시 창밖 배경으로 적용됩니다. 업로드한 사진은 서버로 전송되지 않고 오직 브라우저 안에서만 처리됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "김 서린 유리창에 글씨나 그림을 그린 뒤 사진으로 저장할 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 가는 펜(낙서) 도구와 하트·별·발자국 스탬프로 유리창에 메시지와 그림을 그린 뒤 우측 하단의 '내 유리창 사진 저장 (PNG)' 버튼을 누르면 배경 풍경과 김 서린 캔버스가 합성된 PNG 파일로 내려받을 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "빗소리 BGM과 유리창 닦는 소리는 어떻게 만들어지나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "외부 대용량 MP3 스트리밍 없이 Web Audio API로 실시간 합성합니다. 빗소리 BGM은 로우패스 필터를 거친 핑크 노이즈(Pink Noise) 루프로 부드러운 빗줄기를 만들고, 닦기 효과음은 문지르는 속도에 비례하는 공진 마찰음으로 반응합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "청소율(%)은 어떻게 계산되며 '거울처럼 맑음!' 배지는 언제 뜨나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "손을 뗄 때마다 캔버스 전체의 투명도(Alpha) 픽셀을 18px 격자 샘플링으로 검사해 닦인 면적 비율을 계산합니다. 청소율이 90% 이상에 도달하면 상단에 '거울처럼 맑음!' 축하 배지가 표시됩니다."
+      }
+    }
+  ]
 }
   </script>
   <!-- Favicon & Mobile PWA -->
@@ -109,7 +149,7 @@
         <i class="fa-solid fa-droplet text-sky-400"></i>
         <span>겨울 감성 &amp; 빗소리 ASMR 힐링 토이</span>
       </div>
-      <h1 class="text-3xl sm:text-4xl font-black mb-2 text-sky-300 tracking-tight flex items-center justify-center gap-2 break-keep">
+      <h1 class="text-3xl sm:text-4xl font-black mb-2 text-sky-700 dark:text-sky-300 tracking-tight flex items-center justify-center gap-2 break-keep">
         <span><span class="mi" aria-hidden="true">ac_unit</span></span> <span>김 서린 유리창 닦기 클리너</span>
       </h1>
       <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm leading-relaxed px-4 break-keep">
@@ -243,13 +283,92 @@
         </div>
 
         <!-- Save Snapshot Button -->
-        <button id="saveSnapshotBtn" class="px-4 py-2 bg-gradient-to-r from-sky-600 to-teal-600 hover:from-sky-500 hover:to-teal-500 text-slate-900 dark:text-white font-bold rounded-xl shadow-md flex items-center gap-2 active:scale-95 transition-all ml-auto">
+        <button id="saveSnapshotBtn" class="px-4 py-2 bg-gradient-to-r from-sky-600 to-teal-600 hover:from-sky-500 hover:to-teal-500 text-white font-bold rounded-xl shadow-md flex items-center gap-2 active:scale-95 transition-all ml-auto">
           <i class="fa-solid fa-camera"></i>
           <span>내 유리창 사진 저장 (PNG)</span>
         </button>
       </div>
     </div>
   </main>
+
+  <section class="container-guide mx-auto mt-10 mb-12 px-4 sm:px-6 py-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm font-sans text-slate-800 dark:text-slate-100 select-text">
+    <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
+      <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/70 text-primary mb-2">감성 ASMR 캔버스 &amp; 디지털 낙서 가이드</span>
+      <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">김 서린 유리창 닦기 7종 풍경·스탬프·빗소리 ASMR 활용법</h2>
+    </div>
+
+    <div class="space-y-6 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+      <div>
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2">1. 사용법: 유리창 닦기부터 감성 사진 저장까지</h3>
+        <ol class="list-decimal pl-5 space-y-2">
+          <li><strong>창밖 풍경 고르기:</strong> 비 내리는 서울 야경, 겨울 카페, 눈 내리는 오두막, 오로라 밤하늘, 창밖 댕댕이·고양이, 봄 벚꽃 7종 테마 중 하나를 고르거나 <code>내 사진 업로드</code>로 나만의 배경을 불러옵니다.</li>
+          <li><strong>도구·스탬프 &amp; 김 농도 조절:</strong> <code>손가락(28px) · 가는 펜(12px) · 손바닥(70px) · 스퀴지(110px)</code> 브러시와 <code>하트·별·발자국</code> 스탬프로 창문에 글씨와 그림을 남길 수 있습니다.</li>
+          <li><strong>빗소리 BGM &amp; 빗방울 연출:</strong> <code>빗소리 BGM</code>을 켜고 <code>빗방울 흘리기</code>를 누르면 창문 위 물방울이 중력을 따라 구불구불 흘러내리며 김을 지워 냅니다. 다 닦은 뒤 <code>다시 입김 불기</code>로 언제든 김을 되살릴 수 있습니다.</li>
+        </ol>
+      </div>
+
+      <div>
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2">2. 왜 겨울철 창문에는 김이 서리고, 빗소리는 마음을 편안하게 할까?</h3>
+        <p>실내의 따뜻하고 습한 공기가 차가운 유리 표면에 닿아 이슬점 아래로 식으면 수증기가 미세한 물방울로 응결하면서 빛을 난반사해 유리가 뿌옇게 보입니다. 이를 손가락으로 닦아내는 촉각적 쾌감에 <strong>핑크 노이즈(1/f 잡음)</strong> 기반 빗소리가 더해지면 고주파 소음이 부드럽게 차폐되어 휴식과 집중에 좋은 사운드스케이프가 형성됩니다.</p>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">자주 묻는 질문 (FAQ)</h3>
+        <div class="space-y-3">
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>창밖 풍경에 내가 찍은 사진을 넣을 수도 있나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">네. 상단 창밖 풍경 테마 목록 맨 끝의 '내 사진 업로드' 버튼을 눌러 기기의 이미지를 선택하면 즉시 창밖 배경으로 적용됩니다. 업로드한 사진은 서버로 전송되지 않고 오직 브라우저 안에서만 처리됩니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>김 서린 유리창에 글씨나 그림을 그린 뒤 사진으로 저장할 수 있나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">네. 가는 펜(낙서) 도구와 하트·별·발자국 스탬프로 유리창에 메시지와 그림을 그린 뒤 우측 하단의 '내 유리창 사진 저장 (PNG)' 버튼을 누르면 배경 풍경과 김 서린 캔버스가 합성된 PNG 파일로 내려받을 수 있습니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>빗소리 BGM과 유리창 닦는 소리는 어떻게 만들어지나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">외부 대용량 MP3 스트리밍 없이 Web Audio API로 실시간 합성합니다. 빗소리 BGM은 로우패스 필터를 거친 핑크 노이즈(Pink Noise) 루프로 부드러운 빗줄기를 만들고, 닦기 효과음은 문지르는 속도에 비례하는 공진 마찰음으로 반응합니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>청소율(%)은 어떻게 계산되며 '거울처럼 맑음!' 배지는 언제 뜨나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">손을 뗄 때마다 캔버스 전체의 투명도(Alpha) 픽셀을 18px 격자 샘플링으로 검사해 닦인 면적 비율을 계산합니다. 청소율이 90% 이상에 도달하면 상단에 '거울처럼 맑음!' 축하 배지가 표시됩니다.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">함께 쓰면 좋은 관련 도구</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+          <a href="/tools/cat10-toy/vintage-typewriter/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">빈티지 기계식 타자기 ASMR</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">비 오는 날 창가와 잘 어울리는 1920년대 타자기 타건음</div>
+          </a>
+          <a href="/tools/cat10-toy/bubble-wrap/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">무한 사운드 뽁뽁이 터뜨리기</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">손끝 스와이프로 즐기는 3종 에어캡 파열음 ASMR</div>
+          </a>
+          <a href="/tools/cat07-mind/zen-singing-bowl/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">티베트 싱잉볼 명상 사운드</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">깊은 배음 울림으로 호흡을 가다듬는 사운드 명상 도구</div>
+          </a>
+          <a href="/tools/cat10-toy/neon-particle/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">네온 파티클 분수 캔버스</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">어두운 밤하늘에 빛나는 입자 궤적을 그리는 인터랙티브 캔버스</div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 
 <div id="footer-placeholder"></div>
   <script src="/language.js?v=320"></script>

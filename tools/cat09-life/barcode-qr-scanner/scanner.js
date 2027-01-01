@@ -5,13 +5,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const resultBox = document.getElementById('resultBox');
   const qrContent = document.getElementById('qrContent');
   const copyBtn = document.getElementById('copyScanBtn');
+  const dropZone = uploadBtn ? uploadBtn.closest('div') : null;
 
   uploadBtn.addEventListener('click', () => fileInput.click());
 
-  fileInput.addEventListener('change', (e) => {
-    const file = e.target.files[0];
+  function decodeFile(file) {
     if (!file) return;
-
     const reader = new FileReader();
     reader.onload = function(event) {
       const img = new Image();
@@ -36,7 +35,28 @@ document.addEventListener('DOMContentLoaded', () => {
       img.src = event.target.result;
     };
     reader.readAsDataURL(file);
+  }
+
+  fileInput.addEventListener('change', (e) => {
+    decodeFile(e.target.files[0]);
   });
+
+  if (dropZone) {
+    dropZone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropZone.classList.add('ring-2', 'ring-blue-400');
+    });
+    dropZone.addEventListener('dragleave', () => {
+      dropZone.classList.remove('ring-2', 'ring-blue-400');
+    });
+    dropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('ring-2', 'ring-blue-400');
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+        decodeFile(e.dataTransfer.files[0]);
+      }
+    });
+  }
 
   copyBtn.addEventListener('click', () => {
     navigator.clipboard.writeText(qrContent.innerText).catch(() => {});

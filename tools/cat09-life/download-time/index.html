@@ -58,9 +58,9 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
+  "@type": "SoftwareApplication",
   "name": "대용량 파일 다운로드 시간 체감 계산기",
-  "description": "파일 크기와 내 인터넷 속도(100M, 기가 인터넷)로 실제 다운로드 소요 시간과 비유를 계산합니다.",
+  "description": "파일 용량(GB)과 인터넷 회선 속도(100Mbps, 500Mbps 기가 라이트, 1Gbps, 10Gbps)를 바탕으로 TCP 오버헤드(실효 85%)까지 반영한 실제 다운로드 소요 시간과 일상 행동 비유를 계산하는 네트워크 유틸리티입니다.",
   "url": "https://toolbox100.com/tools/cat09-life/download-time/",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "All",
@@ -70,7 +70,7 @@
     "price": "0",
     "priceCurrency": "KRW"
   },
-  "featureList": "100% 무설치 웹 구동, 실시간 연산, 반응형 모바일 지원, 개인정보 서버 비저장"
+  "featureList": "Mbps↔MB/s 자동 환산, TCP/IP 오버헤드(실효 85%) 반영, 100M~10G 회선 프리셋, 직관적 체감 시간 비유 안내"
 }
   </script>
   <script type="application/ld+json">
@@ -80,31 +80,39 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Q1. '대용량 파일 다운로드 체감 계산기'에 입력한 내용이 서버로 가나요?",
+      "name": "1Gbps 인터넷인데 왜 실제 다운로드는 초당 100MB 남짓으로 나오나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A1. 서버로 보내는 값이 없으며 '대용량 파일 다운로드 체감 계산기' 화면의 계산은 전부 사용자 브라우저 안에서 끝납니다."
+        "text": "통신사 상품 표기인 Gbps/Mbps는 소문자 b(bit, 비트) 단위이고, 파일 크기 표기인 GB/MB는 대문자 B(Byte, 바이트) 단위입니다. 1 Byte = 8 bit이므로 1Gbps(1,000Mbps)의 이론상 최대 다운로드 속도는 125MB/s이며, TCP/IP 패킷 헤더와 암호화 오버헤드를 제외하면 실효 약 100~115MB/s가 정상입니다."
       }
     },
     {
       "@type": "Question",
-      "name": "Q2. '대용량 파일 다운로드 체감 계산기' 결과를 다른 사람에게 보내도 되나요?",
+      "name": "이 계산기는 실제 다운로드 시간을 어떤 공식으로 산출하나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A2. '대용량 파일 다운로드 체감 계산기'에서 나온 결과는 문서나 보고서에 붙여 쓰는 용도로 제한하지 않으므로 숫자의 근거가 필요하면 계산 조건도 함께 적어 두세요."
+        "text": "입력한 파일 용량(GB × 1,024MB)을 실효 전송률((Mbps ÷ 8) × 0.85)로 나누어 계산합니다. 단순 이론치 대신 네트워크 프로토콜 오버헤드 15%를 반영해 체감 완료 시간에 훨씬 가깝습니다."
       }
     },
     {
       "@type": "Question",
-      "name": "Q3. 스마트폰에서도 '대용량 파일 다운로드 체감 계산기' 화면이 똑같이 동작하나요?",
+      "name": "500Mbps·1Gbps 요금제를 쓰는데도 속도가 11MB/s에서 멈추는 이유는 무엇인가요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A3. '대용량 파일 다운로드 체감 계산기' 페이지는 좁은 화면 폭에 맞춰 카드가 세로로 쌓이고 휴대폰에서도 같은 계산이 돌기 때문에 결과는 동일합니다."
+        "text": "구형 LAN 케이블(Cat.5)이거나 공유기 포트가 100Mbps(Fast Ethernet)까지만 지원하면 링크 속도가 100Mbps(실효 약 10.6~12MB/s)로 제한됩니다. Cat.5e 이상 케이블과 기가비트 지원 공유기·랜카드를 사용해야 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wi-Fi 환경에서는 유선 LAN보다 다운로드가 얼마나 더 오래 걸리나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "벽 장애물과 전파 간섭이 있는 5GHz Wi-Fi 환경에서는 유선 대비 60~80% 수준으로 떨어질 수 있으며, 2.4GHz 대역에 연결되어 있다면 500Mbps 인터넷이라도 50~80Mbps 이하로 크게 느려질 수 있습니다."
       }
     }
   ]
 }
-</script>
+  </script>
 
     <!-- Favicon & Mobile PWA -->
     <link rel="icon" href="/favicon.ico" sizes="any">
@@ -153,6 +161,105 @@
       <p id="etaMetaphor" class="text-sm text-slate-500 mt-2"><span class="mi" aria-hidden="true">local_cafe</span> 커피 한 잔 내리고 화장실 다녀오면 완료되어 있습니다.</p>
     </div>
   </main>
+
+  <section class="container-guide mx-auto mt-10 mb-12 px-4 sm:px-6 py-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm font-sans text-slate-800 dark:text-slate-100">
+    <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
+      <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/70 text-primary mb-2">네트워크 대역폭(Mbps vs MB/s) 실무 해설</span>
+      <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">인터넷 속도 단위 환산 공식과 회선별 대용량 파일 소요 시간표</h2>
+    </div>
+
+    <div class="space-y-6 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+      <div>
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2">1. 사용법: 1초 만에 대용량 전송 일정 잡기</h3>
+        <ol class="list-decimal pl-5 space-y-2">
+          <li><strong>파일 용량(GB) 입력:</strong> 스팀·플레이스테이션 대작 게임(60~150GB), 4K 영상 프로젝트, 백업 아카이브 용량을 GB 단위로 입력합니다.</li>
+          <li><strong>인터넷 상품 속도 선택:</strong> <code>100 Mbps(광랜)</code>, <code>500 Mbps(기가 라이트)</code>, <code>1 Gbps</code>, <code>10 Gbps</code> 중 현재 회선을 선택하면 별도 버튼 없이 즉시 결과가 계산됩니다.</li>
+          <li><strong>실효 시간 확인:</strong> 이 계산기는 <code>1 Byte = 8 bit</code> 환산에 더해 <strong>TCP/IP 오버헤드(실효 효율 85%)</strong>를 반영하므로, 이론치보다 현실 체감 완료 시간에 가깝습니다.</li>
+        </ol>
+      </div>
+
+      <div>
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2">2. 인터넷 상품별 실효 전송 속도 및 100GB 다운로드 기준표</h3>
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 font-mono text-sm mb-3">
+          실효 속도(MB/s) = (인터넷 속도 Mbps ÷ 8) × 0.85 &nbsp;|&nbsp; 소요 시간(초) = (파일 GB × 1,024) ÷ 실효 속도
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm border-collapse border border-slate-200 dark:border-slate-700">
+            <thead class="bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white">
+              <tr>
+                <th class="p-3 border border-slate-200 dark:border-slate-700">인터넷 상품</th>
+                <th class="p-3 border border-slate-200 dark:border-slate-700">이론 최대 (MB/s)</th>
+                <th class="p-3 border border-slate-200 dark:border-slate-700">실효 속도 (85%)</th>
+                <th class="p-3 border border-slate-200 dark:border-slate-700">100GB 다운로드 예상</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+              <tr><td class="p-3 font-semibold">100 Mbps 광랜</td><td class="p-3 font-mono">12.5 MB/s</td><td class="p-3 font-mono">10.6 MB/s</td><td class="p-3">약 2시간 40분</td></tr>
+              <tr><td class="p-3 font-semibold">500 Mbps 기가 라이트</td><td class="p-3 font-mono">62.5 MB/s</td><td class="p-3 font-mono">53.1 MB/s</td><td class="p-3">약 32분</td></tr>
+              <tr><td class="p-3 font-semibold">1 Gbps 기가 인터넷</td><td class="p-3 font-mono">125.0 MB/s</td><td class="p-3 font-mono">106.3 MB/s</td><td class="p-3">약 16분</td></tr>
+              <tr><td class="p-3 font-semibold">10 Gbps 프리미엄</td><td class="p-3 font-mono">1,250 MB/s</td><td class="p-3 font-mono">1,062.5 MB/s</td><td class="p-3">약 1분 36초 (SSD 쓰기 병목 주의)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">자주 묻는 질문 (FAQ)</h3>
+        <div class="space-y-3">
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>1Gbps 인터넷인데 왜 실제 다운로드는 초당 100MB 남짓으로 나오나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">통신사 상품 표기인 Gbps/Mbps는 소문자 b(bit, 비트) 단위이고, 파일 크기 표기인 GB/MB는 대문자 B(Byte, 바이트) 단위입니다. 1 Byte = 8 bit이므로 1Gbps(1,000Mbps)의 이론상 최대 다운로드 속도는 125MB/s이며, TCP/IP 패킷 헤더와 암호화 오버헤드를 제외하면 실효 약 100~115MB/s가 정상입니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>이 계산기는 실제 다운로드 시간을 어떤 공식으로 산출하나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">입력한 파일 용량(GB × 1,024MB)을 실효 전송률((Mbps ÷ 8) × 0.85)로 나누어 계산합니다. 단순 이론치 대신 네트워크 프로토콜 오버헤드 15%를 반영해 체감 완료 시간에 훨씬 가깝습니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>500Mbps·1Gbps 요금제를 쓰는데도 속도가 11MB/s에서 멈추는 이유는 무엇인가요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">구형 LAN 케이블(Cat.5)이거나 공유기 포트가 100Mbps(Fast Ethernet)까지만 지원하면 링크 속도가 100Mbps(실효 약 10.6~12MB/s)로 제한됩니다. Cat.5e 이상 케이블과 기가비트 지원 공유기·랜카드를 사용해야 합니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>Wi-Fi 환경에서는 유선 LAN보다 다운로드가 얼마나 더 오래 걸리나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">벽 장애물과 전파 간섭이 있는 5GHz Wi-Fi 환경에서는 유선 대비 60~80% 수준으로 떨어질 수 있으며, 2.4GHz 대역에 연결되어 있다면 500Mbps 인터넷이라도 50~80Mbps 이하로 크게 느려질 수 있습니다.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">함께 쓰면 좋은 관련 도구</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+          <a href="/tools/cat09-life/unit-converter/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">만능 단위 &amp; 체감 환산기</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">평·㎡ 면적과 축구장 배수 등 실생활 단위 변환</div>
+          </a>
+          <a href="/tools/cat09-life/global-timezone/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">글로벌 시차 &amp; 회의 플래너</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">해외 서버 배포·대용량 전송 시간대 조율에 활용</div>
+          </a>
+          <a href="/tools/cat09-life/responsive-preview/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">반응형 뷰포트 프리뷰어</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">iPhone·Galaxy·iPad 기기별 모바일 레이아웃 점검</div>
+          </a>
+          <a href="/tools/classic/TextCount/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">글자 수 &amp; 바이트 계산기</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">UTF-8·EUC-KR 바이트 크기와 공백 제외 글자 수 측정</div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 
 <div id="footer-placeholder"></div>
   <script src="/language.js?v=320"></script>

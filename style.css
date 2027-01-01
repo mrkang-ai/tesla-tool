@@ -323,3 +323,70 @@ input, select, textarea, button {
     margin-left: auto;
     margin-right: auto;
 }
+
+/* ===================================================================
+   Header Overflow & Icon Font FOUT Containment (P1 Fix)
+   Prevents Material Symbols ligature text (e.g. "star_border", "language",
+   "construction") from expanding 5x before Google Fonts loads, and keeps
+   .hdr-right strictly inside viewport across 390px–1440px+ in KO & EN.
+   =================================================================== */
+.material-symbols-outlined,
+.mi,
+.mi-lg {
+    width: 1.15em;
+    max-width: 1.25em;
+    height: 1.15em;
+    overflow: hidden;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+header > div {
+    box-sizing: border-box;
+    max-width: 1200px;
+    width: 100%;
+}
+
+header .hdr-left,
+header .hdr-right {
+    min-width: 0;
+}
+
+header #header-fav-btn,
+header .theme-toggle-btn,
+header #header-audio-btn {
+    overflow: hidden;
+}
+
+@media (max-width: 1279px) {
+    /* Preserve Wide Desktop (xl+) visibility even when core.js toggles .hidden/.flex */
+    header #header-fav-btn {
+        display: none !important;
+    }
+}
+
+@media (min-width: 1024px) {
+    header .hdr-label {
+        display: none !important;
+    }
+
+    header .hdr-right {
+        gap: 0.25rem;
+    }
+
+    header .hdr-right > #header-search-btn,
+    header .hdr-right > #header-feedback-btn,
+    header .hdr-right > #header-streak-btn,
+    header .hdr-right > #copy-link-btn,
+    header .hdr-right #language-dropdown-btn {
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+    }
+}
+
+@media (min-width: 1280px) {
+    header .hdr-left {
+        gap: 0.75rem;
+    }
+}
+

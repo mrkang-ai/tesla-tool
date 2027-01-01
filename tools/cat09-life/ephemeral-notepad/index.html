@@ -58,19 +58,59 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
+  "@type": "SoftwareApplication",
   "name": "휘발성 자동저장 미니멀 메모장",
-  "description": "브라우저 로컬 스토리지에 실시간 자동 보존되며 .txt 다운로드를 지원하는 초경량 미니멀 메모장입니다.",
+  "description": "로그인이나 앱 설치 없이 열자마자 작성하면 0.4초 디바운스로 브라우저 LocalStorage에 자동 보존되고, 실시간 글자 수 카운팅과 날짜별 .txt 파일 다운로드를 지원하는 초경량 웹 메모장입니다.",
   "url": "https://toolbox100.com/tools/cat09-life/ephemeral-notepad/",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "All",
-  "browserRequirements": "Requires JavaScript. Requires HTML5.",
+  "browserRequirements": "Requires JavaScript. Requires HTML5 LocalStorage.",
   "offers": {
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "KRW"
   },
-  "featureList": "100% 무설치 웹 구동, 실시간 연산, 반응형 모바일 지원, 개인정보 서버 비저장"
+  "featureList": "400ms 디바운스 LocalStorage 자동 저장, 실시간 글자 수 표시, UTF-8 .txt 즉시 다운로드, 원클릭 전체 비우기, 100% 서버 비전송"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "브라우저 탭을 닫거나 새로고침하면 작성한 메모가 바로 날아가나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "일반 브라우징 모드에서는 입력을 멈춘 지 0.4초(400ms) 뒤에 기기의 브라우저 LocalStorage에 자동 저장되므로, 탭을 닫았다 다시 열어도 같은 브라우저에서 내용이 그대로 복원됩니다. 다만 시크릿(인코그니토) 모드나 브라우저 캐시·사이트 데이터 삭제 시에는 초기화됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "작성한 메모 내용이 ToolBox 서버나 클라우드에 저장되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "전혀 저장되지 않습니다. 오직 사용자의 기기 내부 LocalStorage(키: toolbox100_ephemeral_note)에만 보관되므로 회의 초안, 임시 복사본, 개인 아이디어를 외부 유출 걱정 없이 적을 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "메모 파일(.txt)로 내려받으면 한글이 깨지지 않나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "UTF-8(text/plain;charset=utf-8) 인코딩으로 memo_YYYY-MM-DD.txt 파일이 생성됩니다. Windows 메모장, macOS 텍스트 편집기, VS Code 등 최신 편집기에서 한글이 깨짐 없이 열립니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "공용 PC에서 사용한 뒤 메모 흔적을 완전히 지우려면 어떻게 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "우측 상단의 '전체 비우기' 버튼을 누르고 확인을 선택하면 화면의 텍스트와 LocalStorage 저장 데이터가 동시에 완전히 삭제됩니다."
+      }
+    }
+  ]
 }
   </script>
   <!-- Favicon & Mobile PWA -->
@@ -85,8 +125,17 @@
 <body class="bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 min-h-screen flex flex-col">
   <div id="header-placeholder"></div>
   <main class="flex-grow container-tool py-8 sm:py-12">
+    <div class="text-center mb-6">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-sm font-medium mb-3">
+        <i class="fa-solid fa-note-sticky"></i>
+        <span>초경량 로컬 스크래치패드</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-black mb-2">휘발성 자동저장 미니멀 메모장</h1>
+      <p class="text-slate-600 dark:text-slate-400 text-sm">로그인 없이 즉시 적고 브라우저에 자동 보관하며, 필요할 때 .txt 파일로 내려받으세요.</p>
+    </div>
+
     <!-- Toolbar -->
-    <div class="flex justify-between items-center mb-4">
+    <div class="flex flex-wrap justify-between items-center gap-2 mb-4">
       <div class="flex items-center gap-2">
         <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
         <span id="saveStatus" class="text-sm font-semibold text-slate-400">자동 저장됨</span>
@@ -109,6 +158,89 @@
       </div>
     </div>
   </main>
+
+  <section class="container-guide mx-auto mt-10 mb-12 px-4 sm:px-6 py-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm font-sans text-slate-800 dark:text-slate-100">
+    <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
+      <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/70 text-primary mb-2">로컬 자동저장(LocalStorage) &amp; 문서 작성 팁</span>
+      <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">휘발성 웹 메모장 사용법과 실무 활용 시나리오</h2>
+    </div>
+
+    <div class="space-y-6 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+      <div>
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2">1. 사용법: 0초 만에 메모 시작하고 백업하기</h3>
+        <ol class="list-decimal pl-5 space-y-2">
+          <li><strong>즉시 입력 &amp; 자동 저장:</strong> 에디터 영역에 글을 입력하면 우측 하단 글자 수가 실시간 갱신되며, 입력이 0.4초 멈출 때마다 브라우저 LocalStorage에 자동 저장됩니다.</li>
+          <li><strong>.txt 파일 백업:</strong> 중요한 메모가 완성되면 <code>.txt 다운로드</code> 버튼으로 오늘 날짜가 붙은 UTF-8 텍스트 파일(<code>memo_YYYY-MM-DD.txt</code>)을 즉시 내려받으세요.</li>
+          <li><strong>깔끔한 초기화:</strong> 사용을 마친 뒤 <code>전체 비우기</code> 버튼을 누르면 로컬 저장 기록까지 말끔히 지워집니다.</li>
+        </ol>
+      </div>
+
+      <div>
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2">2. 이런 상황에서 미니멀 메모장이 가장 유용합니다</h3>
+        <ul class="list-disc pl-5 space-y-2">
+          <li><strong>서식 제거용 임시 클립보드:</strong> 웹페이지나 PDF에서 복사한 글의 글꼴·배경색 서식을 벗겨내고 순수 텍스트만 붙여넣을 때 최적입니다.</li>
+          <li><strong>전화·화상회의 급속 필기:</strong> 무거운 노션·워드 실행을 기다릴 틈 없이 브라우저 새 탭에서 1초 만에 키워드와 연락처를 받아 적을 수 있습니다.</li>
+          <li><strong>단문 초고 작성:</strong> 이메일·문자·댓글 초안을 미리 써 보고 하단 글자 수 카운터로 분량을 가늠한 뒤 복사해 붙여넣으면 오발송을 예방합니다.</li>
+        </ul>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">자주 묻는 질문 (FAQ)</h3>
+        <div class="space-y-3">
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>브라우저 탭을 닫거나 새로고침하면 작성한 메모가 바로 날아가나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">일반 브라우징 모드에서는 입력을 멈춘 지 0.4초(400ms) 뒤에 기기의 브라우저 LocalStorage에 자동 저장되므로, 탭을 닫았다 다시 열어도 같은 브라우저에서 내용이 그대로 복원됩니다. 다만 시크릿(인코그니토) 모드나 브라우저 캐시·사이트 데이터 삭제 시에는 초기화됩니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>작성한 메모 내용이 ToolBox 서버나 클라우드에 저장되나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">전혀 저장되지 않습니다. 오직 사용자의 기기 내부 LocalStorage(키: toolbox100_ephemeral_note)에만 보관되므로 회의 초안, 임시 복사본, 개인 아이디어를 외부 유출 걱정 없이 적을 수 있습니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>메모 파일(.txt)로 내려받으면 한글이 깨지지 않나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">UTF-8(text/plain;charset=utf-8) 인코딩으로 memo_YYYY-MM-DD.txt 파일이 생성됩니다. Windows 메모장, macOS 텍스트 편집기, VS Code 등 최신 편집기에서 한글이 깨짐 없이 열립니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>공용 PC에서 사용한 뒤 메모 흔적을 완전히 지우려면 어떻게 하나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">우측 상단의 '전체 비우기' 버튼을 누르고 확인을 선택하면 화면의 텍스트와 LocalStorage 저장 데이터가 동시에 완전히 삭제됩니다.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">함께 쓰면 좋은 관련 도구</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+          <a href="/tools/cat09-life/markdown-scratchpad/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">라이브 마크다운 스크래치패드</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">제목·표·코드 블록을 실시간 HTML 미리보기로 작성</div>
+          </a>
+          <a href="/tools/classic/TextCount/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">글자 수 &amp; 바이트 계산기</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">자기소개서·원고의 공백 제외 글자 수와 바이트 정밀 측정</div>
+          </a>
+          <a href="/tools/cat09-life/case-slug-converter/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">텍스트 케이스 &amp; URL 슬러그 변환기</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">변수명·API 키·영문 URL 슬러그 원클릭 일괄 변환</div>
+          </a>
+          <a href="/tools/cat10-toy/vintage-typewriter/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">빈티지 기계식 타자기 ASMR</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">타자기 타건음과 줄 바꿈 종소리로 집중력을 높이는 에디터</div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 
 <div id="footer-placeholder"></div>
   <script src="/language.js?v=320"></script>

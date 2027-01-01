@@ -59,9 +59,9 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
+  "@type": "SoftwareApplication",
   "name": "군대 계급별 멘탈 상태 시뮬레이터 - ToolBox",
-  "description": "이병(군기 100%)부터 병장(누워서 숨만 쉼), 전문하사의 유혹까지 계급별 심리 & 명대사 탐험",
+  "description": "이등병·일등병·상등병·병장·전문하사 5단계 군 계급별 대표 어록과 심리 특징, 군기(Strictness)·짬바(Savvy)·자유도(Freedom) 3대 지표를 인터랙티브 게이지로 비교하는 웹 토이.",
   "url": "https://toolbox100.com/tools/cat04-military/military-rank-mind/",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "All",
@@ -71,7 +71,47 @@
     "price": "0",
     "priceCurrency": "KRW"
   },
-  "featureList": "100% 무설치 웹 구동, 실시간 연산, 반응형 모바일 지원, 개인정보 서버 비저장"
+  "featureList": "100% 무설치 웹 구동, 5단계 군 계급별 심리 프로필 전환, 군기·짬바·자유도 3대 지표 게이지 시각화"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "대한민국 국군 병사 계급별 표준 진급 기간은 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "육군 현역병(18개월 복무) 표준 기준으로는 이등병 2개월 → 일등병 6개월 → 상등병 6개월 → 병장 약 4개월 순으로 진급합니다. 다만 해군(20개월)·공군(21개월)이나 진급 측정 결과, 조기 진급 제도에 따라 개인별 진급 시점은 달라질 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "시뮬레이터에 포함된 ‘전문하사(임기제부사관)’는 어떤 제도인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "의무 복무(병장 전역 예정)를 마친 병사가 지원해 6개월에서 최대 48개월까지 하사 계급으로 연장 복무하는 제도입니다. 간부 급여와 숙소 지원을 받으며 전역 후 진로 자금을 모을 수 있는 장점이 있지만, 병사 시절과 달리 간부로서의 책임과 당직·행정 업무가 뒤따릅니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "이등병에서 병장으로 갈수록 3대 지표(군기·짬바·자유도)는 어떻게 변하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이등병은 군기 100%·짬바 5%·자유도 2%로 긴장도가 최고치인 반면, 상등병은 실무 숙련도(짬바 85%)와 전투력이 정점을 찍고, 병장은 군기 5%·짬바 99%·자유도 98%로 전역만 기다리는 해탈 상태를 보여줍니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "입대를 앞둔 예비 장병이 실제 진급 일정과 전역일을 계산해 보려면 어떤 도구가 좋나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ToolBox의 '초정밀 전역일 & 복무율 실시간 소수점 티커'에 입대일과 군별(육·해·공·해병)을 입력하면 현재 계급, 예상 전역일, 실시간 복무 진행률을 소수점 7자리까지 확인할 수 있습니다."
+      }
+    }
+  ]
 }
   </script>
   <!-- Favicon & Mobile PWA -->
@@ -177,6 +217,84 @@
       </div>
     </div>
   </main>
+
+  <section class="container-guide mx-auto mt-10 mb-12 px-4 sm:px-6 py-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
+      <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/70 text-primary mb-2">병영 계급 체계·심리 변화 가이드</span>
+      <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">이등병부터 병장·임기제부사관까지 계급별 역할과 심리 지표 비교</h2>
+    </div>
+    <div class="space-y-5 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+      <p>군 복무 18~21개월은 단순히 시간만 흐르는 구간이 아니라, <strong>낯선 조직에 적응(이병) → 실무 핵심 수행(일병·상병) → 전역 준비 및 후임 지도(병장)</strong>로 이어지는 뚜렷한 역할·심리 변화의 과정입니다. 이 인터랙티브 시뮬레이터는 5개 계급 버튼을 누를 때마다 <strong>군기(Strictness), 짬바·노하우(Savvy), 신체 자유도(Freedom)</strong> 3대 게이지와 대표 어록을 한눈에 비교해 줍니다.</p>
+
+      <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">5단계 계급별 특징 요약</h3>
+      <ul class="list-disc pl-5 space-y-2">
+        <li><strong>이등병 (군기 100% · 짬바 5% · 자유도 2%):</strong> 자대 전입 직후 규율·보직 업무·생활관 문화에 적응하는 시기로 체감 시간이 가장 느리게 흐릅니다.</li>
+        <li><strong>일등병 (군기 75% · 짬바 50% · 자유도 25%):</strong> 부대 실무 작업과 훈련의 주축이 되며, 업무 요령을 터득하는 대신 신체적 피로도가 가장 높습니다.</li>
+        <li><strong>상등병 (군기 40% · 짬바 85% · 자유도 70%):</strong> 보직 숙련도가 정점에 올라 분대·생활관의 실무 리더 역할을 수행하는 시기입니다.</li>
+        <li><strong>병장 (군기 5% · 짬바 99% · 자유도 98%):</strong> 전역 카운트다운에 들어가며 안전사고 예방과 복학·취업 준비에 집중하는 시기입니다.</li>
+        <li><strong>전문하사 / 임기제부사관 (군기 50% · 짬바 70% · 자유도 60%):</strong> 병장 전역 대신 단기 연장 복무를 선택해 급여·경력을 쌓되, 초급 간부로서의 새로운 책임과 행정을 맡게 됩니다.</li>
+      </ul>
+
+      <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">활용 포인트</h3>
+      <p>입대를 앞둔 예비 장병이나 군 복무 중인 가족·연인이 병영 생활의 시기별 분위기와 고민을 유쾌하게 이해하는 대화 소재로 활용하기 좋습니다. 실제 진급일·전역일이나 전역 후 예비군 연차 확인은 아래의 관련 계산기 도구를 함께 이용해 보세요.</p>
+    </div>
+
+    <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+      <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">자주 묻는 질문 (FAQ)</h3>
+      <div class="space-y-3">
+        <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+          <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+            <span>대한민국 국군 병사 계급별 표준 진급 기간은 어떻게 되나요?</span>
+            <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+          </summary>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">육군 현역병(18개월 복무) 표준 기준으로는 이등병 2개월 → 일등병 6개월 → 상등병 6개월 → 병장 약 4개월 순으로 진급합니다. 다만 해군(20개월)·공군(21개월)이나 진급 측정 결과, 조기 진급 제도에 따라 개인별 진급 시점은 달라질 수 있습니다.</p>
+        </details>
+        <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+          <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+            <span>시뮬레이터에 포함된 ‘전문하사(임기제부사관)’는 어떤 제도인가요?</span>
+            <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+          </summary>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">의무 복무를 마친 병사가 지원해 6개월에서 최대 48개월까지 하사 계급으로 연장 복무하는 제도입니다. 간부 급여와 숙소 지원을 받으며 진로 자금을 모을 수 있지만, 간부로서의 책임과 당직·행정 업무가 뒤따릅니다.</p>
+        </details>
+        <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+          <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+            <span>이등병에서 병장으로 갈수록 3대 지표(군기·짬바·자유도)는 어떻게 변하나요?</span>
+            <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+          </summary>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">이등병은 군기 100%·짬바 5%·자유도 2%로 긴장도가 최고치인 반면, 상등병은 실무 숙련도(짬바 85%)와 전투력이 정점을 찍고, 병장은 군기 5%·짬바 99%·자유도 98%로 전역만 기다리는 해탈 상태를 보여줍니다.</p>
+        </details>
+        <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+          <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+            <span>입대를 앞둔 예비 장병이 실제 진급 일정과 전역일을 계산해 보려면 어떤 도구가 좋나요?</span>
+            <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+          </summary>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">ToolBox의 ‘초정밀 전역일 &amp; 복무율 실시간 소수점 티커’에 입대일과 군별(육·해·공·해병)을 입력하면 현재 계급, 예상 전역일, 실시간 복무 진행률을 소수점 7자리까지 확인할 수 있습니다.</p>
+        </details>
+      </div>
+    </div>
+
+    <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+      <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-3">함께 쓰면 좋은 관련 도구</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+        <a href="/tools/cat04-military/discharge-ticker/" class="block p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-primary transition-colors">
+          <div class="font-bold text-slate-900 dark:text-white">초정밀 전역일 &amp; 복무율 티커</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">입대일 기준 실시간 복무율과 전역까지 남은 일수 계산</div>
+        </a>
+        <a href="/tools/cat04-military/reserve-calendar/" class="block p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-primary transition-colors">
+          <div class="font-bold text-slate-900 dark:text-white">예비군·민방위 연차 계산기</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">전역 연도 기준 올해 예비군 동원·동미참 및 민방위 연차 조회</div>
+        </a>
+        <a href="/tools/cat04-military/military-reaction/" class="block p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-primary transition-colors">
+          <div class="font-bold text-slate-900 dark:text-white">군대 관등성명 초음속 반사속도 측정기</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">반응속도(ms)로 측정하는 이병~병장 군기 등급 테스트</div>
+        </a>
+        <a href="/tools/cat04-military/barracks-meal/" class="block p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-primary transition-colors">
+          <div class="font-bold text-slate-900 dark:text-white">군대 짬밥 탈주율 &amp; PX 폭풍 지수</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">오늘 식단표 조합별 식당 결식률과 PX 비상 조합 예측</div>
+        </a>
+      </div>
+    </div>
+  </section>
 
   
 <div id="footer-placeholder"></div>

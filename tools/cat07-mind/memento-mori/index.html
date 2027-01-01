@@ -49,7 +49,13 @@
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "인생 잔여 시간 메멘토 모리 모래시계",
+      "name": "심리 & 멘탈 & 운명",
+      "item": "https://toolbox100.com/category/cat07-mind/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "인생 잔여 시간 메멘토 모리 시계",
       "item": "https://toolbox100.com/tools/cat07-mind/memento-mori/"
     }
   ]
@@ -58,19 +64,59 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "인생 잔여 시간 메멘토 모리 모래시계",
-  "description": "기대수명 기준 당신이 살아온 날과 남은 날, 앞으로 사랑하는 사람과 먹을 수 있는 남은 식사 횟수를 시각화합니다.",
+  "@type": "SoftwareApplication",
+  "name": "인생 잔여 시간 메멘토 모리 모래시계 - ToolBox",
+  "description": "생년월일과 목표 기대수명(50~110세)을 입력하면 살아온 날수, 인생 경과율(%), 남은 날수, 남은 주말 횟수, 남은 식사 횟수(1일 3끼 기준)를 프로그레스 바로 시각화하는 인생 시계",
   "url": "https://toolbox100.com/tools/cat07-mind/memento-mori/",
-  "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "All",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Web Browser",
   "browserRequirements": "Requires JavaScript. Requires HTML5.",
   "offers": {
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "KRW"
   },
-  "featureList": "100% 무설치 웹 구동, 실시간 연산, 반응형 모바일 지원, 개인정보 서버 비저장"
+  "featureList": "생년월일 기반 살아온 날·남은 날 정밀 계산(365.25일 윤년 반영), 남은 주말 및 식사 횟수 환산, 인생 진행률 프로그레스 바"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "남은 날수와 남은 주말·식사 횟수는 어떤 공식으로 계산되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "오늘 날짜에서 입력한 생년월일을 뺀 일수가 '살아온 날'이며, 목표 기대수명 × 365.25일(4년 주기 윤년 평균 반영)에서 살아온 날을 뺀 값이 '남은 인생 날수'입니다. 이를 7로 나눈 정수값이 남은 주말 횟수, 3을 곱한 값이 하루 3끼 기준 남은 식사 횟수입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "한국인의 평균 기대수명은 몇 세로 입력하는 것이 현실적인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "통계청 생명표 기준 대한민국 출생아 평균 기대수명은 약 83~84세(남성 약 80~81세, 여성 약 86~87세) 수준입니다. 본 도구의 기본값인 85세를 기준으로 보거나, 건강수명(약 70~73세)을 입력해 활동적으로 즐길 수 있는 남은 주말 수를 함께 비교해 보는 것도 의미가 큽니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "메멘토 모리(Memento Mori)라는 말의 원래 유래는 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "라틴어로 '너의 죽음을 기억하라'는 뜻으로, 고대 로마 개선식에서 승전 장군 뒤의 시종이 자만을 경계하기 위해 속삭였다는 일화와 스토아 철학(세네카·마르쿠스 아우렐리우스)에서 유래했습니다. 죽음을 두려워하자는 말이 아니라, 유한한 오늘의 시간을 가치 있게 쓰자는 성찰의 문구입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "입력한 생년월일 개인정보가 서버에 저장되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 날짜 연산은 사용자 브라우저 내 JavaScript Date 객체로만 처리되며, 생년월일 정보는 외부 서버로 전송되거나 저장되지 않습니다."
+      }
+    }
+  ]
 }
   </script>
   <!-- Favicon & Mobile PWA -->
@@ -124,14 +170,14 @@
 
       <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-2xl">
         <div class="text-sm text-slate-600 dark:text-slate-400 uppercase tracking-wider font-semibold" data-lang-ko="남은 맛있는 식사 횟수" data-lang-en="Meals Remaining">남은 맛있는 식사 횟수</div>
-        <div id="mealsLeft" class="text-3xl sm:text-4xl font-mono font-black text-indigo-400 mt-2">62,430끼</div>
+        <div id="mealsLeft" class="text-3xl sm:text-4xl font-mono font-black text-indigo-600 dark:text-indigo-400 mt-2">62,430끼</div>
         <div class="text-sm text-slate-500 mt-1">하루 3끼 기준</div>
       </div>
     </div>
 
     <!-- Progress Bar -->
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-2xl">
-      <div class="flex justify-between text-sm font-semibold text-slate-600 dark:text-slate-400 mb-2">
+      <div class="flex flex-wrap justify-between gap-2 text-sm font-semibold text-slate-600 dark:text-slate-400 mb-2">
         <span>0세 (탄생)</span>
         <span id="currentAgeText">현재 나이 28세</span>
         <span id="targetAgeText">85세 (목표)</span>
@@ -144,6 +190,85 @@
       </p>
     </div>
   </main>
+
+    <section class="container-guide mx-auto mt-10 mb-12 px-4 sm:px-6 py-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+      <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
+        <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/70 text-primary mb-2">스토아 철학 &amp; 유한한 시간 시각화</span>
+        <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">메멘토 모리 인생 시계 계산 원리와 시간 우선순위 재정렬</h2>
+      </div>
+      <div class="space-y-5 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+        <p><strong>인생 잔여 시간 메멘토 모리 시계</strong>는 추상적으로 느껴지는 '인생의 시간'을 <strong>살아온 날, 남은 날, 남은 주말 횟수, 하루 3끼 기준 남은 식사 횟수</strong>라는 체감 단위로 환산해 주는 시간 성찰 도구입니다. 생년월일과 목표 기대수명(<code>50~110세</code>)을 바꾸면 4년 윤년 평균(<code>365.25일</code>)을 반영해 모든 수치와 하단 인생 진행률 바가 실시간으로 갱신됩니다.</p>
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 font-mono text-sm">
+          전체 인생 일수 = 기대수명 × 365.25일 &nbsp;|&nbsp; 남은 주말 = ⌊남은 날수 ÷ 7⌋ &nbsp;|&nbsp; 남은 식사 = 남은 날수 × 3끼
+        </div>
+      </div>
+
+      <div class="mt-6 space-y-4 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">숫자를 본 뒤 오늘 하루가 달라지는 3가지 관점 전환</h3>
+        <p>85년이라는 숫자는 까마득히 길어 보이지만, 주 단위로 환산하면 인생 전체가 겨우 <strong>약 4,420주(주말)</strong>에 불과합니다. 이 시계에서 기대수명 칸을 두 번 바꿔 입력해 보면 중요한 통찰을 얻을 수 있습니다.</p>
+        <ul class="list-disc pl-5 space-y-2">
+          <li><strong>건강수명(72세)과 기대수명(85세) 비교:</strong> 여행과 취미를 자유롭게 즐길 수 있는 건강수명 기준의 남은 주말 수를 확인하면 "나중에 시간 나면 가야지"라며 미룬 계획을 앞당기게 됩니다.</li>
+          <li><strong>부모님과 함께하는 남은 식사 계산:</strong> 만약 부모님 생년월일을 넣고 1년에 10번 만난다면, 앞으로 함께 밥을 먹을 수 있는 횟수가 몇십 번 남지 않았다는 사실을 직관적으로 깨닫게 됩니다.</li>
+          <li><strong>불필요한 걱정 덜어내기:</strong> 인생의 0.01%도 안 되는 사소한 눈치·미움에 하루를 통째로 쓰기보다, 오늘 나에게 진짜 중요한 사람과 일에 에너지를 집중하는 계기로 삼아 보세요.</li>
+        </ul>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">자주 묻는 질문 (FAQ)</h3>
+        <div class="space-y-3">
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>남은 날수와 남은 주말·식사 횟수는 어떤 공식으로 계산되나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">오늘 날짜에서 입력한 생년월일을 뺀 일수가 '살아온 날'이며, 목표 기대수명 × 365.25일(4년 주기 윤년 평균 반영)에서 살아온 날을 뺀 값이 '남은 인생 날수'입니다. 이를 7로 나눈 정수값이 남은 주말 횟수, 3을 곱한 값이 하루 3끼 기준 남은 식사 횟수입니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>한국인의 평균 기대수명은 몇 세로 입력하는 것이 현실적인가요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">통계청 생명표 기준 대한민국 출생아 평균 기대수명은 약 83~84세(남성 약 80~81세, 여성 약 86~87세) 수준입니다. 본 도구의 기본값인 85세를 기준으로 보거나, 건강수명(약 70~73세)을 입력해 활동적으로 즐길 수 있는 남은 주말 수를 함께 비교해 보는 것도 의미가 큽니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>메멘토 모리(Memento Mori)라는 말의 원래 유래는 무엇인가요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">라틴어로 '너의 죽음을 기억하라'는 뜻으로, 고대 로마 개선식에서 승전 장군 뒤의 시종이 자만을 경계하기 위해 속삭였다는 일화와 스토아 철학(세네카·마르쿠스 아우렐리우스)에서 유래했습니다. 죽음을 두려워하자는 말이 아니라, 유한한 오늘의 시간을 가치 있게 쓰자는 성찰의 문구입니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>입력한 생년월일 개인정보가 서버에 저장되나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">아니요. 날짜 연산은 사용자 브라우저 내 JavaScript Date 객체로만 처리되며, 생년월일 정보는 외부 서버로 전송되거나 저장되지 않습니다.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">함께 쓰면 좋은 관련 도구</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <a href="/tools/cat09-life/korean-age-zodiac/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">만 나이·띠·별자리 통합 계산기</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">생년월일 기준 정확한 만 나이, 연 나이, 12간지 띠와 별자리 확인</p>
+          </a>
+          <a href="/tools/cat07-mind/zen-singing-bowl/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">432Hz 싱잉볼 &amp; 빗소리 백색소음 믹서</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">조용한 사색과 호흡 명상으로 오늘의 현재 순간에 집중</p>
+          </a>
+          <a href="/tools/cat06-tech/dopamine-blackhole/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">디지털 도파민 디톡스 블랙홀</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">무의미한 스크롤에 새는 시간을 멈추는 5분 침묵 타이머</p>
+          </a>
+          <a href="/tools/cat07-mind/five-more-minutes/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">침대 속 5분 더 자기 양심 계산기</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">매일 아침 침대에서 흘려보내는 5~30분의 기회비용 점검</p>
+          </a>
+        </div>
+      </div>
+    </section>
 
 <div id="footer-placeholder"></div>
   <script src="/language.js?v=320"></script>

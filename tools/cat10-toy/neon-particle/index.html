@@ -58,19 +58,59 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
+  "@type": "SoftwareApplication",
   "name": "네온 파티클 분수 캔버스",
-  "description": "마우스 궤적을 따라 화면 가득 화려하게 쏟아져 내리는 물리 엔진 인터랙티브 네온 파티클 아트입니다.",
+  "description": "마우스 움직임과 터치 궤적을 따라 시안·퍼플·핑크·앰버·에메랄드 5색 발광 입자가 포물선 중력 가속도(0.15px/frame²)와 잔상 페이드 효과로 쏟아지는 인터랙티브 HTML5 캔버스 아트 토이입니다.",
   "url": "https://toolbox100.com/tools/cat10-toy/neon-particle/",
-  "applicationCategory": "UtilitiesApplication",
+  "applicationCategory": "EntertainmentApplication",
   "operatingSystem": "All",
-  "browserRequirements": "Requires JavaScript. Requires HTML5.",
+  "browserRequirements": "Requires JavaScript. Requires HTML5 Canvas.",
   "offers": {
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "KRW"
   },
-  "featureList": "100% 무설치 웹 구동, 실시간 연산, 반응형 모바일 지원, 개인정보 서버 비저장"
+  "featureList": "5색 네온 글로우 입자 시스템, 실시간 중력·수명 감쇠 물리 엔진, 포인터 이동 연속 분사 및 클릭 버스트, 잔상(Motion Trail) 렌더링"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "네온 파티클이 빛나며 꼬리 잔상을 남기는 효과는 어떻게 구현되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "매 프레임 화면을 완전히 지우지 않고 반투명 검정(rgba(0, 0, 0, 0.25))으로 덧칠해 이전 프레임 입자가 서서히 사라지는 잔상(Motion Trail)을 만들고, 각 입자에 Canvas shadowBlur(10px) 발광 효과를 적용해 네온 불꽃 같은 느낌을 냅니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "입자가 위로 살짝 솟았다가 아래로 떨어지는 움직임은 어떤 물리 계산인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "입자 생성 시 수평 속도(vx)는 -4~+4, 수직 속도(vy)는 -7~+1 범위로 위쪽 분수 방향 초기 속도를 부여하고, 매 60FPS 프레임마다 중력 가속도(+0.15)를 더해 자연스러운 포물선 궤적을 그립니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "입자가 계속 쌓여서 브라우저가 느려지거나 메모리가 새지는 않나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 모든 입자는 생성 시 수명(life = 1.0)을 가지며 프레임마다 0.015~0.035씩 감소해 투명도가 0 이하가 되는 즉시 배열에서 제거되므로 장시간 그려도 일정한 프레임 속도를 유지합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "모바일 스마트폰에서 손가락으로 그릴 때도 작동하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 캔버스 영역에 touch-action: none과 Pointer Events를 적용해 터치 드래그 시 화면이 흔들리지 않고 손끝을 따라 네온 분수가 그려지며, 화면을 톡톡 탭하면 한 번에 12개의 입자가 폭죽처럼 퍼집니다."
+      }
+    }
+  ]
 }
   </script>
   <!-- Favicon & Mobile PWA -->
@@ -82,15 +122,100 @@
     <link rel="stylesheet" href="/assets/tailwind.css?v=461"/>
   <script src="/framework/analytics.js?v=100" defer></script>
 </head>
-<body class="bg-black text-slate-900 dark:text-slate-100 min-h-screen flex flex-col select-none overflow-hidden">
+<body class="bg-black text-slate-100 min-h-screen flex flex-col select-none overflow-x-hidden">
   <div id="header-placeholder"></div>
-  <main class="flex-grow container-tool py-8 sm:py-12">
-    <div class="absolute top-4 left-0 right-0 text-center pointer-events-none z-10">
-      <h1 class="text-2xl font-black text-slate-900 dark:text-white drop-shadow">네온 파티클 분수 캔버스</h1>
-      <p class="text-sm text-slate-600 dark:text-slate-400">마우스를 움직이거나 터치하여 네온 분수를 뿜어보세요.</p>
+  <main class="flex-grow container-tool py-8 sm:py-10 flex flex-col items-center">
+    <div class="text-center mb-5">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/80 text-cyan-300 border border-cyan-800 text-xs sm:text-sm font-semibold mb-3">
+        <i class="fa-solid fa-wand-magic-sparkles"></i>
+        <span>HTML5 CANVAS PARTICLE ART</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-black text-white drop-shadow mb-2">네온 파티클 분수 캔버스</h1>
+      <p class="text-sm text-slate-300">검은 캔버스 위에서 마우스를 움직이거나 터치·클릭하여 네온 분수를 뿜어보세요.</p>
     </div>
-    <canvas id="particleCanvas" class="w-full h-full flex-grow cursor-crosshair"></canvas>
+    <div class="relative w-full h-[440px] sm:h-[520px] rounded-3xl overflow-hidden border-2 border-slate-800 shadow-[0_0_40px_rgba(34,211,238,0.18)] bg-black">
+      <canvas id="particleCanvas" class="w-full h-full block cursor-crosshair touch-none"></canvas>
+    </div>
   </main>
+
+  <section class="container-guide mx-auto mt-10 mb-12 px-4 sm:px-6 py-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm font-sans text-slate-800 dark:text-slate-100 select-text">
+    <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
+      <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/70 text-primary mb-2">인터랙티브 캔버스 물리 &amp; 제너레이티브 아트</span>
+      <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">네온 파티클 분수 체험법과 2D 입자 물리 시뮬레이션 원리</h2>
+    </div>
+
+    <div class="space-y-6 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+      <div>
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2">1. 체험 방법: 빛의 궤적 그리기</h3>
+        <ol class="list-decimal pl-5 space-y-2">
+          <li><strong>부드러운 드래그:</strong> 캔버스 위에서 커서나 손가락을 천천히 움직이면 5색 네온(<code>#22d3ee · #a855f7 · #ec4899 · #f59e0b · #10b981</code>) 입자가 프레임당 5개씩 솟아올라 중력 포물선을 그립니다.</li>
+          <li><strong>클릭·탭 버스트:</strong> 원하는 지점을 톡톡 클릭하거나 탭하면 한 번에 12개의 네온 불꽃 입자가 사방으로 터져 나옵니다.</li>
+          <li><strong>빠른 원 그리기:</strong> 마우스를 빠르게 휘저으면 반투명 페이드 잔상 덕분에 오로라 리본 같은 시각 힐링 패턴을 만들 수 있습니다.</li>
+        </ol>
+      </div>
+
+      <div>
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2">2. 게임·웹 그래픽의 핵심 '파티클 시스템(Particle System)' 구조</h3>
+        <p>불꽃, 연기, 눈송이, 마법 이펙트처럼 형태가 유동적인 자연 현상은 수많은 작은 점 객체(Particle)에 단순한 물리 규칙을 반복 적용해 표현합니다. 본 캔버스는 매 프레임마다 <strong>① 위치 업데이트(x += vx, y += vy) → ② 중력 가속(vy += 0.15) → ③ 수명 감쇠(life -= decay) → ④ 글로우 렌더링</strong>의 4단계 루프를 60FPS로 수행합니다.</p>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">자주 묻는 질문 (FAQ)</h3>
+        <div class="space-y-3">
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>네온 파티클이 빛나며 꼬리 잔상을 남기는 효과는 어떻게 구현되나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">매 프레임 화면을 완전히 지우지 않고 반투명 검정(rgba(0, 0, 0, 0.25))으로 덧칠해 이전 프레임 입자가 서서히 사라지는 잔상(Motion Trail)을 만들고, 각 입자에 Canvas shadowBlur(10px) 발광 효과를 적용해 네온 불꽃 같은 느낌을 냅니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>입자가 위로 살짝 솟았다가 아래로 떨어지는 움직임은 어떤 물리 계산인가요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">입자 생성 시 수평 속도(vx)는 -4~+4, 수직 속도(vy)는 -7~+1 범위로 위쪽 분수 방향 초기 속도를 부여하고, 매 60FPS 프레임마다 중력 가속도(+0.15)를 더해 자연스러운 포물선 궤적을 그립니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>입자가 계속 쌓여서 브라우저가 느려지거나 메모리가 새지는 않나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">아니요. 모든 입자는 생성 시 수명(life = 1.0)을 가지며 프레임마다 0.015~0.035씩 감소해 투명도가 0 이하가 되는 즉시 배열에서 제거되므로 장시간 그려도 일정한 프레임 속도를 유지합니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>모바일 스마트폰에서 손가락으로 그릴 때도 작동하나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">네. 캔버스 영역에 touch-action: none과 Pointer Events를 적용해 터치 드래그 시 화면이 흔들리지 않고 손끝을 따라 네온 분수가 그려지며, 화면을 톡톡 탭하면 한 번에 12개의 입자가 폭죽처럼 퍼집니다.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">함께 쓰면 좋은 관련 도구</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+          <a href="/tools/cat10-toy/grand-fireworks/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">피날레 3D 불꽃놀이 쇼</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">5종 불꽃 패턴과 32연발 폭격, Web Audio 폭발음 체험</div>
+          </a>
+          <a href="/tools/cat10-toy/window-wiper/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">김 서린 유리창 닦기 클리너</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">손가락과 스탬프로 김 서린 유리에 그림을 그리는 캔버스</div>
+          </a>
+          <a href="/tools/cat10-toy/fidget-spinner/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">무한 피젯스피너 RPM 측정기</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">회전 관성과 마찰 물리 기반 최고 RPM 기록 도전</div>
+          </a>
+          <a href="/tools/cat10-toy/bubble-wrap/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">무한 사운드 뽁뽁이 터뜨리기</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">사이버 네온 테마와 연속 스와이프로 즐기는 스트레스 해소</div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 
 <div id="footer-placeholder"></div>
   <script src="/language.js?v=320"></script>

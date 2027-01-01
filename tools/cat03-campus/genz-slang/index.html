@@ -59,9 +59,9 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
+  "@type": "SoftwareApplication",
   "name": "Z세대·알파세대 슬랭 번역기 - ToolBox",
-  "description": "Skibidi, Rizz, 중꺾마, 폼 미쳤다, 뇌절 등 꼰대어 ↔ 요즘 애들 신조어 완벽 상호 변환",
+  "description": "100여 종의 국내외 최신 신조어·밈 사전(럭키비키, 폼 미쳤다, Rizz, 뇌절, 억까, 중꺾마, 갓벽 등)을 최장 일치 알고리즘으로 표준어와 양방향 실시간 번역하는 웹 도구.",
   "url": "https://toolbox100.com/tools/cat03-campus/genz-slang/",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "All",
@@ -71,7 +71,47 @@
     "price": "0",
     "priceCurrency": "KRW"
   },
-  "featureList": "100% 무설치 웹 구동, 실시간 연산, 반응형 모바일 지원, 개인정보 서버 비저장"
+  "featureList": "100% 무설치 웹 구동, 100+ 표현 최장 일치 양방향 번역(표준어↔Z세대/알파어), 5종 실전 예시 배지, 원클릭 복사"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "표준어를 Z세대 슬랭으로 바꿀 뿐 아니라, 반대로 모르는 신조어를 표준어로 해독할 수도 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 우측 상단의 '방향 전환' 버튼을 누르면 'Z세대 슬랭 → 어른/비즈니스 표준어' 모드로 바뀌어, 킹받네·뇌절·알빠노·억까·럭키비키·Rizz·재방문 각 같은 표현을 격식 있는 표준 한국어로 즉시 해석해 줍니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "긴 문장 안에 여러 표현이 섞여 있을 때 번역기는 어떤 순서로 변환하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "사전 항목을 글자 수 내림차순으로 정렬하는 최장 일치(Greedy Longest Match) 방식을 사용해 '다음에 또 오고 싶다', '풍경이 정말 멋있다' 같은 구절 단위를 먼저 자연스럽게 번역한 뒤 남은 단독 어휘와 종결어미(-했습니다 → -했음 등)를 다듬습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Rizz, Skibidi, 럭키비키, 중꺾마 같은 대표 표현은 정확히 무슨 뜻인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Rizz는 카리스마(Charisma)에서 나온 영어권 신조어로 이성·대중을 끄는 매력을 뜻하고, 럭키비키는 어떤 불운도 긍정적으로 재해석하는 사고방식(오히려 좋아), 중꺾마는 '중요한 것은 꺾이지 않는 마음'의 줄임말입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "SNS 마케팅 카피나 유튜브 댓글 소통에 활용할 때 주의할 점은 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "공식 고객 안내나 사과문에 슬랭을 섞으면 진정성이 떨어질 수 있습니다. 이벤트 홍보, 숏폼 자막, 친근한 커뮤니티 소통처럼 맥락이 허용되는 곳에만 가볍게 1~2개 포인트를 살려 쓰는 것이 가장 효과적입니다."
+      }
+    }
+  ]
 }
   </script>
   <!-- Favicon & Mobile PWA -->
@@ -135,6 +175,82 @@
       </div>
     </div>
   </main>
+
+  <section class="container-guide mx-auto mt-10 mb-12 px-4 sm:px-6 py-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
+      <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/70 text-primary mb-2">신조어·밈 양방향 번역 가이드</span>
+      <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">Z세대·알파세대 슬랭 번역기 작동 원리와 세대별 핵심 어휘 정리</h2>
+    </div>
+    <div class="space-y-5 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+      <p>유튜브 쇼츠, 틱톡, 릴스, 인스타그램 댓글창에서는 매달 새로운 유행어와 해외 밈이 빠르게 섞여 쓰입니다. 이 번역기는 <strong>여행·맛집·칭찬·매력·갈등·긍정 마인드·직장/학업 8개 분야 100여 종 어휘 사전</strong>을 바탕으로, 딱딱한 표준어를 친근한 Z세대 표현으로 바꾸거나 반대로 낯선 신조어를 품격 있는 표준 비즈니스어로 해독해 줍니다.</p>
+
+      <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">번역 엔진 작동 원리 (최장 일치 + 어미 보정)</h3>
+      <ul class="list-disc pl-5 space-y-2">
+        <li><strong>구절 우선 최장 일치(Greedy Longest Match):</strong> 단어 하나씩 기계적으로 치환하면 문맥이 깨지므로, “풍경이 정말 멋있다 → 뷰 폼 미쳤다”, “다음에 또 오고 싶다 → 담에 무조건 재방문 각 뜸”처럼 긴 구절부터 우선 매칭합니다.</li>
+        <li><strong>어미·추임새 자동 톤 조정:</strong> 표준어 → Z세대 방향에서는 격식체 종결어미(<code>-했습니다</code>, <code>-입니다</code>, <code>-합시다</code>)를 자연스러운 구어체(<code>-했음</code>, <code>-임 ㅇㅇ</code>, <code>가보자고</code>)로 전환하고, 역방향에서는 <code>ㄹㅇ</code>·<code>ㄷㄷ</code>·<code>ㅋㅋㅋ</code>를 정제된 문장 부호로 정리합니다.</li>
+        <li><strong>5종 원클릭 실전 예시:</strong> 여행 풍경, 팀장님 칭찬, 원영적 사고(럭키비키), 선 넘는 장난 경고, 맛집 후기 배지를 눌러 바로 양방향 변환 결과를 비교해 볼 수 있습니다.</li>
+      </ul>
+
+      <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">실전 활용 시나리오</h3>
+      <p>브랜드 SNS 담당자나 교사·부모님이 10~20대 댓글의 뉘앙스를 오해 없이 파악할 때는 <strong>‘방향 전환(슬랭 → 표준어)’</strong> 모드가 특히 유용합니다. 반대로 릴스·쇼츠 자막이나 동아리 홍보 포스터에 트렌디한 한 줄 카피가 필요할 때는 표준어 초안을 입력해 표현 아이디어를 빠르게 뽑아 보세요.</p>
+    </div>
+
+    <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+      <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">자주 묻는 질문 (FAQ)</h3>
+      <div class="space-y-3">
+        <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+          <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+            <span>표준어를 Z세대 슬랭으로 바꿀 뿐 아니라, 반대로 모르는 신조어를 표준어로 해독할 수도 있나요?</span>
+            <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+          </summary>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">네. 우측 상단의 ‘방향 전환’ 버튼을 누르면 ‘Z세대 슬랭 → 어른/비즈니스 표준어’ 모드로 바뀌어, 킹받네·뇌절·알빠노·억까·럭키비키·Rizz 같은 표현을 격식 있는 표준 한국어로 즉시 해석해 줍니다.</p>
+        </details>
+        <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+          <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+            <span>긴 문장 안에 여러 표현이 섞여 있을 때 번역기는 어떤 순서로 변환하나요?</span>
+            <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+          </summary>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">사전 항목을 글자 수 내림차순으로 정렬하는 최장 일치(Greedy Longest Match) 방식을 사용해 긴 구절 단위를 먼저 자연스럽게 번역한 뒤 남은 단독 어휘와 종결어미를 다듬습니다.</p>
+        </details>
+        <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+          <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+            <span>Rizz, Skibidi, 럭키비키, 중꺾마 같은 대표 표현은 정확히 무슨 뜻인가요?</span>
+            <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+          </summary>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">Rizz는 카리스마(Charisma)에서 나온 영어권 신조어로 이성·대중을 끄는 매력을 뜻하고, 럭키비키는 어떤 불운도 긍정적으로 재해석하는 사고방식(오히려 좋아), 중꺾마는 ‘중요한 것은 꺾이지 않는 마음’의 줄임말입니다.</p>
+        </details>
+        <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+          <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+            <span>SNS 마케팅 카피나 유튜브 댓글 소통에 활용할 때 주의할 점은 무엇인가요?</span>
+            <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+          </summary>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">공식 고객 안내나 사과문에 슬랭을 섞으면 진정성이 떨어질 수 있습니다. 이벤트 홍보, 숏폼 자막, 친근한 커뮤니티 소통처럼 맥락이 허용되는 곳에만 가볍게 1~2개 포인트를 살려 쓰는 것이 가장 효과적입니다.</p>
+        </details>
+      </div>
+    </div>
+
+    <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+      <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-3">함께 쓰면 좋은 관련 도구</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+        <a href="/tools/cat01-work/corporate-cushion/" class="block p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-primary transition-colors">
+          <div class="font-bold text-slate-900 dark:text-white">직장인 쿠션어 변환기</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">구어체·직설 표현을 부드러운 비즈니스 매너 문장으로 변환</div>
+        </a>
+        <a href="/tools/cat02-public/admin-vocabulary/" class="block p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-primary transition-colors">
+          <div class="font-bold text-slate-900 dark:text-white">행정 용어·결재 약어 사전</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">공문서와 관공서에서 쓰이는 낯선 행정 용어를 쉽게 풀이</div>
+        </a>
+        <a href="/tools/classic/meme-generator/" class="block p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-primary transition-colors">
+          <div class="font-bold text-slate-900 dark:text-white">짤방·밈 생성기</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">번역한 Z세대 밈 카피를 이미지에 바로 얹어 짤방 제작</div>
+        </a>
+        <a href="/tools/cat03-campus/dear-professor/" class="block p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-primary transition-colors">
+          <div class="font-bold text-slate-900 dark:text-white">교수님 심기 경호 이메일 빌더</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">격식이 필요한 대학 이메일을 깔끔한 극존칭으로 자동 작성</div>
+        </a>
+      </div>
+    </div>
+  </section>
 
   
 <div id="footer-placeholder"></div>

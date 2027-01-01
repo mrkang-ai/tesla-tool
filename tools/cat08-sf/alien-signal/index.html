@@ -58,19 +58,59 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
+  "@type": "SoftwareApplication",
   "name": "외계인 교신 신호 발생기 & SETI 사운더",
-  "description": "1420MHz 수소선 주파수와 와우 신호(Wow! Signal) 스펙트로그램 파형을 합성해 우주로 송출하는 사운더입니다.",
+  "description": "1420.405MHz 중성 수소선 대역의 1977 와우! 신호(6EQUJ5), 외계 펄서 비트, 우주 평화 비콘 파형을 Web Audio API로 실시간 합성하고 오실로스코프로 시각화하는 SETI 사운더입니다.",
   "url": "https://toolbox100.com/tools/cat08-sf/alien-signal/",
-  "applicationCategory": "UtilitiesApplication",
+  "applicationCategory": "EntertainmentApplication",
   "operatingSystem": "All",
-  "browserRequirements": "Requires JavaScript. Requires HTML5.",
+  "browserRequirements": "Requires JavaScript. Requires HTML5 Web Audio API.",
   "offers": {
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "KRW"
   },
-  "featureList": "100% 무설치 웹 구동, 실시간 연산, 반응형 모바일 지원, 개인정보 서버 비저장"
+  "featureList": "3종 심우주 신호 모드(Wow!·펄서·비콘), 실시간 캔버스 파형 오실로스코프, 안테나 이득(음량) 조절, 100% 브라우저 로컬 Web Audio 합성"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "1977년 '와우! 신호(Wow! Signal)'와 6EQUJ5 코드는 실제로 있었던 일인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 1977년 8월 15일 미국 오하이오 주립대 빅 이어(Big Ear) 전파망원경이 궁수자리 방향에서 72초간 포착한 강력한 협대역 전파 신호입니다. 천문학자 제리 에만이 인쇄지 위 강도 코드 '6EQUJ5'에 빨간 펜으로 'Wow!'라고 적은 데서 이름이 유래했습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "왜 외계 문명 탐색(SETI)에서 1420.405MHz 수소선 대역을 주목하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "수소는 우주에서 가장 풍부한 원소이며 중성 수소 원자가 방출하는 21cm 파장(1420.405MHz)은 성간 먼지를 잘 투과합니다. 다른 문명도 물리 법칙을 안다면 이 주파수를 공통 채널로 삼을 가능성이 높다는 가설 때문입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "실제로 스마트폰 스피커 소리가 우주로 송출되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 소리는 진공 상태인 우주 공간을 통과하지 못합니다. 본 도구는 1420MHz 전파의 진폭·주파수 변조 특성을 사람이 들을 수 있는 가청 주파수(320~700Hz 대역)와 LFO 변조 파형으로 재해석해 체험하는 Web Audio 시뮬레이터입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "신호 모드 3종(Wow!, 펄서, 비콘)은 소리가 어떻게 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Wow! 모드는 톱니파에 6Hz LFO 변조를 걸어 몽환적인 외계 전파음을 내고, 펄서 모드는 사각파의 느린 1.4Hz 맥동 비트를, 비콘 모드는 700Hz 사인파 기반의 선명한 우주 호출음을 실시간 합성합니다."
+      }
+    }
+  ]
 }
   </script>
   <!-- Favicon & Mobile PWA -->
@@ -90,7 +130,7 @@
         <i class="fa-solid fa-satellite-dish"></i>
         <span>SETI PROJECT // RADIO TELESCOPE ARRAY</span>
       </div>
-      <h1 class="text-3xl sm:text-4xl font-black mb-2 text-slate-900 dark:text-white">외계 심우주 교신 신호 발생기</h1>
+      <h1 class="text-3xl sm:text-4xl font-black mb-2 text-white">외계 심우주 교신 신호 발생기</h1>
       <p class="text-emerald-500/80 text-sm font-sans">외계 지성체가 사용하는 1420.405MHz 중성 수소선 대역 '와우! 신호(6EQUJ5)' 파형 합성기</p>
     </div>
 
@@ -122,6 +162,101 @@
       </button>
     </div>
   </main>
+
+  <section class="container-guide mx-auto mt-10 mb-12 px-4 sm:px-6 py-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm font-sans text-slate-800 dark:text-slate-100">
+    <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
+      <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/70 text-primary mb-2">SETI 전파천문학 &amp; Web Audio 가이드</span>
+      <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">1420MHz 수소선 '와우! 신호' 원리와 사운더 활용법</h2>
+    </div>
+
+    <div class="space-y-6 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+      <div>
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2">1. 사용법: 3가지 심우주 신호 송출하기</h3>
+        <ol class="list-decimal pl-5 space-y-2">
+          <li><strong>신호 모드 선택:</strong> 1977년 전설적인 <code>Wow! Signal (6EQUJ5)</code>, 규칙적 맥동 전파를 흉내 낸 <code>B0329+54 외계 펄서 비트</code>, 반복 호출용 <code>우주 평화 메시지 비콘</code> 중 하나를 고릅니다.</li>
+          <li><strong>안테나 이득(Power) 조절:</strong> 슬라이더(10~100)를 좌우로 움직이면 출력 음량과 상단 오실로스코프 파형 진폭이 실시간으로 반응합니다.</li>
+          <li><strong>송출 시작 및 중단:</strong> 하단 버튼을 누르면 브라우저 Web Audio API가 오실레이터와 저주파 변조기(LFO)를 즉시 구동하며, 송출 중 모드를 바꿔도 끊김 없이 음색이 전환됩니다.</li>
+        </ol>
+      </div>
+
+      <div>
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2">2. 천문학적 배경: '워터홀(Water Hole)'과 6EQUJ5</h3>
+        <p>전파천문학자들이 외계 지적 생명체 탐색(SETI)에 주목하는 대역은 중성 수소(H)의 <strong>1420.405MHz</strong>와 수산기(OH)의 <strong>1665MHz</strong> 사이 구간입니다. H와 OH가 만나 물(H₂O)을 이루기 때문에 과학자들은 이를 <em>우주의 오아시스(Water Hole)</em>라 부릅니다. 1977년 빅 이어 전파망원경이 수신한 <code>6EQUJ5</code>는 배경 잡음 대비 신호 대 잡음비(SNR)가 30배 이상 치솟았던 72초간의 기록으로, 오늘날까지도 SF 콘텐츠와 음향 합성의 단골 모티브로 활용됩니다.</p>
+        <div class="overflow-x-auto mt-3">
+          <table class="w-full text-left text-sm border-collapse border border-slate-200 dark:border-slate-700">
+            <thead class="bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white">
+              <tr>
+                <th class="p-3 border border-slate-200 dark:border-slate-700">신호 모드</th>
+                <th class="p-3 border border-slate-200 dark:border-slate-700">합성 파형</th>
+                <th class="p-3 border border-slate-200 dark:border-slate-700">추천 연출 시나리오</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+              <tr><td class="p-3 font-semibold">1977 Wow! Signal</td><td class="p-3">Sawtooth + 6Hz LFO</td><td class="p-3">SF 팟캐스트·유튜브 우주 미스터리 인트로 효과음</td></tr>
+              <tr><td class="p-3 font-semibold">B0329+54 펄서</td><td class="p-3">Square + 1.4Hz 맥동</td><td class="p-3">전파망원경 수신실·중성자별 회전 리듬 체험</td></tr>
+              <tr><td class="p-3 font-semibold">우주 평화 비콘</td><td class="p-3">Sine + 3.2Hz 변조</td><td class="p-3">심우주 탐사선 교신 연출 및 보드게임 배경음</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">자주 묻는 질문 (FAQ)</h3>
+        <div class="space-y-3">
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>1977년 '와우! 신호(Wow! Signal)'와 6EQUJ5 코드는 실제로 있었던 일인가요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">네. 1977년 8월 15일 미국 오하이오 주립대 빅 이어(Big Ear) 전파망원경이 궁수자리 방향에서 72초간 포착한 강력한 협대역 전파 신호입니다. 천문학자 제리 에만이 인쇄지 위 강도 코드 '6EQUJ5'에 빨간 펜으로 'Wow!'라고 적은 데서 이름이 유래했습니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>왜 외계 문명 탐색(SETI)에서 1420.405MHz 수소선 대역을 주목하나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">수소는 우주에서 가장 풍부한 원소이며 중성 수소 원자가 방출하는 21cm 파장(1420.405MHz)은 성간 먼지를 잘 투과합니다. 다른 문명도 물리 법칙을 안다면 이 주파수를 공통 채널로 삼을 가능성이 높다는 가설 때문입니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>실제로 스마트폰 스피커 소리가 우주로 송출되나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">아니요. 소리는 진공 상태인 우주 공간을 통과하지 못합니다. 본 도구는 1420MHz 전파의 진폭·주파수 변조 특성을 사람이 들을 수 있는 가청 주파수(320~700Hz 대역)와 LFO 변조 파형으로 재해석해 체험하는 Web Audio 시뮬레이터입니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>신호 모드 3종(Wow!, 펄서, 비콘)은 소리가 어떻게 다른가요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">Wow! 모드는 톱니파에 6Hz LFO 변조를 걸어 몽환적인 외계 전파음을 내고, 펄서 모드는 사각파의 느린 1.4Hz 맥동 비트를, 비콘 모드는 700Hz 사인파 기반의 선명한 우주 호출음을 실시간 합성합니다.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">함께 쓰면 좋은 관련 도구</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+          <a href="/tools/cat04-military/morse-beeper/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">모스부호 신호음 변환기</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">텍스트를 국제 모스부호 비프음과 점·선 신호로 변환</div>
+          </a>
+          <a href="/tools/cat08-sf/horizon-anchor/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">지평좌표계 고정기</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">지구 자전·태양 공전·은하 공전 이탈 거리 실시간 계산</div>
+          </a>
+          <a href="/tools/cat10-toy/chiptune-maker/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">8비트 레트로 칩튠 메이커</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">Web Audio 사각파·노이즈 신디사이저와 WAV 추출</div>
+          </a>
+          <a href="/tools/cat08-sf/time-machine-ticket/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">타임머신 탑승권 발권기</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">비트코인 피자데이·공룡 시대 시공간 탑승 티켓 발급</div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 
 <div id="footer-placeholder"></div>
   <script src="/language.js?v=320"></script>

@@ -50,7 +50,13 @@
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "가짜 X(트위터) 실시간 트렌드 1위 렌더러 - ToolBox",
+      "name": "SNS & 인플루언서 랩",
+      "item": "https://toolbox100.com/category/cat05-sns/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "가짜 X(트위터) 실시간 트렌드 1위 렌더러",
       "item": "https://toolbox100.com/tools/cat05-sns/fake-trending/"
     }
   ]
@@ -59,19 +65,59 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
+  "@type": "SoftwareApplication",
   "name": "가짜 X(트위터) 실시간 트렌드 1위 렌더러 - ToolBox",
-  "description": "내 이름, 최애, 반려동물을 대한민국 X(구 트위터) 실시간 트렌드 1위 화면으로 완벽 합성",
+  "description": "원하는 키워드, 가상 트윗 수, 카테고리 문구를 입력해 X(구 트위터) 다크 모드 실시간 트렌드 1위 UI 카드를 즉시 렌더링하는 패러디 목업 도구",
   "url": "https://toolbox100.com/tools/cat05-sns/fake-trending/",
   "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "All",
+  "operatingSystem": "Web Browser",
   "browserRequirements": "Requires JavaScript. Requires HTML5.",
   "offers": {
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "KRW"
   },
-  "featureList": "100% 무설치 웹 구동, 실시간 연산, 반응형 모바일 지원, 개인정보 서버 비저장"
+  "featureList": "실시간 1위 키워드·트윗 수·카테고리 즉시 반영, X 다크 UI 목업 프리뷰, 무설치 브라우저 구동"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "입력한 키워드가 실제 X(트위터) 트렌드나 외부 서버에 올라가나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 입력한 키워드·트윗 수·카테고리는 사용자 브라우저 화면의 미리보기 카드 텍스트만 실시간으로 변경할 뿐이며, 실제 X 플랫폼이나 외부 서버와는 전혀 통신하지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "해시태그(#)나 영문·숫자, 이모지도 1위 키워드로 넣을 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. '#내이름_생일축하해' 같은 해시태그 형식부터 한글·영문·숫자 조합까지 자유롭게 입력할 수 있으며 입력칸을 비우면 기본 문구('실시간 트렌드')가 표시됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "만든 트렌드 화면을 이미지로 저장하려면 어떻게 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "오른쪽 검은색 트렌드 미리보기 카드 영역을 OS 기본 캡처 도구(Windows Win+Shift+S, macOS Cmd+Shift+4, 모바일 스크린샷 후 크롭)로 촬영하면 깔끔한 고해상도 밈 이미지를 얻을 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "패러디 트렌드 이미지를 SNS에 공유할 때 주의할 점이 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "생일 축하·반려동물 자랑·마케팅 시안 등 가벼운 유머 용도로만 사용하고, 실존 인물 비방이나 허위 속보·주가 조작 오해를 유발하는 가짜 뉴스 형태로는 절대 제작·유포하지 않아야 합니다."
+      }
+    }
+  ]
 }
   </script>
   <!-- Favicon & Mobile PWA -->
@@ -106,7 +152,7 @@
 
         <div>
           <label class="block text-sm text-slate-700 dark:text-slate-300 mb-1">실시간 트렌드 1위 키워드</label>
-          <input type="text" id="trendKeyword" value="우리집 고양이 츄르" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-sm font-bold text-sky-300">
+          <input type="text" id="trendKeyword" value="우리집 고양이 츄르" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-sm font-bold text-sky-600 dark:text-sky-300">
         </div>
 
         <div>
@@ -121,56 +167,137 @@
       </div>
 
       <!-- X Trending Box (Right) -->
-      <div class="lg:col-span-7 bg-black rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4 font-sans text-slate-900 dark:text-white">
-        <div class="flex justify-between items-center pb-2 border-b border-slate-200 dark:border-slate-800">
-          <span class="text-base font-bold">나를 위한 트렌드</span>
-          <i class="fa-solid fa-gear text-slate-500"></i>
+      <div class="lg:col-span-7 bg-black rounded-2xl p-5 border border-slate-800 shadow-2xl space-y-4 font-sans text-white">
+        <div class="flex justify-between items-center pb-2 border-b border-slate-800">
+          <span class="text-base font-bold text-white">나를 위한 트렌드</span>
+          <i class="fa-solid fa-gear text-slate-400"></i>
         </div>
 
         <!-- Trend Item #1 (Custom) -->
         <div class="py-2 hover:bg-slate-900/50 rounded-lg transition px-2 cursor-pointer">
-          <div class="flex justify-between text-sm text-slate-500">
+          <div class="flex justify-between text-sm text-slate-400">
             <span id="cardCategory">1 · 대한민국에서 트렌드 중</span>
             <i class="fa-solid fa-ellipsis"></i>
           </div>
-          <div id="cardKeyword" class="text-base font-bold text-slate-900 dark:text-white mt-1">
+          <div id="cardKeyword" class="text-base font-bold text-white mt-1">
             우리집 고양이 츄르
           </div>
-          <div id="cardCount" class="text-sm text-slate-500 mt-1">
+          <div id="cardCount" class="text-sm text-slate-400 mt-1">
             1.8M Tweets
           </div>
         </div>
 
         <!-- Dummy Item 2 -->
         <div class="py-2 hover:bg-slate-900/50 rounded-lg transition px-2">
-          <div class="flex justify-between text-sm text-slate-500">
+          <div class="flex justify-between text-sm text-slate-400">
             <span>2 · 엔터테인먼트 · 트렌드</span>
             <i class="fa-solid fa-ellipsis"></i>
           </div>
-          <div class="text-base font-bold text-slate-900 dark:text-white mt-1">
+          <div class="text-base font-bold text-white mt-1">
             #월요병_극복
           </div>
-          <div class="text-sm text-slate-500 mt-1">
+          <div class="text-sm text-slate-400 mt-1">
             248K Tweets
           </div>
         </div>
 
         <!-- Dummy Item 3 -->
         <div class="py-2 hover:bg-slate-900/50 rounded-lg transition px-2">
-          <div class="flex justify-between text-sm text-slate-500">
+          <div class="flex justify-between text-sm text-slate-400">
             <span>3 · 음악 · 트렌드</span>
             <i class="fa-solid fa-ellipsis"></i>
           </div>
-          <div class="text-base font-bold text-slate-900 dark:text-white mt-1">
+          <div class="text-base font-bold text-white mt-1">
             신곡 티저 공개
           </div>
-          <div class="text-sm text-slate-500 mt-1">
+          <div class="text-sm text-slate-400 mt-1">
             129K Tweets
           </div>
         </div>
       </div>
     </div>
   </main>
+
+    <section class="container-guide mx-auto mt-10 mb-12 px-4 sm:px-6 py-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+      <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
+        <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/70 text-primary mb-2">SNS 밈 목업 &amp; 트렌드 UI 가이드</span>
+        <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">X 실시간 트렌드 1위 패러디 카드 제작법과 안전한 활용 가이드</h2>
+      </div>
+      <div class="space-y-5 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+        <p><strong>가짜 X(트위터) 실시간 트렌드 1위 렌더러</strong>는 포토샵이나 디자인 툴 없이도 3개의 텍스트 입력만으로 다크 테마 X '나를 위한 트렌드' 목록의 1위 항목을 즉석에서 만들어 주는 브라우저 목업 도구입니다. 입력창에 글자를 타이핑하는 순간 오른쪽 카드의 1위 영역이 지연 없이 즉시 갱신됩니다.</p>
+        <ol class="list-decimal pl-5 space-y-2">
+          <li><strong>실시간 트렌드 1위 키워드:</strong> 친구 이름, 반려동물 애칭, 브랜드 캠페인 문구, 또는 <code>#해시태그</code> 형식을 입력합니다. 2·3위 배경 항목과 자연스럽게 어울리도록 8~16자 내외가 가장 현실적입니다.</li>
+          <li><strong>가상 트윗 수:</strong> <code>1.8M Tweets</code>, <code>54.2K 게시물</code>처럼 단위를 섞어 화제성 규모를 연출할 수 있습니다. 2위(248K)보다 높은 수치(예: <code>420K~2.5M</code>)를 넣으면 1위 설득력이 높아집니다.</li>
+          <li><strong>카테고리 분류:</strong> <code>대한민국에서 트렌드 중</code>, <code>엔터테인먼트 · 트렌드</code>, <code>테크 · 실시간</code> 등 맥락에 맞는 상단 라벨을 자유롭게 수정할 수 있습니다.</li>
+        </ol>
+      </div>
+
+      <div class="mt-6 space-y-4 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">실전 활용 시나리오와 밈 제작 에티켓</h3>
+        <p>실제 X 실시간 트렌드 알고리즘은 단순 누적 언급량이 아니라 <strong>단시간 내 급증 속도(Velocity)</strong>와 <strong>고유 참여 계정 수</strong>를 기준으로 순위를 산정합니다. 이 목업 도구는 다음과 같은 창작·이벤트 상황에 유용합니다.</p>
+        <ul class="list-disc pl-5 space-y-2">
+          <li><strong>생일·기념일 축하 카드:</strong> 친구나 가족의 이름에 <code>1.2M 축하 트윗</code>을 넣어 단톡방 서프라이즈 축하 이미지로 활용합니다.</li>
+          <li><strong>콘텐츠 썸네일·발표 자료 시안:</strong> 유튜브 인트로나 마케팅 기획안에서 "우리 브랜드가 실트 1위에 오른다면?" 시나리오를 시각화할 때 빠르게 목업을 뽑을 수 있습니다.</li>
+          <li><strong>허위 정보 오인 방지:</strong> 실제 사건·정치·금융 이슈와 혼동될 수 있는 문구는 피하고, 패러디·합성 이미지임을 캡션에 명시해 건전한 유머로 즐기는 것이 원칙입니다.</li>
+        </ul>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">자주 묻는 질문 (FAQ)</h3>
+        <div class="space-y-3">
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>입력한 키워드가 실제 X(트위터) 트렌드나 외부 서버에 올라가나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">아니요. 입력한 키워드·트윗 수·카테고리는 사용자 브라우저 화면의 미리보기 카드 텍스트만 실시간으로 변경할 뿐이며, 실제 X 플랫폼이나 외부 서버와는 전혀 통신하지 않습니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>해시태그(#)나 영문·숫자, 이모지도 1위 키워드로 넣을 수 있나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">네. '#내이름_생일축하해' 같은 해시태그 형식부터 한글·영문·숫자 조합까지 자유롭게 입력할 수 있으며 입력칸을 비우면 기본 문구('실시간 트렌드')가 표시됩니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>만든 트렌드 화면을 이미지로 저장하려면 어떻게 하나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">오른쪽 검은색 트렌드 미리보기 카드 영역을 OS 기본 캡처 도구(Windows Win+Shift+S, macOS Cmd+Shift+4, 모바일 스크린샷 후 크롭)로 촬영하면 깔끔한 고해상도 밈 이미지를 얻을 수 있습니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>패러디 트렌드 이미지를 SNS에 공유할 때 주의할 점이 있나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">생일 축하·반려동물 자랑·마케팅 시안 등 가벼운 유머 용도로만 사용하고, 실존 인물 비방이나 허위 속보·주가 조작 오해를 유발하는 가짜 뉴스 형태로는 절대 제작·유포하지 않아야 합니다.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">함께 쓰면 좋은 관련 도구</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <a href="/tools/cat05-sns/fake-followers/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">팔로워 100만 가상 도파민 시뮬레이터</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">실시간 좋아요·댓글 알림 폭포수와 카운터 연출 체험</p>
+          </a>
+          <a href="/tools/classic/meme-generator/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">온라인 밈(짤) 생성기</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">이미지에 상·하단 굵은 자막을 입혀 밈 이미지로 바로 다운로드</p>
+          </a>
+          <a href="/tools/cat05-sns/youtube-clickbait/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">유튜브 어그로 썸네일 제목 생성기</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">핵심 키워드 하나로 클릭률(CTR) 자극형 제목 8종 추출</p>
+          </a>
+          <a href="/tools/cat05-sns/threads-story/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">스레드(Threads) 바이럴 스토리텔러</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">짧은 일상 생각을 호흡 있는 스레드 줄글 포맷으로 변환</p>
+          </a>
+        </div>
+      </div>
+    </section>
 
   
 <div id="footer-placeholder"></div>

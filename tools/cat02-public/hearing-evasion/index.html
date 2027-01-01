@@ -59,9 +59,9 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
+  "@type": "SoftwareApplication",
   "name": "국회 청문회 답변 회피술 생성기 - ToolBox",
-  "description": "수사 중 회피, 기억 상실, 서면 보고, 종합 검토 등 4대 공직 철벽 방어 매뉴얼 & 의사봉 사운드",
+  "description": "수사 중 회피형, 기억 부재형, 서면 보고형, 종합 검토형 등 4대 공식 답변 화법을 시뮬레이션하고 Web Audio 의사봉 3타 사운드를 재생하는 풍자·화법 분석 웹 도구.",
   "url": "https://toolbox100.com/tools/cat02-public/hearing-evasion/",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "All",
@@ -71,7 +71,7 @@
     "price": "0",
     "priceCurrency": "KRW"
   },
-  "featureList": "100% 무설치 웹 구동, 실시간 연산, 반응형 모바일 지원, 개인정보 서버 비저장"
+  "featureList": "100% 무설치 웹 구동, 4대 청문회 방어 화법 생성, 4종 대표 질의 프리셋, Web Audio 의사봉 3타 효과음, 원클릭 복사"
 }
   </script>
   <script type="application/ld+json">
@@ -81,26 +81,34 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Q1. '국정감사·청문회 답변 회피술 생성기'에 개인정보를 넣어도 안전한가요?",
+      "name": "4가지 회피 기제(수사 중·기억 부재·서면 보고·종합 검토)는 각각 어떤 상황에서 쓰이는 화법인가요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A1. '국정감사·청문회 답변 회피술 생성기' 페이지에는 입력값을 모으는 기능이 없고 결과를 만드는 코드가 사용자 기기에서만 실행됩니다."
+        "text": "수사 중 회피형은 법적 쟁점이 진행 중일 때 피의사실 공표 금지를 근거로 구체적 답변을 유보하는 화법이며, 기억 부재형은 시점이 오래된 사실관계 확답을 피할 때, 서면 보고형은 수치·전표 확인이 필요할 때, 종합 검토형은 제도 개선 요구에 즉답을 미루고 원론적 공감을 표할 때 주로 등장합니다."
       }
     },
     {
       "@type": "Question",
-      "name": "Q2. '국정감사·청문회 답변 회피술 생성기' 결과는 어디에 표시되나요?",
+      "name": "‘의사봉 3타’ 버튼의 소리는 어떻게 만들어지나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A2. 화면의 입력 항목을 채우면 '곤란한 질문에 '엄중히 생각하며 종합적으로 검토하겠음' 매직 답변 생성' 결과가 바로 아래 카드에 나타납니다."
+        "text": "외부 MP3 파일 없이 브라우저의 Web Audio API 삼각파 오실레이터가 140Hz에서 30Hz로 급감하는 저주파 타격음을 0.4초 간격으로 3회 합성해 나무 의사봉이 울리는 타격감을 구현합니다."
       }
     },
     {
       "@type": "Question",
-      "name": "Q3. 모바일에서 '국정감사·청문회 답변 회피술 생성기' 기능이 모두 동작하나요?",
+      "name": "실제 공직·기업 위기 대응이나 모의 청문회·토론 수업에 활용할 수 있나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A3. '국정감사·청문회 답변 회피술 생성기' 페이지는 좁은 화면 폭에 맞춰 카드가 세로로 쌓이고 휴대폰에서도 같은 계산이 돌기 때문에 결과는 동일합니다."
+        "text": "네. 본 도구는 공적 질의응답에서 자주 나타나는 전형적 방어 화법(Non-answer)의 구조를 풍자적으로 체험하는 시뮬레이터로, 대학 토론·미디어 리터러시 수업이나 모의 국정감사에서 논점 회피 패턴을 분석·반박 연습하는 자료로 활용할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "직접 입력한 질의 내용이나 생성한 발언문이 서버에 기록되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "기록되지 않습니다. 질의 문장 입력, 답변 생성, 클립보드 복사 및 의사봉 사운드 재생까지 모두 사용자 기기 브라우저 안에서만 실행됩니다."
       }
     }
   ]
@@ -144,8 +152,8 @@
           <i class="fa-solid fa-triangle-exclamation text-amber-700 dark:text-amber-400 mr-1"></i> 국회의원/위원장의 송곳 같은 질의 입력
         </label>
         <div class="flex gap-2">
-          <input type="text" id="questionInput" value="증인, 2024년도 특별활동비 5억 원을 영수증 없이 집행한 의혹에 대해 국민 앞에 소명하십시오!" class="flex-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-sm text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-rose-500">
-          <button id="presetQBtn" class="px-3 bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-sm rounded-xl text-slate-700 dark:text-slate-300 transition">
+          <input type="text" id="questionInput" value="증인, 2024년도 특별활동비 5억 원을 영수증 없이 집행한 의혹에 대해 국민 앞에 소명하십시오!" class="min-w-0 flex-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-sm text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-rose-500">
+          <button id="presetQBtn" class="shrink-0 px-3 bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-sm rounded-xl text-slate-700 dark:text-slate-300 transition">
             질의 예시
           </button>
         </div>
@@ -194,6 +202,83 @@
       </div>
     </div>
   </main>
+
+  <section class="container-guide mx-auto mt-10 mb-12 px-4 sm:px-6 py-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
+      <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/70 text-primary mb-2">공적 화법 분석·풍자 시뮬레이터 가이드</span>
+      <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">청문회·국정감사 4대 방어 화법의 구조와 비판적 듣기 포인트</h2>
+    </div>
+    <div class="space-y-5 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+      <p>국정감사나 인사청문회, 기업 위기 기자회견을 지켜보다 보면 날카로운 질문에도 구체적 사실 인정 없이 매끄럽게 빠져나가는 전형적인 <strong>비답변 화법(Non-answer Rhetoric)</strong>이 반복됩니다. 이 도구는 대표적인 4대 방어 기제와 의사봉 3타 사운드를 인터랙티브하게 구현해, 공적 발언의 수사적 패턴을 유쾌하게 살펴보고 역으로 질문 전략을 훈련할 수 있도록 설계되었습니다.</p>
+
+      <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">4대 회피 기제 비교 및 작동 방식</h3>
+      <ul class="list-disc pl-5 space-y-2">
+        <li><strong>수사 중 회피형:</strong> “사법 당국 조사 진행 중”, “피의사실 공표 금지 및 재판 예단 우려”를 앞세워 개별 사실관계 진술 자체를 봉쇄하는 전략입니다.</li>
+        <li><strong>기억 부재형:</strong> 구체적 날짜·통화·회의 참석 여부에 “수년 전 일이라 정확히 기억나지 않는다”고 답해 위증 리스크를 피하면서 도덕적 원칙론으로 논점을 이동합니다.</li>
+        <li><strong>서면 보고형:</strong> 통계·예산 전표 등 팩트 체크가 필요한 질의에 “불완전한 구두 답변 대신 서면으로 상세 보고하겠다”며 현장 압박을 시간 밖으로 넘깁니다.</li>
+        <li><strong>종합 검토형:</strong> “깊이 공감한다”, “유관 부처·전문가와 종합 검토에 착수하겠다”처럼 실행 시한과 책임 주체가 빠진 원론적 약속으로 발언을 마무리합니다.</li>
+      </ul>
+
+      <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">토론·미디어 리터러시 실전 활용 예시</h3>
+      <p>대학 정치외교·언론정보 수업이나 모의 국정감사 연습에서는 상대방이 위 4가지 유형 중 어떤 회피 화법을 썼는지 파악한 뒤, <strong>“서면 보고 기한을 오늘 18시로 못 박으시겠습니까?”</strong>, <strong>“수사 대상이 아닌 기관 내부 결재 절차의 유무만 예/아니오로 답해 주십시오”</strong>처럼 기한과 범위를 좁히는 후속 질문을 준비하는 훈련 도구로 활용할 수 있습니다.</p>
+    </div>
+
+    <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+      <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">자주 묻는 질문 (FAQ)</h3>
+      <div class="space-y-3">
+        <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+          <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+            <span>4가지 회피 기제(수사 중·기억 부재·서면 보고·종합 검토)는 각각 어떤 상황에서 쓰이는 화법인가요?</span>
+            <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+          </summary>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">수사 중 회피형은 법적 쟁점이 진행 중일 때 피의사실 공표 금지를 근거로 답변을 유보하는 화법이며, 기억 부재형은 시점이 오래된 사실관계 확답을 피할 때, 서면 보고형은 수치·전표 확인이 필요할 때, 종합 검토형은 제도 개선 요구에 즉답을 미루고 원론적 공감을 표할 때 주로 등장합니다.</p>
+        </details>
+        <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+          <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+            <span>‘의사봉 3타’ 버튼의 소리는 어떻게 만들어지나요?</span>
+            <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+          </summary>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">외부 MP3 파일 없이 브라우저의 Web Audio API 삼각파 오실레이터가 140Hz에서 30Hz로 급감하는 저주파 타격음을 0.4초 간격으로 3회 합성해 나무 의사봉이 울리는 타격감을 구현합니다.</p>
+        </details>
+        <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+          <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+            <span>실제 공직·기업 위기 대응이나 모의 청문회·토론 수업에 활용할 수 있나요?</span>
+            <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+          </summary>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">네. 본 도구는 공적 질의응답에서 자주 나타나는 전형적 방어 화법(Non-answer)의 구조를 풍자적으로 체험하는 시뮬레이터로, 대학 토론·미디어 리터러시 수업이나 모의 국정감사에서 논점 회피 패턴을 분석·반박 연습하는 자료로 활용할 수 있습니다.</p>
+        </details>
+        <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+          <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+            <span>직접 입력한 질의 내용이나 생성한 발언문이 서버에 기록되나요?</span>
+            <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+          </summary>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">기록되지 않습니다. 질의 문장 입력, 답변 생성, 클립보드 복사 및 의사봉 사운드 재생까지 모두 사용자 기기 브라우저 안에서만 실행됩니다.</p>
+        </details>
+      </div>
+    </div>
+
+    <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+      <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-3">함께 쓰면 좋은 관련 도구</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+        <a href="/tools/cat02-public/audit-checker/" class="block p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-primary transition-colors">
+          <div class="font-bold text-slate-900 dark:text-white">자체 감사 사전 점검 &amp; 방어 12계명</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">공공 감사 빈출 12대 위험도 진단 및 소명서 초안 작성</div>
+        </a>
+        <a href="/tools/cat02-public/official-converter/" class="block p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-primary transition-colors">
+          <div class="font-bold text-slate-900 dark:text-white">기안문·공문서체 변환기</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">서면 보고 문서를 격식 있는 공문 개조식으로 변환</div>
+        </a>
+        <a href="/tools/cat02-public/press-release-gen/" class="block p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-primary transition-colors">
+          <div class="font-bold text-slate-900 dark:text-white">공공 보도자료 초안 생성기</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">기관 입장문과 정책 보도자료 구조 빠르게 작성</div>
+        </a>
+        <a href="/tools/cat01-work/corporate-cushion/" class="block p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-primary transition-colors">
+          <div class="font-bold text-slate-900 dark:text-white">직장인 쿠션어 변환기</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">곤란한 질문이나 거절 답변을 완곡한 비즈니스 표현으로 변환</div>
+        </a>
+      </div>
+    </div>
+  </section>
 
   
 <div id="footer-placeholder"></div>

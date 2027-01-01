@@ -58,11 +58,11 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
+  "@type": "SoftwareApplication",
   "name": "인류 멸망 아포칼립스 생존 확률 계산기",
-  "description": "좀비 바이러스 사태나 AI 반란 시 내 운동 능력과 식량 보유량으로 며칠이나 생존할 수 있을지 예측합니다.",
+  "description": "전력질주 좀비 사태, 터미네이터 AI 반란, 핵전쟁·EMP 전력망 마비 등 3가지 재난 시나리오에서 100m 달리기 기록과 비상식량 보유량을 바탕으로 생존 일수를 예측하는 SF 생존 시뮬레이터입니다.",
   "url": "https://toolbox100.com/tools/cat08-sf/apocalypse-calc/",
-  "applicationCategory": "UtilitiesApplication",
+  "applicationCategory": "EntertainmentApplication",
   "operatingSystem": "All",
   "browserRequirements": "Requires JavaScript. Requires HTML5.",
   "offers": {
@@ -70,7 +70,47 @@
     "price": "0",
     "priceCurrency": "KRW"
   },
-  "featureList": "100% 무설치 웹 구동, 실시간 연산, 반응형 모바일 지원, 개인정보 서버 비저장"
+  "featureList": "3종 재난 시나리오별 가중치 계산, 100m 스프린트·비상식량 보유량 반영, 시나리오별 생존·사망 리포트, 100% 브라우저 로컬 연산"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "아포칼립스 생존 일수는 어떤 공식으로 계산되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "기본 비상식량 일수(3일·14일·60일)에 100m 달리기 기록 보정(13초 미만 +10일, 20초 이상 0.4배 페널티)을 적용한 뒤, AI 반란(0.85배)과 EMP·낙진(1.15배) 등 재난 시나리오 난이도 계수를 곱해 최종 생존 일수를 산출합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "실제 재난 대비 시 가정에 최소 며칠 치 비상식량과 식수를 준비해야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "행정안전부 국민재난안전포털과 미국 FEMA 기준으로는 최소 72시간(3일치) 이상의 비상식량과 1인당 하루 2~3L의 생수를 권장하며, 전력·수도 복구가 지연될 상황을 고려해 1~2주 분량을 비축하는 프레퍼 기준도 널리 쓰입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "핵낙진·EMP 시나리오에서 가장 먼저 해야 할 행동은 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "초기 24~48시간 동안 방사능 낙진의 방사선량이 급격히 감쇠하므로 즉시 지하 대피소나 창문이 적은 실내 중앙으로 대피해 문틈을 밀봉하고, 라디오로 공식 대피 방송을 수신하는 것이 핵심입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "이 계산 결과는 의학적·공학적 생존 보증 수치인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 영화·소설 속 아포칼립스 상황을 재미있게 시뮬레이션해 보는 SF 엔터테인먼트 도구입니다. 실제 재난 행동 요령은 국민재난안전포털과 민방위 지침을 따르세요."
+      }
+    }
+  ]
 }
   </script>
   <!-- Favicon & Mobile PWA -->
@@ -136,6 +176,101 @@
       <div id="causeDeath" class="text-sm text-slate-700 dark:text-stone-300 mt-2">사망 원인: 3일차에 편의점 털러 나갔다가 좀비 무리에 포위됨.</div>
     </div>
   </main>
+
+  <section class="container-guide mx-auto mt-10 mb-12 px-4 sm:px-6 py-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm font-sans text-slate-800 dark:text-slate-100">
+    <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
+      <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/70 text-primary mb-2">SF 재난 시뮬레이션 &amp; 현실 생존 체크리스트</span>
+      <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">아포칼립스 3대 시나리오 계산 원리와 현실 비상배낭 가이드</h2>
+    </div>
+
+    <div class="space-y-6 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+      <div>
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2">1. 계산기 사용법과 변수 반영 구조</h3>
+        <ol class="list-decimal pl-5 space-y-2">
+          <li><strong>재난 시나리오 선택:</strong> <code>부산행 스타일 전력질주 좀비</code>, <code>AI 킬러 로봇 반란</code>, <code>핵전쟁 낙진·EMP 전력망 마비</code> 중 원하는 위기 상황을 선택합니다.</li>
+          <li><strong>100m 달리기 기록 &amp; 비상식량 선택:</strong> 기동력(13초 미만·15~17초·20초 이상)과 집안 식량 비축량(3일 미만·2주치·2달 이상)을 고르면 즉시 생존 기간에 가중치가 반영됩니다.</li>
+          <li><strong>결과 확인:</strong> 계산 버튼을 누르면 예측 생존 일수와 함께 시나리오별 사망 원인 또는 생존 비결이 리포트로 출력됩니다.</li>
+        </ol>
+      </div>
+
+      <div>
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2">2. 시나리오별 핵심 생존 전략 &amp; 현실 72시간 키트</h3>
+        <p>재난 영화 속 농담처럼 보이지만, 실제로도 <strong>초기 72시간(3일)</strong>은 구조대가 현장에 도착하기 전 스스로 버텨야 하는 골든타임입니다. 시나리오에 따라 우선순위가 달라집니다.</p>
+        <div class="overflow-x-auto mt-3">
+          <table class="w-full text-left text-sm border-collapse border border-slate-200 dark:border-slate-700">
+            <thead class="bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white">
+              <tr>
+                <th class="p-3 border border-slate-200 dark:border-slate-700">시나리오</th>
+                <th class="p-3 border border-slate-200 dark:border-slate-700">최대 위험 요소</th>
+                <th class="p-3 border border-slate-200 dark:border-slate-700">핵심 생존 포인트</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+              <tr><td class="p-3 font-semibold">전력질주 좀비</td><td class="p-3">초기 생필품 쟁탈전·소음 노출</td><td class="p-3">불필요한 외출 자제, 2주 이상 비상식량·식수 실내 비축</td></tr>
+              <tr><td class="p-3 font-semibold">AI 로봇 반란</td><td class="p-3">통신망·GPS·열화상 감시</td><td class="p-3">스마트기기 비행기 모드·오프라인 종이 지도 및 아날로그 장비</td></tr>
+              <tr><td class="p-3 font-semibold">낙진 &amp; EMP</td><td class="p-3">초기 48시간 방사선·정전·단수</td><td class="p-3">창문 밀폐 실내 대피, 수동 라디오·건전지·정수 알약 확보</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">자주 묻는 질문 (FAQ)</h3>
+        <div class="space-y-3">
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>아포칼립스 생존 일수는 어떤 공식으로 계산되나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">기본 비상식량 일수(3일·14일·60일)에 100m 달리기 기록 보정(13초 미만 +10일, 20초 이상 0.4배 페널티)을 적용한 뒤, AI 반란(0.85배)과 EMP·낙진(1.15배) 등 재난 시나리오 난이도 계수를 곱해 최종 생존 일수를 산출합니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>실제 재난 대비 시 가정에 최소 며칠 치 비상식량과 식수를 준비해야 하나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">행정안전부 국민재난안전포털과 미국 FEMA 기준으로는 최소 72시간(3일치) 이상의 비상식량과 1인당 하루 2~3L의 생수를 권장하며, 전력·수도 복구가 지연될 상황을 고려해 1~2주 분량을 비축하는 프레퍼 기준도 널리 쓰입니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>핵낙진·EMP 시나리오에서 가장 먼저 해야 할 행동은 무엇인가요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">초기 24~48시간 동안 방사능 낙진의 방사선량이 급격히 감쇠하므로 즉시 지하 대피소나 창문이 적은 실내 중앙으로 대피해 문틈을 밀봉하고, 라디오로 공식 대피 방송을 수신하는 것이 핵심입니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>이 계산 결과는 의학적·공학적 생존 보증 수치인가요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">아니요. 영화·소설 속 아포칼립스 상황을 재미있게 시뮬레이션해 보는 SF 엔터테인먼트 도구입니다. 실제 재난 행동 요령은 국민재난안전포털과 민방위 지침을 따르세요.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">함께 쓰면 좋은 관련 도구</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+          <a href="/tools/cat08-sf/teleport-drift/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">순간이동 좌표 오차 계산기</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">텔레포트 거리별 지구 곡률·자전 관성 착지 위험도</div>
+          </a>
+          <a href="/tools/cat08-sf/time-machine-ticket/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">타임머신 탑승권 발권기</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">재난 전 과거 시대로 도피하는 가상 시공간 탑승권</div>
+          </a>
+          <a href="/tools/cat06-tech/ai-job-loss/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">AI 직업 대체 확률 계산기</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">AI 시대 내 직무의 자동화 리스크와 생존력 점검</div>
+          </a>
+          <a href="/tools/cat07-mind/memento-mori/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">메멘토 모리 인생 주간 달력</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">남은 인생의 주(Week)를 한눈에 시각화하는 성찰 도구</div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 
 <div id="footer-placeholder"></div>
   <script src="/language.js?v=320"></script>

@@ -59,9 +59,9 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
+  "@type": "SoftwareApplication",
   "name": "군대 짬밥 탈주율 & PX 냉동 폭풍 지수 - ToolBox",
-  "description": "조순튀, 해빔소, 똥국 등장 시 식당 탈주율(%) 및 PX 슈넬치킨·불닭 만두 완판 확률 예측",
+  "description": "조기순살튀김, 해물비빔소스, 된장국, 쏘야, 군대리아, 김치찌개 등 7대 병영 식단 조합별 식당 탈주율(%)과 PX 혼잡도 경보를 시뮬레이션하고 PX 비상 간식 조합을 안내하는 웹 도구.",
   "url": "https://toolbox100.com/tools/cat04-military/barracks-meal/",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "All",
@@ -71,7 +71,47 @@
     "price": "0",
     "priceCurrency": "KRW"
   },
-  "featureList": "100% 무설치 웹 구동, 실시간 연산, 반응형 모바일 지원, 개인정보 서버 비저장"
+  "featureList": "100% 무설치 웹 구동, 7대 병영 식단 호불호 가중치 계산, 3단계 PX 혼잡 경보 판정, 대표 PX 냉동·라면 조합 가이드"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "식당 식수 탈주율(%)은 어떤 수식으로 계산되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "기본 탈주율 20%에서 기피 메뉴 가산치(해물비빔소스 +40%, 조기순살튀김 +35%, 명태살 탕수 +25%, 된장국 +20%)를 더하고, 인기 메뉴 감산치(쏘야 -30%, 돼지 김치찌개 -25%, 군대리아 -15%)를 합산해 최소 5%에서 최대 99% 범위로 산출합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "PX 대폭발 경보(70% 이상) 기준은 무엇을 의미하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "조순튀와 해빔소처럼 기피도가 높은 반찬이 같은 끼니에 겹쳐 70% 이상으로 계산되는 구간을 말하며, 실제 병영에서 식사 시간 직후 PX(충성마트) 전자레인지 대기 줄이 급증하는 상황을 유쾌하게 모델링했습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "최근 군 급식 체계는 과거의 일괄 배식 식단과 어떻게 달라졌나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "최근 국군 병영 급식은 장병 선호도 조사를 반영해 브런치 데이, 샐러드바·선호 메뉴 자율 선택, 민간 조리원 확대와 식자재 경쟁 조달로 점차 개선되고 있습니다. 본 도구는 예비역과 장병이 함께 공감하는 클래식 병영 식단 밈을 바탕으로 제작된 시뮬레이터입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "PX에서 가장 인기 있는 전자레인지 간편 조합은 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "슈넬치킨(3분 30초 조리), 고향만두 + 참치·참기름 조합, 그리고 간짬뽕과 공화춘을 섞는 일명 '간화춘' 조합이 오랫동안 사랑받는 대표 병영 레시피입니다."
+      }
+    }
+  ]
 }
   </script>
   <!-- Favicon & Mobile PWA -->
@@ -159,6 +199,82 @@
       </div>
     </div>
   </main>
+
+  <section class="container-guide mx-auto mt-10 mb-12 px-4 sm:px-6 py-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
+      <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/70 text-primary mb-2">병영 식단 호불호·PX 혼잡 시뮬레이션 가이드</span>
+      <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">군대 식단 탈주율 가중치 계산 원리와 PX 비상 식량 조합 정리</h2>
+    </div>
+    <div class="space-y-5 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+      <p>병영 생활에서 그날의 사기를 좌우하는 가장 현실적인 요소 중 하나가 바로 식단표입니다. 이 시뮬레이터는 세대를 넘어 회자되는 <strong>7대 대표 병영 반찬의 선호도·기피도 가중치</strong>를 합산해 그날 병영식당 결식률(탈주율)과 PX 전자레인지 혼잡 경보 단계를 재미있게 예측해 줍니다.</p>
+
+      <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">가중치 산출 방식과 3단계 경보 기준</h3>
+      <ul class="list-disc pl-5 space-y-2">
+        <li><strong>탈주 가산 메뉴 (+):</strong> 해물비빔소스(<code>+40%</code>), 조기순살튀김(<code>+35%</code>), 명태살 탕수(<code>+25%</code>), 된장국(<code>+20%</code>)이 겹칠수록 PX 유입 예측치가 급격히 올라갑니다.</li>
+        <li><strong>식당 사수 메뉴 (-):</strong> 비엔나 소시지 야채볶음 쏘야(<code>-30%</code>), 돼지 김치찌개(<code>-25%</code>), 군대리아 햄버거 세트(<code>-15%</code>)를 함께 체크하면 탈주율이 크게 하락합니다.</li>
+        <li><strong>3단계 경보 구간:</strong> 기본 <code>20%</code>에서 합산(5%~99% 클램핑)하여 <strong>70% 이상(PX 전자레인지 대전쟁 경보)</strong>, <strong>40~69%(PX 대기 보통)</strong>, <strong>40% 미만(잔반 제로 평화의 날)</strong>으로 즉시 판정합니다.</li>
+      </ul>
+
+      <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">실전 활용 팁</h3>
+      <p>군 복무 중인 장병이거나 예비군·지인과 추억을 나눌 때 오늘의 실제 급식 조합을 체크해 비교해 보세요. 아울러 훈련 기간이나 간식 선택 시에는 나트륨·열량이 높은 냉동·컵라면 조합만 연속 섭취하기보다 우유·바나나·닭가슴살 같은 단백질 간식을 함께 곁들이는 편이 체력 유지에 좋습니다.</p>
+    </div>
+
+    <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+      <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">자주 묻는 질문 (FAQ)</h3>
+      <div class="space-y-3">
+        <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+          <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+            <span>식당 식수 탈주율(%)은 어떤 수식으로 계산되나요?</span>
+            <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+          </summary>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">기본 탈주율 20%에서 기피 메뉴 가산치(+20%~+40%)를 더하고 인기 메뉴 감산치(-15%~-30%)를 합산해 최소 5%에서 최대 99% 범위로 산출합니다.</p>
+        </details>
+        <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+          <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+            <span>PX 대폭발 경보(70% 이상) 기준은 무엇을 의미하나요?</span>
+            <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+          </summary>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">조순튀와 해빔소처럼 기피도가 높은 반찬이 같은 끼니에 겹쳐 70% 이상으로 계산되는 구간을 말하며, 실제 병영에서 식사 시간 직후 PX(충성마트) 전자레인지 대기 줄이 급증하는 상황을 유쾌하게 모델링했습니다.</p>
+        </details>
+        <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+          <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+            <span>최근 군 급식 체계는 과거의 일괄 배식 식단과 어떻게 달라졌나요?</span>
+            <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+          </summary>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">최근 국군 병영 급식은 장병 선호도 조사를 반영해 브런치 데이, 샐러드바·선호 메뉴 자율 선택, 민간 조리원 확대와 식자재 경쟁 조달로 점차 개선되고 있습니다. 본 도구는 예비역과 장병이 함께 공감하는 클래식 병영 식단 밈을 바탕으로 제작된 시뮬레이터입니다.</p>
+        </details>
+        <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+          <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+            <span>PX에서 가장 인기 있는 전자레인지 간편 조합은 무엇인가요?</span>
+            <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+          </summary>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">슈넬치킨(3분 30초 조리), 고향만두 + 참치·참기름 조합, 그리고 간짬뽕과 공화춘을 섞는 일명 ‘간화춘’ 조합이 오랫동안 사랑받는 대표 병영 레시피입니다.</p>
+        </details>
+      </div>
+    </div>
+
+    <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+      <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-3">함께 쓰면 좋은 관련 도구</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+        <a href="/tools/cat04-military/mre-timer/" class="block p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-primary transition-colors">
+          <div class="font-bold text-slate-900 dark:text-white">전투식량 발열팩 보글보글 대기 타이머</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">10분 발열팩 조리 카운트다운과 수증기 ASMR 사운드</div>
+        </a>
+        <a href="/tools/cat04-military/discharge-ticker/" class="block p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-primary transition-colors">
+          <div class="font-bold text-slate-900 dark:text-white">초정밀 전역일 &amp; 복무율 티커</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">소수점 7자리 실시간 복무 진행률과 남은 짬밥 그릇 수 계산</div>
+        </a>
+        <a href="/tools/cat04-military/military-rank-mind/" class="block p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-primary transition-colors">
+          <div class="font-bold text-slate-900 dark:text-white">군대 계급별 멘탈 상태 시뮬레이터</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">이등병부터 병장·전문하사까지 군기·짬바·자유도 비교</div>
+        </a>
+        <a href="/tools/cat04-military/night-guard/" class="block p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-primary transition-colors">
+          <div class="font-bold text-slate-900 dark:text-white">불침번·당직 공평무사 난수 추첨기</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">피셔-예이츠 셔플 기반 1초번~말번 공정 근무표 배정</div>
+        </a>
+      </div>
+    </div>
+  </section>
 
   
 <div id="footer-placeholder"></div>

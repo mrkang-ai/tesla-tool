@@ -63,7 +63,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="빈티지 기계식 타자기 ASMR 타이퍼 | Vintage Typewriter ASMR | ToolBox">
-  <meta name="twitter:description" content="1920년대 묵직한 기계식 타자기의 찰칵거림과 줄 바꿈">
+  <meta name="twitter:description" content="1920년대 묵직한 기계식 타자기의 금속 활자 타건음, 60자 마진 경고 종소리, 캐리지 리턴 슬라이드와 ASMR 자동 타이핑을 재현한 웹 타자기입니다.">
   <meta name="twitter:image" content="https://toolbox100.com/images/og/tools-cat10-toy-vintage-typewriter-v3.jpg">
 
 
@@ -91,19 +91,19 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
+  "@type": "SoftwareApplication",
   "name": "빈티지 기계식 타자기 ASMR 타이퍼",
-  "description": "1920년대 묵직한 기계식 타자기의 찰칵거림과 줄 바꿈",
+  "description": "1920년대 기계식 타자기의 실제 녹음 샘플(일반키 2종·스페이스·백스페이스·캐리지 리턴·황동 마진 벨)과 60자 마진 종소리, 가상 키보드, 명언 ASMR 자동 타이핑을 지원하는 레트로 타자기 시뮬레이터입니다.",
   "url": "https://toolbox100.com/tools/cat10-toy/vintage-typewriter/",
-  "applicationCategory": "UtilitiesApplication",
+  "applicationCategory": "EntertainmentApplication",
   "operatingSystem": "All",
-  "browserRequirements": "Requires JavaScript. Requires HTML5.",
+  "browserRequirements": "Requires JavaScript. Requires HTML5 Web Audio API.",
   "offers": {
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "KRW"
   },
-  "featureList": "100% 무설치 웹 구동, 실시간 연산, 반응형 모바일 지원, 개인정보 서버 비저장"
+  "featureList": "6종 리얼 타자기 음향 샘플 및 미세 피치 변동, 60자 마진 경고 종소리 및 캐리지 이동 표시, PC·모바일 연동 가상 기계식 키보드, 헤밍웨이·윤동주 명언 ASMR 자동 타이핑"
 }
   </script>
   <script type="application/ld+json">
@@ -113,31 +113,39 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Q1. '빈티지 기계식 타자기 ASMR'에 개인정보를 넣어도 안전한가요?",
+      "name": "엔터를 누르지 않았는데 글 쓰다 중간에 '땡!' 종소리가 나는 이유는 무엇인가요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A1. '빈티지 기계식 타자기 ASMR' 화면에서 넣은 값은 서버로 전송되지 않고 계산은 브라우저 안에서만 돌다가 창을 닫으면 함께 사라집니다."
+        "text": "실제 기계식 타자기는 종이 오른쪽 끝에 도달하기 5~8글자 전에 줄 바꿈을 예고하는 '마진 벨(Margin Bell)'이 울립니다. 본 타자기도 한 줄에 정확히 60글자를 입력하는 순간 황동 종소리가 울리며 상단 캐리지 눈금의 종 아이콘이 반짝입니다."
       }
     },
     {
       "@type": "Question",
-      "name": "Q2. 모바일에서 '빈티지 기계식 타자기 ASMR' 기능이 모두 동작하나요?",
+      "name": "타자 소리가 기계적으로 똑같이 반복되지 않고 자연스러운 이유는 무엇인가요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A2. '빈티지 기계식 타자기 ASMR' 페이지는 좁은 화면 폭에 맞춰 카드가 세로로 쌓이고 휴대폰에서도 같은 계산이 돌기 때문에 결과는 동일합니다."
+        "text": "일반 글자 입력마다 2가지 실제 타건 샘플(key·key2)을 무작위 교차 재생하고 ±3.5%의 미세 피치 변동을 적용하며, 스페이스바·백스페이스·엔터(캐리지 리턴 + 벨)에 각기 전용 음원을 배정했기 때문입니다."
       }
     },
     {
       "@type": "Question",
-      "name": "Q3. '빈티지 기계식 타자기 ASMR' 결과를 문서나 보고서에 써도 되나요?",
+      "name": "직접 치지 않고 ASMR 배경음으로만 들을 수도 있나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A3. 결과를 공유하는 것은 자유이고 '1920년대 묵직한 기계식 타자기 찰칵거림과 줄 바꿈 '땡!' 종소리 재현'처럼 기준이 있는 계산이라면 조건을 함께 적어 두는 편이 좋습니다."
+        "text": "네. 상단의 'ASMR 자동 타이핑' 버튼을 누르면 헤밍웨이, 생텍쥐페리, 윤동주 시인의 명문장을 실제 사람처럼 불규칙한 리듬(80~320ms 간격)으로 자동 타자 쳐 주므로 작업·독서 배경 ASMR로 감상할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "작성한 글은 어떻게 복사하거나 새로 시작하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "상단 컨트롤 바의 '복사' 버튼으로 클립보드에 한 번에 복사할 수 있고, '새 종이' 버튼을 누르면 캐리지 리턴 사운드와 함께 원고지가 깔끔하게 초기화됩니다. 작성 내용은 외부 서버에 전송되지 않습니다."
       }
     }
   ]
 }
-</script>
+  </script>
 
     <!-- Favicon & Mobile PWA -->
     <link rel="icon" href="/favicon.ico" sizes="any">
@@ -244,31 +252,31 @@
       <div class="flex flex-col gap-2 sm:gap-2 items-center">
         <!-- Row 1: Q W E R T Y U I O P Backspace -->
         <div class="flex gap-1 sm:gap-2 w-full justify-center">
-          <button type="button" class="vk-key w-8 sm:w-12 h-9 sm:h-12 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="q">Q</button>
-          <button type="button" class="vk-key w-8 sm:w-12 h-9 sm:h-12 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="w">W</button>
-          <button type="button" class="vk-key w-8 sm:w-12 h-9 sm:h-12 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="e">E</button>
-          <button type="button" class="vk-key w-8 sm:w-12 h-9 sm:h-12 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="r">R</button>
-          <button type="button" class="vk-key w-8 sm:w-12 h-9 sm:h-12 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="t">T</button>
-          <button type="button" class="vk-key w-8 sm:w-12 h-9 sm:h-12 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="y">Y</button>
-          <button type="button" class="vk-key w-8 sm:w-12 h-9 sm:h-12 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="u">U</button>
-          <button type="button" class="vk-key w-8 sm:w-12 h-9 sm:h-12 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="i">I</button>
-          <button type="button" class="vk-key w-8 sm:w-12 h-9 sm:h-12 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="o">O</button>
-          <button type="button" class="vk-key w-8 sm:w-12 h-9 sm:h-12 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="p">P</button>
-          <button type="button" class="vk-key px-3 sm:px-3 h-9 sm:h-12 rounded-xl bg-stone-700 text-stone-200 border-2 border-stone-500 font-mono font-bold text-xs sm:text-sm shadow-md" data-action="backspace" data-key="backspace">⌫</button>
+          <button type="button" class="vk-key flex-1 max-w-8 sm:max-w-12 h-9 sm:h-12 min-w-0 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="q">Q</button>
+          <button type="button" class="vk-key flex-1 max-w-8 sm:max-w-12 h-9 sm:h-12 min-w-0 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="w">W</button>
+          <button type="button" class="vk-key flex-1 max-w-8 sm:max-w-12 h-9 sm:h-12 min-w-0 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="e">E</button>
+          <button type="button" class="vk-key flex-1 max-w-8 sm:max-w-12 h-9 sm:h-12 min-w-0 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="r">R</button>
+          <button type="button" class="vk-key flex-1 max-w-8 sm:max-w-12 h-9 sm:h-12 min-w-0 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="t">T</button>
+          <button type="button" class="vk-key flex-1 max-w-8 sm:max-w-12 h-9 sm:h-12 min-w-0 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="y">Y</button>
+          <button type="button" class="vk-key flex-1 max-w-8 sm:max-w-12 h-9 sm:h-12 min-w-0 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="u">U</button>
+          <button type="button" class="vk-key flex-1 max-w-8 sm:max-w-12 h-9 sm:h-12 min-w-0 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="i">I</button>
+          <button type="button" class="vk-key flex-1 max-w-8 sm:max-w-12 h-9 sm:h-12 min-w-0 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="o">O</button>
+          <button type="button" class="vk-key flex-1 max-w-8 sm:max-w-12 h-9 sm:h-12 min-w-0 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="p">P</button>
+          <button type="button" class="vk-key px-2 sm:px-3 h-9 sm:h-12 shrink-0 rounded-xl bg-stone-700 text-stone-200 border-2 border-stone-500 font-mono font-bold text-xs sm:text-sm shadow-md" data-action="backspace" data-key="backspace">⌫</button>
         </div>
 
         <!-- Row 2: A S D F G H J K L Enter -->
         <div class="flex gap-1 sm:gap-2 w-full justify-center">
-          <button type="button" class="vk-key w-8 sm:w-12 h-9 sm:h-12 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="a">A</button>
-          <button type="button" class="vk-key w-8 sm:w-12 h-9 sm:h-12 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="s">S</button>
-          <button type="button" class="vk-key w-8 sm:w-12 h-9 sm:h-12 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="d">D</button>
-          <button type="button" class="vk-key w-8 sm:w-12 h-9 sm:h-12 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="f">F</button>
-          <button type="button" class="vk-key w-8 sm:w-12 h-9 sm:h-12 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="g">G</button>
-          <button type="button" class="vk-key w-8 sm:w-12 h-9 sm:h-12 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="h">H</button>
-          <button type="button" class="vk-key w-8 sm:w-12 h-9 sm:h-12 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="j">J</button>
-          <button type="button" class="vk-key w-8 sm:w-12 h-9 sm:h-12 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="k">K</button>
-          <button type="button" class="vk-key w-8 sm:w-12 h-9 sm:h-12 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="l">L</button>
-          <button type="button" class="vk-key px-3 sm:px-4 h-9 sm:h-12 rounded-xl bg-amber-600 hover:bg-amber-500 text-white border-2 border-amber-400 font-mono font-bold text-xs sm:text-sm shadow-md flex items-center gap-1" data-action="enter" data-key="enter">
+          <button type="button" class="vk-key flex-1 max-w-8 sm:max-w-12 h-9 sm:h-12 min-w-0 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="a">A</button>
+          <button type="button" class="vk-key flex-1 max-w-8 sm:max-w-12 h-9 sm:h-12 min-w-0 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="s">S</button>
+          <button type="button" class="vk-key flex-1 max-w-8 sm:max-w-12 h-9 sm:h-12 min-w-0 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="d">D</button>
+          <button type="button" class="vk-key flex-1 max-w-8 sm:max-w-12 h-9 sm:h-12 min-w-0 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="f">F</button>
+          <button type="button" class="vk-key flex-1 max-w-8 sm:max-w-12 h-9 sm:h-12 min-w-0 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="g">G</button>
+          <button type="button" class="vk-key flex-1 max-w-8 sm:max-w-12 h-9 sm:h-12 min-w-0 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="h">H</button>
+          <button type="button" class="vk-key flex-1 max-w-8 sm:max-w-12 h-9 sm:h-12 min-w-0 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="j">J</button>
+          <button type="button" class="vk-key flex-1 max-w-8 sm:max-w-12 h-9 sm:h-12 min-w-0 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="k">K</button>
+          <button type="button" class="vk-key flex-1 max-w-8 sm:max-w-12 h-9 sm:h-12 min-w-0 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="l">L</button>
+          <button type="button" class="vk-key px-2.5 sm:px-4 h-9 sm:h-12 shrink-0 rounded-xl bg-amber-600 hover:bg-amber-500 text-white border-2 border-amber-400 font-mono font-bold text-xs sm:text-sm shadow-md flex items-center gap-1" data-action="enter" data-key="enter">
             <span>⏎</span>
             <span class="text-xs hidden sm:inline">줄바꿈</span>
           </button>
@@ -276,16 +284,16 @@
 
         <!-- Row 3: Z X C V B N M , . ? -->
         <div class="flex gap-1 sm:gap-2 w-full justify-center">
-          <button type="button" class="vk-key w-8 sm:w-12 h-9 sm:h-12 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="z">Z</button>
-          <button type="button" class="vk-key w-8 sm:w-12 h-9 sm:h-12 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="x">X</button>
-          <button type="button" class="vk-key w-8 sm:w-12 h-9 sm:h-12 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="c">C</button>
-          <button type="button" class="vk-key w-8 sm:w-12 h-9 sm:h-12 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="v">V</button>
-          <button type="button" class="vk-key w-8 sm:w-12 h-9 sm:h-12 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="b">B</button>
-          <button type="button" class="vk-key w-8 sm:w-12 h-9 sm:h-12 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="n">N</button>
-          <button type="button" class="vk-key w-8 sm:w-12 h-9 sm:h-12 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="m">M</button>
-          <button type="button" class="vk-key w-8 sm:w-12 h-9 sm:h-12 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char=",">,</button>
-          <button type="button" class="vk-key w-8 sm:w-12 h-9 sm:h-12 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char=".">.</button>
-          <button type="button" class="vk-key w-8 sm:w-12 h-9 sm:h-12 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="?">?</button>
+          <button type="button" class="vk-key flex-1 max-w-8 sm:max-w-12 h-9 sm:h-12 min-w-0 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="z">Z</button>
+          <button type="button" class="vk-key flex-1 max-w-8 sm:max-w-12 h-9 sm:h-12 min-w-0 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="x">X</button>
+          <button type="button" class="vk-key flex-1 max-w-8 sm:max-w-12 h-9 sm:h-12 min-w-0 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="c">C</button>
+          <button type="button" class="vk-key flex-1 max-w-8 sm:max-w-12 h-9 sm:h-12 min-w-0 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="v">V</button>
+          <button type="button" class="vk-key flex-1 max-w-8 sm:max-w-12 h-9 sm:h-12 min-w-0 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="b">B</button>
+          <button type="button" class="vk-key flex-1 max-w-8 sm:max-w-12 h-9 sm:h-12 min-w-0 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="n">N</button>
+          <button type="button" class="vk-key flex-1 max-w-8 sm:max-w-12 h-9 sm:h-12 min-w-0 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="m">M</button>
+          <button type="button" class="vk-key flex-1 max-w-8 sm:max-w-12 h-9 sm:h-12 min-w-0 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char=",">,</button>
+          <button type="button" class="vk-key flex-1 max-w-8 sm:max-w-12 h-9 sm:h-12 min-w-0 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char=".">.</button>
+          <button type="button" class="vk-key flex-1 max-w-8 sm:max-w-12 h-9 sm:h-12 min-w-0 rounded-full bg-stone-800 text-stone-200 border-2 border-stone-600 font-mono font-bold text-xs sm:text-sm shadow-md" data-char="?">?</button>
         </div>
 
         <!-- Row 4: Spacebar -->
@@ -298,6 +306,101 @@
       </div>
     </div>
   </main>
+
+  <section class="container-guide mx-auto mt-10 mb-12 px-4 sm:px-6 py-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm font-sans text-slate-800 dark:text-slate-100">
+    <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
+      <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/70 text-primary mb-2">아날로그 ASMR &amp; 타자기 메커니즘 가이드</span>
+      <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">1920년대 기계식 타자기 음향 설계와 집필 집중 활용법</h2>
+    </div>
+
+    <div class="space-y-6 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+      <div>
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2">1. 사용법: 실제 타자기처럼 글쓰기와 ASMR 감상</h3>
+        <ol class="list-decimal pl-5 space-y-2">
+          <li><strong>PC·모바일 자유 타이핑:</strong> 상단 원고지 영역을 클릭해 한글·영문을 자유롭게 입력하거나 하단 원형 기계식 가상 키보드를 직접 눌러 보세요. PC 키보드로 칠 때도 하단 가상 키캡이 실시간 점등됩니다.</li>
+          <li><strong>캐리지 눈금과 60자 마진 벨:</strong> 글자를 칠수록 상단 롤러 눈금의 인디케이터가 이동하며, 한 줄이 60자에 도달하거나 <code>Enter</code>(줄 바꿈)를 누르면 캐리지 슬라이드 진동과 함께 빈티지 황동 종소리가 울립니다.</li>
+          <li><strong>명언 ASMR 자동 타이핑:</strong> 상단의 <code>ASMR 자동 타이핑</code> 버튼을 누르면 헤밍웨이·생텍쥐페리·윤동주의 문장이 자연스러운 리듬으로 자동 입력되어 공부·독서 중 백색소음처럼 들을 수 있습니다.</li>
+        </ol>
+      </div>
+
+      <div>
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2">2. 탑재된 6종 리얼 타자기 음원 구성</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm border-collapse border border-slate-200 dark:border-slate-700">
+            <thead class="bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white">
+              <tr>
+                <th class="p-3 border border-slate-200 dark:border-slate-700">입력 동작</th>
+                <th class="p-3 border border-slate-200 dark:border-slate-700">음향 샘플 &amp; 처리</th>
+                <th class="p-3 border border-slate-200 dark:border-slate-700">시각 피드백</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+              <tr><td class="p-3 font-semibold">일반 문자 키</td><td class="p-3"><code>key</code> / <code>key2</code> 랜덤 교차 + ±3.5% 피치 변동</td><td class="p-3">원고지 미세 타격 진동 + 가상 키캡 점등</td></tr>
+              <tr><td class="p-3 font-semibold">스페이스바</td><td class="p-3">묵직한 전용 <code>space</code> 샘플 (볼륨 1.05x)</td><td class="p-3">캐리지 1칸 전진 및 진동</td></tr>
+              <tr><td class="p-3 font-semibold">백스페이스</td><td class="p-3">기어 역회전 <code>delete</code> 샘플</td><td class="p-3">글자 수·캐리지 눈금 후퇴</td></tr>
+              <tr><td class="p-3 font-semibold">줄 바꿈 / 60자 도달</td><td class="p-3"><code>enter</code> 슬라이드 + 50ms 뒤 <code>bell</code> 황동 종소리</td><td class="p-3">종이 좌우 슬라이드 애니메이션 + 벨 아이콘 글로우</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">자주 묻는 질문 (FAQ)</h3>
+        <div class="space-y-3">
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>엔터를 누르지 않았는데 글 쓰다 중간에 '땡!' 종소리가 나는 이유는 무엇인가요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">실제 기계식 타자기는 종이 오른쪽 끝에 도달하기 5~8글자 전에 줄 바꿈을 예고하는 '마진 벨(Margin Bell)'이 울립니다. 본 타자기도 한 줄에 정확히 60글자를 입력하는 순간 황동 종소리가 울리며 상단 캐리지 눈금의 종 아이콘이 반짝입니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>타자 소리가 기계적으로 똑같이 반복되지 않고 자연스러운 이유는 무엇인가요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">일반 글자 입력마다 2가지 실제 타건 샘플(key·key2)을 무작위 교차 재생하고 ±3.5%의 미세 피치 변동을 적용하며, 스페이스바·백스페이스·엔터(캐리지 리턴 + 벨)에 각기 전용 음원을 배정했기 때문입니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>직접 치지 않고 ASMR 배경음으로만 들을 수도 있나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">네. 상단의 'ASMR 자동 타이핑' 버튼을 누르면 헤밍웨이, 생텍쥐페리, 윤동주 시인의 명문장을 실제 사람처럼 불규칙한 리듬(80~320ms 간격)으로 자동 타자 쳐 주므로 작업·독서 배경 ASMR로 감상할 수 있습니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>작성한 글은 어떻게 복사하거나 새로 시작하나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">상단 컨트롤 바의 '복사' 버튼으로 클립보드에 한 번에 복사할 수 있고, '새 종이' 버튼을 누르면 캐리지 리턴 사운드와 함께 원고지가 깔끔하게 초기화됩니다. 작성 내용은 외부 서버에 전송되지 않습니다.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">함께 쓰면 좋은 관련 도구</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+          <a href="/tools/games/keycap/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">키캡 누르기 게임 (청축·갈축·적축)</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">현대 기계식 키보드 스위치별 ASMR과 60초 타자 연습</div>
+          </a>
+          <a href="/tools/cat09-life/ephemeral-notepad/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">휘발성 자동저장 메모장</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">브라우저 자동 저장과 .txt 다운로드를 지원하는 경량 메모장</div>
+          </a>
+          <a href="/tools/cat10-toy/window-wiper/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">김 서린 유리창 닦기 클리너</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">겨울 카페 창문과 빗소리 BGM으로 즐기는 감성 ASMR</div>
+          </a>
+          <a href="/tools/classic/TextCount/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">글자 수 &amp; 바이트 계산기</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">완성한 원고의 공백 제외 글자 수와 바이트 정밀 측정</div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 
 <div id="footer-placeholder"></div>
   <script src="/language.js?v=320"></script>

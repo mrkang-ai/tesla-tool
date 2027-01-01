@@ -58,11 +58,11 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
+  "@type": "SoftwareApplication",
   "name": "지평좌표계 고정기",
-  "description": "“귀신님은 어떻게 지평좌표계에 몸을 고정하셨습니까?” 우주 절대좌표에 고정했을 때 지구가 나를 두고 도망가는 궤적을 실시간 계산합니다.",
+  "description": "우주 절대좌표에 몸을 고정했을 때 지구 자전(465m/s), 태양 공전(29.78km/s), 은하 중심 공전(230km/s)으로 인해 지구가 나로부터 멀어지는 이탈 거리를 0.05초 단위로 실시간 계산하는 궤도 역학 시뮬레이터입니다.",
   "url": "https://toolbox100.com/tools/cat08-sf/horizon-anchor/",
-  "applicationCategory": "UtilitiesApplication",
+  "applicationCategory": "EntertainmentApplication",
   "operatingSystem": "All",
   "browserRequirements": "Requires JavaScript. Requires HTML5.",
   "offers": {
@@ -70,7 +70,7 @@
     "price": "0",
     "priceCurrency": "KRW"
   },
-  "featureList": "100% 무설치 웹 구동, 실시간 연산, 반응형 모바일 지원, 개인정보 서버 비저장"
+  "featureList": "지구 자전·태양 공전·은하 공전 3축 이탈 거리 실시간 측정, 좌표 고정 해제/재동기화 토글, 궤도 역학 해설"
 }
   </script>
   <script type="application/ld+json">
@@ -80,31 +80,39 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Q1. '지평좌표계 고정기 (우주 좌표 앵커)'에서 무엇을 확인할 수 있나요?",
+      "name": "'귀신님은 어떻게 지평좌표계에 몸을 고정하셨습니까?' 밈은 어떤 물리 원리에서 나왔나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A1. 프리셋을 하나 고른 뒤 필요한 값만 고치면 '지평좌표계 고정기 (우주 좌표 앵커)' 화면에서 결과가 즉시 갱신됩니다."
+        "text": "지구는 정지해 있지 않고 적도 기준 초속 465m로 자전하며, 태양 주위를 초속 29.78km, 우리은하 중심을 초속 약 230km로 공전합니다. 중력과 마찰력을 무시하고 벽을 통과하는 귀신이 우주 공간에 고정된다면 1초 만에 지구에서 수백 km 떨어져 버린다는 유쾌한 물리학적 역설입니다."
       }
     },
     {
       "@type": "Question",
-      "name": "Q2. '지평좌표계 고정기 (우주 좌표 앵커)' 결과를 다른 사람에게 보내도 되나요?",
+      "name": "시뮬레이터에 표시되는 3가지 이탈 거리는 어떻게 계산되나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A2. '지평좌표계 고정기 (우주 좌표 앵커)'에서 나온 결과는 문서나 보고서에 붙여 쓰는 용도로 제한하지 않으므로 숫자의 근거가 필요하면 계산 조건도 함께 적어 두세요."
+        "text": "좌표 고정 해제 버튼을 누른 시점부터 0.05초(50ms)마다 경과 시간(초)을 누적해 지구 자전(0.465 km/s), 태양 공전(29.78 km/s), 은하 중심 공전(230.0 km/s)을 곱해 km 단위로 실시간 갱신합니다."
       }
     },
     {
       "@type": "Question",
-      "name": "Q3. '지평좌표계 고정기 (우주 좌표 앵커)'에 개인정보를 넣어도 안전한가요?",
+      "name": "실제 서울(북위 37.5°)에서의 지구 자전 속도는 적도와 같은가요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A3. 서버로 보내는 값이 없으며 '지평좌표계 고정기 (우주 좌표 앵커)' 화면의 계산은 전부 사용자 브라우저 안에서 끝납니다."
+        "text": "다릅니다. 적도에서는 약 465m/s(시속 1,674km)이지만 위도가 올라갈수록 cos(위도)에 비례해 줄어듭니다. 서울(북위 37.5°)의 지표면 자전 속도는 약 369m/s(시속 약 1,328km)로 여전히 음속을 넘습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "그런데 우리는 왜 이렇게 빠른 지구의 움직임을 느끼지 못하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "갈릴레이의 상대성 원리와 관성의 법칙 때문입니다. 지구 표면의 대기, 바다, 건물, 그리고 우리 몸 모두가 지구와 똑같은 속도로 함께 움직이고 있어 상대 속도가 0이기 때문에 가속감이 느껴지지 않습니다."
       }
     }
   ]
 }
-</script>
+  </script>
 
     <!-- Favicon & Mobile PWA -->
     <link rel="icon" href="/favicon.ico" sizes="any">
@@ -143,29 +151,124 @@
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
-        <div class="bg-slate-950/80 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+        <div class="bg-slate-50 dark:bg-slate-950/80 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
           <div class="text-sm text-slate-600 dark:text-slate-400 mb-1">지구 자전 이탈 거리</div>
           <div id="rotationDist" class="text-2xl font-black text-cyan-700 dark:text-cyan-400">0.00 km</div>
           <div class="text-sm text-slate-500 mt-1">적도 기준 ~465 m/s</div>
         </div>
-        <div class="bg-slate-950/80 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+        <div class="bg-slate-50 dark:bg-slate-950/80 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
           <div class="text-sm text-slate-600 dark:text-slate-400 mb-1">태양 공전 이탈 거리</div>
-          <div id="orbitDist" class="text-2xl font-black text-indigo-400">0.00 km</div>
+          <div id="orbitDist" class="text-2xl font-black text-indigo-600 dark:text-indigo-400">0.00 km</div>
           <div class="text-sm text-slate-500 mt-1">공전 속도 ~29.8 km/s</div>
         </div>
-        <div class="bg-slate-950/80 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+        <div class="bg-slate-50 dark:bg-slate-950/80 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
           <div class="text-sm text-slate-600 dark:text-slate-400 mb-1">은하 중심 공전 이탈</div>
           <div id="galaxyDist" class="text-2xl font-black text-purple-700 dark:text-purple-400">0.00 km</div>
           <div class="text-sm text-slate-500 mt-1">은하계 공전 ~230 km/s</div>
         </div>
       </div>
 
-      <div class="mt-6 p-4 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm text-slate-600 dark:text-slate-400 font-sans leading-relaxed">
-        <strong class="text-cyan-300 block mb-1"><span class="mi" aria-hidden="true">lightbulb</span> 물리학적 결론:</strong>
+      <div class="mt-6 p-4 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm text-slate-700 dark:text-slate-400 font-sans leading-relaxed">
+        <strong class="text-cyan-700 dark:text-cyan-300 block mb-1"><span class="mi" aria-hidden="true">lightbulb</span> 물리학적 결론:</strong>
         만약 귀신이 지구의 중력에 묶이지 않고 우주 공간에 가만히 서 있는다면, 1초 만에 지구가 230km 저 멀리 날아가 버려 우주 미아가 됩니다. 따라서 눈앞에 나타난 귀신은 훌륭하게 지구 지평좌표계에 몸을 동기화하고 있는 것입니다.
       </div>
     </div>
   </main>
+
+  <section class="container-guide mx-auto mt-10 mb-12 px-4 sm:px-6 py-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm font-sans text-slate-800 dark:text-slate-100">
+    <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
+      <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/70 text-primary mb-2">천체역학 &amp; 기준좌표계 해설</span>
+      <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">지구가 우주를 달리는 3가지 속도와 지평좌표계의 비밀</h2>
+    </div>
+
+    <div class="space-y-6 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+      <div>
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2">1. 시뮬레이터 사용법</h3>
+        <ol class="list-decimal pl-5 space-y-2">
+          <li><strong>좌표 고정 해제 (지구 탈출):</strong> 상단 버튼을 클릭하면 지구 중력·관성 동기화를 끊고 우주 공간 한 점에 정지했다고 가정한 타이머가 50ms 간격으로 작동합니다.</li>
+          <li><strong>3축 이탈 거리 관찰:</strong> 단 10초만 지나도 지구 자전 이탈 약 4.65km, 태양 공전 이탈 약 297.8km, 은하 중심 공전 이탈 약 2,300km에 도달하는 어마어마한 속도 차이를 눈으로 확인할 수 있습니다.</li>
+          <li><strong>지구 좌표계 복귀:</strong> 버튼을 다시 누르면 카운터가 초기화되며 다시 지구 표면(지평좌표계)에 안전하게 재동기화됩니다.</li>
+        </ol>
+      </div>
+
+      <div>
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2">2. 천문학 속 지구의 3중 운동 속도 비교</h3>
+        <p>지평좌표계(Horizontal Coordinate System)는 관측자의 지평선과 천정을 기준으로 하늘의 위치를 재는 좌표계입니다. 우리가 정지해 있다고 느끼는 지금도 지구는 세 층위의 운동을 동시에 수행합니다.</p>
+        <div class="overflow-x-auto mt-3">
+          <table class="w-full text-left text-sm border-collapse border border-slate-200 dark:border-slate-700">
+            <thead class="bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white">
+              <tr>
+                <th class="p-3 border border-slate-200 dark:border-slate-700">운동 종류</th>
+                <th class="p-3 border border-slate-200 dark:border-slate-700">평균 속도</th>
+                <th class="p-3 border border-slate-200 dark:border-slate-700">1분 경과 시 이동 거리</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+              <tr><td class="p-3 font-semibold">지구 자전 (적도 기준)</td><td class="p-3 font-mono">0.465 km/s (1,674 km/h)</td><td class="p-3">약 27.9 km</td></tr>
+              <tr><td class="p-3 font-semibold">태양 주위 공전</td><td class="p-3 font-mono">29.78 km/s (107,208 km/h)</td><td class="p-3">약 1,787 km</td></tr>
+              <tr><td class="p-3 font-semibold">우리은하 중심 공전</td><td class="p-3 font-mono">약 230 km/s (828,000 km/h)</td><td class="p-3">약 13,800 km (지구 지름 초과)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">자주 묻는 질문 (FAQ)</h3>
+        <div class="space-y-3">
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>'귀신님은 어떻게 지평좌표계에 몸을 고정하셨습니까?' 밈은 어떤 물리 원리에서 나왔나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">지구는 정지해 있지 않고 적도 기준 초속 465m로 자전하며, 태양 주위를 초속 29.78km, 우리은하 중심을 초속 약 230km로 공전합니다. 중력과 마찰력을 무시하고 벽을 통과하는 귀신이 우주 공간에 고정된다면 1초 만에 지구에서 수백 km 떨어져 버린다는 유쾌한 물리학적 역설입니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>시뮬레이터에 표시되는 3가지 이탈 거리는 어떻게 계산되나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">좌표 고정 해제 버튼을 누른 시점부터 0.05초(50ms)마다 경과 시간(초)을 누적해 지구 자전(0.465 km/s), 태양 공전(29.78 km/s), 은하 중심 공전(230.0 km/s)을 곱해 km 단위로 실시간 갱신합니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>실제 서울(북위 37.5°)에서의 지구 자전 속도는 적도와 같은가요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">다릅니다. 적도에서는 약 465m/s(시속 1,674km)이지만 위도가 올라갈수록 cos(위도)에 비례해 줄어듭니다. 서울(북위 37.5°)의 지표면 자전 속도는 약 369m/s(시속 약 1,328km)로 여전히 음속을 넘습니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>그런데 우리는 왜 이렇게 빠른 지구의 움직임을 느끼지 못하나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">갈릴레이의 상대성 원리와 관성의 법칙 때문입니다. 지구 표면의 대기, 바다, 건물, 그리고 우리 몸 모두가 지구와 똑같은 속도로 함께 움직이고 있어 상대 속도가 0이기 때문에 가속감이 느껴지지 않습니다.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">함께 쓰면 좋은 관련 도구</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+          <a href="/tools/cat08-sf/teleport-drift/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">순간이동 좌표 오차 계산기</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">지구 곡률과 위도별 자전 속도 차이로 인한 착지 오차 시뮬레이션</div>
+          </a>
+          <a href="/tools/cat08-sf/schrodinger-box/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">슈뢰딩거의 고양이 상자</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">양자 중첩과 관측자 효과에 의한 파동함수 붕괴 체험</div>
+          </a>
+          <a href="/tools/cat08-sf/alien-signal/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">외계 교신 신호 발생기</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">1420MHz 수소선 와우! 신호 파형 실시간 합성</div>
+          </a>
+          <a href="/tools/cat09-life/unit-converter/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">만능 단위 &amp; 체감 환산기</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">평·㎡ 면적과 축구장 배수 등 실생활 단위 변환</div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 
 <div id="footer-placeholder"></div>
   <script src="/language.js?v=320"></script>

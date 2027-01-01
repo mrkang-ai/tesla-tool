@@ -58,19 +58,59 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
+  "@type": "SoftwareApplication",
   "name": "8비트 레트로 신디사이저 칩튠 메이커",
-  "description": "고전 패미컴 스타일 8비트 점프, 레이저 총, 코인 획득, 폭발 사운드를 즉석 합성하고 청취하는 레트로 사운드 신스입니다.",
+  "description": "패미컴(NES Ricoh 2A03) 스타일 사각파 펄스와 4비트 양자화 LFSR 노이즈를 Web Audio로 합성해 코인·점프·레이저(3종)·폭발(3종)·파워업·게임오버·피격·1-UP 효과음을 실시간 오실로스코프로 확인하고 44.1kHz 16비트 WAV 파일로 추출하는 SFXR 스타일 스튜디오입니다.",
   "url": "https://toolbox100.com/tools/cat10-toy/chiptune-maker/",
-  "applicationCategory": "UtilitiesApplication",
+  "applicationCategory": "MultimediaApplication",
   "operatingSystem": "All",
-  "browserRequirements": "Requires JavaScript. Requires HTML5.",
+  "browserRequirements": "Requires JavaScript. Requires HTML5 Web Audio API & OfflineAudioContext.",
   "offers": {
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "KRW"
   },
-  "featureList": "100% 무설치 웹 구동, 실시간 연산, 반응형 모바일 지원, 개인정보 서버 비저장"
+  "featureList": "8종 8비트 SFX 프리셋(키보드 1~8 단축키), 레이저·폭발 각 3종 세부 변주, 피치·길이·크런치 커스텀 슬라이더 및 SFXR 랜덤 생성, 44.1kHz 16-bit PCM WAV 오프라인 렌더링 다운로드"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "여기서 추출한 WAV 효과음 파일을 인디 게임이나 유튜브 영상에 써도 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 모든 사운드는 외부 유료 음원 샘플을 쓰지 않고 사용자 브라우저 안에서 수학적 파형(사각파·삼각파·톱니파·난수 노이즈)으로 즉시 합성해 44.1kHz 16비트 모노 WAV로 렌더링하므로, 게임 프로토타입·유튜브·프레젠테이션 효과음으로 자유롭게 활용할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "8비트 게임 소리(칩튠) 특유의 거칠고 레트로한 질감은 어떻게 만들어지나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "1980년대 패미컴(NES Ricoh 2A03) 사운드 칩은 사각파(Pulse), 삼각파(Triangle), 그리고 4비트 수준의 거친 의사난수(LFSR) 노이즈 채널만 사용했습니다. 본 스튜디오의 폭발음도 다운샘플링(7kHz)과 16단계(4비트) 양자화·WaveShaper 왜곡으로 고전 아케이드 기기 특유의 크런치감을 재현합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "키보드 단축키로 실시간 연주도 가능한가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 입력창에 포커스가 없는 상태에서 숫자키 1(코인), 2(점프), 3(레이저), 4(폭발), 5(파워업), 6(게임오버), 7(피격), 8(1-UP)을 누르면 즉시 8비트 효과음이 발사되며 상단 CRT 오실로스코프에 파형이 그려집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "SFXR 랜덤 생성 버튼은 어떤 기능인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "버튼을 한 번 누를 때마다 효과음 종류와 기본 주파수(150~2,550Hz), 지속 시간(0.4x~1.9x), 8비트 크런치(0~100%) 슬라이더를 무작위로 조합해 즉시 들려줍니다. 마음에 드는 레트로 효과음이 나오면 곧바로 WAV 파일로 저장할 수 있습니다."
+      }
+    }
+  ]
 }
   </script>
   <!-- Favicon & Mobile PWA -->
@@ -230,14 +270,14 @@
         <div class="flex items-center gap-2">
           <label for="customSoundSelect" class="text-xs text-slate-600 dark:text-slate-400">대상:</label>
           <select id="customSoundSelect" class="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-1 text-xs focus:ring-1 focus:ring-emerald-500 focus:outline-none">
-            <option value="laser" selected><span class="mi" aria-hidden="true">my_location</span> 레이저 발사</option>
-            <option value="boom"><span class="mi" aria-hidden="true">flare</span> 폭발 사운드</option>
-            <option value="coin"><span class="mi" aria-hidden="true">toll</span> 코인 획득</option>
-            <option value="jump"><span class="mi" aria-hidden="true">spa</span> 점프 사운드</option>
-            <option value="powerup"><span class="mi" aria-hidden="true">bolt</span> 파워업</option>
-            <option value="hit"><span class="mi" aria-hidden="true">track_changes</span> 피격/타격</option>
-            <option value="gameover"><span class="mi" aria-hidden="true">skull</span> 게임오버</option>
-            <option value="oneup"><span class="mi" aria-hidden="true">emoji_events</span> 1-UP 클리어</option>
+            <option value="laser" selected>레이저 발사</option>
+            <option value="boom">폭발 사운드</option>
+            <option value="coin">코인 획득</option>
+            <option value="jump">점프 사운드</option>
+            <option value="powerup">파워업</option>
+            <option value="hit">피격/타격</option>
+            <option value="gameover">게임오버</option>
+            <option value="oneup">1-UP 클리어</option>
           </select>
         </div>
       </div>
@@ -297,6 +337,101 @@
       </div>
     </div>
   </main>
+
+  <section class="container-guide mx-auto mt-10 mb-12 px-4 sm:px-6 py-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm font-sans text-slate-800 dark:text-slate-100 select-text">
+    <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
+      <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/70 text-primary mb-2">8-Bit Ricoh 2A03 신디사이저 &amp; WAV 추출 가이드</span>
+      <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">레트로 게임 효과음 합성 원리와 커스텀 WAV 제작법</h2>
+    </div>
+
+    <div class="space-y-6 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+      <div>
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2">1. 사용법: 8종 효과음 연주부터 WAV 다운로드까지</h3>
+        <ol class="list-decimal pl-5 space-y-2">
+          <li><strong>8대 아케이드 프리셋 청음:</strong> 코인(<code>1</code>)·점프(<code>2</code>)·레이저(<code>3</code>)·폭발(<code>4</code>)·파워업(<code>5</code>)·게임오버(<code>6</code>)·피격(<code>7</code>)·1-UP(<code>8</code>) 패드를 클릭하거나 숫자키로 즉시 연주합니다.</li>
+          <li><strong>레이저·폭발 세부 변주:</strong> 레이저는 <code>아케이드 퓨-퓨 / 플라즈마 빔 / 외계인 광선</code> 3종, 폭발은 <code>클래식 카붐 / 묵직한 캐논폭탄 / 레트로 외계선격추</code> 3종 변주를 지원합니다.</li>
+          <li><strong>커스텀 튜닝 &amp; WAV 추출:</strong> 하단 스튜디오에서 대상 효과음을 고르고 피치(150~2,800Hz)·길이(0.4x~2.0x)·8비트 크런치(0~100%)를 조절하거나 <code>SFXR 랜덤 생성</code>으로 아이디어를 얻은 뒤, <code>WAV 파일 다운로드</code>로 44.1kHz 16-bit PCM 오디오를 즉시 저장합니다.</li>
+        </ol>
+      </div>
+
+      <div>
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2">2. 8종 프리셋별 음향 합성 아키텍처</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm border-collapse border border-slate-200 dark:border-slate-700">
+            <thead class="bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white">
+              <tr>
+                <th class="p-3 border border-slate-200 dark:border-slate-700">효과음</th>
+                <th class="p-3 border border-slate-200 dark:border-slate-700">핵심 파형 / 음계</th>
+                <th class="p-3 border border-slate-200 dark:border-slate-700">추천 활용처</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+              <tr><td class="p-3 font-semibold">코인 / 1-UP</td><td class="p-3 font-mono">Square (B5→E6 / E5~G6 6음)</td><td class="p-3">점수 획득·미션 완료·구독 알림 효과음</td></tr>
+              <tr><td class="p-3 font-semibold">레이저 발사</td><td class="p-3 font-mono">Square + Bandpass Q=3.8 + Attack Click</td><td class="p-3">슈팅 게임 탄환·SF UI 버튼 클릭음</td></tr>
+              <tr><td class="p-3 font-semibold">폭발 사운드</td><td class="p-3 font-mono">4-bit LFSR 노이즈 + WaveShaper + 150→26Hz 서브</td><td class="p-3">보스 격파·장애물 충돌·임팩트 전환음</td></tr>
+              <tr><td class="p-3 font-semibold">파워업 / 게임오버</td><td class="p-3 font-mono">C5-E5-G5-C6 상승 / E4-C4-A3-F#3 하강</td><td class="p-3">레벨업 팡파르 및 실패 연출 징글</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">자주 묻는 질문 (FAQ)</h3>
+        <div class="space-y-3">
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>여기서 추출한 WAV 효과음 파일을 인디 게임이나 유튜브 영상에 써도 되나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">네. 모든 사운드는 외부 유료 음원 샘플을 쓰지 않고 사용자 브라우저 안에서 수학적 파형(사각파·삼각파·톱니파·난수 노이즈)으로 즉시 합성해 44.1kHz 16비트 모노 WAV로 렌더링하므로, 게임 프로토타입·유튜브·프레젠테이션 효과음으로 자유롭게 활용할 수 있습니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>8비트 게임 소리(칩튠) 특유의 거칠고 레트로한 질감은 어떻게 만들어지나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">1980년대 패미컴(NES Ricoh 2A03) 사운드 칩은 사각파(Pulse), 삼각파(Triangle), 그리고 4비트 수준의 거친 의사난수(LFSR) 노이즈 채널만 사용했습니다. 본 스튜디오의 폭발음도 다운샘플링(7kHz)과 16단계(4비트) 양자화·WaveShaper 왜곡으로 고전 아케이드 기기 특유의 크런치감을 재현합니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>키보드 단축키로 실시간 연주도 가능한가요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">네. 입력창에 포커스가 없는 상태에서 숫자키 1(코인), 2(점프), 3(레이저), 4(폭발), 5(파워업), 6(게임오버), 7(피격), 8(1-UP)을 누르면 즉시 8비트 효과음이 발사되며 상단 CRT 오실로스코프에 파형이 그려집니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>SFXR 랜덤 생성 버튼은 어떤 기능인가요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">버튼을 한 번 누를 때마다 효과음 종류와 기본 주파수(150~2,550Hz), 지속 시간(0.4x~1.9x), 8비트 크런치(0~100%) 슬라이더를 무작위로 조합해 즉시 들려줍니다. 마음에 드는 레트로 효과음이 나오면 곧바로 WAV 파일로 저장할 수 있습니다.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">함께 쓰면 좋은 관련 도구</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+          <a href="/tools/cat10-toy/animal-piano/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">동물 울음소리 피아노</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">8종 리얼 동물 목소리로 13건반과 동요를 연주하는 사운드보드</div>
+          </a>
+          <a href="/tools/cat08-sf/alien-signal/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">외계 교신 신호 발생기</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">1420MHz 와우! 신호와 펄서 사운드 오실로스코프 합성</div>
+          </a>
+          <a href="/tools/games/carrot-dodger/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">당근 피하기 아케이드</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">하늘에서 쏟아지는 당근 폭탄을 피하는 동체시력 미니 게임</div>
+          </a>
+          <a href="/tools/games/stairs/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">무한의 계단 아케이드</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">Z/X 키로 끝없이 계단을 오르는 레트로 순발력 게임</div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 
 <div id="footer-placeholder"></div>
   <script src="/language.js?v=320"></script>

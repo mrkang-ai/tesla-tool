@@ -59,7 +59,13 @@
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "결정장애 종결자: 3초 동전 던지기 & 룰렛",
+      "name": "심리 & 멘탈 & 운명",
+      "item": "https://toolbox100.com/category/cat07-mind/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "결정장애 종결자: 3초 동전 던지기",
       "item": "https://toolbox100.com/tools/cat07-mind/indecision-terminator/"
     }
   ]
@@ -68,19 +74,59 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "결정장애 종결자: 3초 동전 던지기 & 룰렛",
-  "description": "동전이 공중에 떴을 때 당신이 진짜 원하던 답을 깨닫게 해주는 결정장애 치유 도구입니다.",
+  "@type": "SoftwareApplication",
+  "name": "결정장애 종결자: 3초 동전 던지기 & 룰렛 - ToolBox",
+  "description": "두 가지 선택지(A 앞면 / B 뒷면)를 입력하고 클릭이나 스페이스바로 50:50 공정 동전을 던져 결정 피로를 3초 만에 해소하고 본심을 확인하는 의사결정 도구",
   "url": "https://toolbox100.com/tools/cat07-mind/indecision-terminator/",
   "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "All",
+  "operatingSystem": "Web Browser",
   "browserRequirements": "Requires JavaScript. Requires HTML5.",
   "offers": {
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "KRW"
   },
-  "featureList": "100% 무설치 웹 구동, 실시간 연산, 반응형 모바일 지원, 개인정보 서버 비저장"
+  "featureList": "커스텀 A/B 선택지 입력, 50:50 공정 동전 회전 애니메이션, 클릭·스페이스바 단축키, Web Audio 동전 효과음"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "앞면(선택 A)과 뒷면(선택 B)의 출현 확률은 정말 공정한 50:50인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. JavaScript 난수 생성기(Math.random() < 0.5)를 사용해 어느 쪽에도 가중치를 두지 않고 앞면 A와 뒷면 B가 동일한 50% 확률로 선택되도록 구현되어 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "동전 결과가 나왔는데 아쉬운 마음이 들면 어떻게 해야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "바로 그 순간이 이 도구의 핵심입니다! 결과가 떴을 때 '아, 반대쪽이 나오길 바랐는데'라는 0.5초의 직관이 스쳤다면 이미 마음속에 답이 정해져 있었다는 뜻이므로 주저하지 말고 반대쪽을 선택하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "선택지가 2개가 아니라 3개 이상일 때는 어떤 도구를 쓰면 좋나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2지선다(짜장 vs 짬뽕, 살까 vs 말까)에는 이 3초 동전 던지기가 가장 빠르고, 3개 이상의 메뉴·당번·여행지 후보를 한 번에 고를 때는 하단 관련 도구의 '행운의 룰렛'이나 '사다리타기'를 이용하면 편리합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "스페이스바를 눌러도 동전이 안 던져질 때가 있는데 왜 그런가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "선택 A나 선택 B 입력칸(INPUT) 안에 커서가 있을 때는 텍스트 띄어쓰기를 입력할 수 있도록 스페이스바 단축키가 자동 비활성화됩니다. 입력칸 바깥을 한 번 클릭하거나 버튼을 직접 누르면 즉시 동전이 돌아갑니다."
+      }
+    }
+  ]
 }
   </script>
   <!-- Favicon & Mobile PWA -->
@@ -129,7 +175,7 @@
         <span id="coinFace" class="absolute bottom-2 px-3 py-1 rounded-full bg-slate-900/80 text-amber-300 text-xs font-black tracking-wide shadow">앞면 A</span>
       </div>
 
-      <button id="tossBtn" class="mt-8 px-8 py-4 bg-gradient-to-r from-amber-500 to-yellow-600 hover:from-amber-600 hover:to-yellow-700 text-white font-extrabold rounded-xl shadow-lg transition-all text-base flex items-center gap-2">
+      <button id="tossBtn" class="mt-8 px-6 sm:px-8 py-4 bg-gradient-to-r from-amber-500 to-yellow-600 hover:from-amber-600 hover:to-yellow-700 text-white font-extrabold rounded-xl shadow-lg transition-all text-base flex items-center gap-2">
         <i class="fa-solid fa-hand-holding-dollar"></i>
         <span data-lang-ko="동전 힘차게 던지기 (스페이스바)" data-lang-en="Flip Coin (Spacebar)">동전 힘차게 던지기 (스페이스바)</span>
       </button>
@@ -144,6 +190,87 @@
       </div>
     </div>
   </main>
+
+    <section class="container-guide mx-auto mt-10 mb-12 px-4 sm:px-6 py-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+      <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
+        <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/70 text-primary mb-2">의사결정 심리학 &amp; 동전 던지기 테스트</span>
+        <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">결정 피로를 3초 만에 끝내는 동전 던지기의 심리학 원리</h2>
+      </div>
+      <div class="space-y-5 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+        <p><strong>결정장애 종결자: 3초 동전 던지기</strong>는 점심 메뉴, 쇼핑 결제 여부, 주말 외출 vs 휴식처럼 사소하지만 은근히 에너지를 갉아먹는 양자택일 고민을 <strong>650ms의 짧은 회전과 50:50 공정 추첨</strong>으로 끝내 주는 의사결정 도구입니다. 선택 A와 선택 B에 두 후보를 적고 골드 동전이나 버튼(또는 스페이스바)을 누르면 즉시 결과가 공개됩니다.</p>
+        <ol class="list-decimal pl-5 space-y-2">
+          <li><strong>고민 2가지 구체화:</strong> "짜장면 vs 짬뽕", "지금 구매 vs 일주일 보류"처럼 실행 가능한 행동 단위로 A·B 칸에 적습니다.</li>
+          <li><strong>공중 회전 0.65초의 본심 포착:</strong> 동전이 720도 회전하는 짧은 찰나, 머릿속으로 "제발 A 나와라!"라고 비는 쪽이 있는지 스스로 관찰합니다.</li>
+          <li><strong>결과 직후 감정 확인:</strong> 결과가 마음에 들어 후련하면 그대로 실행하고, 묘하게 아쉽거나 "한 판만 더!"라는 생각이 들면 반대쪽이 당신의 진짜 선호입니다.</li>
+        </ol>
+      </div>
+
+      <div class="mt-6 space-y-4 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">왜 사소한 결정에 무작위 추첨이 현명한 선택일까?</h3>
+        <p>행동경제학에서는 하루 동안 내리는 수백 번의 사소한 선택이 뇌의 전전두엽 자원을 고갈시키는 현상을 <strong>결정 피로(Decision Fatigue)</strong>라고 부릅니다. 두 선택지의 장단점이 거의 비슷해 5분 이상 고민이 길어진다면, 사실 어느 쪽을 골라도 결과 차이는 미미하며 <strong>고민에 쓰는 시간 자체가 가장 큰 손해</strong>입니다.</p>
+        <ul class="list-disc pl-5 space-y-2">
+          <li><strong>되돌릴 수 있는 결정(Two-way Door):</strong> 저녁 메뉴, 영화 고르기, 소액 소비처럼 실패해도 금방 바꿀 수 있는 일은 3초 동전 던지기로 과감히 위임하세요.</li>
+          <li><strong>심리학자 피트 하인(Piet Hein)의 통찰:</strong> "무엇을 고를지 모를 때 동전을 던져라. 동전이 답을 주는 것이 아니라, 공중에 뜬 짧은 순간 네가 무엇을 바라는지 스스로 깨닫게 되기 때문이다."</li>
+          <li><strong>중요한 결정에는 기준표 활용:</strong> 이직·계약·큰 투자처럼 되돌리기 어려운 결정은 무작위 추첨 대신 가중치 기준표를 작성하는 것이 안전합니다.</li>
+        </ul>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">자주 묻는 질문 (FAQ)</h3>
+        <div class="space-y-3">
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>앞면(선택 A)과 뒷면(선택 B)의 출현 확률은 정말 공정한 50:50인가요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">네. JavaScript 난수 생성기(Math.random() &lt; 0.5)를 사용해 어느 쪽에도 가중치를 두지 않고 앞면 A와 뒷면 B가 동일한 50% 확률로 선택되도록 구현되어 있습니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>동전 결과가 나왔는데 아쉬운 마음이 들면 어떻게 해야 하나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">바로 그 순간이 이 도구의 핵심입니다! 결과가 떴을 때 '아, 반대쪽이 나오길 바랐는데'라는 0.5초의 직관이 스쳤다면 이미 마음속에 답이 정해져 있었다는 뜻이므로 주저하지 말고 반대쪽을 선택하세요.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>선택지가 2개가 아니라 3개 이상일 때는 어떤 도구를 쓰면 좋나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">2지선다(짜장 vs 짬뽕, 살까 vs 말까)에는 이 3초 동전 던지기가 가장 빠르고, 3개 이상의 메뉴·당번·여행지 후보를 한 번에 고를 때는 하단 관련 도구의 '행운의 룰렛'이나 '사다리타기'를 이용하면 편리합니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>스페이스바를 눌러도 동전이 안 던져질 때가 있는데 왜 그런가요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">선택 A나 선택 B 입력칸(INPUT) 안에 커서가 있을 때는 텍스트 띄어쓰기를 입력할 수 있도록 스페이스바 단축키가 자동 비활성화됩니다. 입력칸 바깥을 한 번 클릭하거나 버튼을 직접 누르면 즉시 동전이 돌아갑니다.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">함께 쓰면 좋은 관련 도구</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <a href="/tools/games/roulette/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">행운의 돌림판 룰렛</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">3개 이상의 후보 메뉴·벌칙·당번을 공정하게 추첨</p>
+          </a>
+          <a href="/tools/games/ladder/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">사다리타기 게임</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">여러 명이 동시에 참여하는 커피 내기·역할 배정 결정</p>
+          </a>
+          <a href="/guides/decision-making-tools" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">의사결정 도구 활용 가이드</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">결정 피로를 줄이고 상황에 맞는 선택 프레임워크 고르는 법</p>
+          </a>
+          <a href="/tools/cat07-mind/fortune-cookie/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">바삭한 디지털 포춘쿠키</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">망설이는 마음을 확 밀어 주는 현실 조언 한 줄 뽑기</p>
+          </a>
+        </div>
+      </div>
+    </section>
 
 <div id="footer-placeholder"></div>
   <script src="/language.js?v=320"></script>

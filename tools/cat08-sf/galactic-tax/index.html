@@ -58,11 +58,11 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
+  "@type": "SoftwareApplication",
   "name": "은하 제국 세무서 가상 세금 계산기",
-  "description": "산소 소비세, 지구 중력 이용료, 태양광 광자 독점세를 은하 크레딧으로 청구하는 영수증 발급기입니다.",
+  "description": "행성 지구(Sol-3) 거주 생명체에게 대기 산소 무단 흡입세, 지구 중력 가속도(9.8m/s²) 사용료, 태양 광자 수신세를 은하 크레딧(GC)으로 청구하는 SF 유머 고지서 발급기입니다.",
   "url": "https://toolbox100.com/tools/cat08-sf/galactic-tax/",
-  "applicationCategory": "UtilitiesApplication",
+  "applicationCategory": "EntertainmentApplication",
   "operatingSystem": "All",
   "browserRequirements": "Requires JavaScript. Requires HTML5.",
   "offers": {
@@ -70,7 +70,47 @@
     "price": "0",
     "priceCurrency": "KRW"
   },
-  "featureList": "100% 무설치 웹 구동, 실시간 연산, 반응형 모바일 지원, 개인정보 서버 비저장"
+  "featureList": "은하 제국 제7외곽구역 세금 고지서 UI, 대기 산소·지구 중력·태양 광자 3대 과세 항목 시각화, 다크/라이트 모드 지원"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "지구인이 평생 들이마시는 실제 산소량은 어느 정도인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "성인 1명이 하루에 소비하는 순수 산소는 약 550리터(약 0.78kg) 수준입니다. 28년간 호흡하면 약 560만 리터 이상의 산소를 흡입하는 셈으로, 이를 SF 세계관의 공공자원 과세 개념으로 비튼 항목이 대기 산소 흡입세입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "고지서에 적힌 지구 중력 가속도 9.8m/s²는 무슨 뜻인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "지구 표면의 표준 중력 가속도(g ≈ 9.80665 m/s²)를 의미합니다. 우리가 우주 공간으로 날아가지 않고 땅 위에 발을 딛고 살아갈 수 있게 해 주는 지구의 무료 인프라를 은하 제국이 '사용료'로 청구한다는 설정입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "태양 광자(Photon) 비인가 수신세는 어떤 과학적 배경에서 나왔나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "태양은 지구 대기 상층부에 제곱미터당 약 1,361W의 태양상수 에너지를 매초 공급합니다. 인류가 광합성 식량과 햇빛을 통해 누리는 막대한 태양 에너지를 은하 제국 세무서가 미승인 수신으로 과세한다는 풍자입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "정말 은하 크레딧(GC)을 납부해야 하거나 개인정보가 수집되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "전혀 아닙니다. SF 세계관 유머를 즐기기 위한 가상의 영수증 페이지로, 어떤 결제 기능이나 개인정보 입력도 없으며 친구들과 스크린샷으로 공유해 웃기 좋은 밈 콘텐츠입니다."
+      }
+    }
+  ]
 }
   </script>
   <!-- Favicon & Mobile PWA -->
@@ -128,6 +168,101 @@
       </div>
     </div>
   </main>
+
+  <section class="container-guide mx-auto mt-10 mb-12 px-4 sm:px-6 py-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm font-sans text-slate-800 dark:text-slate-100">
+    <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
+      <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/70 text-primary mb-2">SF 우주 경제학 &amp; 지구 물리 상식</span>
+      <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">지구에서 공짜로 누리는 3가지 우주 인프라와 고지서 해설</h2>
+    </div>
+
+    <div class="space-y-6 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+      <div>
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2">1. 고지서 항목별 과학적 근거 살펴보기</h3>
+        <p>은하 제국 제7외곽구역 국세청 고지서는 지구(Sol-3) 거주민이 매일 무심코 이용하는 자연환경을 우주 행정 문서 형식으로 재구성한 SF 패러디입니다. 각 세목 뒤에는 실제 지구과학·물리학 수치가 숨어 있습니다.</p>
+        <div class="overflow-x-auto mt-3">
+          <table class="w-full text-left text-sm border-collapse border border-slate-200 dark:border-slate-700">
+            <thead class="bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white">
+              <tr>
+                <th class="p-3 border border-slate-200 dark:border-slate-700">가상 과세 항목</th>
+                <th class="p-3 border border-slate-200 dark:border-slate-700">청구액</th>
+                <th class="p-3 border border-slate-200 dark:border-slate-700">실제 지구과학 팩트</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+              <tr><td class="p-3 font-semibold">대기 산소 무단 흡입세</td><td class="p-3 font-mono">42,000 GC</td><td class="p-3">성인 1일 순수 산소 소비량 약 550L (대기 조성 약 21%)</td></tr>
+              <tr><td class="p-3 font-semibold">지구 중력 사용료</td><td class="p-3 font-mono">18,500 GC</td><td class="p-3">표준 중력 가속도 9.80665 m/s² — 대기권 유지와 보행의 전제</td></tr>
+              <tr><td class="p-3 font-semibold">태양 광자 수신세</td><td class="p-3 font-mono">31,000 GC</td><td class="p-3">태양상수 약 1,361 W/m² — 지구 기후와 생태계의 근원 에너지</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2">2. 재미있는 활용 아이디어</h3>
+        <ul class="list-disc pl-5 space-y-2">
+          <li><strong>월급날·세금 신고철 유머 공유:</strong> 종합소득세·연말정산 시즌에 "지구 세금도 벅찬데 은하 제국 세금까지 날아왔다"는 밈 카드로 활용해 보세요.</li>
+          <li><strong>SF TRPG·세계관 소품:</strong> 스페이스 오페라 보드게임이나 창작 소설에서 제국 관료주의를 묘사하는 영수증 레퍼런스로 쓸 수 있습니다.</li>
+          <li><strong>지구과학 수업 아이스브레이킹:</strong> 대기 조성, 중력 가속도, 태양 복사 에너지의 소중함을 유쾌하게 소개하는 도입 자료로 적합합니다.</li>
+        </ul>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">자주 묻는 질문 (FAQ)</h3>
+        <div class="space-y-3">
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>지구인이 평생 들이마시는 실제 산소량은 어느 정도인가요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">성인 1명이 하루에 소비하는 순수 산소는 약 550리터(약 0.78kg) 수준입니다. 28년간 호흡하면 약 560만 리터 이상의 산소를 흡입하는 셈으로, 이를 SF 세계관의 공공자원 과세 개념으로 비튼 항목이 대기 산소 흡입세입니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>고지서에 적힌 지구 중력 가속도 9.8m/s²는 무슨 뜻인가요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">지구 표면의 표준 중력 가속도(g ≈ 9.80665 m/s²)를 의미합니다. 우리가 우주 공간으로 날아가지 않고 땅 위에 발을 딛고 살아갈 수 있게 해 주는 지구의 무료 인프라를 은하 제국이 '사용료'로 청구한다는 설정입니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>태양 광자(Photon) 비인가 수신세는 어떤 과학적 배경에서 나왔나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">태양은 지구 대기 상층부에 제곱미터당 약 1,361W의 태양상수 에너지를 매초 공급합니다. 인류가 광합성 식량과 햇빛을 통해 누리는 막대한 태양 에너지를 은하 제국 세무서가 미승인 수신으로 과세한다는 풍자입니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>정말 은하 크레딧(GC)을 납부해야 하거나 개인정보가 수집되나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">전혀 아닙니다. SF 세계관 유머를 즐기기 위한 가상의 영수증 페이지로, 어떤 결제 기능이나 개인정보 입력도 없으며 친구들과 스크린샷으로 공유해 웃기 좋은 밈 콘텐츠입니다.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">함께 쓰면 좋은 관련 도구</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+          <a href="/tools/cat08-sf/multiverse-id/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">평행세계 신분증 발급기</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">다른 차원 지구에서 내 직업과 은하 크레딧 연봉 조회</div>
+          </a>
+          <a href="/tools/cat08-sf/horizon-anchor/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">지평좌표계 고정기</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">지구 자전과 공전 이탈 거리를 실시간으로 시뮬레이션</div>
+          </a>
+          <a href="/tools/cat08-sf/time-machine-ticket/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">타임머신 탑승권 발권기</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">과거와 미래 시간대로 떠나는 할아버지 역설 경고 티켓</div>
+          </a>
+          <a href="/tools/cat01-work/salary-ticker/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">실시간 월급 카운터</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">현실 지구에서 지금 이 순간 쌓이는 내 급여 실시간 확인</div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 
 <div id="footer-placeholder"></div>
   <script src="/language.js?v=320"></script>

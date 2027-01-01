@@ -58,11 +58,11 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
+  "@type": "SoftwareApplication",
   "name": "약올리는 도망자 마우스 버튼 게임",
-  "description": "마우스 커서가 다가오면 빛의 속도로 도망치는 얄미운 버튼을 클릭해보는 인내심 테스트 게임입니다.",
+  "description": "마우스 커서가 버튼 영역에 닿는 순간(mouseenter) 경기장 내부 무작위 좌표로 즉시 도망치는 도망자 버튼을 포착해 클릭하는 순발력·인내심 킬링타임 게임입니다.",
   "url": "https://toolbox100.com/tools/cat10-toy/cursor-dodger/",
-  "applicationCategory": "UtilitiesApplication",
+  "applicationCategory": "GameApplication",
   "operatingSystem": "All",
   "browserRequirements": "Requires JavaScript. Requires HTML5.",
   "offers": {
@@ -70,7 +70,47 @@
     "price": "0",
     "priceCurrency": "KRW"
   },
-  "featureList": "100% 무설치 웹 구동, 실시간 연산, 반응형 모바일 지원, 개인정보 서버 비저장"
+  "featureList": "커서 접근 즉시 반응 도망 엔진, 450px 경기장 경계 안전 계산, 클릭 성공 축하 메시지, 키보드·터치 공략 가능"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "마우스를 아무리 빨리 움직여도 도망자 버튼을 실제로 클릭할 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "가능합니다. 버튼은 mouseenter 이벤트가 발생할 때 150ms CSS 전환 애니메이션으로 새 좌표로 이동하므로, 이동 직후 궤적을 예측하거나 스마트폰 터치(hover 없이 즉시 탭) 또는 PC 키보드 Tab + Enter/Spacebar 접근성 포커스를 활용하면 잡을 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "버튼이 경기장 밖이나 화면 밖으로 완전히 도망가 버리지는 않나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 경기장 너비와 높이에서 버튼 크기와 20px 여백을 뺀 안전 좌표 범위 안에서만 새 위치를 계산하므로 항상 450px 높이 경기장 안에 머뭅니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "모바일 스마트폰에서는 어떻게 플레이하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "터치 기기는 마우스 호버가 없어 탭하는 순간 클릭과 동시에 반응합니다. 친구에게 PC 마우스로 도전하게 한 뒤 자신이 성공하는 내기 게임으로 즐기면 훨씬 재미있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "웹 UI에서 이런 '도망가는 버튼' 인터랙션은 어떤 원리로 만들어지나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "부모 컨테이너에 position: relative를 두고 버튼에 position: absolute를 지정한 뒤, mouseenter 리스너에서 getBoundingClientRect()로 계산한 무작위 left·top 픽셀 좌표를 대입하는 고전적인 프론트엔드 이벤트 실습 패턴입니다."
+      }
+    }
+  ]
 }
   </script>
   <!-- Favicon & Mobile PWA -->
@@ -82,7 +122,7 @@
     <link rel="stylesheet" href="/assets/tailwind.css?v=461"/>
   <script src="/framework/analytics.js?v=100" defer></script>
 </head>
-<body class="bg-slate-100 dark:bg-slate-900 text-slate-800 dark:text-slate-100 min-h-screen flex flex-col select-none overflow-hidden">
+<body class="bg-slate-100 dark:bg-slate-900 text-slate-800 dark:text-slate-100 min-h-screen flex flex-col select-none overflow-x-hidden">
   <div id="header-placeholder"></div>
   <main class="flex-grow container-tool py-8 sm:py-12 flex flex-col items-center">
     <div class="text-center mb-6">
@@ -101,6 +141,85 @@
       </button>
     </div>
   </main>
+
+  <section class="container-guide mx-auto mt-10 mb-12 px-4 sm:px-6 py-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm font-sans text-slate-800 dark:text-slate-100 select-text">
+    <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
+      <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/70 text-primary mb-2">순발력 게임 &amp; 프론트엔드 이벤트 원리</span>
+      <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">도망자 버튼 잡는 공략 팁과 mouseenter 작동 원리</h2>
+    </div>
+
+    <div class="space-y-6 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+      <div>
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2">1. 플레이 방법 &amp; 재미있는 도전 규칙</h3>
+        <ol class="list-decimal pl-5 space-y-2">
+          <li><strong>순수 마우스 도전:</strong> 커서가 <code>날 잡아봐라!</code> 버튼 테두리에 닿는 즉시 새 좌표로 튕겨 나갑니다. 150ms 이동 전환 중 커서를 겹쳐 눌러 잡는 데 도전해 보세요.</li>
+          <li><strong>친구와 10초 내기:</strong> 노트북 트랙패드나 마우스로 10초 안에 버튼을 클릭하면 승리하는 사무실·강의실 커피 내기 미니 게임으로 제격입니다.</li>
+          <li><strong>개발자식 히든 공략:</strong> 키보드 <code>Tab</code> 키로 버튼에 포커스를 맞춘 뒤 <code>Enter</code>나 <code>Spacebar</code>를 누르면 <code>mouseenter</code> 이벤트를 건드리지 않고 한 방에 포획할 수 있습니다.</li>
+        </ol>
+      </div>
+
+      <div>
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2">2. UX 디자인에서 '피츠의 법칙(Fitts's Law)'을 거꾸로 쓴 토이</h3>
+        <p>인간-컴퓨터 상호작용(HCI)의 핵심 원리인 <strong>피츠의 법칙</strong>에 따르면, 버튼이 크고 커서와 가까울수록 클릭 시간이 짧아집니다. 좋은 UX는 이 법칙을 지켜 사용자가 쉽게 누르게 설계하지만, 도망자 버튼은 커서가 가까워질수록 거리를 무작위로 벌려 피츠의 법칙을 의도적으로 역행함으로써 웃음과 승부욕을 자극하는 '안티-UX 토이'입니다.</p>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">자주 묻는 질문 (FAQ)</h3>
+        <div class="space-y-3">
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>마우스를 아무리 빨리 움직여도 도망자 버튼을 실제로 클릭할 수 있나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">가능합니다. 버튼은 mouseenter 이벤트가 발생할 때 150ms CSS 전환 애니메이션으로 새 좌표로 이동하므로, 이동 직후 궤적을 예측하거나 스마트폰 터치(hover 없이 즉시 탭) 또는 PC 키보드 Tab + Enter/Spacebar 접근성 포커스를 활용하면 잡을 수 있습니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>버튼이 경기장 밖이나 화면 밖으로 완전히 도망가 버리지는 않나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">아니요. 경기장 너비와 높이에서 버튼 크기와 20px 여백을 뺀 안전 좌표 범위 안에서만 새 위치를 계산하므로 항상 450px 높이 경기장 안에 머뭅니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>모바일 스마트폰에서는 어떻게 플레이하나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">터치 기기는 마우스 호버가 없어 탭하는 순간 클릭과 동시에 반응합니다. 친구에게 PC 마우스로 도전하게 한 뒤 자신이 성공하는 내기 게임으로 즐기면 훨씬 재미있습니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>웹 UI에서 이런 '도망가는 버튼' 인터랙션은 어떤 원리로 만들어지나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">부모 컨테이너에 position: relative를 두고 버튼에 position: absolute를 지정한 뒤, mouseenter 리스너에서 getBoundingClientRect()로 계산한 무작위 left·top 픽셀 좌표를 대입하는 고전적인 프론트엔드 이벤트 실습 패턴입니다.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">함께 쓰면 좋은 관련 도구</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+          <a href="/tools/cat10-toy/invisible-cow/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">보이지 않는 숨은 소 찾기</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">커서 위치에 따라 변하는 '음메~' 소리로 숨은 소 추적</div>
+          </a>
+          <a href="/tools/cat04-military/military-reaction/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">밀리터리 반응속도 테스트</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">밀리초(ms) 단위로 내 시각 반응속도와 계급 측정</div>
+          </a>
+          <a href="/tools/cat10-toy/fidget-spinner/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">무한 피젯스피너 RPM 측정기</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">빠른 연타로 최고 회전수(Peak RPM) 기록 경신 도전</div>
+          </a>
+          <a href="/tools/games/carrot-dodger/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">당근 피하기 아케이드</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">이번엔 내가 커서로 당근 폭탄을 피하는 동체시력 게임</div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 
 <div id="footer-placeholder"></div>
   <script src="/language.js?v=320"></script>

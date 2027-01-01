@@ -272,19 +272,59 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
+  "@type": "SoftwareApplication",
   "name": "무한 사운드 뽁뽁이 터뜨리기",
-  "description": "손가락으로 톡톡 터뜨리는 중독성 강한 에어캡 뽁뽁이와 찰진 사운드 쾌감 토이입니다.",
+  "description": "클래식 비닐·캔디 파스텔·사이버 네온·스위트 핑크 4종 테마와 소형(84)·표준(54)·대왕(24) 3단계 크기, 3레이어 Web Audio 리얼 에어캡 파열음과 연속 스와이프 콤보를 지원하는 스트레스 해소 ASMR 토이입니다.",
   "url": "https://toolbox100.com/tools/cat10-toy/bubble-wrap/",
-  "applicationCategory": "UtilitiesApplication",
+  "applicationCategory": "EntertainmentApplication",
   "operatingSystem": "All",
-  "browserRequirements": "Requires JavaScript. Requires HTML5.",
+  "browserRequirements": "Requires JavaScript. Requires HTML5 Web Audio API.",
   "offers": {
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "KRW"
   },
-  "featureList": "100% 무설치 웹 구동, 실시간 연산, 반응형 모바일 지원, 개인정보 서버 비저장"
+  "featureList": "4종 비주얼 테마, 3단계 에어캡 크기(84·54·24개), 3종 사운드(리얼 에어캡·크리스탈 팝·고무 뾱뾱이), 연속 스와이프 및 전체 팡! 자동 리필, 모바일 진동 햅틱"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "리얼 에어캡 사운드는 실제 녹음 파일인가요, 실시간 합성음인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Web Audio API로 매번 다르게 실시간 합성하는 3레이어 음향입니다. 비닐 파열 고역 노이즈(Bandpass), 공기 주머니 감압 삼각파('뽁'), 저역 타격음('퍽')을 조합하고 ±9% 미세 피치 변동을 주어 실제 뽁뽁이처럼 매 알마다 생생한 소리가 납니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "시트 하나를 다 터뜨리면 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "현재 시트의 모든 에어캡(소형 84개·표준 54개·대왕 24개)을 터뜨리면 '올 클리어!' 배너가 표시된 뒤 1.2초 후 새 시트가 자동으로 리필됩니다. 기다리지 않고 '새 시트 채우기'나 '전체 팡!' 버튼으로 연쇄 쾌감을 반복할 수도 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "뽁뽁이 터뜨리기가 실제로 스트레스 완화에 도움이 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "심리학자 캐슬린 딜런의 연구에 따르면 뽁뽁이 같은 반복적 촉각·청각 자극은 긴장된 교감신경의 에너지를 가벼운 운동 동작으로 분산시켜 일시적인 불안과 스트레스를 낮추는 피젯(Fidgeting) 효과가 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "모바일에서 한 번에 여러 개를 빠르게 터뜨리려면 어떻게 조작하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "'연속 스와이프' 버튼이 켜진 상태에서 화면 위 에어캡들을 손가락으로 쭉 문지르면 터치 궤적을 따라 연속으로 터지면서 콤보 음정이 올라가고 모바일 진동 햅틱 피드백도 함께 작동합니다."
+      }
+    }
+  ]
 }
   </script>
   <!-- Favicon & Mobile PWA -->
@@ -305,7 +345,7 @@
         <i class="fa-solid fa-circle-dot animate-pulse text-cyan-700 dark:text-cyan-400"></i>
         <span>ASMR 스트레스 해소 토이</span>
       </div>
-      <h1 class="text-3xl sm:text-4xl font-black mb-2 text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-sky-200 to-white">
+      <h1 class="text-3xl sm:text-4xl font-black mb-2 text-transparent bg-clip-text bg-gradient-to-r from-cyan-700 via-sky-600 to-blue-700 dark:from-cyan-300 dark:via-sky-200 dark:to-white">
         무한 사운드 뽁뽁이 터뜨리기
       </h1>
       <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base">
@@ -426,6 +466,100 @@
       </div>
     </div>
   </main>
+
+  <section class="container-guide mx-auto mt-10 mb-12 px-4 sm:px-6 py-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm font-sans text-slate-800 dark:text-slate-100 select-text">
+    <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
+      <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/70 text-primary mb-2">ASMR 음향 합성 &amp; 스트레스 해소 가이드</span>
+      <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">무한 뽁뽁이 커스텀 옵션과 3레이어 리얼 파열음 원리</h2>
+    </div>
+
+    <div class="space-y-6 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+      <div>
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2">1. 사용법: 4종 테마·3가지 크기·연속 스와이프 즐기기</h3>
+        <ol class="list-decimal pl-5 space-y-2">
+          <li><strong>테마와 크기 선택:</strong> <code>클래식 비닐·캔디 파스텔·사이버 네온·스위트 핑크</code> 4종 테마와 <code>소형(84개)·표준(54개)·대왕(24개)</code> 시트 밀도를 취향대로 조합합니다. 크기에 따라 파열음의 공진 주파수도 자동으로 달라집니다.</li>
+          <li><strong>연속 스와이프 &amp; 콤보:</strong> <code>연속 스와이프</code>가 켜져 있으면 마우스 드래그나 손가락 문지르기로 연속 팝이 가능하며, 빠르게 이어 터뜨릴수록 콤보 음정이 점차 높아집니다.</li>
+          <li><strong>전체 팡! 연쇄 폭파:</strong> 한 번에 스트레스를 날리고 싶다면 <code>전체 팡!</code> 버튼을 눌러 시트 전체가 25ms 간격으로 도미노처럼 터지는 쾌감을 감상해 보세요.</li>
+        </ol>
+      </div>
+
+      <div>
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2">2. 사운드 모드 3종 음향 설계 비교</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm border-collapse border border-slate-200 dark:border-slate-700">
+            <thead class="bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white">
+              <tr>
+                <th class="p-3 border border-slate-200 dark:border-slate-700">사운드 모드</th>
+                <th class="p-3 border border-slate-200 dark:border-slate-700">합성 구조</th>
+                <th class="p-3 border border-slate-200 dark:border-slate-700">체감 특징</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+              <tr><td class="p-3 font-semibold">리얼 에어캡</td><td class="p-3">밴드패스 노이즈 + 삼각파 감압 + 서브베이스 펀치</td><td class="p-3">실제 택배 포장용 뽁뽁이 특유의 찰진 '뽁!' 파열음 (4% 확률 이중 파열 포함)</td></tr>
+              <tr><td class="p-3 font-semibold">크리스탈 팝</td><td class="p-3">사인파 상승-하강 피치 스윕</td><td class="p-3">맑고 청량한 물방울·유리 구슬 튕기는 소리</td></tr>
+              <tr><td class="p-3 font-semibold">고무 뾱뾱이</td><td class="p-3">고역 삼각파 급상승 스윕</td><td class="p-3">장난감 고무 오리처럼 경쾌한 '뾱!' ASMR</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">자주 묻는 질문 (FAQ)</h3>
+        <div class="space-y-3">
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>리얼 에어캡 사운드는 실제 녹음 파일인가요, 실시간 합성음인가요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">Web Audio API로 매번 다르게 실시간 합성하는 3레이어 음향입니다. 비닐 파열 고역 노이즈(Bandpass), 공기 주머니 감압 삼각파('뽁'), 저역 타격음('퍽')을 조합하고 ±9% 미세 피치 변동을 주어 실제 뽁뽁이처럼 매 알마다 생생한 소리가 납니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>시트 하나를 다 터뜨리면 어떻게 되나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">현재 시트의 모든 에어캡(소형 84개·표준 54개·대왕 24개)을 터뜨리면 '올 클리어!' 배너가 표시된 뒤 1.2초 후 새 시트가 자동으로 리필됩니다. 기다리지 않고 '새 시트 채우기'나 '전체 팡!' 버튼으로 연쇄 쾌감을 반복할 수도 있습니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>뽁뽁이 터뜨리기가 실제로 스트레스 완화에 도움이 되나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">심리학자 캐슬린 딜런의 연구에 따르면 뽁뽁이 같은 반복적 촉각·청각 자극은 긴장된 교감신경의 에너지를 가벼운 운동 동작으로 분산시켜 일시적인 불안과 스트레스를 낮추는 피젯(Fidgeting) 효과가 있습니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>모바일에서 한 번에 여러 개를 빠르게 터뜨리려면 어떻게 조작하나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">'연속 스와이프' 버튼이 켜진 상태에서 화면 위 에어캡들을 손가락으로 쭉 문지르면 터치 궤적을 따라 연속으로 터지면서 콤보 음정이 올라가고 모바일 진동 햅틱 피드백도 함께 작동합니다.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">함께 쓰면 좋은 관련 도구</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+          <a href="/tools/cat10-toy/fidget-spinner/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">무한 피젯스피너 RPM 측정기</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">관성 마찰 물리 엔진으로 최고 회전 속도(RPM) 도전</div>
+          </a>
+          <a href="/tools/cat10-toy/window-wiper/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">김 서린 유리창 닦기 클리너</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">빗소리 BGM과 함께 김 서린 유리창을 닦아내는 힐링 ASMR</div>
+          </a>
+          <a href="/tools/games/keycap/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">키캡 누르기 게임</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">청축·갈축·적축 기계식 키보드 타건음 ASMR 시뮬레이터</div>
+          </a>
+          <a href="/tools/cat07-mind/screen-smasher/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">스트레스 해소 화면 부수기</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">답답할 때 유리창 깨지는 타격감으로 화풀이를 대신하는 토이</div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 
 <div id="footer-placeholder"></div>
   <script src="/language.js?v=320"></script>

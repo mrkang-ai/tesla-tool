@@ -59,9 +59,9 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
+  "@type": "SoftwareApplication",
   "name": "군대 관등성명 초음속 반사속도 측정기 - ToolBox",
-  "description": "선임의 불시 '야!' 부름에 0.1초 만에 관등성명 복창! 당신의 군기 레벨(ms) 측정",
+  "description": "1.8~4.8초 무작위 대기 후 노란 신호와 Web Audio 호출음에 맞춰 반응하는 시간을 performance.now() 밀리초(ms) 정밀도로 측정해 특급전사~말년병장 4단계 등급을 판정하는 반응속도 테스트.",
   "url": "https://toolbox100.com/tools/cat04-military/military-reaction/",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "All",
@@ -71,7 +71,47 @@
     "price": "0",
     "priceCurrency": "KRW"
   },
-  "featureList": "100% 무설치 웹 구동, 실시간 연산, 반응형 모바일 지원, 개인정보 서버 비저장"
+  "featureList": "100% 무설치 웹 구동, performance.now() 밀리초(ms) 정밀 반응속도 측정, 부정 출발 감지, Web Audio 호출음, 4단계 군기 등급 및 최고 기록 표시"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "판정 군기 등급별 반응속도(ms) 커트라인은 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "190ms 이하는 '초음속 특급전사(전설의 이병)', 191~250ms는 '군기 바짝 일병(합격)', 251~330ms는 '여유로운 상병(보통)', 331ms 초과는 '말년 병장' 등급으로 판정됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "사람의 평균 시각·청각 반응속도는 보통 몇 밀리초(ms) 정도인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "일반 성인의 단순 시각 반응속도는 평균 220~270ms 수준이며, 청각 자극이 함께 주어지면 시각 단독보다 약 20~40ms 더 빠르게 반응하는 경향이 있습니다. 프로 e스포츠 선수나 육상 단거리 선수는 150~180ms대를 기록하기도 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "PC 마우스와 스마트폰 터치, 블루투스 이어폰 사용 시 측정값이 다르게 나오나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 유선 게이밍 마우스와 고주사율(120Hz+) 모니터는 입력 지연이 5~15ms로 매우 낮은 반면, 일반 모바일 터치스크린이나 60Hz 디스플레이는 30~60ms의 하드웨어 지연이 추가될 수 있고, 블루투스 이어폰은 오디오 지연(100~200ms) 때문에 시각 신호(노란색 전환)를 보고 누르는 편이 더 정확합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "노란색으로 바뀌기 전에 미리 누르면 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "1.8초~4.8초 사이의 무작위 대기 구간에서 성급히 클릭하면 즉시 '부정 출발(동작 그만)'으로 판정되어 타이머가 취소되며, 화면을 다시 클릭해 재측정해야 합니다."
+      }
+    }
+  ]
 }
   </script>
   <!-- Favicon & Mobile PWA -->
@@ -128,6 +168,82 @@
       </div>
     </div>
   </main>
+
+  <section class="container-guide mx-auto mt-10 mb-12 px-4 sm:px-6 py-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
+      <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/70 text-primary mb-2">밀리초(ms) 반응속도 측정 원리</span>
+      <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">관등성명 반사속도 테스트 측정 기준과 반응속도(ms) 단축 팁</h2>
+    </div>
+    <div class="space-y-5 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+      <p>이 도구는 브라우저의 고정밀 타임스탬프 API인 <code>performance.now()</code>를 사용해 시각 신호(노란색 화면 전환)와 청각 신호(Web Audio 호출음)가 동시에 발생한 순간부터 사용자가 클릭·터치할 때까지의 경과 시간을 <strong>1ms(1/1,000초) 단위</strong>로 측정합니다.</p>
+
+      <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">측정 원리와 4단계 등급표</h3>
+      <ul class="list-disc pl-5 space-y-2">
+        <li><strong>무작위 대기 구간 (1.8~4.8초):</strong> 예측 클릭을 막기 위해 매 라운드마다 <code>1,800ms ~ 4,800ms</code> 사이 난수 지연이 적용되며, 신호 전 클릭 시 부정 출발로 처리됩니다.</li>
+        <li><strong>4단계 군기 등급:</strong> <strong>190ms 이하</strong>(초음속 특급전사 · 전설의 이병) · <strong>191~250ms</strong>(군기 바짝 일병 · 합격) · <strong>251~330ms</strong>(여유로운 상병 · 보통) · <strong>331ms 초과</strong>(말년 병장).</li>
+        <li><strong>세션 최고 기록 자동 갱신:</strong> 여러 번 반복 측정하면 최근 기록과 세션 내 최고 기록(<code>bestScore</code>)을 나란히 비교해 컨디션과 집중력을 확인할 수 있습니다.</li>
+      </ul>
+
+      <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">정확한 측정을 위한 실전 팁</h3>
+      <p>단 1회 기록은 우연한 예측이나 순간 방심에 따라 편차가 큽니다. <strong>5회 연속 측정해 중앙값</strong>을 보는 것이 자신의 진짜 반응속도에 가장 가까우며, 수면 부족이나 장시간 야근·밤샘 공부 뒤에는 반응속도가 평소보다 40~80ms 느려지므로 현재 뇌 피로도를 확인하는 간이 척도로도 쓸 수 있습니다.</p>
+    </div>
+
+    <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+      <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">자주 묻는 질문 (FAQ)</h3>
+      <div class="space-y-3">
+        <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+          <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+            <span>판정 군기 등급별 반응속도(ms) 커트라인은 어떻게 되나요?</span>
+            <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+          </summary>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">190ms 이하는 ‘초음속 특급전사(전설의 이병)’, 191~250ms는 ‘군기 바짝 일병(합격)’, 251~330ms는 ‘여유로운 상병(보통)’, 331ms 초과는 ‘말년 병장’ 등급으로 판정됩니다.</p>
+        </details>
+        <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+          <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+            <span>사람의 평균 시각·청각 반응속도는 보통 몇 밀리초(ms) 정도인가요?</span>
+            <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+          </summary>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">일반 성인의 단순 시각 반응속도는 평균 220~270ms 수준이며, 청각 자극이 함께 주어지면 시각 단독보다 약 20~40ms 더 빠르게 반응하는 경향이 있습니다.</p>
+        </details>
+        <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+          <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+            <span>PC 마우스와 스마트폰 터치, 블루투스 이어폰 사용 시 측정값이 다르게 나오나요?</span>
+            <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+          </summary>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">네. 유선 마우스와 고주사율 모니터는 입력 지연이 매우 낮은 반면, 일반 모바일 터치스크린은 30~60ms의 지연이 추가될 수 있고, 블루투스 이어폰은 오디오 지연이 있으므로 화면의 노란색 전환을 보고 누르는 편이 더 정확합니다.</p>
+        </details>
+        <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+          <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+            <span>노란색으로 바뀌기 전에 미리 누르면 어떻게 되나요?</span>
+            <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+          </summary>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">1.8초~4.8초 사이의 무작위 대기 구간에서 성급히 클릭하면 즉시 ‘부정 출발(동작 그만)’으로 판정되어 타이머가 취소되며, 화면을 다시 클릭해 재측정해야 합니다.</p>
+        </details>
+      </div>
+    </div>
+
+    <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+      <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-3">함께 쓰면 좋은 관련 도구</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+        <a href="/tools/cat04-military/military-rank-mind/" class="block p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-primary transition-colors">
+          <div class="font-bold text-slate-900 dark:text-white">군대 계급별 멘탈 상태 시뮬레이터</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">이등병부터 병장·전문하사까지 군기와 자유도 지표 탐험</div>
+        </a>
+        <a href="/tools/games/stairs/" class="block p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-primary transition-colors">
+          <div class="font-bold text-slate-900 dark:text-white">무한의 계단 (타이밍 아케이드)</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">연속 순발력과 리듬감을 시험하는 웹 아케이드 게임</div>
+        </a>
+        <a href="/tools/games/carrot-dodger/" class="block p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-primary transition-colors">
+          <div class="font-bold text-slate-900 dark:text-white">당근 피하기 (동체시력 게임)</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">떨어지는 장애물을 피하며 동체시력과 반사신경 단련</div>
+        </a>
+        <a href="/tools/cat04-military/morse-beeper/" class="block p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-primary transition-colors">
+          <div class="font-bold text-slate-900 dark:text-white">모스부호 변환기 &amp; 비퍼 송신기</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">국제 모스부호 음향과 전술 교신 신호 직접 송수신</div>
+        </a>
+      </div>
+    </div>
+  </section>
 
   
 <div id="footer-placeholder"></div>

@@ -58,19 +58,59 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
+  "@type": "SoftwareApplication",
   "name": "보이지 않는 숨은 소 찾기",
-  "description": "화면 어딘가에 투명하게 숨겨진 소를 소리의 음량과 빈도에만 의존해 찾아내는 중독성 오디오 게임입니다.",
+  "description": "화면 어딘가에 투명하게 숨겨진 암소를 거리 비례 음량·피치(0.82x→1.42x)·재생 주기(1150ms→140ms)로 변하는 리얼 '음메~' 소리만으로 찾아내는 중독성 오디오 레이더 게임입니다.",
   "url": "https://toolbox100.com/tools/cat10-toy/invisible-cow/",
-  "applicationCategory": "UtilitiesApplication",
+  "applicationCategory": "GameApplication",
   "operatingSystem": "All",
-  "browserRequirements": "Requires JavaScript. Requires HTML5.",
+  "browserRequirements": "Requires JavaScript. Requires HTML5 Web Audio API.",
   "offers": {
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "KRW"
   },
-  "featureList": "100% 무설치 웹 구동, 실시간 연산, 반응형 모바일 지원, 개인정보 서버 비저장"
+  "featureList": "리얼 암소 음성 샘플 Web Audio 믹싱, 3단계 난이도(반경 65px·42px·25px), 실시간 온도 게이지·리플 파동·모바일 햅틱 진동, 로컬 최고 기록 및 SSS~C 등급 판정"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "최고 등급인 SSS등급을 받으려면 어떤 기록을 달성해야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "탐색 시작 후 6.0초 이내에 클릭(터치) 횟수 2회 이하로 투명한 소를 정확히 찾아내면 SSS등급(초감각 청각의 신)을 받습니다. 10초 이내·4회 이하는 S등급, 18초 이내·7회 이하는 A등급으로 판정됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "난이도(쉬움·보통·어려움)를 바꾸면 무엇이 달라지나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "숨은 소의 클릭 판정 반경과 레이더 감도가 달라집니다. 쉬움은 반경 65px로 넉넉하고, 보통은 42px, 어려움은 25px의 좁은 정밀 타깃을 소리 변화만으로 맞혀야 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "소리만으로 숨은 소를 빠르게 찾는 가장 효율적인 탐색 요령은 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "경기장을 크게 가로·세로 십자(+) 방향으로 먼저 훑어 소리가 가장 크고 빨라지는 X축과 Y축 교차점을 좁히는 '이진 탐색(Binary Search)' 방식이 가장 빠릅니다. 무작정 클릭하지 말고 온도 바가 붉게 깜빡일 때 한 번에 클릭하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "스마트폰 터치 화면에서도 마우스처럼 탐색할 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 경기장 위에서 손가락을 떼지 않고 드래그하면 페이지가 스크롤되지 않고 실시간으로 '음메~' 소리와 진동 햅틱이 반응하며, 소리가 가장 뜨거운 지점에서 손가락을 떼는 순간 해당 좌표로 클릭 판정이 들어갑니다."
+      }
+    }
+  ]
 }
   </script>
   <!-- Favicon & Mobile PWA -->
@@ -141,40 +181,40 @@
     </div>
 
     <!-- Status & Stats Bar -->
-    <div class="w-full max-w-3xl mb-4 p-3 sm:p-4 rounded-2xl bg-slate-900/90 border border-slate-800/90 shadow-xl flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
+    <div class="w-full max-w-3xl mb-4 p-3 sm:p-4 rounded-2xl bg-slate-900/90 border border-slate-800/90 shadow-xl flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-slate-200">
       <!-- Left Stats: Time, Clicks, Best -->
       <div class="cow-stats">
         <div class="cow-stat">
-          <i class="fa-solid fa-stopwatch text-emerald-700 dark:text-emerald-400"></i>
-          <span class="text-slate-600 dark:text-slate-400">시간:</span>
-          <span id="cowTimer" class="font-mono font-bold text-slate-900 dark:text-white text-sm sm:text-base">0.0s</span>
+          <i class="fa-solid fa-stopwatch text-emerald-400"></i>
+          <span class="text-slate-400">시간:</span>
+          <span id="cowTimer" class="font-mono font-bold text-white text-sm sm:text-base">0.0s</span>
         </div>
         <div class="cow-stat">
           <i class="fa-solid fa-arrow-pointer text-sky-400"></i>
-          <span class="text-slate-600 dark:text-slate-400">클릭:</span>
-          <span id="cowClicks" class="font-mono font-bold text-slate-900 dark:text-white text-sm sm:text-base">0회</span>
+          <span class="text-slate-400">클릭:</span>
+          <span id="cowClicks" class="font-mono font-bold text-white text-sm sm:text-base">0회</span>
         </div>
         <div class="cow-stat">
-          <i class="fa-solid fa-trophy text-amber-700 dark:text-amber-400"></i>
-          <span class="text-slate-600 dark:text-slate-400">최고기록:</span>
-          <span id="cowBestTime" class="font-mono font-bold text-amber-700 dark:text-amber-300 text-sm sm:text-base">--.-s</span>
+          <i class="fa-solid fa-trophy text-amber-400"></i>
+          <span class="text-slate-400">최고기록:</span>
+          <span id="cowBestTime" class="font-mono font-bold text-amber-300 text-sm sm:text-base">--.-s</span>
         </div>
       </div>
 
       <!-- Right Controls: Difficulty & Volume -->
       <div class="flex items-center gap-3 ml-auto">
         <div class="flex items-center gap-2">
-          <label for="cowDiffSelect" class="text-slate-600 dark:text-slate-400 text-xs">난이도:</label>
-          <select id="cowDiffSelect" class="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-1 text-xs focus:ring-1 focus:ring-emerald-500 focus:outline-none">
+          <label for="cowDiffSelect" class="text-slate-300 text-xs">난이도:</label>
+          <select id="cowDiffSelect" class="bg-slate-800 text-slate-100 border border-slate-700 rounded-lg px-3 py-1 text-xs focus:ring-1 focus:ring-emerald-500 focus:outline-none">
             <option value="easy">쉬움 (반경 65px)</option>
             <option value="normal" selected>보통 (반경 42px)</option>
             <option value="hard">어려움 (반경 25px)</option>
           </select>
         </div>
-        <div class="hidden sm:flex items-center gap-2 pl-2 border-l border-slate-200 dark:border-slate-800">
-          <i class="fa-solid fa-volume-high text-slate-600 dark:text-slate-400 text-xs"></i>
+        <div class="hidden sm:flex items-center gap-2 pl-2 border-l border-slate-700">
+          <i class="fa-solid fa-volume-high text-slate-300 text-xs"></i>
           <input id="cowVolSlider" type="range" min="0" max="100" value="85" class="w-16 h-1.5 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-emerald-500">
-          <span id="cowVolVal" class="text-slate-600 dark:text-slate-400 font-mono text-xs w-7">85%</span>
+          <span id="cowVolVal" class="text-slate-300 font-mono text-xs w-7">85%</span>
         </div>
       </div>
     </div>
@@ -200,9 +240,9 @@
 
       <!-- Start Overlay (shown before game start) -->
       <div id="arenaOverlay" class="absolute inset-0 bg-slate-950/85 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center z-30 cursor-pointer transition-opacity">
-        <div class="text-5xl sm:text-6xl mb-4 animate-bounce"><span class="mi" aria-hidden="true">headphones</span></div>
-        <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mb-2">사운드 레이더를 켤 준비가 되셨나요?</h2>
-        <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm max-w-sm mb-6 leading-relaxed">
+        <div class="text-5xl sm:text-6xl mb-4 animate-bounce text-emerald-400"><span class="mi" aria-hidden="true">headphones</span></div>
+        <h2 class="text-xl sm:text-2xl font-black text-white mb-2">사운드 레이더를 켤 준비가 되셨나요?</h2>
+        <p class="text-slate-300 text-xs sm:text-sm max-w-sm mb-6 leading-relaxed">
           화면 어딘가에 투명한 소가 숨어있습니다.<br>
           스피커나 이어폰 볼륨을 켜고 터치/클릭하여 탐색을 시작하세요!
         </p>
@@ -288,6 +328,101 @@
       </div>
     </div>
   </main>
+
+  <section class="container-guide mx-auto mt-10 mb-12 px-4 sm:px-6 py-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm font-sans text-slate-800 dark:text-slate-100 select-text">
+    <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
+      <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/70 text-primary mb-2">오디오 레이더 게임 공략 &amp; SSS등급 기준</span>
+      <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">보이지 않는 숨은 소 찾기 플레이 가이드와 6초 클리어 전략</h2>
+    </div>
+
+    <div class="space-y-6 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+      <div>
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2">1. 플레이 가이드: 소리의 3가지 변화 읽기</h3>
+        <ol class="list-decimal pl-5 space-y-2">
+          <li><strong>탐색 시작:</strong> 경기장 오버레이 또는 <code>게임 시작</code> 버튼을 누르면 리얼 암소 음원이 활성화되고 투명한 소가 무작위 좌표에 숨습니다.</li>
+          <li><strong>청각+시각 레이더 추적:</strong> 커서(또는 손가락 드래그)가 소에 가까워질수록 <code>재생 주기(1150ms→140ms)</code>가 급격히 짧아지고, <code>피치(0.82배→1.42배)</code>와 <code>음량</code>이 함께 올라가며 상단 온도 바와 원형 리플 색상이 파랑→노랑→주황→빨강으로 변합니다.</li>
+          <li><strong>원샷 포획:</strong> 붉은 리플이 빠르게 울리고 "바로 발 밑에 있습니다!" 문구가 뜰 때 클릭(모바일은 손가락 떼기)하면 축포와 함께 기록 및 등급이 공개됩니다.</li>
+        </ol>
+      </div>
+
+      <div>
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2">2. 난이도별 판정 반경 &amp; 등급 기준표</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm border-collapse border border-slate-200 dark:border-slate-700">
+            <thead class="bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white">
+              <tr>
+                <th class="p-3 border border-slate-200 dark:border-slate-700">등급</th>
+                <th class="p-3 border border-slate-200 dark:border-slate-700">달성 조건 (시간 / 클릭)</th>
+                <th class="p-3 border border-slate-200 dark:border-slate-700">칭호</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+              <tr><td class="p-3 font-bold text-amber-600 dark:text-amber-400">SSS등급</td><td class="p-3 font-mono">6.0초 이하 &amp; 2회 이하</td><td class="p-3">초감각 청각의 신</td></tr>
+              <tr><td class="p-3 font-bold text-emerald-600 dark:text-emerald-400">S등급</td><td class="p-3 font-mono">10.0초 이하 &amp; 4회 이하</td><td class="p-3">음향 레이더 마스터</td></tr>
+              <tr><td class="p-3 font-bold text-sky-600 dark:text-sky-400">A등급</td><td class="p-3 font-mono">18.0초 이하 &amp; 7회 이하</td><td class="p-3">베테랑 카우보이</td></tr>
+              <tr><td class="p-3 font-semibold">B / C등급</td><td class="p-3 font-mono">30초 이하 / 그 외</td><td class="p-3">노련한 탐색가 / 근성의 사운드 헌터</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">자주 묻는 질문 (FAQ)</h3>
+        <div class="space-y-3">
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>최고 등급인 SSS등급을 받으려면 어떤 기록을 달성해야 하나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">탐색 시작 후 6.0초 이내에 클릭(터치) 횟수 2회 이하로 투명한 소를 정확히 찾아내면 SSS등급(초감각 청각의 신)을 받습니다. 10초 이내·4회 이하는 S등급, 18초 이내·7회 이하는 A등급으로 판정됩니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>난이도(쉬움·보통·어려움)를 바꾸면 무엇이 달라지나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">숨은 소의 클릭 판정 반경과 레이더 감도가 달라집니다. 쉬움은 반경 65px로 넉넉하고, 보통은 42px, 어려움은 25px의 좁은 정밀 타깃을 소리 변화만으로 맞혀야 합니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>소리만으로 숨은 소를 빠르게 찾는 가장 효율적인 탐색 요령은 무엇인가요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">경기장을 크게 가로·세로 십자(+) 방향으로 먼저 훑어 소리가 가장 크고 빨라지는 X축과 Y축 교차점을 좁히는 '이진 탐색(Binary Search)' 방식이 가장 빠릅니다. 무작정 클릭하지 말고 온도 바가 붉게 깜빡일 때 한 번에 클릭하세요.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>스마트폰 터치 화면에서도 마우스처럼 탐색할 수 있나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">네. 경기장 위에서 손가락을 떼지 않고 드래그하면 페이지가 스크롤되지 않고 실시간으로 '음메~' 소리와 진동 햅틱이 반응하며, 소리가 가장 뜨거운 지점에서 손가락을 떼는 순간 해당 좌표로 클릭 판정이 들어갑니다.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">함께 쓰면 좋은 관련 도구</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+          <a href="/tools/cat10-toy/animal-piano/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">동물 울음소리 피아노</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">젖소·야옹이·댕댕이 등 8종 동물 목소리로 동요 연주</div>
+          </a>
+          <a href="/tools/cat10-toy/cursor-dodger/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">약올리는 도망자 버튼 게임</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">커서가 다가가면 도망치는 얄미운 버튼 포획 챌린지</div>
+          </a>
+          <a href="/tools/cat08-sf/invisibility-sim/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">투명인간 시뮬레이터</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">광학 클로킹 망토로 투명화 모드를 체험하는 SF 토이</div>
+          </a>
+          <a href="/tools/cat08-sf/mosquito-frequency/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">모기 초음파 &amp; 전기 파리채</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">17.4kHz 모스키토 톤 청력 체험과 전기 파리채 사운드</div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 
 <div id="footer-placeholder"></div>
   <script src="/language.js?v=320"></script>

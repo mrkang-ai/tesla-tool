@@ -50,7 +50,13 @@
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "가짜 AI 환각(Hallucination) 백과사전 - ToolBox",
+      "name": "AI & 미래 테크 샌드박스",
+      "item": "https://toolbox100.com/category/cat06-tech/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "가짜 AI 환각(Hallucination) 백과사전",
       "item": "https://toolbox100.com/tools/cat06-tech/ai-hallucination/"
     }
   ]
@@ -59,19 +65,59 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
+  "@type": "SoftwareApplication",
   "name": "가짜 AI 환각(Hallucination) 백과사전 - ToolBox",
-  "description": "'세종대왕 맥북 던짐 사건', '이순신 장군의 비트코인 채굴선' 등 뻔뻔하고 진지한 가짜 역사 생성기",
+  "description": "세종실록 맥북 투척 사건, 거북선 해저 비트코인 채굴 작전, 뉴턴 에어드롭 장애 등 LLM 환각 현상을 풍자한 위키 스타일 가상 역사 사례집과 AI 팩트체크 가이드",
   "url": "https://toolbox100.com/tools/cat06-tech/ai-hallucination/",
   "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "All",
+  "operatingSystem": "Web Browser",
   "browserRequirements": "Requires JavaScript. Requires HTML5.",
   "offers": {
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "KRW"
   },
-  "featureList": "100% 무설치 웹 구동, 실시간 연산, 반응형 모바일 지원, 개인정보 서버 비저장"
+  "featureList": "위키 백과사전형 풍자 환각 아티클 순환 뷰어, LLM 환각 원리 및 팩트체크 가이드, 무설치 브라우저 구동"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "AI 환각(Hallucination)은 왜 발생하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "대규모 언어모델(LLM)은 사실 데이터베이스를 조회하는 검색엔진이 아니라, 문맥상 다음에 올 가장 그럴듯한 단어(토큰)를 확률적으로 예측하는 모델이기 때문입니다. 질문에 모순된 전제(예: '세종대왕이 던진 맥북 모델명')가 포함되면 모델이 그럴듯한 사료 문체를 모방해 없는 사건을 지어내는 경향이 나타납니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "이 백과사전에 나오는 세종대왕·이순신·뉴턴 사건은 진짜 기록인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 모두 AI 환각 현상의 대표적인 패러디를 풍자적으로 재구성한 100% 창작 유머 텍스트입니다. 화면 상단에도 '신뢰도 판정: AI 환각률 99.9%'가 명시되어 있으며, 실제 역사 사료가 아닙니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "업무에서 ChatGPT·Claude 같은 AI를 쓸 때 환각을 줄이는 가장 효과적인 방법은 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "첫째, 근거 문서나 원문 텍스트를 직접 붙여넣고 그 안에서만 답하게 하는 RAG 방식을 쓰세요. 둘째, '모르면 모른다고 답하고 추측하지 말 것'이라는 명시적 제약을 추가하세요. 셋째, 인용 논문·법령·통계 수치는 반드시 1차 출처 원문으로 교차 검증해야 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "실제 역사 속 '세종대왕 맥북 던짐 사건' 밈은 어디서 유래했나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "초기 ChatGPT 사용자들이 존재하지 않는 황당한 역사 사건('조선왕조실록에 기록된 세종대왕의 맥북프로 던짐 사건')을 질문했을 때, AI가 연도와 사료 문체까지 갖춰 진지하게 가짜 해설을 출력한 스크린샷이 화제가 되면서 AI 환각을 상징하는 대표 밈이 되었습니다."
+      }
+    }
+  ]
 }
   </script>
   <!-- Favicon & Mobile PWA -->
@@ -109,7 +155,7 @@
       <div class="flex items-center gap-3 border-b border-slate-200 dark:border-slate-700 pb-4">
         <span class="text-3xl"><span class="mi" aria-hidden="true">history_edu</span></span>
         <div>
-          <h2 id="entryTitle" class="text-xl sm:text-2xl font-bold text-purple-300 font-serif">
+          <h2 id="entryTitle" class="text-xl sm:text-2xl font-bold text-purple-700 dark:text-purple-300 font-serif">
             세종실록 15년: 훈민정음 맥북 투척 사건
           </h2>
           <span class="text-sm text-slate-500 font-mono">신뢰도 판정: AI 환각률 99.9%</span>
@@ -121,6 +167,88 @@
       </div>
     </div>
   </main>
+
+    <section class="container-guide mx-auto mt-10 mb-12 px-4 sm:px-6 py-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+      <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
+        <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/70 text-primary mb-2">LLM 환각(Hallucination) 원리 &amp; AI 리터러시</span>
+        <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">AI는 왜 진지한 말투로 거짓말을 지어낼까? 환각 원리와 검증법</h2>
+      </div>
+      <div class="space-y-5 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+        <p><strong>가짜 AI 환각(Hallucination) 백과사전</strong>은 생성형 AI가 터무니없는 시대착오를 권위 있는 사료 문체로 포장해 내놓는 특유의 현상을 유쾌하게 체험하는 풍자 아카이브입니다. 상단의 <strong>다른 환각 사건 보기</strong> 버튼을 누르면 다음 3편의 위키 스타일 가상 사건을 순서대로 살펴볼 수 있습니다.</p>
+        <ol class="list-decimal pl-5 space-y-2">
+          <li><strong>세종실록 15년 훈민정음 맥북 투척 사건(1433):</strong> 집현전 폰트 렌더링 논쟁과 유니코드 제정이라는 현대 IT 용어를 실록 문체에 결합한 대표 패러디입니다.</li>
+          <li><strong>임진왜란 거북선 해저 비트코인 채굴 작전(1592):</strong> 거북선 쇠송곳을 방열 히트싱크로, 노를 수력 터빈 45 TH/s 채굴기로 엮은 난중일기 스타일 가상 기록입니다.</li>
+          <li><strong>뉴턴의 만유인력 사과와 에어드롭 장애(1666):</strong> 17세기 중력 발견에 블루투스 간섭과 파일 전송 실패 팝업을 끼워 넣은 과학사 풍자입니다.</li>
+        </ol>
+      </div>
+
+      <div class="mt-6 space-y-4 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">실무에서 AI 환각에 속지 않는 4단계 팩트체크 습관</h3>
+        <p>유머 사례는 누구나 단번에 가짜임을 알지만, 실무 보고서·판례 인용·의학 정보에서는 <strong>90%의 사실 속에 10%의 날조된 숫자나 출처</strong>가 섞여 나오기 때문에 훨씬 위험합니다.</p>
+        <ul class="list-disc pl-5 space-y-2">
+          <li><strong>확신에 찬 어조 경계하기:</strong> LLM은 정답일 때나 오답일 때나 똑같이 자신감 넘치는 문장을 생성합니다. 어조의 자연스러움은 정확도의 증거가 아닙니다.</li>
+          <li><strong>고유명사·연도·인용문 우선 검증:</strong> 논문 저자명, 법 조항 번호, 통계 연도는 환각이 가장 빈번하게 일어나는 지점이므로 원문 링크나 공식 기관 사이트를 직접 확인하세요.</li>
+          <li><strong>유도 질문(Leading Question) 피하기:</strong> "A 사건의 원인을 설명해 줘" 대신 "A 사건이 실제로 역사에 존재하는지 먼저 확인하고, 근거가 없으면 없다고 말해 줘"처럼 중립적으로 질문하세요.</li>
+          <li><strong>근거 기반 프롬프트(RAG) 사용:</strong> PDF·회의록·공식 문서를 함께 제공하고 "제공된 자료 밖의 내용은 추측하지 마라"는 제약을 걸면 환각률이 급감합니다.</li>
+        </ul>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">자주 묻는 질문 (FAQ)</h3>
+        <div class="space-y-3">
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>AI 환각(Hallucination)은 왜 발생하나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">대규모 언어모델(LLM)은 사실 데이터베이스를 조회하는 검색엔진이 아니라, 문맥상 다음에 올 가장 그럴듯한 단어(토큰)를 확률적으로 예측하는 모델이기 때문입니다. 질문에 모순된 전제(예: '세종대왕이 던진 맥북 모델명')가 포함되면 모델이 그럴듯한 사료 문체를 모방해 없는 사건을 지어내는 경향이 나타납니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>이 백과사전에 나오는 세종대왕·이순신·뉴턴 사건은 진짜 기록인가요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">아니요. 모두 AI 환각 현상의 대표적인 패러디를 풍자적으로 재구성한 100% 창작 유머 텍스트입니다. 화면 상단에도 '신뢰도 판정: AI 환각률 99.9%'가 명시되어 있으며, 실제 역사 사료가 아닙니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>업무에서 ChatGPT·Claude 같은 AI를 쓸 때 환각을 줄이는 가장 효과적인 방법은 무엇인가요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">첫째, 근거 문서나 원문 텍스트를 직접 붙여넣고 그 안에서만 답하게 하는 RAG 방식을 쓰세요. 둘째, '모르면 모른다고 답하고 추측하지 말 것'이라는 명시적 제약을 추가하세요. 셋째, 인용 논문·법령·통계 수치는 반드시 1차 출처 원문으로 교차 검증해야 합니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>실제 역사 속 '세종대왕 맥북 던짐 사건' 밈은 어디서 유래했나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">초기 ChatGPT 사용자들이 존재하지 않는 황당한 역사 사건('조선왕조실록에 기록된 세종대왕의 맥북프로 던짐 사건')을 질문했을 때, AI가 연도와 사료 문체까지 갖춰 진지하게 가짜 해설을 출력한 스크린샷이 화제가 되면서 AI 환각을 상징하는 대표 밈이 되었습니다.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">함께 쓰면 좋은 관련 도구</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <a href="/tools/cat06-tech/prompt-enhancer/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">프롬프트 인셉션 강화기</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">역할·제약 조건·사고의 사슬을 추가해 정확한 AI 답변을 유도</p>
+          </a>
+          <a href="/tools/cat06-tech/turing-test/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">인간 vs AI 블라인드 튜링 테스트</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">두 답변 중 AI가 작성한 정갈한 문체를 찾아내는 감별 퀴즈</p>
+          </a>
+          <a href="/tools/cat06-tech/asimov-laws/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">아시모프 로봇 3원칙 위반 감지 콘솔</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">AI 명령문이 로봇 윤리 3원칙에 저촉되는지 즉시 판정</p>
+          </a>
+          <a href="/tools/cat06-tech/ai-job-loss/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">내 직업의 AI 대체 확률 &amp; 수명 계산기</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">7대 대표 직무별 AI 자동화 위험도와 인간 생존 전략 확인</p>
+          </a>
+        </div>
+      </div>
+    </section>
 
   
 <div id="footer-placeholder"></div>

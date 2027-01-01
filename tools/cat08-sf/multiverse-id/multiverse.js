@@ -26,7 +26,9 @@ document.addEventListener('DOMContentLoaded', () => {
     cardJob.innerText = randJob.title;
     cardTrait.innerText = randJob.trait;
     cardSalary.innerText = randJob.sal;
-    avatarBox.innerText = randJob.emoji;
+    if (randJob.emoji) {
+      avatarBox.innerText = randJob.emoji;
+    }
     universeTag.innerText = `지구-#${dimNum} 차원`;
   });
 });

@@ -50,7 +50,13 @@
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "SNS 어그로 & 논란 유발 지수 테스터 - ToolBox",
+      "name": "SNS & 인플루언서 랩",
+      "item": "https://toolbox100.com/category/cat05-sns/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "SNS 어그로 & 논란 유발 지수 테스터",
       "item": "https://toolbox100.com/tools/cat05-sns/viral-score/"
     }
   ]
@@ -59,19 +65,19 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
+  "@type": "SoftwareApplication",
   "name": "SNS 어그로 & 논란 유발 지수 테스터 - ToolBox",
-  "description": "글의 도파민 자극도, 반박 본능 자극 키워드, 댓글 전쟁(키배) 유발 확률 0~100점 판정기",
+  "description": "게시할 SNS 글에서 '솔직히', '반박 시', '팩트', '노력 안' 등 반박 본능 자극 키워드와 문장 길이를 분석해 10~99점 어그로·논란 지수와 3단계 위험 등급을 판정하는 텍스트 진단기",
   "url": "https://toolbox100.com/tools/cat05-sns/viral-score/",
   "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "All",
+  "operatingSystem": "Web Browser",
   "browserRequirements": "Requires JavaScript. Requires HTML5.",
   "offers": {
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "KRW"
   },
-  "featureList": "100% 무설치 웹 구동, 실시간 연산, 반응형 모바일 지원, 개인정보 서버 비저장"
+  "featureList": "8대 도발 키워드 가중치 분석, 80자 이상 장문 가산점, 순한맛·보통·위험 3단계 실시간 등급 판정"
 }
   </script>
   <script type="application/ld+json">
@@ -81,31 +87,39 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Q1. 'SNS 어그로 & 논란 유발 지수 테스터' 결과를 상업적으로 활용할 수 있나요?",
+      "name": "어그로 & 논란 지수(10~99pt)는 어떤 공식으로 계산되나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A1. 'SNS 어그로 & 논란 유발 지수 테스터'에서 나온 결과는 문서나 보고서에 붙여 쓰는 용도로 제한하지 않으므로 숫자의 근거가 필요하면 계산 조건도 함께 적어 두세요."
+        "text": "기본 점수 20점에서 시작해 본문에 '솔직히(+15)', '팩트(+15)', '반박 시(+20)', '충격(+20)', '이해 불가(+20)', '노력 안(+25)', '개극혐(+25)', '거지(+30)' 같은 자극 트리거 키워드가 포함될 때마다 가중치를 합산합니다. 글이 80자를 넘으면 +10점이 추가되며 최종 점수는 10~99pt 범위로 산출됩니다."
       }
     },
     {
       "@type": "Question",
-      "name": "Q2. 태블릿처럼 작은 화면에서도 'SNS 어그로 & 논란 유발 지수 테스터' 화면을 쓸 수 있나요?",
+      "name": "점수별 3단계 등급(순한맛·보통·위험)의 기준은 무엇인가요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A2. 'SNS 어그로 & 논란 유발 지수 테스터' 페이지는 좁은 화면 폭에 맞춰 카드가 세로로 쌓이고 휴대폰에서도 같은 계산이 돌기 때문에 결과는 동일합니다."
+        "text": "44pt 이하는 갈등 우려가 적은 '순한맛(평화로운 힐링 일기)', 45~74pt는 건전한 대화와 관심을 끄는 '보통(흥미 유발 및 토론)', 75pt 이상은 댓글창 논쟁과 반박이 쏟아질 가능성이 높은 '위험(Ragebait)' 등급으로 분류됩니다."
       }
     },
     {
       "@type": "Question",
-      "name": "Q3. 'SNS 어그로 & 논란 유발 지수 테스터' 계산 기록이 외부로 전송되나요?",
+      "name": "논란 점수(Ragebait)가 높으면 무조건 조회수에 유리한가요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A3. 'SNS 어그로 & 논란 유발 지수 테스터' 페이지에는 입력값을 모으는 기능이 없고 결과를 만드는 코드가 사용자 기기에서만 실행됩니다."
+        "text": "단기적으로는 반박 댓글이 몰려 알고리즘 노출이 급증할 수 있지만, 장기적으로는 브랜드 신뢰도 하락, 팔로워 이탈, 신고 누적에 따른 도달 제한 리스크가 큽니다. 지속 가능한 성장을 위해서는 45~65pt 구간의 '건전한 찬반 토론형' 어조가 훨씬 안전합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "테스트용으로 붙여넣은 미공개 글 초안이 서버에 저장되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 모든 키워드 매칭과 점수 계산은 사용자 브라우저 내부 JavaScript로만 실행되며 외부 서버로 전송되거나 보관되지 않습니다."
       }
     }
   ]
 }
-</script>
+  </script>
 
     <!-- Favicon & Mobile PWA -->
     <link rel="icon" href="/favicon.ico" sizes="any">
@@ -122,7 +136,7 @@
   <main class="flex-grow container-tool py-8 sm:py-12">
     <div class="mb-6 border-b border-slate-200 dark:border-slate-700 pb-4 flex flex-wrap justify-between items-center gap-4">
       <div>
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/10 text-rose-400 text-sm font-semibold uppercase tracking-wider mb-2 border border-rose-500/20">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/10 text-rose-600 dark:text-rose-400 text-sm font-semibold uppercase tracking-wider mb-2 border border-rose-500/20">
           <i class="fa-solid fa-volcano"></i> CAT-05 / No.48
         </div>
         <h1 class="text-2xl sm:text-3xl font-bold" data-lang-ko=" SNS 어그로 & 논란 유발 지수 테스터" data-lang-en=" Viral Potential & Ragebait Tester"><span class="mi" aria-hidden="true">local_fire_department</span> SNS 어그로 & 논란 유발 지수 테스터</h1>
@@ -147,17 +161,105 @@
           <div id="rageScore" class="text-5xl sm:text-6xl font-black font-mono text-rose-400 my-3">
             85 pt
           </div>
-          <span id="rageBadge" class="inline-block px-3 py-1 bg-rose-500/20 text-rose-300 border border-rose-500/30 rounded-full text-sm font-bold font-mono">
+          <span id="rageBadge" class="inline-block px-3 py-1 bg-rose-500/20 text-rose-700 dark:text-rose-300 border border-rose-500/30 rounded-full text-sm font-bold font-mono">
             위험: 댓글창 난투극 확정
           </span>
         </div>
 
-        <p id="rageDesc" class="text-sm text-slate-700 dark:text-slate-300 bg-slate-50 dark:bg-slate-900/60 p-3 rounded-lg border border-slate-700/60 leading-relaxed text-left mt-4">
+        <p id="rageDesc" class="text-sm text-slate-700 dark:text-slate-300 bg-slate-50 dark:bg-slate-900/60 p-3 rounded-lg border border-slate-200 dark:border-slate-700/60 leading-relaxed text-left mt-4">
           • 극단적 일반화와 도발 문구("반박 시 님 말이 맞음")가 탑재되어 네티즌들의 반박 본능을 200% 자극합니다. 알고리즘 폭발은 보장되나 멘탈 터짐에 주의하세요.
         </p>
       </div>
     </div>
   </main>
+
+    <section class="container-guide mx-auto mt-10 mb-12 px-4 sm:px-6 py-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+      <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
+        <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/70 text-primary mb-2">SNS 분노 유발(Ragebait) 진단 가이드</span>
+        <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">SNS 어그로 &amp; 논란 지수 산출 공식과 안전한 바이럴 수위 조절법</h2>
+      </div>
+      <div class="space-y-5 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+        <p><strong>SNS 어그로 &amp; 논란 유발 지수 테스터</strong>는 X(트위터), 스레드, 온라인 커뮤니티에 글을 올리기 전 내 문장이 의도치 않은 댓글 전쟁(키보드 배틀)을 부를 위험이 있는지 실시간 점수로 점검해 주는 도구입니다. 글을 입력하거나 수정할 때마다 <strong>기본 20점 + 도발 트리거 키워드 가중치 + 80자 초과 장문 가산(+10점)</strong>으로 10~99pt 점수가 즉시 산출됩니다.</p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm border-collapse border border-slate-200 dark:border-slate-700">
+            <thead class="bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white">
+              <tr><th class="p-3 border border-slate-200 dark:border-slate-700">감지 키워드 그룹</th><th class="p-3 border border-slate-200 dark:border-slate-700">가산점</th><th class="p-3 border border-slate-200 dark:border-slate-700">독자 반박 심리</th></tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+              <tr><td class="p-3 font-mono">솔직히 / 팩트</td><td class="p-3 font-mono">+15 pt</td><td class="p-3">주관적 의견을 객관적 사실처럼 단정하는 어조로 반감 유발</td></tr>
+              <tr><td class="p-3 font-mono">반박 시 / 충격 / 이해 불가</td><td class="p-3 font-mono">+20 pt</td><td class="p-3">대화를 차단하거나 상대의 상식을 부정해 댓글 반박 본능 자극</td></tr>
+              <tr><td class="p-3 font-mono">노력 안 / 개극혐 / 거지</td><td class="p-3 font-mono">+25~30 pt</td><td class="p-3">집단 낙인·비하 표현으로 즉각적인 신고 및 분노 댓글 촉발</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="mt-6 space-y-4 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">분노 유발(Ragebait) 없이 건강한 참여를 끌어내는 리라이팅 팁</h3>
+        <p>소셜 알고리즘은 분노와 찬반 논쟁을 높은 참여도로 오인해 확산시키곤 하지만, 과도한 어그로는 계정의 장기 평판을 깎아먹습니다. 점수가 <strong>75pt 이상(위험)</strong>으로 나왔다면 발행 전 아래 3가지만 바꿔 보세요.</p>
+        <ul class="list-disc pl-5 space-y-2">
+          <li><strong>단정형에서 경험형으로:</strong> "이건 무조건 틀렸다" 대신 "내가 3년간 겪어 보니 이런 한계가 있었다"로 주어를 나로 좁히면 반박이 토론으로 바뀝니다.</li>
+          <li><strong>일반화 제거:</strong> "다들", "요즘 사람들은" 같은 집단 지칭어를 빼고 구체적인 상황·수치로 한정하세요.</li>
+          <li><strong>열린 질문으로 마무리:</strong> "반박 시 님 말 맞음" 대신 "다른 업계에서는 어떤 기준을 쓰시나요?"로 끝내면 유익한 댓글이 모입니다.</li>
+        </ul>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">자주 묻는 질문 (FAQ)</h3>
+        <div class="space-y-3">
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>어그로 &amp; 논란 지수(10~99pt)는 어떤 공식으로 계산되나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">기본 점수 20점에서 시작해 본문에 '솔직히(+15)', '팩트(+15)', '반박 시(+20)', '충격(+20)', '이해 불가(+20)', '노력 안(+25)', '개극혐(+25)', '거지(+30)' 같은 자극 트리거 키워드가 포함될 때마다 가중치를 합산합니다. 글이 80자를 넘으면 +10점이 추가되며 최종 점수는 10~99pt 범위로 산출됩니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>점수별 3단계 등급(순한맛·보통·위험)의 기준은 무엇인가요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">44pt 이하는 갈등 우려가 적은 '순한맛(평화로운 힐링 일기)', 45~74pt는 건전한 대화와 관심을 끄는 '보통(흥미 유발 및 토론)', 75pt 이상은 댓글창 논쟁과 반박이 쏟아질 가능성이 높은 '위험(Ragebait)' 등급으로 분류됩니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>논란 점수(Ragebait)가 높으면 무조건 조회수에 유리한가요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">단기적으로는 반박 댓글이 몰려 알고리즘 노출이 급증할 수 있지만, 장기적으로는 브랜드 신뢰도 하락, 팔로워 이탈, 신고 누적에 따른 도달 제한 리스크가 큽니다. 지속 가능한 성장을 위해서는 45~65pt 구간의 '건전한 찬반 토론형' 어조가 훨씬 안전합니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>테스트용으로 붙여넣은 미공개 글 초안이 서버에 저장되나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">아니요. 모든 키워드 매칭과 점수 계산은 사용자 브라우저 내부 JavaScript로만 실행되며 외부 서버로 전송되거나 보관되지 않습니다.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">함께 쓰면 좋은 관련 도구</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <a href="/tools/cat05-sns/hate-sanitizer/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">악플 정화 마법 필터</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">이미 불타오른 거친 댓글을 유쾌한 응원으로 바꿔 멘탈 보호</p>
+          </a>
+          <a href="/tools/cat05-sns/influencer-apology/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">인플루언서 4K 사과문 공식 생성기</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">논란 수습 상황의 정석 사과문 구조와 위기 대응 체크리스트</p>
+          </a>
+          <a href="/tools/cat05-sns/threads-story/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">스레드(Threads) 바이럴 스토리텔러</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">공격적인 어조 대신 공감·성찰형 스레드 포맷으로 전환</p>
+          </a>
+          <a href="/tools/cat01-work/corporate-cushion/" class="block p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-sky-400 transition">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">직장인 쿠션어 순화기</div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">날 선 직설 화법을 부드럽고 설득력 있는 표현으로 완화</p>
+          </a>
+        </div>
+      </div>
+    </section>
 
   
 <div id="footer-placeholder"></div>

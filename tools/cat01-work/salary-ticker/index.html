@@ -57,9 +57,9 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
+  "@type": "SoftwareApplication",
   "name": "실시간 연봉 시급화 & 응가 머니 계산기 - 온라인 도구모음",
-  "description": "1초마다 내 계좌에 쌓이는 급여를 실시간으로 확인하세요. 화장실에 앉아있는 동안 번 돈(응가 머니) 측정기 탑재.",
+  "description": "근로기준법 통상 월 소정근로시간(209시간)을 기준으로 세전 연봉을 초급·분급·시급·일급으로 환산하고 출근 이후 실시간 획득 급여와 스탠드바이 시계를 표시하는 웹 도구.",
   "url": "https://toolbox100.com/tools/cat01-work/salary-ticker/",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "All",
@@ -69,7 +69,55 @@
     "price": "0",
     "priceCurrency": "KRW"
   },
-  "featureList": "100% 무설치 웹 구동, 실시간 연산, 반응형 모바일 지원, 개인정보 서버 비저장"
+  "featureList": "100% 무설치 웹 구동, 월 209시간 기준 초급·시급·일급 환산, 데스크 스탠드바이(Wake Lock) 전체화면, 화장실 타임 수익 타이머, 영수증 공유 카드"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "초당 급여와 통상 시급은 어떤 공식으로 계산되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "주 40시간·주휴수당 포함 월 소정근로시간 209시간을 기준으로 시급 = 세전 연봉 ÷ 12 ÷ 209로 계산하며, 분급은 시급 ÷ 60, 초당 급여는 시급 ÷ 3,600, 일급은 시급 × 8로 환산합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "세전 연봉 대신 세후 실수령액 기준으로 계산하려면 어떻게 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "연봉 입력란에 세후 연간 실수령액(월 실수령액 × 12)을 직접 입력하시면 4대보험과 소득세를 제외한 체감 실수령 초당 급여와 일급을 실시간으로 확인할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "데스크 스탠드바이 모드는 스마트폰 화면이 꺼지지 않나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. Screen Wake Lock API를 지원하는 최신 모바일·데스크톱 브라우저에서는 스탠드바이 모드 실행 중 화면 자동 꺼짐을 방지하며, 화면을 탭하면 달력 보기와 디지털 시계·퇴근 카운트다운을 전환할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "입력한 내 연봉 정보가 외부 서버로 전송되거나 저장되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "전혀 전송되지 않습니다. 입력한 연봉과 출퇴근 시간, 화장실 타이머 기록은 모두 현재 브라우저 화면 메모리에서만 연산되며 페이지를 닫으면 사라집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "출근 시간 이전에는 왜 0.00원으로 표시되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "실시간 획득 급여는 사용자가 설정한 출근 시각(기본 09:00)부터 현재 시각까지 경과한 초에 초당 급여를 곱해 계산합니다. 출근 시각을 조정하면 야간·시차 근무 일정에도 맞춰 볼 수 있습니다."
+      }
+    }
+  ]
 }
   </script>
   <!-- Favicon & Mobile PWA -->
@@ -220,6 +268,90 @@
             </div>
         </div>
     </main>
+
+    <section class="container-guide mx-auto mt-10 mb-12 px-4 sm:px-6 py-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+      <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
+        <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/70 text-primary mb-2">통상 시급 환산·실시간 급여 원리</span>
+        <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">연봉의 초급·시급·일급 계산 공식과 데스크 스탠드바이 활용 가이드</h2>
+      </div>
+      <div class="space-y-5 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+        <p>연봉 계약서에 적힌 연간 총액은 체감하기 어렵지만, <strong>1초·1분·1시간 단위의 시간당 가치</strong>로 쪼개 보면 오늘 내 노동의 경제적 밀도가 한눈에 들어옵니다. 이 도구는 한국 근로기준법의 표준 월 소정근로시간(<code>209시간</code>)을 적용해 세전 연봉을 실시간 카운터로 시각화하고, 책상 거치용 <strong>OLED 스탠드바이 모드</strong>와 휴식(화장실 타임) 수익 측정기까지 함께 제공합니다.</p>
+
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">내부 계산 공식 (월 209시간 기준)</h3>
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 font-mono text-sm">
+          통상 시급 = 연봉 ÷ 12 ÷ 209시간<br/>
+          초당 급여 = 통상 시급 ÷ 3,600초 &nbsp;|&nbsp; 일급 = 통상 시급 × 8시간
+        </div>
+        <ul class="list-disc pl-5 space-y-2">
+          <li><strong>왜 209시간인가요?</strong> 주 40시간 근무에 유급 주휴 8시간을 더한 48시간에 연평균 주수(<code>365 ÷ 7 ÷ 12 ≈ 4.345주</code>)를 곱하면 <code>208.57시간</code>, 즉 실무 표준 <strong>209시간</strong>이 산출됩니다.</li>
+          <li><strong>실전 수치 예시:</strong> 연봉 <strong>4,200만 원</strong> 기준 월급은 350만 원, 통상 시급은 약 <strong>16,746원</strong>, 분당 약 <strong>279원</strong>, 초당 약 <strong>4.65원</strong>입니다. 10분간 화장실을 다녀오면 약 <strong>2,791원</strong>이 적립됩니다.</li>
+          <li><strong>데스크 스탠드바이 &amp; 영수증 공유:</strong> ‘데스크 스탠드바이 모드’를 켜면 Screen Wake Lock으로 화면 꺼짐을 막고 실시간 누적 급여 + 월간 달력(또는 디지털 시계·퇴근 카운트다운)을 한눈에 띄울 수 있으며, ‘오늘 번 돈 영수증 공유’로 아메리카노(4,500원 기준) 환산 잔수 카드를 저장할 수 있습니다.</li>
+        </ul>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">자주 묻는 질문 (FAQ)</h3>
+        <div class="space-y-3">
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>초당 급여와 통상 시급은 어떤 공식으로 계산되나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">주 40시간·주휴수당 포함 월 소정근로시간 209시간을 기준으로 <code>시급 = 세전 연봉 ÷ 12 ÷ 209</code>로 계산하며, 분급은 시급 ÷ 60, 초당 급여는 시급 ÷ 3,600, 일급은 시급 × 8로 환산합니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>세전 연봉 대신 세후 실수령액 기준으로 계산하려면 어떻게 하나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">연봉 입력란에 세후 연간 실수령액(월 실수령액 × 12)을 직접 입력하시면 4대보험과 소득세를 제외한 체감 실수령 초당 급여와 일급을 실시간으로 확인할 수 있습니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>데스크 스탠드바이 모드는 스마트폰 화면이 꺼지지 않나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">네. Screen Wake Lock API를 지원하는 최신 모바일·데스크톱 브라우저에서는 스탠드바이 모드 실행 중 화면 자동 꺼짐을 방지하며, 화면을 탭하면 달력 보기와 디지털 시계·퇴근 카운트다운을 전환할 수 있습니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>입력한 내 연봉 정보가 외부 서버로 전송되거나 저장되나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">전혀 전송되지 않습니다. 입력한 연봉과 출퇴근 시간, 화장실 타이머 기록은 모두 현재 브라우저 화면 메모리에서만 연산되며 페이지를 닫으면 사라집니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>출근 시간 이전에는 왜 0.00원으로 표시되나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">실시간 획득 급여는 사용자가 설정한 출근 시각(기본 09:00)부터 현재 시각까지 경과한 초에 초당 급여를 곱해 계산합니다. 출근 시각을 조정하면 야간·시차 근무 일정에도 맞춰 볼 수 있습니다.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-3">함께 쓰면 좋은 관련 도구</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+          <a href="/tools/cat01-work/escape-office/" class="block p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-primary transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">칼퇴 카운트다운 &amp; 탈출 핑계 생성기</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">목표 퇴근 시각까지 밀리초 카운트다운과 정시 퇴근 멘트 생성</div>
+          </a>
+          <a href="/tools/cat01-work/card-budget/" class="block p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-primary transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">법카 한도 맞춤형 식대 조합기</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">점심·회식 법인카드 한도를 잔액 0원에 가깝게 맞추는 메뉴 조합</div>
+          </a>
+          <a href="/tools/cat01-work/dutch-pay-chaser/" class="block p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-primary transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">회식 더치페이 미수금 독촉기</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">1/N 정산 금액 계산과 어색하지 않은 입금 요청 문구 작성</div>
+          </a>
+          <a href="/tools/cat04-military/discharge-ticker/" class="block p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 hover:border-primary transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">초정밀 전역일 &amp; 복무율 티커</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">소수점 7자리로 실시간 올라가는 복무 진행률 카운터</div>
+          </a>
+        </div>
+      </div>
+    </section>
 
     
 <!-- ================================================================= -->

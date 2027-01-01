@@ -58,11 +58,11 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
+  "@type": "SoftwareApplication",
   "name": "평행세계의 나 신분증 발급기",
-  "description": "지구 #7402 차원에서 당신이 살고 있는 엉뚱한 평행세계 직업 신분증을 즉시 발급합니다.",
+  "description": "이름을 입력하면 무작위 지구 차원 번호(#1000~#9999)와 함께 은하계 솜사탕 엔지니어, 블랙홀 시공간 배달 기사 등 유쾌한 평행세계 직업·특이 체질·은하 크레딧 연봉이 담긴 신분증을 발급하는 SF 토이입니다.",
   "url": "https://toolbox100.com/tools/cat08-sf/multiverse-id/",
-  "applicationCategory": "UtilitiesApplication",
+  "applicationCategory": "EntertainmentApplication",
   "operatingSystem": "All",
   "browserRequirements": "Requires JavaScript. Requires HTML5.",
   "offers": {
@@ -70,7 +70,47 @@
     "price": "0",
     "priceCurrency": "KRW"
   },
-  "featureList": "100% 무설치 웹 구동, 실시간 연산, 반응형 모바일 지원, 개인정보 서버 비저장"
+  "featureList": "이름 기반 평행우주 여권(Multiverse Passport) 즉시 생성, 랜덤 지구 차원 번호(#1000~#9999), 5종 기상천외 우주 직업 및 특이체질 조합"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "평행우주(다중우주, Multiverse)는 현대 물리학에서도 다루는 개념인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 양자역학의 '다세계 해석(Many-Worlds Interpretation)'과 우주론의 '영원한 급팽창(Eternal Inflation)' 이론 등에서 관측 가능한 우주 바깥이나 양자 분기마다 다른 우주 상태가 공존할 수 있다는 가설이 활발히 논의됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "신분증 발급기에 입력한 내 이름이 서버에 저장되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 입력한 이름이나 닉네임은 오직 브라우저 화면의 카드 텍스트를 바꾸는 데만 즉시 쓰이며, 외부 서버로 전송되거나 저장되지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "같은 이름을 다시 입력하면 항상 똑같은 차원과 직업이 나오나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 신분증 발급 버튼을 누를 때마다 지구-#1000~#9999 사이의 새로운 차원 번호와 우주 직업·특이 체질·은하 크레딧 연봉이 무작위로 생성되므로, 마음에 드는 평행세계 직업을 뽑을 때까지 여러 번 시도할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "발급된 평행세계 신분증은 어떻게 재미있게 활용할 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "친구·동료의 이름을 넣어 나온 엉뚱한 평행세계 직업과 연봉을 캡처해 단체방 아이스브레이킹이나 SNS 스토리·프로필 부캐 설정으로 공유하기 좋습니다."
+      }
+    }
+  ]
 }
   </script>
   <!-- Favicon & Mobile PWA -->
@@ -90,7 +130,7 @@
         <i class="fa-solid fa-id-card"></i>
         <span>MULTIVERSE CITIZENSHIP BUREAU</span>
       </div>
-      <h1 class="text-3xl sm:text-4xl font-black mb-2 text-purple-300">평행세계 차원 이동 신분증 발급기</h1>
+      <h1 class="text-3xl sm:text-4xl font-black mb-2 text-purple-700 dark:text-purple-300">평행세계 차원 이동 신분증 발급기</h1>
       <p class="text-slate-600 dark:text-slate-400 text-sm">다른 차원의 지구에서 당신은 대체 무엇을 하며 살고 있을까요?</p>
     </div>
 
@@ -110,8 +150,8 @@
       <div class="absolute right-4 bottom-2 text-purple-500/15 font-black text-4xl select-none pointer-events-none">#7402</div>
 
       <div class="flex items-center justify-between border-b border-purple-800/60 pb-3 mb-4">
-        <div class="text-sm font-bold text-purple-700 dark:text-purple-400 tracking-wider">MULTIVERSE PASSPORT</div>
-        <div id="universeTag" class="text-sm font-mono font-bold bg-purple-900/60 text-purple-300 px-2 py-1 rounded">지구-8941 차원</div>
+        <div class="text-sm font-bold text-purple-300 tracking-wider">MULTIVERSE PASSPORT</div>
+        <div id="universeTag" class="text-sm font-mono font-bold bg-purple-900/60 text-purple-200 px-2 py-1 rounded">지구-8941 차원</div>
       </div>
 
       <div class="flex gap-4 items-center mb-4">
@@ -122,7 +162,7 @@
           <div class="text-sm text-purple-200">성명 / Name</div>
           <div id="cardName" class="text-xl font-black text-white">여행자</div>
           <div class="text-sm text-purple-200 mt-2">직업 / Universe Occupation</div>
-          <div id="cardJob" class="text-sm font-bold text-amber-700 dark:text-amber-300">은하계 솜사탕 엔지니어</div>
+          <div id="cardJob" class="text-sm font-bold text-amber-300">은하계 솜사탕 엔지니어</div>
         </div>
       </div>
 
@@ -132,6 +172,90 @@
       </div>
     </div>
   </main>
+
+  <section class="container-guide mx-auto mt-10 mb-12 px-4 sm:px-6 py-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm font-sans text-slate-800 dark:text-slate-100">
+    <div class="border-b border-slate-200 dark:border-slate-800 pb-4 mb-6">
+      <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-950/70 text-primary mb-2">다중우주(Multiverse) 개념 &amp; 신분증 가이드</span>
+      <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">평행세계 차원 여권 발급법과 물리학 속 다중우주 이론</h2>
+    </div>
+
+    <div class="space-y-6 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+      <div>
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2">1. 사용법: 나만의 멀티버스 여권 만들기</h3>
+        <ol class="list-decimal pl-5 space-y-2">
+          <li><strong>이름 또는 닉네임 입력:</strong> 상단 입력창에 본인이나 친구의 이름을 적습니다. 비워 두고 눌러도 기본값 <code>차원 방랑자</code>로 자동 발급됩니다.</li>
+          <li><strong>신분증 발급 클릭:</strong> 클릭 즉시 <code>지구-#1000</code>부터 <code>지구-#9999</code> 사이의 무작위 차원 태그, 평행세계 직업, 특이 체질, 월 은하 크레딧 연봉이 조합되어 여권 카드에 인쇄됩니다.</li>
+          <li><strong>반복 탐색:</strong> 블랙홀 시공간 배달 기사(월 950만 크레딧), 우주 고양이 수면 테라피스트 등 마음에 드는 평행세계 부캐가 나올 때까지 버튼을 여러 번 눌러 비교해 보세요.</li>
+        </ol>
+      </div>
+
+      <div>
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2">2. SF와 물리학이 상상하는 다중우주 3가지 유형</h3>
+        <p>영화와 드라마로 친숙해진 '멀티버스'는 원래 우주론과 양자역학에서 진지하게 제안된 가설들에서 출발했습니다. 물리학자 맥스 테그마크의 분류를 알면 SF 작품을 훨씬 흥미롭게 즐길 수 있습니다.</p>
+        <ul class="list-disc pl-5 space-y-2 mt-2">
+          <li><strong>양자 다세계 해석(Everett):</strong> 양자 측정이 일어날 때마다 가능한 모든 결과가 각기 다른 가지의 우주로 분기되어 실현된다는 해석입니다.</li>
+          <li><strong>거품 우주(영원한 급팽창):</strong> 시공간이 끊임없이 팽창하면서 물리 상수가 제각각인 수많은 '거품 우주'가 독립적으로 탄생한다는 우주론 가설입니다.</li>
+          <li><strong>브레인(막) 우주:</strong> 고차원 시공간 속에 우리 우주가 하나의 3차원 막처럼 떠 있으며, 그 옆에 또 다른 막 우주가 나란히 존재할 수 있다는 끈이론 관점입니다.</li>
+        </ul>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">자주 묻는 질문 (FAQ)</h3>
+        <div class="space-y-3">
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>평행우주(다중우주, Multiverse)는 현대 물리학에서도 다루는 개념인가요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">네. 양자역학의 '다세계 해석(Many-Worlds Interpretation)'과 우주론의 '영원한 급팽창(Eternal Inflation)' 이론 등에서 관측 가능한 우주 바깥이나 양자 분기마다 다른 우주 상태가 공존할 수 있다는 가설이 활발히 논의됩니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>신분증 발급기에 입력한 내 이름이 서버에 저장되나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">아니요. 입력한 이름이나 닉네임은 오직 브라우저 화면의 카드 텍스트를 바꾸는 데만 즉시 쓰이며, 외부 서버로 전송되거나 저장되지 않습니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>같은 이름을 다시 입력하면 항상 똑같은 차원과 직업이 나오나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">아니요. 신분증 발급 버튼을 누를 때마다 지구-#1000~#9999 사이의 새로운 차원 번호와 우주 직업·특이 체질·은하 크레딧 연봉이 무작위로 생성되므로, 마음에 드는 평행세계 직업을 뽑을 때까지 여러 번 시도할 수 있습니다.</p>
+          </details>
+          <details class="group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-4 py-3">
+            <summary class="cursor-pointer font-semibold text-sm sm:text-base text-slate-900 dark:text-white list-none flex items-center justify-between gap-2">
+              <span>발급된 평행세계 신분증은 어떻게 재미있게 활용할 수 있나요?</span>
+              <span class="text-slate-500 dark:text-slate-400 text-sm shrink-0">열기</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">친구·동료의 이름을 넣어 나온 엉뚱한 평행세계 직업과 연봉을 캡처해 단체방 아이스브레이킹이나 SNS 스토리·프로필 부캐 설정으로 공유하기 좋습니다.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4">함께 쓰면 좋은 관련 도구</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+          <a href="/tools/cat08-sf/galactic-tax/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">은하 제국 세금 고지서 발급기</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">산소·중력·태양광 체납액을 은하 크레딧으로 청구</div>
+          </a>
+          <a href="/tools/cat08-sf/time-machine-ticket/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">타임머신 탑승권 발권기</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">원하는 역사적 시대로 떠나는 가상 탑승권 즉시 인쇄</div>
+          </a>
+          <a href="/tools/cat08-sf/schrodinger-box/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">슈뢰딩거의 고양이 상자</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">양자 중첩 상자를 열어 생존·소멸 분기를 직접 관측</div>
+          </a>
+          <a href="/tools/cat07-mind/mbti-clash/" class="block rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 hover:border-sky-500 transition-colors">
+            <div class="font-bold text-slate-900 dark:text-white">MBTI 궁합 &amp; 갈등 시뮬레이터</div>
+            <div class="text-slate-600 dark:text-slate-400 mt-1">현실 지구의 성격 유형 조합과 케미스트리 분석</div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 
 <div id="footer-placeholder"></div>
   <script src="/language.js?v=320"></script>
