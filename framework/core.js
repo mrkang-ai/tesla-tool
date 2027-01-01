@@ -207,7 +207,7 @@
         }
         if (!document.querySelector('script[src*="/framework/retention.js"]')) {
             const rc = document.createElement('script');
-            rc.src = '/framework/retention.js?v=1';
+            rc.src = '/framework/retention.js?v=2';
             rc.defer = true;
             document.head.appendChild(rc);
         }
