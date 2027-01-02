@@ -40,7 +40,7 @@
     <link rel="stylesheet" href="/style.css?v=441">
     <link rel="stylesheet" href="game.css">
     <script src="data.js" defer></script>
-  <link rel="stylesheet" href="/framework/core.css?v=444">
+  <link rel="stylesheet" href="/framework/core.css?v=446">
     <!-- Favicon & Mobile PWA -->
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -71,6 +71,15 @@
                     <div id="image-spinner" class="mt-4"></div>
                 </div>
             </div> <!-- CLOSE the max-w-xl container early -->
+
+            <!-- SECTION 1-1: Instant Visual Food Showcase (CAEN-style borderless photo grid) -->
+            <section id="eat-gallery-section" class="w-full mt-10">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white tracking-tight" data-lang-ko="지금 당기는 메뉴를 바로 눌러보세요" data-lang-en="Tap any dish that catches your eye">지금 당기는 메뉴를 바로 눌러보세요</h2>
+                    <div id="eat-filter-pills" class="caen-pills"></div>
+                </div>
+                <div id="eat-photo-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5"></div>
+            </section>
 
             <!-- SECTION 1-2: Recommended Result Card (Full Width max-w-[1200px]) -->
             <div id="result" class="hidden mt-8 w-full bg-card-bg-light dark:bg-card-bg-dark p-0 rounded-3xl shadow-xl border border-slate-100 dark:border-slate-800/80 overflow-hidden text-left">

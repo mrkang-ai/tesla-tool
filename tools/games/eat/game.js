@@ -571,4 +571,77 @@ document.addEventListener('DOMContentLoaded', () => {
     const downloadPngBtn = document.getElementById('download-png-btn');
     if (downloadTxtBtn) downloadTxtBtn.addEventListener('click', downloadTxt);
     if (downloadPngBtn) downloadPngBtn.addEventListener('click', downloadPng);
+
+    // CAEN-style instant visual food gallery
+    initFoodGallery();
 });
+
+function showSelectedDish(item) {
+    if (!item || !resultDiv) return;
+    const lang = document.documentElement.lang || 'ko';
+    lastRecommendedMenu = item;
+    resultImage.src = getImageUrl(item.name_ko);
+    resultCategory.textContent = lang === 'en' ? item.category_en : item.category_ko;
+    resultName.textContent = lang === 'en' ? item.name_en : item.name_ko;
+    resultDescription.textContent = lang === 'en' ? item.description_en : item.description_ko;
+    loadingAnimation && loadingAnimation.classList.add('hidden');
+    resultDiv.classList.remove('hidden');
+    if (plannerSection && plannerSection.classList.contains('hidden')) {
+        plannerSection.classList.remove('hidden');
+    }
+    resultDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function initFoodGallery() {
+    const pillsEl = document.getElementById('eat-filter-pills');
+    const gridEl = document.getElementById('eat-photo-grid');
+    if (!pillsEl || !gridEl || typeof menuData === 'undefined' || !Array.isArray(menuData)) return;
+
+    const lang = document.documentElement.lang || 'ko';
+    const cats = ['ALL', ...Array.from(new Set(menuData.map(m => m.category_ko)))];
+    let activeCat = 'ALL';
+
+    function renderPills() {
+        pillsEl.innerHTML = cats.map(c => {
+            const label = c === 'ALL'
+                ? (lang === 'en' ? 'All' : '전체')
+                : (lang === 'en' ? (menuData.find(m => m.category_ko === c)?.category_en || c) : c);
+            return `<button type="button" data-cat="${c}" class="caen-pill${activeCat === c ? ' is-active' : ''}">${label}</button>`;
+        }).join('');
+        pillsEl.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', () => {
+                activeCat = btn.getAttribute('data-cat');
+                renderPills();
+                renderGrid();
+            });
+        });
+    }
+
+    function renderGrid() {
+        const items = activeCat === 'ALL' ? menuData.slice(0, 12) : menuData.filter(m => m.category_ko === activeCat);
+        gridEl.innerHTML = items.map(item => {
+            const title = lang === 'en' ? item.name_en : item.name_ko;
+            const cat = lang === 'en' ? item.category_en : item.category_ko;
+            const img = getImageUrl(item.name_ko);
+            return `<button type="button" class="caen-card text-left cursor-pointer border-0 bg-transparent p-0" data-name="${item.name_ko}">
+                <div class="caen-thumb-wrap" style="aspect-ratio:4/3;">
+                    <img src="${img}" alt="${title}" loading="lazy" decoding="async" class="caen-thumb" style="object-position:center;" onerror="this.closest('.caen-card').style.display='none'">
+                    <span class="caen-badge-float">${cat}</span>
+                </div>
+                <div class="caen-caption">
+                    <h3 class="caen-title">${title}</h3>
+                </div>
+            </button>`;
+        }).join('');
+        gridEl.querySelectorAll('.caen-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const name = card.getAttribute('data-name');
+                const found = menuData.find(m => m.name_ko === name);
+                showSelectedDish(found);
+            });
+        });
+    }
+
+    renderPills();
+    renderGrid();
+}

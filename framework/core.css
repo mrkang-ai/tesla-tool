@@ -16,9 +16,9 @@
   --color-text-main-light: #0f172a;
   --color-text-muted-light: #64748b;
   
-  --color-bg-dark: #0f172a;
-  --color-card-dark: #1e293b;
-  --color-border-dark: #334155;
+  --color-bg-dark: #141923;
+  --color-card-dark: #1c2330;
+  --color-border-dark: rgba(255, 255, 255, 0.08);
   --color-text-main-dark: #f8fafc;
   --color-text-muted-dark: #94a3b8;
 }
@@ -160,12 +160,12 @@ button {
   padding-right: var(--tb-space-4, 1rem);
 }
 
-/* Tier 2: Tool Workspace (Utility Tools, Workspaces, Games) */
+/* Tier 2: Tool Workspace (Utility Tools, Workspaces, Games) — Spacious 1160px */
 .container-tool,
 .fw-container-tool,
 .fw-container {
   width: 100%;
-  max-width: var(--tb-container-tool, 880px);
+  max-width: var(--tb-container-tool, 1160px);
   margin-left: auto;
   margin-right: auto;
   padding-left: var(--tb-space-4, 1rem);
@@ -176,7 +176,7 @@ button {
 .container-guide,
 .fw-container-guide {
   width: 100%;
-  max-width: var(--tb-container-guide, 720px);
+  max-width: var(--tb-container-guide, 820px);
   margin-left: auto;
   margin-right: auto;
   padding-left: var(--tb-space-4, 1rem);
@@ -656,7 +656,19 @@ body.bg-slate-950 .fw-related-strip .fw-fullscreen-btn span {
   scrollbar-width: none;
   -ms-overflow-style: none;
   scroll-behavior: smooth;
-  padding: 4px 0;
+  padding: 4px 12px;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 18px, #000 calc(100% - 18px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 18px, #000 calc(100% - 18px), transparent 100%);
+}
+
+.tb-no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+.tb-no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 .fw-chips-scroll::-webkit-scrollbar {
@@ -1204,6 +1216,387 @@ html.dark .tb-preview-wrap.is-flush {
     transform: none !important;
   }
 }
+
+/* ===================================================================
+   CAEN-Benchmarked Visual Catalog System (v4.0)
+   Borderless floating thumbnails, Bento lead tile, clean 2-line captions,
+   instant category pill filters, tabular numerals, Light-first + Slate Dark.
+   =================================================================== */
+.caen-catalog {
+  width: 100%;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+@media (min-width: 640px) {
+  .caen-catalog {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .caen-catalog {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+.caen-topbar {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+@media (min-width: 1024px) {
+  .caen-topbar {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+}
+
+.caen-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+}
+@media (min-width: 1024px) {
+  .caen-controls {
+    width: auto;
+    min-width: 380px;
+  }
+}
+
+.caen-search-input {
+  width: 100%;
+  height: 44px;
+  padding: 0 1rem 0 2.65rem;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  color: #0f172a;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.caen-search-input::placeholder {
+  color: #64748b;
+}
+.caen-search-input:focus {
+  outline: none;
+  border-color: #0ea5e9;
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.18);
+}
+html.dark .caen-search-input {
+  background: rgba(255, 255, 255, 0.075);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #f8fafc;
+}
+html.dark .caen-search-input::placeholder {
+  color: #94a3b8;
+}
+
+.caen-random-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  height: 44px;
+  padding: 0 1rem;
+  border-radius: 12px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: #0284c7;
+  background: rgba(14, 165, 233, 0.12);
+  border: 1px solid rgba(14, 165, 233, 0.25);
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease, color 0.15s ease;
+}
+.caen-random-btn:hover {
+  background: #0ea5e9;
+  color: #ffffff;
+  border-color: #0ea5e9;
+}
+.caen-random-btn:active {
+  transform: scale(0.97);
+}
+html.dark .caen-random-btn {
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.14);
+  border-color: rgba(56, 189, 248, 0.28);
+}
+html.dark .caen-random-btn:hover {
+  background: #38bdf8;
+  color: #0f172a;
+}
+
+.caen-pills {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 2px 0 4px;
+  -webkit-overflow-scrolling: touch;
+}
+.caen-pills::-webkit-scrollbar {
+  display: none;
+}
+
+.caen-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 40px;
+  padding: 0 0.9rem;
+  border-radius: 10px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #334155;
+  background: rgba(15, 23, 42, 0.05);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+.caen-pill:hover {
+  background: rgba(15, 23, 42, 0.09);
+  color: #0f172a;
+}
+.caen-pill.is-active {
+  background: #0f172a;
+  color: #ffffff;
+  font-weight: 700;
+}
+html.dark .caen-pill {
+  color: rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.065);
+}
+html.dark .caen-pill:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+html.dark .caen-pill.is-active {
+  background: #ffffff;
+  color: #141923;
+}
+
+/* Asymmetric Bento Visual Grid */
+.caen-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 0.875rem;
+}
+@media (min-width: 640px) {
+  .caen-grid {
+    gap: 1.75rem 1.25rem;
+  }
+}
+@media (min-width: 768px) {
+  .caen-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1180px) {
+  .caen-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Borderless Floating Thumbnail Card */
+.caen-card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  min-width: 0;
+}
+@media (min-width: 768px) {
+  .caen-card.is-lead {
+    grid-column: span 2 / span 2;
+    grid-row: span 2 / span 2;
+  }
+}
+
+.caen-thumb-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 126 / 100;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #e2e8f0;
+  isolation: isolate;
+}
+.caen-card.is-lead .caen-thumb-wrap {
+  aspect-ratio: 126 / 100;
+}
+@media (min-width: 768px) {
+  .caen-card.is-lead .caen-thumb-wrap {
+    height: 100%;
+    min-height: 360px;
+    aspect-ratio: auto;
+    border-radius: 18px;
+  }
+}
+html.dark .caen-thumb-wrap {
+  background: #0e1219;
+}
+
+.caen-thumb-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0);
+  pointer-events: none;
+  transition: background-color 0.2s ease;
+  z-index: 2;
+}
+.caen-card:hover .caen-thumb-wrap::after {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.caen-thumb {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.caen-card:hover .caen-thumb {
+  transform: scale(1.035);
+}
+
+.caen-badge-float {
+  position: absolute;
+  top: 0.625rem;
+  left: 0.625rem;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.55rem;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  color: #0f172a;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14);
+}
+@media (max-width: 639px) {
+  .caen-badge-float {
+    top: auto;
+    bottom: 0.45rem;
+    left: 0.45rem;
+    font-size: 0.7rem;
+    padding: 0.18rem 0.45rem;
+  }
+}
+.caen-badge-float.is-hot {
+  background: #ffcf64;
+  color: #1f1600;
+}
+.caen-badge-float.is-cat {
+  background: rgba(15, 23, 42, 0.72);
+  color: #f8fafc;
+}
+
+.caen-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding-top: 0.65rem;
+}
+
+.caen-title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #0f172a;
+  transition: color 0.15s ease;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+@media (min-width: 640px) {
+  .caen-title {
+    font-size: 1.03rem;
+  }
+}
+.caen-card.is-lead .caen-title {
+  font-size: 1.2rem;
+}
+@media (min-width: 768px) {
+  .caen-card.is-lead .caen-title {
+    font-size: 1.45rem;
+  }
+}
+html.dark .caen-title {
+  color: #f1f5f9;
+}
+.caen-card:hover .caen-title {
+  color: #0284c7;
+}
+html.dark .caen-card:hover .caen-title {
+  color: #38bdf8;
+}
+
+.caen-meta {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: #64748b;
+  font-variant-numeric: tabular-nums;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.caen-card.is-lead .caen-meta {
+  -webkit-line-clamp: 2;
+  font-size: 0.95rem;
+}
+html.dark .caen-meta {
+  color: #94a3b8;
+}
+
+/* Clean Category Quick Strip Scrollbars */
+.caen-cat-strip {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 2px 0;
+}
+.caen-cat-strip::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caen-thumb,
+  .caen-thumb-wrap::after {
+    transition: none !important;
+  }
+  .caen-card:hover .caen-thumb {
+    transform: none !important;
+  }
+}
+
 
 
 

@@ -50,7 +50,7 @@
             animation: heart-beat 1.2s infinite;
         }
     </style>
-  <link rel="stylesheet" href="/framework/core.css?v=444">
+  <link rel="stylesheet" href="/framework/core.css?v=446">
   <link rel="canonical" href="https://toolbox100.com/tools/games/lotto-simulator/">
     <!-- Favicon & Mobile PWA -->
     <link rel="icon" href="/favicon.ico" sizes="any">
@@ -877,17 +877,21 @@
             ctx.fillStyle = bgGrad;
             ctx.fillRect(0, 0, 1080, 1350);
 
-            // Ambient Glow Rings
+            // Ambient Glow Rings (radial gradient only — never leave active path open!)
+            ctx.save();
             ctx.beginPath();
-            ctx.arc(540, 360, 260, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(245, 158, 11, 0.15)';
+            ctx.arc(540, 360, 175, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(245, 158, 11, 0.14)';
             ctx.fill();
+            ctx.restore();
 
-            // Border Frame
+            // Border Frame (fresh path so no circle is re-stroked!)
+            ctx.beginPath();
             ctx.strokeStyle = '#f59e0b';
             ctx.lineWidth = 14;
             ctx.strokeRect(40, 40, 1000, 1270);
 
+            ctx.beginPath();
             ctx.strokeStyle = 'rgba(245, 158, 11, 0.4)';
             ctx.lineWidth = 2;
             ctx.strokeRect(55, 55, 970, 1240);
@@ -895,35 +899,52 @@
             // Top Header
             ctx.textAlign = 'center';
             ctx.fillStyle = '#f59e0b';
-            ctx.font = 'bold 36px "Noto Sans KR", sans-serif';
-            ctx.fillText(' 2026 대한민국 로또 1등 생존 행동강령 ', 540, 130);
+            ctx.font = 'bold 34px "Noto Sans KR", sans-serif';
+            ctx.fillText('2027 대한민국 로또 1등 생존 행동강령', 540, 130);
 
             ctx.fillStyle = '#ffffff';
-            ctx.font = '900 52px "Noto Sans KR", sans-serif';
+            ctx.font = '900 50px "Noto Sans KR", sans-serif';
             ctx.fillText('로또 1등 농협 본점 원정 수령 증명서', 540, 200);
 
-            // Avatar Icon
-            ctx.font = '120px sans-serif';
-            ctx.fillText(currentEndingData.avatar, 540, 370);
+            // Rank Emblem (clean circle seal if emoji avatar is empty)
+            const avatarText = (currentEndingData.avatar || '').trim();
+            if (avatarText) {
+                ctx.font = '120px sans-serif';
+                ctx.fillText(avatarText, 540, 375);
+            } else {
+                const rankLetter = (currentEndingData.badge || 'S').trim().charAt(0).toUpperCase();
+                ctx.beginPath();
+                ctx.arc(540, 330, 68, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(245, 158, 11, 0.18)';
+                ctx.fill();
+                ctx.strokeStyle = '#f59e0b';
+                ctx.lineWidth = 5;
+                ctx.stroke();
+                ctx.fillStyle = '#fcd34d';
+                ctx.font = '900 72px "Noto Sans KR", sans-serif';
+                ctx.fillText(rankLetter, 540, 355);
+            }
 
             // Badge Box
+            ctx.beginPath();
             ctx.fillStyle = 'rgba(245, 158, 11, 0.2)';
-            ctx.roundRect(340, 430, 400, 70, 35);
+            ctx.roundRect(300, 425, 480, 72, 36);
             ctx.fill();
             ctx.strokeStyle = '#f59e0b';
             ctx.lineWidth = 3;
             ctx.stroke();
 
             ctx.fillStyle = '#fcd34d';
-            ctx.font = 'bold 36px "Noto Sans KR", sans-serif';
-            ctx.fillText(currentEndingData.badge, 540, 478);
+            ctx.font = 'bold 34px "Noto Sans KR", sans-serif';
+            ctx.fillText(currentEndingData.badge, 540, 472);
 
             // Ending Title
             ctx.fillStyle = '#ffffff';
-            ctx.font = 'bold 44px "Noto Sans KR", sans-serif';
+            ctx.font = 'bold 42px "Noto Sans KR", sans-serif';
             ctx.fillText(`"${currentEndingData.title}"`, 540, 560);
 
             // Result Stats Card Box
+            ctx.beginPath();
             ctx.fillStyle = 'rgba(30, 41, 59, 0.85)';
             ctx.roundRect(100, 620, 880, 280, 24);
             ctx.fill();

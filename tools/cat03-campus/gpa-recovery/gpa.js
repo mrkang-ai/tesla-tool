@@ -21,20 +21,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function renderRetakes() {
     retakeList.innerHTML = retakes.map((r, idx) => `
-      <div class="flex items-center gap-2 bg-slate-900/60 p-2 rounded border border-slate-700 text-sm">
-        <input type="text" value="${r.name}" data-idx="${idx}" class="r-name flex-1 bg-slate-800 rounded px-2 py-1 text-slate-200">
-        <span class="text-slate-400 text-sm">${r.credit}학점</span>
-        <div class="flex items-center gap-1 font-mono">
-          <span class="text-rose-400 font-bold">${r.oldG.toFixed(1)}</span>
-          <span class="text-slate-500">→</span>
-          <span class="text-cyan-400 font-bold">${r.newG.toFixed(1)}</span>
+      <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 bg-slate-50 dark:bg-slate-900/70 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-sm overflow-hidden">
+        <input type="text" value="${r.name}" data-idx="${idx}" class="r-name flex-1 min-w-0 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-md px-2.5 py-1.5 text-slate-900 dark:text-slate-100 font-medium">
+        <span class="text-slate-500 dark:text-slate-400 text-sm whitespace-nowrap shrink-0">${r.credit}학점</span>
+        <div class="flex items-center gap-1 font-mono whitespace-nowrap shrink-0">
+          <span class="text-rose-600 dark:text-rose-400 font-bold">${r.oldG.toFixed(1)}</span>
+          <span class="text-slate-400">→</span>
+          <span class="text-cyan-700 dark:text-cyan-400 font-bold">${r.newG.toFixed(1)}</span>
         </div>
-        <button data-idx="${idx}" class="del-r text-slate-500 hover:text-rose-400 px-1"><i class="fa-solid fa-xmark"></i></button>
+        <button data-idx="${idx}" class="del-r text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 px-1.5 py-1 shrink-0 cursor-pointer" aria-label="과목 삭제">✕</button>
       </div>
     `).join('');
 
+    document.querySelectorAll('.r-name').forEach(inp => {
+      inp.addEventListener('input', () => {
+        const idx = parseInt(inp.getAttribute('data-idx'), 10);
+        if (retakes[idx]) retakes[idx].name = inp.value;
+      });
+    });
+
     document.querySelectorAll('.del-r').forEach(b => {
-      b.addEventListener('click', (e) => {
+      b.addEventListener('click', () => {
         const idx = parseInt(b.getAttribute('data-idx'), 10);
         retakes.splice(idx, 1);
         renderRetakes();

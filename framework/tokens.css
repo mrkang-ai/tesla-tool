@@ -56,10 +56,10 @@
   --tb-lh-cap: 1.375rem;       /* 22px (~1.47) */
   --tb-lh-legal: 1.25rem;      /* 20px (~1.43) */
 
-  /* 4. 3-Tier Container Widths (all multiples of 8px) */
-  --tb-container-portal: 1200px;
-  --tb-container-tool: 880px;
-  --tb-container-guide: 720px;
+  /* 4. 3-Tier Container Widths (spacious desktop + comfortable reading) */
+  --tb-container-portal: 1280px;
+  --tb-container-tool: 1160px;
+  --tb-container-guide: 820px;
 
   /* 5. Border Radius Scale (4 semantic roles + pill) */
   --tb-radius-sm: 0.5rem;      /* 8px  (kbd, tags, compact items) */

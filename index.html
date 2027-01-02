@@ -37,7 +37,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <link href="/style.css?v=441" rel="stylesheet">
-<link href="/framework/core.css?v=445" rel="stylesheet"/>
+<link href="/framework/core.css?v=446" rel="stylesheet"/>
 </link>    <!-- Favicon & Mobile PWA -->
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -46,87 +46,88 @@
     <meta name="theme-color" content="#0ea5e9">
     <link rel="stylesheet" href="/assets/tailwind.css?v=461"/>
 </head>
-<body class="relative flex h-auto min-h-screen w-full flex-col bg-background-light dark:bg-background-dark overflow-x-hidden text-text-main dark:text-[#f0f9ff]">
+<body class="relative flex h-auto min-h-screen w-full flex-col bg-[#f6f8fb] dark:bg-[#141923] overflow-x-hidden text-slate-900 dark:text-slate-100">
 <div id="header-placeholder"></div>
 <main class="layout-container flex h-full grow flex-col w-full min-w-0 overflow-x-hidden">
-<!--  Game-Style Hero Banner with Sunburst & 3D Toy Puzzle Theme -->
-<div class="px-3 sm:px-6 lg:px-8 flex flex-1 justify-center py-4 md:py-8 w-full min-w-0">
-<div class="layout-content-container flex flex-col w-full max-w-[1200px] min-w-0 flex-1">
-<div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-sky-400 via-sky-500 to-blue-600 dark:from-slate-900 dark:via-sky-950 dark:to-slate-950 text-white p-6 sm:p-10 shadow-[0_20px_50px_rgba(2,132,199,0.25)] border-4 border-white dark:border-sky-500/40">
-<!-- Sunburst Background Rays Pattern -->
-<div class="absolute inset-0 sunburst-pattern opacity-30 pointer-events-none"></div>
-<!-- Bottom Cheerful Orange Curve -->
-<div class="absolute -bottom-10 -left-10 -right-10 h-24 bg-gradient-to-r from-amber-400 via-orange-400 to-amber-500 rounded-[100%] opacity-35 blur-md pointer-events-none"></div>
-<!-- Floating Toy Screws & Stars Decoration -->
-<div class="absolute top-4 right-1/2 text-2xl animate-game-bob select-none pointer-events-none opacity-80">⭐</div>
-<div class="absolute bottom-16 left-6 text-xl animate-bounce select-none pointer-events-none opacity-75"><span class="mi" aria-hidden="true">auto_awesome</span></div>
-<div class="absolute top-6 left-1/3 text-lg select-none pointer-events-none opacity-60"><span class="mi" aria-hidden="true">build</span></div>
-<div class="relative z-10 flex flex-col lg:flex-row items-center gap-8 lg:gap-10">
-<!-- Left: Punchy Game World Intro & CTA -->
-<div class="w-full lg:w-7/12 flex flex-col gap-5 text-left">
-<!-- Bubbly Game Badge -->
-<div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/90 text-sky-700 text-sm font-black shadow-md w-fit border-2 border-amber-300">
-<span class="animate-spin text-sm">⭐</span>
-<span data-lang-en="100+ Casual Puzzle &amp; Utility Game Park" data-lang-ko="100+ 퍼즐 &amp; 유틸리티 캐주얼 게임 파크">100+ 퍼즐 &amp; 유틸리티 캐주얼 게임 파크</span>
-<span class="bg-rose-500 text-white text-sm px-2 py-1 rounded-full font-extrabold uppercase">ALL FREE</span>
-</div>
-<div>
-<h1 class="text-3xl sm:text-5xl font-black leading-tight tracking-tight drop-shadow-md game-title-3d" data-lang-en="ToolBox Game World" data-lang-ko="ToolBox Game World">
-                                    ToolBox Game World
-                                </h1>
-<p class="text-amber-200 dark:text-sky-300 text-lg sm:text-xl font-extrabold mt-1 tracking-tight" data-lang-en="100 Smart Tools &amp; Interactive Mini Games" data-lang-ko="당신의 일상을 깨우는 100대 스마트 툴 &amp; 미니 게임">
-                                    당신의 일상을 깨우는 100대 스마트 툴 &amp; 미니 게임
-                                </p>
-</div>
-<p class="text-white/90 text-sm sm:text-base leading-relaxed max-w-xl font-medium drop-shadow-sm" data-lang-en="Like opening a toy puzzle box, explore 100 delightful tools across 10 playful themes! Play instantly in your browser with zero installation." data-lang-ko="장난감 퍼즐 상자를 열듯 유쾌하고 기발한 10대 테마의 100가지 도구들! 복잡한 설치 없이 브라우저에서 바로 클릭하여 플레이하세요.">
-                                장난감 퍼즐 상자를 열듯 유쾌하고 기발한 10대 테마의 100가지 도구들! 복잡한 설치 없이 브라우저에서 바로 클릭하여 플레이하세요.
-                            </p>
-<!-- Big 3D Tactile Action Buttons -->
-<div class="flex flex-wrap items-center gap-3 pt-2">
-<a class="game-btn-primary px-6 py-4 text-sm sm:text-base flex items-center gap-2" href="#arcade-showcase">
-<span class="text-lg"><span class="mi" aria-hidden="true">videogame_asset</span></span>
-<span data-lang-en="Choose Stage (Selector)" data-lang-ko="게임 스테이지 선택하기">게임 스테이지 선택하기</span>
-</a>
-<button class="game-btn-secondary px-6 py-4 text-sm sm:text-base flex items-center gap-2" id="hero-random-pick-btn">
-<span class="text-lg"><span class="mi" aria-hidden="true">casino</span></span>
-<span data-lang-en="Random Pick!" data-lang-ko="랜덤 뽑기!">랜덤 뽑기!</span>
-</button>
-<a class="px-4 py-3 rounded-2xl bg-white/20 hover:bg-white/30 text-white font-bold text-sm sm:text-sm border border-white/30 backdrop-blur-sm transition-all flex items-center gap-2" href="#tools-100">
-<span><span class="mi" aria-hidden="true">emoji_events</span></span> <span data-lang-en="100 Tools Master List" data-lang-ko="100대 도구 목록">100대 도구 목록</span>
-</a>
-</div>
-<!-- Feature Tags / Chips -->
-<div class="flex flex-wrap items-center gap-2 pt-2 text-sm font-extrabold text-white/95">
-<span class="px-3 py-1 rounded-xl bg-black/20 backdrop-blur-sm border border-white/20 flex items-center gap-2">
-<span><span class="mi" aria-hidden="true">work</span></span> <span data-lang-ko="10대 테마 월드" data-lang-en="10 Themed Worlds">10대 테마 월드</span>
-                                </span>
-<span class="px-3 py-1 rounded-xl bg-black/20 backdrop-blur-sm border border-white/20 flex items-center gap-2">
-<span><span class="mi" aria-hidden="true">sports_esports</span></span> <span data-lang-ko="100가지 스테이지" data-lang-en="100 Stage Worlds">100가지 스테이지</span>
-                                </span>
-<span class="px-3 py-1 rounded-xl bg-black/20 backdrop-blur-sm border border-white/20 flex items-center gap-2">
-<span><span class="mi" aria-hidden="true">bolt</span></span> <span data-lang-ko="60FPS 랙없는 반응성" data-lang-en="60 FPS Smooth Flow">60FPS 랙없는 반응성</span>
-                                </span>
-<span class="px-3 py-1 rounded-xl bg-black/20 backdrop-blur-sm border border-white/20 flex items-center gap-2">
-<span><span class="mi" aria-hidden="true">lock</span></span> <span data-lang-ko="클라이언트 100% 안전" data-lang-en="100% Client-Safe">클라이언트 100% 안전</span>
-                                </span>
-</div>
-</div>
-<!-- Right: 3D Game Poster Card -->
-<div class="w-full lg:w-5/12 flex flex-col items-center">
-<div class="relative w-full max-w-[420px] rounded-3xl overflow-hidden border-4 border-white shadow-2xl bg-white/10 backdrop-blur-md group game-card-3d">
-<img alt="ToolBox Game World" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500" loading="eager" fetchpriority="high" src="/images/hero_game_main.webp"/>
-<div class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-black/60 backdrop-blur-sm text-sm font-bold text-white border border-white/30 flex items-center gap-1">
-<span><span class="mi" aria-hidden="true">auto_awesome</span></span> <span>ToolBox Game World</span>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
+<!-- CAEN-Benchmarked Above-the-Fold Visual Bento Showcase (v4.0) -->
+<section class="caen-catalog pt-6 pb-4 sm:pt-8 sm:pb-6" aria-label="대표 도구 및 게임 쇼케이스">
+  <div class="caen-topbar mb-5">
+    <div class="min-w-0">
+      <h1 class="text-2xl sm:text-4xl font-black tracking-tight text-slate-900 dark:text-white leading-tight" data-lang-ko="무료 온라인 도구 &amp; 게임" data-lang-en="Free Online Tools &amp; Games">무료 온라인 도구 &amp; 게임</h1>
+      <p class="mt-1.5 text-sm sm:text-base text-slate-600 dark:text-slate-400" data-lang-ko="설치·가입 없이 브라우저에서 바로 눌러 실행하는 125+ 실무 도구, 미니 게임, 심리 테스트" data-lang-en="125+ instant browser utilities, mini-games, and psychology tests — zero sign-up or install.">설치·가입 없이 브라우저에서 바로 눌러 실행하는 125+ 실무 도구, 미니 게임, 심리 테스트</p>
+    </div>
+    <div class="flex items-center gap-2 shrink-0">
+      <button type="button" id="hero-random-pick-btn" class="caen-random-btn">
+        <span class="material-symbols-outlined text-lg" aria-hidden="true">casino</span>
+        <span data-lang-ko="랜덤 실행" data-lang-en="Surprise Me">랜덤 실행</span>
+      </button>
+      <a href="#tools-100" class="caen-pill is-active no-underline" style="height:44px;padding:0 1rem;border-radius:12px;">
+        <span data-lang-ko="전체 목록" data-lang-en="Browse All">전체 목록</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Asymmetric Bento Grid: 1 Lead (2x2) + 4 Crisp Visual Cards -->
+  <div class="caen-grid">
+    <a href="/tools/cat01-work/stealth-excel/" class="caen-card is-lead group">
+      <div class="caen-thumb-wrap">
+        <img src="/images/previews/stealth-excel.webp" alt="가짜 엑셀 몰컴 뷰어 실행 화면" width="640" height="400" loading="eager" fetchpriority="high" decoding="async" class="caen-thumb">
+        <span class="caen-badge-float is-hot" data-lang-ko="인기 1위" data-lang-en="TOP #1">인기 1위</span>
+      </div>
+      <div class="caen-caption">
+        <h3 class="caen-title" data-lang-ko="가짜 엑셀 몰컴 뷰어" data-lang-en="Fake Excel Sneak Viewer">가짜 엑셀 몰컴 뷰어</h3>
+        <p class="caen-meta" data-lang-ko="스페이스바 한 번으로 0.05초 만에 결산 재무제표 화면으로 위장하는 대표 직장인 도구" data-lang-en="Press Spacebar to switch to a realistic financial spreadsheet in 0.05 seconds.">스페이스바 한 번으로 0.05초 만에 결산 재무제표 화면으로 위장하는 대표 직장인 도구</p>
+      </div>
+    </a>
+
+    <a href="/tools/games/eat/" class="caen-card group">
+      <div class="caen-thumb-wrap">
+        <img src="/images/previews/eat.webp" alt="오늘 뭐 먹지 메뉴 추천기 실행 화면" width="640" height="400" loading="eager" decoding="async" class="caen-thumb">
+        <span class="caen-badge-float is-cat" data-lang-ko="결정 &amp; 추첨" data-lang-en="Decision">결정 &amp; 추첨</span>
+      </div>
+      <div class="caen-caption">
+        <h3 class="caen-title" data-lang-ko="오늘 뭐 먹지?" data-lang-en="What to Eat Today?">오늘 뭐 먹지?</h3>
+        <p class="caen-meta" data-lang-ko="81가지 음식 사진으로 3초 만에 결정" data-lang-en="Pick lunch in 3s from 81 food photos">81가지 음식 사진으로 3초 만에 결정</p>
+      </div>
+    </a>
+
+    <a href="/tools/cat01-work/meeting-buzzword/" class="caen-card group">
+      <div class="caen-thumb-wrap">
+        <img src="/images/previews/meeting-buzzword.webp" alt="회의록 비즈니스 버즈워드기 실행 화면" width="640" height="400" loading="eager" decoding="async" class="caen-thumb">
+        <span class="caen-badge-float is-hot" data-lang-ko="화제" data-lang-en="TRENDING">화제</span>
+      </div>
+      <div class="caen-caption">
+        <h3 class="caen-title" data-lang-ko="회의록 버즈워드기" data-lang-en="Meeting Buzzword Detector">회의록 버즈워드기</h3>
+        <p class="caen-meta" data-lang-ko="이메일 한 통으로 끝났을 회의 확률 진단" data-lang-en="Score how unnecessary your meeting was">이메일 한 통으로 끝났을 회의 확률 진단</p>
+      </div>
+    </a>
+
+    <a href="/tools/games/roulette/" class="caen-card group">
+      <div class="caen-thumb-wrap">
+        <img src="/images/previews/roulette.webp" alt="원판 돌리기 룰렛 실행 화면" width="640" height="400" loading="eager" decoding="async" class="caen-thumb">
+        <span class="caen-badge-float is-cat" data-lang-ko="미니 게임" data-lang-en="Mini Game">미니 게임</span>
+      </div>
+      <div class="caen-caption">
+        <h3 class="caen-title" data-lang-ko="원판 돌리기 (룰렛)" data-lang-en="Spin the Wheel">원판 돌리기 (룰렛)</h3>
+        <p class="caen-meta" data-lang-ko="커피 내기·순서 정하기 공정 추첨" data-lang-en="Fair random picks for bets and order">커피 내기·순서 정하기 공정 추첨</p>
+      </div>
+    </a>
+
+    <a href="/tools/classic/lotto/" class="caen-card group">
+      <div class="caen-thumb-wrap">
+        <img src="/images/previews/lotto.webp" alt="로또 번호 생성기 실행 화면" width="640" height="400" loading="eager" decoding="async" class="caen-thumb">
+        <span class="caen-badge-float is-cat" data-lang-ko="실용 유틸" data-lang-en="Utility">실용 유틸</span>
+      </div>
+      <div class="caen-caption">
+        <h3 class="caen-title" data-lang-ko="로또 번호 생성기" data-lang-en="Lotto Generator">로또 번호 생성기</h3>
+        <p class="caen-meta" data-lang-ko="확률·기대값 해설과 번호 추출" data-lang-en="Odds guide &amp; random number picker">확률·기대값 해설과 번호 추출</p>
+      </div>
+    </a>
+  </div>
+</section>
 <!-- Tools & Portal Section -->
 <div class="px-3 sm:px-6 lg:px-8 flex flex-1 justify-center py-4 md:py-6 w-full min-w-0">
-<div class="layout-content-container flex flex-col w-full max-w-[1200px] min-w-0 flex-1">
+<div class="layout-content-container flex flex-col w-full max-w-[1280px] min-w-0 flex-1">
 <!-- Section Header & Subtitle -->
 <div class="px-4 pb-3 pt-1 flex flex-col gap-1">
 <h2 class="text-slate-900 dark:text-white tracking-tight text-2xl sm:text-[28px] font-extrabold leading-tight">
