@@ -1729,8 +1729,11 @@ section[aria-labelledby="curated-guides-title"] .tb-preview-wrap {
 @media (min-width: 1024px) {
   .caen-related-section { padding: 2.5rem 2rem 0; }
 }
-html.dark .caen-related-section {
-  border-top-color: rgba(255, 255, 255, 0.08);
+html.dark .caen-related-section,
+body.bg-black .caen-related-section,
+body.bg-slate-900 .caen-related-section,
+body.bg-slate-950 .caen-related-section {
+  border-top-color: rgba(255, 255, 255, 0.12);
 }
 
 .caen-related-head {
@@ -1749,8 +1752,66 @@ html.dark .caen-related-section {
   color: #0f172a;
   letter-spacing: -0.02em;
 }
-html.dark .caen-related-title {
-  color: #f8fafc;
+html.dark .caen-related-title,
+body.bg-black .caen-related-title,
+body.bg-slate-900 .caen-related-title,
+body.bg-slate-950 .caen-related-title {
+  color: #f8fafc !important;
+}
+
+body.bg-black .caen-related-section .caen-title,
+body.bg-slate-900 .caen-related-section .caen-title,
+body.bg-slate-950 .caen-related-section .caen-title {
+  color: #f1f5f9 !important;
+}
+body.bg-black .caen-related-section .caen-meta,
+body.bg-slate-900 .caen-related-section .caen-meta,
+body.bg-slate-950 .caen-related-section .caen-meta {
+  color: #94a3b8 !important;
+}
+body.bg-black .caen-related-section .caen-pill,
+body.bg-slate-900 .caen-related-section .caen-pill,
+body.bg-slate-950 .caen-related-section .caen-pill {
+  color: rgba(255, 255, 255, 0.85) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+body.bg-black .caen-related-section .caen-random-btn,
+body.bg-slate-900 .caen-related-section .caen-random-btn,
+body.bg-slate-950 .caen-related-section .caen-random-btn {
+  color: #38bdf8 !important;
+  background: rgba(56, 189, 248, 0.14) !important;
+  border-color: rgba(56, 189, 248, 0.28) !important;
+}
+
+/* Fix blinding white .container-guide sitting on pure black / dark tools */
+body.bg-black > section.container-guide,
+body.bg-black main .container-guide,
+body.bg-slate-950 > section.container-guide,
+body.bg-slate-900 > section.container-guide {
+  background-color: #111827 !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  color: #e2e8f0 !important;
+}
+body.bg-black > section.container-guide h2,
+body.bg-black > section.container-guide h3,
+body.bg-black > section.container-guide strong,
+body.bg-black > section.container-guide summary,
+body.bg-slate-950 > section.container-guide h2,
+body.bg-slate-950 > section.container-guide h3,
+body.bg-slate-950 > section.container-guide strong,
+body.bg-slate-950 > section.container-guide summary {
+  color: #f8fafc !important;
+}
+body.bg-black > section.container-guide p,
+body.bg-black > section.container-guide li,
+body.bg-slate-950 > section.container-guide p,
+body.bg-slate-950 > section.container-guide li {
+  color: #cbd5e1 !important;
+}
+body.bg-black > section.container-guide details,
+body.bg-slate-950 > section.container-guide details {
+  background-color: rgba(30, 41, 59, 0.7) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
 }
 
 .caen-related-grid {
