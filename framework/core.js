@@ -1256,7 +1256,7 @@
                 const randomLbl = lang === 'en' ? 'Random Tool' : '랜덤 이동';
                 const randomTarget = otherTools[Math.floor(Math.random() * otherTools.length)];
                 const cardsHtml = otherTools.map(t => {
-                    const thumbSrc = `/images/previews/${t.slug}.webp`;
+                    const thumbSrc = `/images/previews/${t.slug}.webp?v=3`;
                     return `
                         <a href="${t.url}" class="caen-card group">
                             <div class="caen-thumb-wrap" style="aspect-ratio:16/10;">
