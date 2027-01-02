@@ -1212,6 +1212,58 @@
             const closeBtn = document.getElementById('fw-drawer-close-btn');
             if (closeBtn) closeBtn.onclick = closeDrawer;
 
+            // 8c. CAEN-Benchmarked Related Tools Visual Grid (below every tool page)
+            const otherTools = catTools.filter(t => t.slug !== currentToolSlug).slice(0, 8);
+            if (otherTools.length > 0 && !document.body.classList.contains('no-related-grid')) {
+                let relSec = document.getElementById('caen-related-section');
+                if (!relSec) {
+                    relSec = document.createElement('section');
+                    relSec.id = 'caen-related-section';
+                    relSec.className = 'caen-related-section';
+                    const footerPh = document.getElementById('footer-placeholder') || document.querySelector('footer');
+                    if (footerPh && footerPh.parentNode) {
+                        footerPh.parentNode.insertBefore(relSec, footerPh);
+                    } else {
+                        document.body.appendChild(relSec);
+                    }
+                }
+                const secTitle = lang === 'en' ? `More in ${localizedCatName}` : `${localizedCatName} 다른 도구`;
+                const randomLbl = lang === 'en' ? 'Random Tool' : '랜덤 이동';
+                const randomTarget = otherTools[Math.floor(Math.random() * otherTools.length)];
+                const cardsHtml = otherTools.map(t => {
+                    const thumbSrc = `/images/previews/${t.slug}.webp`;
+                    const badgeHtml = t.badge ? `<span class="caen-badge-float${/TOP|인기|필수|도파민|바이럴/.test(t.badge) ? ' is-hot' : ' is-cat'}">${t.badge}</span>` : '';
+                    return `
+                        <a href="${t.url}" class="caen-card group">
+                            <div class="caen-thumb-wrap" style="aspect-ratio:16/10;">
+                                <img src="${thumbSrc}" alt="${(t.name || '').replace(/"/g, '&quot;')}" loading="lazy" decoding="async" width="640" height="400" class="caen-thumb" onerror="this.style.visibility='hidden'">
+                                ${badgeHtml}
+                            </div>
+                            <div class="caen-caption">
+                                <h3 class="caen-title">${t.name}</h3>
+                                <p class="caen-meta">${t.desc || ''}</p>
+                            </div>
+                        </a>
+                    `;
+                }).join('');
+
+                relSec.innerHTML = `
+                    <div class="caen-related-head">
+                        <h2 class="caen-related-title">${secTitle}</h2>
+                        <div class="flex items-center gap-2">
+                            <a href="${randomTarget.url}" class="caen-random-btn" style="height:38px;padding:0 0.85rem;font-size:0.875rem;text-decoration:none;">
+                                <span class="material-symbols-outlined text-base" aria-hidden="true">casino</span>
+                                <span>${randomLbl}</span>
+                            </a>
+                            <a href="/category/${catMeta.slug}/" class="caen-pill no-underline" style="min-height:38px;padding:0 0.85rem;font-size:0.875rem;">
+                                <span>${hubLinkLabel}</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="caen-related-grid">${cardsHtml}</div>
+                `;
+            }
+
             // Scroll current chip into view
             setTimeout(() => {
                 const currentChip = stripEl.querySelector('.fw-tool-chip.is-current');
