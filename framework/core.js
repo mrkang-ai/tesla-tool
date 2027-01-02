@@ -1212,9 +1212,34 @@
             const closeBtn = document.getElementById('fw-drawer-close-btn');
             if (closeBtn) closeBtn.onclick = closeDrawer;
 
-            // 8c. CAEN-Benchmarked Related Tools Visual Grid (below every tool page)
+            // 8c. CAEN-Benchmarked Related Tools (Sidebar on .tb-shell pages, Bottom 4-col otherwise)
+            const sidebarHost = document.getElementById('tb-sidebar-related');
+            if (sidebarHost) {
+                const sideTools = catTools.filter(t => t.slug !== currentToolSlug).slice(0, 8);
+                const sideTitle = lang === 'en' ? 'More Tools' : '다른 도구';
+                const randTool = sideTools[Math.floor(Math.random() * sideTools.length)];
+                const randLbl = lang === 'en' ? 'Random' : '랜덤';
+                const cardsHtml = sideTools.map(t => `
+                    <a href="${t.url}" class="tb-sidebar-card">
+                        <div class="tb-sidebar-thumb">
+                            <img src="/images/previews/${t.slug}.webp?v=3" alt="${(t.name || '').replace(/"/g, '&quot;')}" loading="lazy" decoding="async" width="640" height="400">
+                        </div>
+                        <span class="tb-sidebar-name">${t.name}</span>
+                    </a>
+                `).join('');
+                sidebarHost.innerHTML = `
+                    <div class="tb-sidebar-head">
+                        <h2 class="tb-sidebar-title">${sideTitle}</h2>
+                        ${randTool ? `<a href="${randTool.url}" class="tb-action-btn" style="height:32px;padding:0 0.65rem;font-size:0.8rem;text-decoration:none;">${randLbl}</a>` : ''}
+                    </div>
+                    <div class="tb-sidebar-grid">${cardsHtml}</div>
+                    <a href="/category/${catMeta.slug}/" class="tb-sidebar-more">${localizedCatName} ${lang === 'en' ? 'Hub →' : '전체 보기 →'}</a>
+                `;
+            }
+
+            // Fallback bottom 4-col grid for legacy pages without #tb-sidebar-related
             const otherTools = catTools.filter(t => t.slug !== currentToolSlug).slice(0, 8);
-            if (otherTools.length > 0 && !document.body.classList.contains('no-related-grid')) {
+            if (!sidebarHost && otherTools.length > 0 && !document.body.classList.contains('no-related-grid')) {
                 let relSec = document.getElementById('caen-related-section');
                 if (!relSec) {
                     relSec = document.createElement('section');
