@@ -43,9 +43,9 @@ document.addEventListener('DOMContentLoaded', () => {
             card.innerHTML = `
                 <div>
                     <div class="flex items-center justify-between">
-                        <span class="text-sm font-black text-rose-500 line-through">${item.orig}</span>
+                        <span class="text-sm font-black text-slate-900 dark:text-white line-through">${item.orig}</span>
                         <span class="material-symbols-outlined text-sm text-slate-400">arrow_forward</span>
-                        <span class="text-sm font-black text-emerald-600 dark:text-emerald-400">${item.plain}</span>
+                        <span class="text-sm font-black text-sky-700 dark:text-sky-400 dark:text-emerald-400">${item.plain}</span>
                     </div>
                     <div class="text-sm text-slate-400 mt-1 italic">예: "${item.ex}"</div>
                 </div>

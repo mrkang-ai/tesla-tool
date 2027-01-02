@@ -1771,6 +1771,115 @@ html.dark .caen-related-title {
   }
 }
 
+/* ===================================================================
+   Option B — Clean Editorial Cover Discipline (v4.2)
+   1. Zero badge/star collisions over cover art
+   2. Strict 16/10 ratio (never cropped or stretched)
+   3. Calm 1-accent header chrome (no rainbow button competition)
+   =================================================================== */
+
+/* Lock ALL covers to crisp 16:10 with zero horizontal crop */
+.caen-thumb-wrap,
+.portal-card .tb-preview-wrap {
+  aspect-ratio: 16 / 10 !important;
+  height: auto !important;
+  min-height: 0 !important;
+}
+
+/* Remove floating corner badges over artwork so titles never collide */
+.caen-badge-float,
+.portal-card .tb-preview-wrap > span:not(.tb-preview-live),
+.portal-card .tb-preview-wrap > .absolute.top-3.left-3,
+.portal-card .tb-preview-vignette {
+  display: none !important;
+}
+
+/* Hide noisy white star overlay until hover so cover art stays museum-clean */
+.portal-card .tb-fav-btn,
+.portal-card [data-fav-url],
+.portal-card button[aria-label*="즐겨찾기"],
+.portal-card button[aria-label*="Favorite"] {
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.15s ease;
+}
+.portal-card:hover .tb-fav-btn,
+.portal-card:hover [data-fav-url],
+.portal-card:hover button[aria-label*="즐겨찾기"],
+.portal-card:hover button[aria-label*="Favorite"],
+.portal-card .tb-fav-btn.is-active,
+.portal-card button[aria-pressed="true"] {
+  opacity: 1;
+}
+
+/* Calm header buttons: neutralize shouting yellow bulb & red/yellow streak pill */
+header.site-header #header-feedback-btn,
+header.site-header #header-streak-btn {
+  background: rgba(15, 23, 42, 0.04) !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
+  color: #334155 !important;
+  box-shadow: none !important;
+}
+header.site-header #header-feedback-btn:hover,
+header.site-header #header-streak-btn:hover {
+  background: rgba(15, 23, 42, 0.08) !important;
+  color: #0f172a !important;
+}
+header.site-header #header-streak-btn > span {
+  background: transparent !important;
+  color: inherit !important;
+}
+html.dark header.site-header #header-feedback-btn,
+html.dark header.site-header #header-streak-btn {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  color: #e2e8f0 !important;
+}
+html.dark header.site-header #header-feedback-btn:hover,
+html.dark header.site-header #header-streak-btn:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+}
+
+/* Subtle clean shadow on covers so dark covers sit crisply on light canvas */
+.caen-thumb-wrap,
+.portal-card .tb-preview-wrap {
+  box-shadow: 0 2px 10px -2px rgba(15, 23, 42, 0.12);
+}
+html.dark .caen-thumb-wrap,
+html.dark .portal-card .tb-preview-wrap {
+  box-shadow: 0 4px 16px -4px rgba(0, 0, 0, 0.45);
+}
+
+/* Hide redundant LIVE pill & sheen on editorial covers for quiet luxury */
+.portal-card .tb-preview-live,
+.caen-card .tb-preview-live,
+.tb-preview-sheen {
+  display: none !important;
+}
+
+/* Keep Lead card clean & 100% unclipped (exact 16:10 cover art) */
+@media (min-width: 768px) {
+  .caen-card.is-lead .caen-thumb-wrap {
+    aspect-ratio: 16 / 10 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    flex: 0 0 auto !important;
+  }
+  .caen-card.is-lead .caen-thumb {
+    object-fit: cover;
+    object-position: center;
+  }
+}
+
+/* Balanced 5x2 grid on category hubs (10 tools = 2 exact rows, zero orphan holes!) */
+@media (min-width: 1024px) {
+  #tool-list > .grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    gap: 1.5rem 1.125rem !important;
+  }
+}
+
+
 
 
 

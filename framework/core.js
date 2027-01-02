@@ -1232,12 +1232,10 @@
                 const randomTarget = otherTools[Math.floor(Math.random() * otherTools.length)];
                 const cardsHtml = otherTools.map(t => {
                     const thumbSrc = `/images/previews/${t.slug}.webp`;
-                    const badgeHtml = t.badge ? `<span class="caen-badge-float${/TOP|인기|필수|도파민|바이럴/.test(t.badge) ? ' is-hot' : ' is-cat'}">${t.badge}</span>` : '';
                     return `
                         <a href="${t.url}" class="caen-card group">
                             <div class="caen-thumb-wrap" style="aspect-ratio:16/10;">
                                 <img src="${thumbSrc}" alt="${(t.name || '').replace(/"/g, '&quot;')}" loading="lazy" decoding="async" width="640" height="400" class="caen-thumb" onerror="this.style.visibility='hidden'">
-                                ${badgeHtml}
                             </div>
                             <div class="caen-caption">
                                 <h3 class="caen-title">${t.name}</h3>
